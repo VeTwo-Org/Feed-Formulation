@@ -1,0 +1,14 @@
+{
+  "weight_gain": {
+    "cp": 320,
+    "me": 9,
+    "ne_l": 5,
+    "tdn": 2
+  },
+  "weight_loss": {
+    "cp": -320,
+    "me": -8,
+    "ne_l": -5,
+    "tdn": -2
+  }
+}

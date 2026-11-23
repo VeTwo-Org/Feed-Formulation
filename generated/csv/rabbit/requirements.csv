@@ -1,0 +1,5 @@
+category,ca,carotene,cl,cu,de,fat,fiber,i,lysine,methionine,na,p,protein,tdn,vit_a
+gestation,0.45,0.83,0.3,3,2500,2,11,0.2,,,0.2,0.37,15,58,1160
+growth,0.4,0.83,0.3,3,2500,2,11,0.2,0.65,0.6,0.2,0.22,16,65,580
+lactation,0.75,,0.3,3,2500,2,11,0.2,,,0.2,0.5,17,70,
+maintenance,,,0.3,3,2100,2,14,0.2,,,0.2,,12,55,

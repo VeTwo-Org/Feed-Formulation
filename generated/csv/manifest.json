@@ -1,0 +1,450 @@
+{
+  "generator": "scripts/data",
+  "generatorVersion": "1.0.0",
+  "sourceRoot": "data",
+  "species": {
+    "beef": {
+      "tables": [
+        {
+          "file": "requirements.csv",
+          "rows": 93,
+          "columns": [
+            "subtype",
+            "bodyWeightKg",
+            "ca",
+            "daily_gain",
+            "digestible_protein",
+            "dm",
+            "neg",
+            "nem",
+            "p",
+            "roughage",
+            "tdn",
+            "total_protein"
+          ]
+        },
+        {
+          "file": "units.csv",
+          "rows": 20,
+          "columns": ["section", "subgroup", "key", "value"]
+        }
+      ],
+      "sourceFiles": ["beef/beef-unit.json", "beef/requirements.json"]
+    },
+    "dairy": {
+      "tables": [
+        {
+          "file": "requirements.csv",
+          "rows": 18,
+          "columns": [
+            "group",
+            "weightKg",
+            "ca",
+            "cp",
+            "me",
+            "ne_l",
+            "p",
+            "tdn",
+            "vit_a",
+            "vit_d"
+          ]
+        },
+        {
+          "file": "milk-production.csv",
+          "rows": 6,
+          "columns": ["fatPercentage", "ca", "cp", "me", "ne_l", "p", "tdn"]
+        },
+        {
+          "file": "lactation.csv",
+          "rows": 2,
+          "columns": ["trend", "cp", "me", "ne_l", "tdn"]
+        },
+        {
+          "file": "dry-matter-intake.csv",
+          "rows": 11,
+          "columns": ["fcmYield", "400", "500", "600", "700", "800"]
+        },
+        {
+          "file": "units.csv",
+          "rows": 9,
+          "columns": ["section", "subgroup", "key", "value"]
+        }
+      ],
+      "sourceFiles": [
+        "dairy/dairy-unit.json",
+        "dairy/dry-matter-intake.json",
+        "dairy/lactation.json",
+        "dairy/milk-production.json",
+        "dairy/requirements.json"
+      ]
+    },
+    "goat": {
+      "tables": [
+        {
+          "file": "requirements.csv",
+          "rows": 37,
+          "columns": [
+            "category",
+            "weight",
+            "ca",
+            "dm_2_0_bw",
+            "dm_2_0_total",
+            "dm_2_4_bw",
+            "dm_2_4_total",
+            "p",
+            "tdn",
+            "tp"
+          ]
+        },
+        {
+          "file": "additional-requirements.csv",
+          "rows": 10,
+          "columns": [
+            "category",
+            "subcategory",
+            "ca",
+            "dm_2_0_bw",
+            "dm_2_0_total",
+            "dm_2_4_bw",
+            "dm_2_4_total",
+            "p",
+            "tdn",
+            "tp"
+          ]
+        }
+      ],
+      "sourceFiles": ["goat/requirements.json"]
+    },
+    "horse": {
+      "tables": [
+        {
+          "file": "feeds.csv",
+          "rows": 41,
+          "columns": [
+            "feed_id",
+            "ca",
+            "cf",
+            "cp",
+            "de",
+            "dm",
+            "ee",
+            "lys",
+            "p",
+            "type"
+          ]
+        },
+        {
+          "file": "requirements.csv",
+          "rows": 248,
+          "columns": [
+            "bodyWeightKg",
+            "condition",
+            "ca",
+            "cl",
+            "cp",
+            "de",
+            "k",
+            "lys",
+            "mg",
+            "na",
+            "p",
+            "s"
+          ]
+        },
+        {
+          "file": "mineral-requirements.csv",
+          "rows": 37,
+          "columns": [
+            "condition",
+            "co",
+            "cu",
+            "fe",
+            "i",
+            "mn",
+            "na",
+            "s",
+            "se",
+            "zn"
+          ]
+        },
+        {
+          "file": "minerals-limits.csv",
+          "rows": 2,
+          "columns": ["mineral", "max", "min", "tolerancePercent", "unit"]
+        },
+        {
+          "file": "consumption.csv",
+          "rows": 37,
+          "columns": ["condition", "concentrate", "forage", "total"]
+        },
+        {
+          "file": "dry-matter-basis.csv",
+          "rows": 75,
+          "columns": [
+            "basis",
+            "condition",
+            "ca",
+            "conc",
+            "cp",
+            "de",
+            "hay",
+            "k",
+            "lys",
+            "mg",
+            "p",
+            "vita"
+          ]
+        },
+        {
+          "file": "feed-constraints.csv",
+          "rows": 41,
+          "columns": [
+            "feed_id",
+            "recommendation",
+            "solver",
+            "warningMessage",
+            "limit_maxFraction",
+            "limit_maxKg",
+            "limit_warningFraction",
+            "limit_warningKg"
+          ]
+        },
+        {
+          "file": "units.csv",
+          "rows": 29,
+          "columns": ["section", "subgroup", "key", "value"]
+        }
+      ],
+      "sourceFiles": [
+        "horse/consumption.json",
+        "horse/dry-matter-basis.json",
+        "horse/feed-constraints.json",
+        "horse/feeds.json",
+        "horse/horse-unit.json",
+        "horse/mineral-requirements.json",
+        "horse/minerals-limits.json",
+        "horse/requirements.json"
+      ]
+    },
+    "poultry": {
+      "tables": [],
+      "sourceFiles": []
+    },
+    "rabbit": {
+      "tables": [
+        {
+          "file": "requirements.csv",
+          "rows": 4,
+          "columns": [
+            "category",
+            "ca",
+            "carotene",
+            "cl",
+            "cu",
+            "de",
+            "fat",
+            "fiber",
+            "i",
+            "lysine",
+            "methionine",
+            "na",
+            "p",
+            "protein",
+            "tdn",
+            "vit_a"
+          ]
+        },
+        {
+          "file": "units.csv",
+          "rows": 15,
+          "columns": ["section", "subgroup", "key", "value"]
+        }
+      ],
+      "sourceFiles": ["rabbit/rabbit-unit.json", "rabbit/requirements.json"]
+    },
+    "shared": {
+      "tables": [
+        {
+          "file": "feeds.csv",
+          "rows": 66,
+          "columns": [
+            "feed_id",
+            "ash",
+            "ca",
+            "cf",
+            "cp",
+            "dm",
+            "ee",
+            "lysine",
+            "metCys",
+            "methionine",
+            "nel",
+            "pAvailable",
+            "pTotal",
+            "poultryMe",
+            "rabbitDe",
+            "ruminantTdn",
+            "type"
+          ]
+        },
+        {
+          "file": "units.csv",
+          "rows": 121,
+          "columns": ["section", "subgroup", "key", "value"]
+        },
+        {
+          "file": "feed-units.csv",
+          "rows": 23,
+          "columns": ["section", "subgroup", "key", "value"]
+        }
+      ],
+      "sourceFiles": [
+        "shared/feed-units.json",
+        "shared/feeds.json",
+        "shared/units.json"
+      ]
+    },
+    "sheep": {
+      "tables": [
+        {
+          "file": "requirements.csv",
+          "rows": 56,
+          "columns": [
+            "category",
+            "weight",
+            "ca",
+            "cp",
+            "dm",
+            "dm_percent",
+            "p",
+            "tdn"
+          ]
+        },
+        {
+          "file": "concentrations.csv",
+          "rows": 31,
+          "columns": [
+            "group",
+            "category",
+            "weight",
+            "ca",
+            "concentrate",
+            "cp",
+            "forage",
+            "p",
+            "tdn"
+          ]
+        },
+        {
+          "file": "units.csv",
+          "rows": 6,
+          "columns": ["section", "subgroup", "key", "value"]
+        }
+      ],
+      "sourceFiles": ["sheep/requirements.json", "sheep/sheep-unit.json"]
+    }
+  },
+  "files": [
+    {
+      "path": "beef/requirements.csv",
+      "sha256": "c609519544b6c0b404e4b9e63a0b4ee0e97562c283eab3e3014849dea03ccd47"
+    },
+    {
+      "path": "beef/units.csv",
+      "sha256": "ab36cf1f2b99aa13647fa10123e4e644d269cea03b63c37cbb93c865872bc854"
+    },
+    {
+      "path": "dairy/dry-matter-intake.csv",
+      "sha256": "6455bf043bb80d9095ae2dcacdc9759875a7824b7e5ebe0b57a8505bd0998245"
+    },
+    {
+      "path": "dairy/lactation.csv",
+      "sha256": "79804f4ebe496226b9fe65a1ebb754479e486352a61ce8305b621a46c5cc96fc"
+    },
+    {
+      "path": "dairy/milk-production.csv",
+      "sha256": "921c481e53ef6f24438b20a132aad23997c82779c85629ef50fc8cb5e270a281"
+    },
+    {
+      "path": "dairy/requirements.csv",
+      "sha256": "149bdff026fb0a4461986b6e6760b6fb6f43319460763f53bc11dbf0ccca5736"
+    },
+    {
+      "path": "dairy/units.csv",
+      "sha256": "79cf5060e2ddfcf6f1977e6adbafdbab77a5f41cc3779d00b04d005bf0bdce2e"
+    },
+    {
+      "path": "goat/additional-requirements.csv",
+      "sha256": "1a7149638886f76250b97b7fb2681099dbc76367d04aba5806b8dd7dce5e222d"
+    },
+    {
+      "path": "goat/requirements.csv",
+      "sha256": "1a5e21c2c60962ec1b93d412c834ecfdd5ed6e9bd1bd2e90f3c827c00664504d"
+    },
+    {
+      "path": "horse/consumption.csv",
+      "sha256": "fbade427c32ac75551d9e7f17d17677382945b7e039f2a41d0fc79f9a88a0eb4"
+    },
+    {
+      "path": "horse/dry-matter-basis.csv",
+      "sha256": "f537dcf004654ecb3a4cd8942a17f7289767bc1999d394920e45311e256988ff"
+    },
+    {
+      "path": "horse/feed-constraints.csv",
+      "sha256": "e4ebca1e9a32fd4e7b90b751e5fcde925980b93f77c2414f7b7ff239478d3de3"
+    },
+    {
+      "path": "horse/feeds.csv",
+      "sha256": "d961857e48eff7b0b981b728f58145857b031c58342a5e7c83234707cbbee3c9"
+    },
+    {
+      "path": "horse/mineral-requirements.csv",
+      "sha256": "fedc3d6efaaf24980d7ea2d279bfbfef41a0a07cbff363dddf999242753d6336"
+    },
+    {
+      "path": "horse/minerals-limits.csv",
+      "sha256": "3ebaf3628aa18d06669a08b2ad3558000c2b05aaa7ebfaba8915090944f148fb"
+    },
+    {
+      "path": "horse/requirements.csv",
+      "sha256": "60bdb8e4fdb1799c4a27986529c5b5def955885f4152752a54721b63d22a7462"
+    },
+    {
+      "path": "horse/units.csv",
+      "sha256": "01678ccbb9dd79de3058814a29a8654affc0fd06af2fa0f917f9dc69d9dd3f7b"
+    },
+    {
+      "path": "rabbit/requirements.csv",
+      "sha256": "0287e86f1a06351cd082d59c02eeb30b5c39af2d73b743c0040f9b3f15a33dd1"
+    },
+    {
+      "path": "rabbit/units.csv",
+      "sha256": "218504c5b373de8a7a6d0d98faf7b65aa50967bc62ab2f7ac5bc19728a85138a"
+    },
+    {
+      "path": "shared/feed-units.csv",
+      "sha256": "483d27c971ac2f2e3f23768b546686f5e5f95edbe0101e9430c07cc2be917a6e"
+    },
+    {
+      "path": "shared/feeds.csv",
+      "sha256": "f898b9d91bc04cad52fcf55f2abec7f72f0835d346a659930d54f6d561407b6a"
+    },
+    {
+      "path": "shared/units.csv",
+      "sha256": "791bbfcf0bfdcaaa899f698bf1a840653857bc3282b2c120f6d5d097cc197b24"
+    },
+    {
+      "path": "sheep/concentrations.csv",
+      "sha256": "5b7190ff02b3cf76cdeb68b871ddc67b8cf3458c5b3e55ab48612bcf3cb0d7f7"
+    },
+    {
+      "path": "sheep/requirements.csv",
+      "sha256": "e60fa33909e300a1fa45fd5edd15017d114eae7da55fecaaffaaa358e8137d16"
+    },
+    {
+      "path": "sheep/units.csv",
+      "sha256": "f016458d7e6b90a0dbf50644df316a4b6cc6da7c22cb0213c5fd6124fa1d475f"
+    }
+  ],
+  "overallSha256": "4ad5fd22e261b7d114ac5c0d0d169cc07eb3c65e758ce422d7900b2a62efd012"
+}

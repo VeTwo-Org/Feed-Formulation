@@ -1,0 +1,9 @@
+{
+  "animal": {
+    "bodyWeight": "Kg"
+  },
+  "requirements": {
+    "cp": "g",
+    "ca": "g"
+  }
+}

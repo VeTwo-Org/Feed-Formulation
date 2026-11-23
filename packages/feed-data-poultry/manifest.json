@@ -1,0 +1,37 @@
+{
+  "dataVersion": "1.0.0",
+  "datasets": [
+    {
+      "file": "derived:feeds",
+      "name": "feedCatalog",
+      "records": 0
+    },
+    {
+      "file": "feed-constraints.json",
+      "name": "feedConstraints",
+      "records": 66
+    },
+    {
+      "file": "feeds.json",
+      "name": "feeds",
+      "records": 0
+    },
+    {
+      "file": "requirements.json",
+      "name": "requirements",
+      "records": 0
+    },
+    {
+      "file": "poultry-unit.json",
+      "name": "units",
+      "records": 7
+    }
+  ],
+  "displayName": "Poultry",
+  "embeddedShared": ["shared/units.json"],
+  "generator": "scripts/data",
+  "generatorVersion": "1.0.0",
+  "packageName": "@vetwo/feed-data-poultry",
+  "sourceDir": "data/poultry",
+  "speciesId": "poultry"
+}

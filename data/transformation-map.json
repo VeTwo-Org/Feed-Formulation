@@ -1,0 +1,644 @@
+{
+  "version": 1,
+  "scope": "data/",
+  "generatedBy": "data:organize",
+  "transformations": [
+    {
+      "sourceFile": "beef/requirements.json",
+      "sourcePath": "$.requirementsUnits",
+      "destFile": "beef/beef-unit.json",
+      "destPath": "$.requirementsUnits",
+      "type": "moved",
+      "detail": "beef requirementsUnits (nested heifer/steer) belong to the beef unit ownership file (ownership split; values preserved exactly, no normalization)"
+    },
+    {
+      "sourceFile": "shared/feeds.json",
+      "sourcePath": "$",
+      "destFile": "beef/feed-constraints.json",
+      "destPath": "$",
+      "type": "extracted",
+      "detail": "empty entries for all 66 shared-catalog feeds — no source constraints for beef; nothing inferred, no horse values copied"
+    },
+    {
+      "sourceFile": "proposed/beef/meta.json",
+      "sourcePath": "$",
+      "destFile": "beef/meta.json",
+      "destPath": "$",
+      "type": "moved",
+      "detail": "byte-identical move into the source-model layout"
+    },
+    {
+      "sourceFile": "proposed/beef/requirements.json",
+      "sourcePath": "$.heifer",
+      "destFile": "beef/requirements.json",
+      "destPath": "$.heifer",
+      "type": "split",
+      "detail": "heifer/steer categories kept namespaced in one file (no evidence splitting helps); catalog-covered unit tables stripped, relying on the shared catalog"
+    },
+    {
+      "sourceFile": "shared/units.json",
+      "sourcePath": "$.definitions[def-016]",
+      "destFile": "beef/requirements.json",
+      "destPath": "$.requirementsUnits",
+      "type": "moved",
+      "detail": "heifer/steer distinction preserved by nesting; values identical so nothing is lost either way (original: proposed/beef/requirements.json@$.heifer.units, proposed/beef/requirements.json@$.steer.units)"
+    },
+    {
+      "sourceFile": "proposed/beef/requirements.json",
+      "sourcePath": "$.steer",
+      "destFile": "beef/requirements.json",
+      "destPath": "$.steer",
+      "type": "split",
+      "detail": "heifer/steer categories kept namespaced in one file (no evidence splitting helps); catalog-covered unit tables stripped, relying on the shared catalog"
+    },
+    {
+      "sourceFile": "dairy/dry-matter-intake.json",
+      "sourcePath": "$.units",
+      "destFile": "dairy/dairy-unit.json",
+      "destPath": "$.dryMatterIntake",
+      "type": "moved",
+      "detail": "intake unit label nests under its domain key, value preserved exactly (ownership split; values preserved exactly, no normalization)"
+    },
+    {
+      "sourceFile": "dairy/requirements.json",
+      "sourcePath": "$.requirementsUnits",
+      "destFile": "dairy/dairy-unit.json",
+      "destPath": "$.requirementsUnits",
+      "type": "moved",
+      "detail": "dairy requirement units belong to the dairy unit ownership file (ownership split; values preserved exactly, no normalization)"
+    },
+    {
+      "sourceFile": "proposed/dairy/requirements.json",
+      "sourcePath": "$.dry_matter_intake",
+      "destFile": "dairy/dry-matter-intake.json",
+      "destPath": "$",
+      "type": "split",
+      "detail": "requirements, milk-production, lactation weight change and intake tables are independent concepts; units covered by the shared catalog"
+    },
+    {
+      "sourceFile": "shared/units.json",
+      "sourcePath": "$.definitions[def-011]",
+      "destFile": "dairy/dry-matter-intake.json",
+      "destPath": "$.units",
+      "type": "moved",
+      "detail": "intake unit label belongs with its intake table (original: proposed/dairy/requirements.json@$.dry_matter_intake.units)"
+    },
+    {
+      "sourceFile": "shared/feeds.json",
+      "sourcePath": "$",
+      "destFile": "dairy/feed-constraints.json",
+      "destPath": "$",
+      "type": "extracted",
+      "detail": "empty entries for all 66 shared-catalog feeds — no source constraints for dairy; nothing inferred, no horse values copied"
+    },
+    {
+      "sourceFile": "proposed/dairy/requirements.json",
+      "sourcePath": "$.live_weight_change_during_lactation",
+      "destFile": "dairy/lactation.json",
+      "destPath": "$",
+      "type": "split",
+      "detail": "requirements, milk-production, lactation weight change and intake tables are independent concepts; units covered by the shared catalog"
+    },
+    {
+      "sourceFile": "proposed/dairy/meta.json",
+      "sourcePath": "$",
+      "destFile": "dairy/meta.json",
+      "destPath": "$",
+      "type": "moved",
+      "detail": "byte-identical move into the source-model layout"
+    },
+    {
+      "sourceFile": "proposed/dairy/requirements.json",
+      "sourcePath": "$.milk_production_by_fat_percentage",
+      "destFile": "dairy/milk-production.json",
+      "destPath": "$",
+      "type": "split",
+      "detail": "requirements, milk-production, lactation weight change and intake tables are independent concepts; units covered by the shared catalog"
+    },
+    {
+      "sourceFile": "proposed/dairy/requirements.json",
+      "sourcePath": "$.requirements",
+      "destFile": "dairy/requirements.json",
+      "destPath": "$",
+      "type": "split",
+      "detail": "requirements, milk-production, lactation weight change and intake tables are independent concepts; units covered by the shared catalog"
+    },
+    {
+      "sourceFile": "shared/units.json",
+      "sourcePath": "$.definitions[def-010]",
+      "destFile": "dairy/requirements.json",
+      "destPath": "$.requirementsUnits",
+      "type": "moved",
+      "detail": "legacy `unites` typo corrected to a meaningful domain name (original: proposed/dairy/requirements.json@$.unites)"
+    },
+    {
+      "sourceFile": "shared/feeds.json",
+      "sourcePath": "$",
+      "destFile": "goat/feed-constraints.json",
+      "destPath": "$",
+      "type": "extracted",
+      "detail": "empty entries for all 66 shared-catalog feeds — no source constraints for goat; nothing inferred, no horse values copied"
+    },
+    {
+      "sourceFile": "proposed/goat/meta.json",
+      "sourcePath": "$",
+      "destFile": "goat/meta.json",
+      "destPath": "$",
+      "type": "moved",
+      "detail": "byte-identical move into the source-model layout"
+    },
+    {
+      "sourceFile": "proposed/goat/requirements.json",
+      "sourcePath": "$.additional_requirements",
+      "destFile": "goat/requirements.json",
+      "destPath": "$.additional_requirements",
+      "type": "split",
+      "detail": "maintenance and adjustment requirements are one requirements concept; kept together"
+    },
+    {
+      "sourceFile": "proposed/goat/requirements.json",
+      "sourcePath": "$.goat_requirements",
+      "destFile": "goat/requirements.json",
+      "destPath": "$.goat_requirements",
+      "type": "split",
+      "detail": "maintenance and adjustment requirements are one requirements concept; kept together"
+    },
+    {
+      "sourceFile": "proposed/horse/requirements.json",
+      "sourcePath": "$.consumptionRange",
+      "destFile": "horse/consumption.json",
+      "destPath": "$",
+      "type": "split",
+      "detail": "requirement tables, mineral requirement tables, intake ranges and DM-basis tables are independent concepts; units covered by the shared catalog"
+    },
+    {
+      "sourceFile": "proposed/horse/requirements.json",
+      "sourcePath": "$.DMbasis100",
+      "destFile": "horse/dry-matter-basis.json",
+      "destPath": "$.DMbasis100",
+      "type": "split",
+      "detail": "requirement tables, mineral requirement tables, intake ranges and DM-basis tables are independent concepts; units covered by the shared catalog"
+    },
+    {
+      "sourceFile": "proposed/horse/requirements.json",
+      "sourcePath": "$.DMbasis90",
+      "destFile": "horse/dry-matter-basis.json",
+      "destPath": "$.DMbasis90",
+      "type": "split",
+      "detail": "requirement tables, mineral requirement tables, intake ranges and DM-basis tables are independent concepts; units covered by the shared catalog"
+    },
+    {
+      "sourceFile": "shared/units.json",
+      "sourcePath": "$.definitions[def-012]",
+      "destFile": "horse/dry-matter-basis.json",
+      "destPath": "$.units",
+      "type": "moved",
+      "detail": "dry-matter-basis units live with the dry-matter-basis tables (file-scoped, unambiguous) (original: proposed/horse/requirements.json@$.units)"
+    },
+    {
+      "sourceFile": "horse/feeds.json",
+      "sourcePath": "$",
+      "destFile": "horse/feed-constraints.json",
+      "destPath": "$",
+      "type": "extracted",
+      "detail": "empty entries for all 41 canonical (horse) feeds — no source constraints for horse; nothing inferred, no horse values copied"
+    },
+    {
+      "sourceFile": "proposed/horse/feeds.json",
+      "sourcePath": "$",
+      "destFile": "horse/feeds.json",
+      "destPath": "$",
+      "type": "moved",
+      "detail": "byte-identical move into the source-model layout"
+    },
+    {
+      "sourceFile": "horse/dry-matter-basis.json",
+      "sourcePath": "$.units",
+      "destFile": "horse/horse-unit.json",
+      "destPath": "$.dryMatterBasis",
+      "type": "moved",
+      "detail": "renamed from generic `units` to the precise semantic name: these are dry-matter-basis units (ownership split; values preserved exactly, no normalization)"
+    },
+    {
+      "sourceFile": "horse/mineral-requirements.json",
+      "sourcePath": "$.mineralUnits",
+      "destFile": "horse/horse-unit.json",
+      "destPath": "$.mineralUnits",
+      "type": "moved",
+      "detail": "mineral requirement units belong to the horse unit ownership file (ownership split; values preserved exactly, no normalization)"
+    },
+    {
+      "sourceFile": "horse/requirements.json",
+      "sourcePath": "$.requirementsUnits",
+      "destFile": "horse/horse-unit.json",
+      "destPath": "$.requirementsUnits",
+      "type": "moved",
+      "detail": "horse requirement units belong to the horse unit ownership file (ownership split; values preserved exactly, no normalization)"
+    },
+    {
+      "sourceFile": "proposed/horse/meta.json",
+      "sourcePath": "$",
+      "destFile": "horse/meta.json",
+      "destPath": "$",
+      "type": "moved",
+      "detail": "byte-identical move into the source-model layout"
+    },
+    {
+      "sourceFile": "proposed/horse/requirements.json",
+      "sourcePath": "$.minerals",
+      "destFile": "horse/mineral-requirements.json",
+      "destPath": "$",
+      "type": "split",
+      "detail": "requirement tables, mineral requirement tables, intake ranges and DM-basis tables are independent concepts; units covered by the shared catalog"
+    },
+    {
+      "sourceFile": "shared/units.json",
+      "sourcePath": "$.definitions[def-012]",
+      "destFile": "horse/mineral-requirements.json",
+      "destPath": "$.mineralUnits",
+      "type": "moved",
+      "detail": "mineral requirement units belong with the mineral requirement tables (original: proposed/horse/requirements.json@$.units)"
+    },
+    {
+      "sourceFile": "proposed/horse/minerals.json",
+      "sourcePath": "$",
+      "destFile": "horse/minerals.json",
+      "destPath": "$",
+      "type": "moved",
+      "detail": "byte-identical move into the source-model layout"
+    },
+    {
+      "sourceFile": "proposed/horse/requirements.json",
+      "sourcePath": "$.requirements",
+      "destFile": "horse/requirements.json",
+      "destPath": "$",
+      "type": "split",
+      "detail": "requirement tables, mineral requirement tables, intake ranges and DM-basis tables are independent concepts; units covered by the shared catalog"
+    },
+    {
+      "sourceFile": "shared/units.json",
+      "sourcePath": "$.definitions[def-012]",
+      "destFile": "horse/requirements.json",
+      "destPath": "$.requirementsUnits",
+      "type": "moved",
+      "detail": "requirement units belong with the horse requirements table (original: proposed/horse/requirements.json@$.units)"
+    },
+    {
+      "sourceFile": "poultry/feeds.json",
+      "sourcePath": "$",
+      "destFile": "poultry/feed-constraints.json",
+      "destPath": "$",
+      "type": "extracted",
+      "detail": "empty entries for all 66 shared-catalog feeds plus own-only keys — no source constraints for poultry; nothing inferred, no horse values copied"
+    },
+    {
+      "sourceFile": "proposed/poultry/feeds.json",
+      "sourcePath": "$",
+      "destFile": "poultry/feeds.json",
+      "destPath": "$",
+      "type": "moved",
+      "detail": "byte-identical move into the source-model layout"
+    },
+    {
+      "sourceFile": "proposed/poultry/meta.json",
+      "sourcePath": "$",
+      "destFile": "poultry/meta.json",
+      "destPath": "$",
+      "type": "moved",
+      "detail": "byte-identical move into the source-model layout"
+    },
+    {
+      "sourceFile": "proposed/beef/feeds.json",
+      "sourcePath": "$",
+      "destFile": "proposed/beef/feeds.json",
+      "destPath": "$",
+      "type": "removed",
+      "detail": "superseded uniform fill (shared-catalog copy) — content retained authoritatively in shared/feeds.json; not duplicated into species"
+    },
+    {
+      "sourceFile": "proposed/beef/minerals.json",
+      "sourcePath": "$",
+      "destFile": "proposed/beef/minerals.json",
+      "destPath": "$",
+      "type": "removed",
+      "detail": "empty placeholder with no scientific content — superseded uniform fill; real source untouched"
+    },
+    {
+      "sourceFile": "proposed/dairy/feeds.json",
+      "sourcePath": "$",
+      "destFile": "proposed/dairy/feeds.json",
+      "destPath": "$",
+      "type": "removed",
+      "detail": "superseded uniform fill (shared-catalog copy) — content retained authoritatively in shared/feeds.json; not duplicated into species"
+    },
+    {
+      "sourceFile": "proposed/dairy/minerals.json",
+      "sourcePath": "$",
+      "destFile": "proposed/dairy/minerals.json",
+      "destPath": "$",
+      "type": "removed",
+      "detail": "empty placeholder with no scientific content — superseded uniform fill; real source untouched"
+    },
+    {
+      "sourceFile": "proposed/goat/feeds.json",
+      "sourcePath": "$",
+      "destFile": "proposed/goat/feeds.json",
+      "destPath": "$",
+      "type": "removed",
+      "detail": "superseded uniform fill (shared-catalog copy) — content retained authoritatively in shared/feeds.json; not duplicated into species"
+    },
+    {
+      "sourceFile": "proposed/goat/minerals.json",
+      "sourcePath": "$",
+      "destFile": "proposed/goat/minerals.json",
+      "destPath": "$",
+      "type": "removed",
+      "detail": "empty placeholder with no scientific content — superseded uniform fill; real source untouched"
+    },
+    {
+      "sourceFile": "proposed/poultry/minerals.json",
+      "sourcePath": "$",
+      "destFile": "proposed/poultry/minerals.json",
+      "destPath": "$",
+      "type": "removed",
+      "detail": "empty placeholder with no scientific content — superseded uniform fill; real source untouched"
+    },
+    {
+      "sourceFile": "proposed/poultry/requirements.json",
+      "sourcePath": "$",
+      "destFile": "proposed/poultry/requirements.json",
+      "destPath": "$",
+      "type": "removed",
+      "detail": "empty placeholder with no scientific content — superseded uniform fill; real source untouched"
+    },
+    {
+      "sourceFile": "proposed/rabbit/feeds.json",
+      "sourcePath": "$",
+      "destFile": "proposed/rabbit/feeds.json",
+      "destPath": "$",
+      "type": "removed",
+      "detail": "superseded uniform fill (shared-catalog copy) — content retained authoritatively in shared/feeds.json; not duplicated into species"
+    },
+    {
+      "sourceFile": "proposed/rabbit/minerals.json",
+      "sourcePath": "$",
+      "destFile": "proposed/rabbit/minerals.json",
+      "destPath": "$",
+      "type": "removed",
+      "detail": "empty placeholder with no scientific content — superseded uniform fill; real source untouched"
+    },
+    {
+      "sourceFile": "proposed/sheep/feeds.json",
+      "sourcePath": "$",
+      "destFile": "proposed/sheep/feeds.json",
+      "destPath": "$",
+      "type": "removed",
+      "detail": "superseded uniform fill (shared-catalog copy) — content retained authoritatively in shared/feeds.json; not duplicated into species"
+    },
+    {
+      "sourceFile": "proposed/sheep/minerals.json",
+      "sourcePath": "$",
+      "destFile": "proposed/sheep/minerals.json",
+      "destPath": "$",
+      "type": "removed",
+      "detail": "empty placeholder with no scientific content — superseded uniform fill; real source untouched"
+    },
+    {
+      "sourceFile": "shared/feeds.json",
+      "sourcePath": "$",
+      "destFile": "rabbit/feed-constraints.json",
+      "destPath": "$",
+      "type": "extracted",
+      "detail": "empty entries for all 66 shared-catalog feeds — no source constraints for rabbit; nothing inferred, no horse values copied"
+    },
+    {
+      "sourceFile": "proposed/rabbit/meta.json",
+      "sourcePath": "$",
+      "destFile": "rabbit/meta.json",
+      "destPath": "$",
+      "type": "moved",
+      "detail": "byte-identical move into the source-model layout"
+    },
+    {
+      "sourceFile": "rabbit/requirements.json",
+      "sourcePath": "$.requirementsUnits",
+      "destFile": "rabbit/rabbit-unit.json",
+      "destPath": "$.requirementsUnits",
+      "type": "moved",
+      "detail": "rabbit requirement units belong to the rabbit unit ownership file (ownership split; values preserved exactly, no normalization)"
+    },
+    {
+      "sourceFile": "proposed/rabbit/requirements.json",
+      "sourcePath": "$.rabbit_requirements",
+      "destFile": "rabbit/requirements.json",
+      "destPath": "$",
+      "type": "split",
+      "detail": "single requirements concept, unwrapped; units covered by the shared catalog"
+    },
+    {
+      "sourceFile": "shared/units.json",
+      "sourcePath": "$.definitions[def-014]",
+      "destFile": "rabbit/requirements.json",
+      "destPath": "$.requirementsUnits",
+      "type": "moved",
+      "detail": "rabbit requirement units belong with the rabbit requirements table (original: proposed/rabbit/requirements.json@$.units)"
+    },
+    {
+      "sourceFile": "shared/units.json",
+      "sourcePath": "$.definitions[def-001]",
+      "destFile": "shared/feed-units.json",
+      "destPath": "$.feedUnits",
+      "type": "moved",
+      "detail": "legacy feed-units table distinct from the general catalog table; both preserved in the feed domain (original: shared/feed-units.json@$.Units)"
+    },
+    {
+      "sourceFile": "shared/units.json",
+      "sourcePath": "$.definitions[def-013]",
+      "destFile": "shared/feed-units.json",
+      "destPath": "$.generalFeedsUnits",
+      "type": "moved",
+      "detail": "feed-composition units belong to the feed model, not the global registry (original: shared/general-feeds.json@$.units)"
+    },
+    {
+      "sourceFile": "shared/general-feeds.json",
+      "sourcePath": "$.feedStuff",
+      "destFile": "shared/feeds.json",
+      "destPath": "$",
+      "type": "split",
+      "detail": "catalog table separated from its units table; units covered by the shared catalog"
+    },
+    {
+      "sourceFile": "shared/units.json",
+      "sourcePath": "$.definitions",
+      "destFile": "shared/units.json",
+      "destPath": "$",
+      "type": "consolidated",
+      "detail": "rewrote the catalog as a clean global registry (animal, economics, feed, feedConstraints, mineralsLimits, requirements, solver); species/feed-specific definitions relocated with provenance above; dropped def-009 as redundant (verified represented in horse/minerals-limits.json)"
+    },
+    {
+      "sourceFile": "shared/feed-units.json",
+      "sourcePath": "$.Units",
+      "destFile": "shared/units.json",
+      "destPath": "$.definitions[def-001]",
+      "type": "consolidated",
+      "detail": "already preserved in the shared catalog as def-001; single registry, no duplication",
+      "coveringDef": "def-001"
+    },
+    {
+      "sourceFile": "proposed/dairy/requirements.json",
+      "sourcePath": "$.unites",
+      "destFile": "shared/units.json",
+      "destPath": "$.definitions[def-010]",
+      "type": "consolidated",
+      "detail": "generic unit labels already preserved in the shared catalog as def-010; species file relies on the catalog",
+      "coveringDef": "def-010"
+    },
+    {
+      "sourceFile": "proposed/dairy/requirements.json",
+      "sourcePath": "$.dry_matter_intake.units",
+      "destFile": "shared/units.json",
+      "destPath": "$.definitions[def-011]",
+      "type": "consolidated",
+      "detail": "nested unit table already preserved in the shared catalog as def-011; species file relies on the catalog",
+      "coveringDef": "def-011"
+    },
+    {
+      "sourceFile": "proposed/horse/requirements.json",
+      "sourcePath": "$.units",
+      "destFile": "shared/units.json",
+      "destPath": "$.definitions[def-012]",
+      "type": "consolidated",
+      "detail": "generic unit labels already preserved in the shared catalog as def-012; species file relies on the catalog",
+      "coveringDef": "def-012"
+    },
+    {
+      "sourceFile": "shared/general-feeds.json",
+      "sourcePath": "$.units",
+      "destFile": "shared/units.json",
+      "destPath": "$.definitions[def-013]",
+      "type": "consolidated",
+      "detail": "generic unit labels already preserved in the shared catalog as def-013; species file relies on the catalog",
+      "coveringDef": "def-013"
+    },
+    {
+      "sourceFile": "proposed/rabbit/requirements.json",
+      "sourcePath": "$.units",
+      "destFile": "shared/units.json",
+      "destPath": "$.definitions[def-014]",
+      "type": "consolidated",
+      "detail": "generic unit labels already preserved in the shared catalog as def-014; species file relies on the catalog",
+      "coveringDef": "def-014"
+    },
+    {
+      "sourceFile": "proposed/sheep/requirements.json",
+      "sourcePath": "$.units",
+      "destFile": "shared/units.json",
+      "destPath": "$.definitions[def-015]",
+      "type": "consolidated",
+      "detail": "generic unit labels already preserved in the shared catalog as def-015; species file relies on the catalog",
+      "coveringDef": "def-015"
+    },
+    {
+      "sourceFile": "proposed/beef/requirements.json",
+      "sourcePath": "$.heifer.units",
+      "destFile": "shared/units.json",
+      "destPath": "$.definitions[def-016]",
+      "type": "consolidated",
+      "detail": "nested unit table already preserved in the shared catalog as def-016; species file relies on the catalog",
+      "coveringDef": "def-016"
+    },
+    {
+      "sourceFile": "proposed/beef/requirements.json",
+      "sourcePath": "$.steer.units",
+      "destFile": "shared/units.json",
+      "destPath": "$.definitions[def-016]",
+      "type": "consolidated",
+      "detail": "nested unit table already preserved in the shared catalog as def-016; species file relies on the catalog",
+      "coveringDef": "def-016"
+    },
+    {
+      "sourceFile": "shared/feeds.json",
+      "sourcePath": "$",
+      "destFile": "sheep/feed-constraints.json",
+      "destPath": "$",
+      "type": "extracted",
+      "detail": "empty entries for all 66 shared-catalog feeds — no source constraints for sheep; nothing inferred, no horse values copied"
+    },
+    {
+      "sourceFile": "proposed/sheep/meta.json",
+      "sourcePath": "$",
+      "destFile": "sheep/meta.json",
+      "destPath": "$",
+      "type": "moved",
+      "detail": "byte-identical move into the source-model layout"
+    },
+    {
+      "sourceFile": "proposed/sheep/requirements.json",
+      "sourcePath": "$.concentrationsPercent",
+      "destFile": "sheep/requirements.json",
+      "destPath": "$.concentrationsPercent",
+      "type": "split",
+      "detail": "concentrations are requirement data and stay with requirements; units covered by the shared catalog"
+    },
+    {
+      "sourceFile": "proposed/sheep/requirements.json",
+      "sourcePath": "$.requirements",
+      "destFile": "sheep/requirements.json",
+      "destPath": "$.requirements",
+      "type": "split",
+      "detail": "concentrations are requirement data and stay with requirements; units covered by the shared catalog"
+    },
+    {
+      "sourceFile": "shared/units.json",
+      "sourcePath": "$.definitions[def-015]",
+      "destFile": "sheep/requirements.json",
+      "destPath": "$.requirementsUnits",
+      "type": "moved",
+      "detail": "sheep requirement units belong with the sheep requirements table (original: proposed/sheep/requirements.json@$.units)"
+    },
+    {
+      "sourceFile": "sheep/requirements.json",
+      "sourcePath": "$.requirementsUnits",
+      "destFile": "sheep/sheep-unit.json",
+      "destPath": "$.requirementsUnits",
+      "type": "moved",
+      "detail": "sheep requirement units belong to the sheep unit ownership file (ownership split; values preserved exactly, no normalization)"
+    },
+    {
+      "sourceFile": "(verification)",
+      "sourcePath": "",
+      "destFile": "(verification)",
+      "destPath": "",
+      "type": "audit",
+      "detail": "requirements ownership audit passed: 7 species, 11 files, 10438 leaves conserved (beef/requirements.json, dairy/dry-matter-intake.json, dairy/lactation.json, dairy/milk-production.json, dairy/requirements.json, goat/requirements.json, horse/mineral-requirements.json, horse/requirements.json, poultry/requirements.json, rabbit/requirements.json, sheep/requirements.json)"
+    },
+    {
+      "sourceFile": "(none — intentional empty placeholder)",
+      "sourcePath": "",
+      "destFile": "poultry/requirements.json",
+      "destPath": "$",
+      "type": "placeholder",
+      "detail": "created explicit {} placeholder for poultry/requirements.json: no source requirement data exists and none was invented"
+    }
+  ],
+  "review": [
+    {
+      "topic": "beef heifer/steer namespacing kept in one file",
+      "sources": ["proposed/beef/requirements.json"],
+      "decision": "kept namespaced under beef/requirements.json",
+      "reason": "both categories share structure and authorship; no evidence splitting improves the model"
+    },
+    {
+      "topic": "goat maintenance + adjustment requirements kept together",
+      "sources": ["proposed/goat/requirements.json"],
+      "decision": "kept in one goat/requirements.json",
+      "reason": "one requirements concept; adjustment tables belong with the base tables"
+    },
+    {
+      "topic": "poultry empty feeds placeholder preserved as mirror",
+      "sources": ["proposed/poultry/feeds.json"],
+      "decision": "moved byte-identically to poultry/feeds.json",
+      "reason": "genuine mirror of real source data (explicit {}), not a preview artifact — kept, still empty, still awaiting real poultry data"
+    }
+  ]
+}

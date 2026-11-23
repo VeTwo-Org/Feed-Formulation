@@ -1,0 +1,14 @@
+{
+  "calcium": {
+    "unit": "g/day",
+    "min": 20,
+    "max": 120,
+    "tolerancePercent": 5
+  },
+  "phosphorus": {
+    "unit": "g/day",
+    "min": 12,
+    "max": 80,
+    "tolerancePercent": 5
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "Yellow_Corn": {
+    "dm": 88,
+    "cp": 9,
+    "type": "energy"
+  },
+  "Soybean_Seed": {
+    "dm": 90,
+    "cp": 36,
+    "type": "protein"
+  },
+  "Wheat_Bran": {
+    "dm": 89,
+    "cp": 15,
+    "type": "energy"
+  },
+  "Corn_Gluten_Meal60": {
+    "dm": 90,
+    "cp": 60,
+    "type": "protein"
+  }
+}

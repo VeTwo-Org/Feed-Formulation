@@ -1,0 +1,7 @@
+section,subgroup,key,value
+requirementsUnits,,ca,g
+requirementsUnits,,cp,g
+requirementsUnits,,dm,Kg
+requirementsUnits,,dm_percent,% Body Weight
+requirementsUnits,,p,g
+requirementsUnits,,tdn,Kg

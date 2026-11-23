@@ -1,0 +1,37 @@
+{
+  "mineralUnits": {
+    "na": "%",
+    "s": "%",
+    "fe": "mg/Kg",
+    "mn": "mg/Kg",
+    "cu": "mg/Kg",
+    "zn": "mg/Kg",
+    "se": "mg/Kg",
+    "i": ["mg/Kg", "mg/Kg"],
+    "co": "mg/Kg"
+  },
+  "requirementsUnits": {
+    "de": "Mcal",
+    "cp": "g",
+    "lys": "g",
+    "ca": "g",
+    "p": "g",
+    "mg": "g",
+    "k": "g",
+    "na": "g",
+    "cl": "g",
+    "s": "g"
+  },
+  "dryMatterBasis": {
+    "de": "Mcal",
+    "conc": "%",
+    "hay": "%",
+    "cp": "%",
+    "lys": "%",
+    "ca": "%",
+    "p": "%",
+    "mg": "%",
+    "k": "%",
+    "vita": "IU"
+  }
+}

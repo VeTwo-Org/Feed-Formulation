@@ -1,0 +1,122 @@
+section,subgroup,key,value
+animal,,bodyWeight,kg
+animal,,dailyIntake,kg/day
+animal,,dryMatterIntake,kg DM/day
+animal,,milkYield,kg/day
+animal,,weightGain,kg/day
+economics,,dietCost,currency/day
+economics,,feedPrice,currency/kg
+feed,asFed,adf,%
+feed,asFed,amount,kg
+feed,asFed,ash,%
+feed,asFed,availableP,%
+feed,asFed,ca,%
+feed,asFed,cf,%
+feed,asFed,cl,%
+feed,asFed,co,mg/kg
+feed,asFed,cp,%
+feed,asFed,cu,mg/kg
+feed,asFed,de,Mcal/kg
+feed,asFed,dm,%
+feed,asFed,ee,%
+feed,asFed,fe,mg/kg
+feed,asFed,i,mg/kg
+feed,asFed,k,%
+feed,asFed,lys,%
+feed,asFed,me,Kcal/kg
+feed,asFed,metCys,%
+feed,asFed,methionine,%
+feed,asFed,mg,%
+feed,asFed,mn,mg/kg
+feed,asFed,na,%
+feed,asFed,ndf,%
+feed,asFed,nel,Mcal/kg
+feed,asFed,p,%
+feed,asFed,s,%
+feed,asFed,se,mg/kg
+feed,asFed,starch,%
+feed,asFed,sugar,%
+feed,asFed,tdn,%
+feed,asFed,vitA,IU/kg
+feed,asFed,vitD,IU/kg
+feed,asFed,vitE,IU/kg
+feed,asFed,zn,mg/kg
+feed,dryMatterBasis,adf,%DM
+feed,dryMatterBasis,ash,%DM
+feed,dryMatterBasis,availableP,%DM
+feed,dryMatterBasis,ca,%DM
+feed,dryMatterBasis,cf,%DM
+feed,dryMatterBasis,cl,%DM
+feed,dryMatterBasis,co,mg/kg DM
+feed,dryMatterBasis,cp,%DM
+feed,dryMatterBasis,cu,mg/kg DM
+feed,dryMatterBasis,de,Mcal/kg DM
+feed,dryMatterBasis,ee,%DM
+feed,dryMatterBasis,fe,mg/kg DM
+feed,dryMatterBasis,i,mg/kg DM
+feed,dryMatterBasis,k,%DM
+feed,dryMatterBasis,lys,%DM
+feed,dryMatterBasis,me,Kcal/kg DM
+feed,dryMatterBasis,metCys,%DM
+feed,dryMatterBasis,methionine,%DM
+feed,dryMatterBasis,mg,%DM
+feed,dryMatterBasis,mn,mg/kg DM
+feed,dryMatterBasis,na,%DM
+feed,dryMatterBasis,ndf,%DM
+feed,dryMatterBasis,nel,Mcal/kg DM
+feed,dryMatterBasis,p,%DM
+feed,dryMatterBasis,s,%DM
+feed,dryMatterBasis,se,mg/kg DM
+feed,dryMatterBasis,starch,%DM
+feed,dryMatterBasis,sugar,%DM
+feed,dryMatterBasis,tdn,%DM
+feed,dryMatterBasis,vitA,IU/kg DM
+feed,dryMatterBasis,vitD,IU/kg DM
+feed,dryMatterBasis,vitE,IU/kg DM
+feed,dryMatterBasis,zn,mg/kg DM
+feedConstraints,,fraction,%
+feedConstraints,,maxFraction,%
+feedConstraints,,maxKg,kg/day
+feedConstraints,,minKg,kg/day
+feedConstraints,,warningFraction,%
+feedConstraints,,warningKg,kg/day
+mineralsLimits,,max,g/day
+mineralsLimits,,min,g/day
+mineralsLimits,,tolerance,%
+requirements,,availableP,g/day
+requirements,,ca,g/day
+requirements,,cl,g/day
+requirements,,co,mg/day
+requirements,,cp,g/day
+requirements,,cu,mg/day
+requirements,,de,Mcal/day
+requirements,,fe,mg/day
+requirements,,i,mg/day
+requirements,,k,g/day
+requirements,,lys,g/day
+requirements,,me,Kcal/day
+requirements,,metCys,g/day
+requirements,,methionine,g/day
+requirements,,mg,g/day
+requirements,,mn,mg/day
+requirements,,na,g/day
+requirements,,nel,Mcal/day
+requirements,,p,g/day
+requirements,,s,g/day
+requirements,,se,mg/day
+requirements,,vitA,IU/day
+requirements,,vitD,IU/day
+requirements,,vitE,IU/day
+requirements,,zn,mg/day
+solver,,caEquation,g/day
+solver,,clEquation,g/day
+solver,,cpEquation,kg/day
+solver,,deEquation,Mcal/day
+solver,,decisionVariable,kg/day
+solver,,kEquation,g/day
+solver,,mgEquation,g/day
+solver,,naEquation,g/day
+solver,,objectiveCost,currency/day
+solver,,pEquation,g/day
+solver,,sEquation,g/day
+solver,,traceMinerals,mg/day

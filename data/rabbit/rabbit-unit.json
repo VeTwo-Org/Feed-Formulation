@@ -1,0 +1,19 @@
+{
+  "requirementsUnits": {
+    "de": "Kcal",
+    "tdn": "%",
+    "fiber": "%",
+    "fat": "%",
+    "protein": "%",
+    "ca": "%",
+    "p": "%",
+    "na": "%",
+    "cl": "%",
+    "cu": "mg",
+    "i": "mg",
+    "vit_a": "IU",
+    "carotene": "mg",
+    "lysine": "%",
+    "methionine": "%"
+  }
+}

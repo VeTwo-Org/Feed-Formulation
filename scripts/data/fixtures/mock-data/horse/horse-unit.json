@@ -1,0 +1,15 @@
+{
+  "mineralUnits": {
+    "na": "%",
+    "s": "%"
+  },
+  "requirementsUnits": {
+    "de": "Mcal",
+    "cp": "g",
+    "ca": "g"
+  },
+  "dryMatterBasis": {
+    "de": "Mcal",
+    "conc": "%"
+  }
+}

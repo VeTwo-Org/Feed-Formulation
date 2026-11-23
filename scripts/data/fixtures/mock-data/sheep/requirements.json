@@ -1,0 +1,46 @@
+{
+  "requirements": {
+    "maintenance": {
+      "50": {
+        "dm": 1,
+        "dm_percent": 2,
+        "tdn": 0.55,
+        "cp": 95,
+        "ca": 2,
+        "p": 1.8
+      },
+      "70": {
+        "dm": 1.2,
+        "dm_percent": 1.7,
+        "tdn": 0.66,
+        "cp": 113,
+        "ca": 2.5,
+        "p": 2.4
+      }
+    }
+  },
+  "concentrationsPercent": {
+    "ewes": {
+      "maintenance": {
+        "70": {
+          "tdn": 55,
+          "concentrate": 0,
+          "forage": 100,
+          "cp": 9.4,
+          "ca": 0.2,
+          "p": 0.2
+        }
+      },
+      "flushing": {
+        "70": {
+          "tdn": 59,
+          "concentrate": 15,
+          "forage": 85,
+          "cp": 9.1,
+          "ca": 0.32,
+          "p": 0.18
+        }
+      }
+    }
+  }
+}

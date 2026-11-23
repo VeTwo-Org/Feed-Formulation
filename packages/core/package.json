@@ -1,0 +1,143 @@
+{
+  "name": "@vetwo/feed-core",
+  "version": "1.0.0",
+  "description": "Core Vet feed formulation logic",
+  "keywords": [
+    "feed-formulation",
+    "highs",
+    "linear-programming",
+    "vet"
+  ],
+  "license": "MIT",
+  "author": "VeTwo-dev",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/main.js",
+  "module": "./dist/main.js",
+  "types": "./dist/main.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/main.d.ts",
+      "import": "./dist/main.js",
+      "default": "./dist/main.js"
+    },
+    "./force": {
+      "types": "./dist/forceDynamicFormulation.d.ts",
+      "import": "./dist/forceDynamicFormulation.js",
+      "default": "./dist/forceDynamicFormulation.js"
+    },
+    "./soft": {
+      "types": "./dist/softDynamicFormulation.d.ts",
+      "import": "./dist/softDynamicFormulation.js",
+      "default": "./dist/softDynamicFormulation.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "dev": "tsup --watch",
+    "build": "tsup",
+    "clean": "rm -rf dist coverage temp",
+    "check-types": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "echo \"(eslint disabled)\" && exit 0",
+    "lint:fix": "echo \"(eslint disabled)\" && exit 0",
+    "coverage": "vitest run --coverage",
+    "coverage:open": "node -e \"require('open')('coverage/index.html')\"",
+    "coverage:ui": "vitest --ui --coverage",
+    "test": "vitest run",
+    "test:integration": "vitest run --project integration",
+    "test:types": "tsc -p tsconfig.test.json --noEmit",
+    "test:unit": "vitest run --project unit",
+    "test:watch": "vitest",
+    "circular": "madge --extensions ts calc cli --circular",
+    "pack:check": "npm pack --dry-run",
+    "pack:check:pnpm": "pnpm pack --pack-destination /tmp",
+    "packit": "npm pack",
+    "check": "pnpm run check-types && pnpm run test",
+    "ci": "pnpm run circular",
+    "verify": "pnpm run check-types && pnpm run test && pnpm run build",
+    "verify:bun": "bun run check-types && bun run test && bun run build",
+    "verify:bun:full": "bun run verify:bun && bun run pack:check",
+    "verify:pnpm": "pnpm run check-types && pnpm run test && pnpm run build",
+    "verify:pnpm:full": "pnpm run verify:pnpm && pnpm run pack:check:pnpm",
+    "prepublish": "pnpm run verify:pnpm",
+    "prepublish:full": "pnpm run verify:pnpm:full",
+    "publish": "npm publish --access public",
+    "analyze": "madge --extensions ts calc cli",
+    "analyze:circular": "madge --extensions ts calc cli --circular",
+    "analyze:deps": "madge --extensions ts calc cli --json > reports/architecture/dependency-graph.json",
+    "deps": "pnpm list --depth 0",
+    "deps:check": "pnpm list --depth 0 && pnpm outdated",
+    "deps:dedupe": "pnpm dedupe",
+    "deps:list": "pnpm list",
+    "deps:outdated": "pnpm outdated",
+    "deps:update": "pnpm update",
+    "deps:why": "pnpm why",
+    "security": "pnpm run security:audit && pnpm run security:licenses && pnpm run security:sbom && pnpm run security:secrets",
+    "security:audit": "pnpm audit --audit-level=low",
+    "security:ci": "pnpm run security:audit && pnpm run security:licenses && pnpm run security:secrets:ci",
+    "security:fix": "pnpm audit --fix --audit-level=low",
+    "security:licenses": "node scripts/check-licenses.cjs",
+    "security:sbom": "cyclonedx-npm --output-format json",
+    "security:secrets": "secretlint \"**/*\"",
+    "security:secrets:ci": "secretlint --format github-actions \"**/*\"",
+    "test:browser": "vitest run --browser.enabled",
+    "test:ci": "vitest run",
+    "test:debug": "vitest --inspect-brk",
+    "test:performance": "vitest bench --run",
+    "test:smoke": "vitest run --project smoke",
+    "test:e2e": "vitest run --project e2e",
+    "clean-cache": "pnpm exec tsx scripts/clean-cache.ts",
+    "analyze-bundle": "pnpm exec tsx scripts/analyze-bundle.ts",
+    "check-license": "pnpm exec tsx scripts/check-license.ts",
+    "validate-exports": "pnpm exec tsx scripts/validate-exports.ts",
+    "check-dependencies": "pnpm exec tsx scripts/check-dependencies.ts",
+    "dependency-graph": "pnpm exec tsx scripts/dependency-graph.ts"
+  },
+  "dependencies": {
+    "@vetwo/feed-data-horse": "workspace:*",
+    "@vetwo/feed-data-sheep": "workspace:*",
+    "@vetwo/nutrition-units": "workspace:*",
+    "exceljs": "^4.4.0",
+    "highs": "^1.14.2",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@changesets/cli": "catalog:",
+    "@cyclonedx/cyclonedx-npm": "^6.0.1",
+    "@secretlint/secretlint-rule-preset-recommend": "^9.0.0",
+    "@types/node": "catalog:",
+    "@vitest/coverage-v8": "catalog:",
+    "@vitest/ui": "catalog:",
+    "boxen": "^8.0.1",
+    "chalk": "^5.6.2",
+    "cli-table3": "^0.6.5",
+    "gradient-string": "^3.0.0",
+    "husky": "^9.1.6",
+    "license-checker": "^25.0.1",
+    "lint-staged": "^15.2.10",
+    "madge": "catalog:",
+    "open": "^10.1.0",
+    "ora": "^9.4.1",
+    "prettier": "catalog:",
+    "pretty-ms": "^9.3.0",
+    "secretlint": "^13.0.4",
+    "tsup": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@11.21.0",
+  "nx": {
+    "tags": [
+      "domain:feed"
+    ]
+  }
+}

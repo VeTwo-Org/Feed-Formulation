@@ -1,0 +1,29 @@
+{
+  "feedUnits": {
+    "dm": "%",
+    "de": "Mcal/Kg",
+    "cp": "%",
+    "lys": "%",
+    "ee": "%",
+    "cf": "%",
+    "ca": "%",
+    "p": "%"
+  },
+  "generalFeedsUnits": {
+    "dm": "%",
+    "cp": "%",
+    "lysine": "%",
+    "methionine": "%",
+    "metCys": "%",
+    "poultryMe": "Kcal/Kg",
+    "rabbitDe": "Kcal/Kg",
+    "ruminantTdn": "%",
+    "ee": "%",
+    "cf": "%",
+    "ash": "%",
+    "ca": "%",
+    "pTotal": "%",
+    "pAvailable": "%",
+    "nel": "Mcal/Kg"
+  }
+}

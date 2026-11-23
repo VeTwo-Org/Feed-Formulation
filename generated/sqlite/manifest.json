@@ -1,0 +1,57 @@
+{
+  "generator": "scripts/data",
+  "generatorVersion": "1.0.0",
+  "relationalSchemaVersion": "2",
+  "dialect": "sqlite",
+  "scope": "all",
+  "files": [
+    {
+      "path": "all.sqlite",
+      "bytes": 352256,
+      "tables": 23,
+      "rows": 1577
+    },
+    {
+      "path": "beef.sqlite",
+      "bytes": 233472,
+      "tables": 23,
+      "rows": 397
+    },
+    {
+      "path": "dairy.sqlite",
+      "bytes": 225280,
+      "tables": 23,
+      "rows": 374
+    },
+    {
+      "path": "goat.sqlite",
+      "bytes": 233472,
+      "tables": 23,
+      "rows": 331
+    },
+    {
+      "path": "horse.sqlite",
+      "bytes": 286720,
+      "tables": 23,
+      "rows": 807
+    },
+    {
+      "path": "poultry.sqlite",
+      "bytes": 217088,
+      "tables": 23,
+      "rows": 152
+    },
+    {
+      "path": "rabbit.sqlite",
+      "bytes": 225280,
+      "tables": 23,
+      "rows": 303
+    },
+    {
+      "path": "sheep.sqlite",
+      "bytes": 233472,
+      "tables": 23,
+      "rows": 377
+    }
+  ]
+}

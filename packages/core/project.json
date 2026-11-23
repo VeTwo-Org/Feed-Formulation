@@ -1,0 +1,6 @@
+{
+  "name": "@vetwo/feed-core",
+  "$schema": "../../../../../node_modules/nx/schemas/project-schema.json",
+  "tags": ["domain:feed", "type:lib", "scope:public"],
+  "implicitDependencies": []
+}

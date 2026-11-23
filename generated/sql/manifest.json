@@ -1,0 +1,58 @@
+{
+  "generator": "scripts/data",
+  "generatorVersion": "1.0.0",
+  "relationalSchemaVersion": "2",
+  "dialect": "postgresql",
+  "scope": "all",
+  "files": [
+    {
+      "path": "all.sql",
+      "sha256": "4aed7efd213dc6f68393b534863abd64511e0ad5dce5be5c237300153dfecff0",
+      "tables": 23,
+      "rows": 1577
+    },
+    {
+      "path": "beef.sql",
+      "sha256": "37ad29a1f4e20ff25d489fe1e0c05d76c7d5dbfe28491c8e5da0fce160c57a44",
+      "tables": 23,
+      "rows": 397
+    },
+    {
+      "path": "dairy.sql",
+      "sha256": "f77c75db6a9d2ed93f583b1df9225548747642e73afd6595e6a4907a3d48dc8d",
+      "tables": 23,
+      "rows": 374
+    },
+    {
+      "path": "goat.sql",
+      "sha256": "b3e237f6fa06c3bd9f6abfce0a5d25ee9f33305e022b7e30cc2252a309ab346f",
+      "tables": 23,
+      "rows": 331
+    },
+    {
+      "path": "horse.sql",
+      "sha256": "9c725307ba10ec37753056d3f18b299ef067eae27aa7c1f8598f40ac680d5854",
+      "tables": 23,
+      "rows": 807
+    },
+    {
+      "path": "poultry.sql",
+      "sha256": "462bf937c64393bcfb0c77a16422d843744634b61ae16021b38a9d696c25c3ba",
+      "tables": 23,
+      "rows": 152
+    },
+    {
+      "path": "rabbit.sql",
+      "sha256": "09eb364b80d24e34480b375c519927b69011c6ee559eea304f85d4d175e69f0c",
+      "tables": 23,
+      "rows": 303
+    },
+    {
+      "path": "sheep.sql",
+      "sha256": "fb3c6963c9e75c67102cb121c15c70d9249ea971a3c71e6e09eb518c246f8f21",
+      "tables": 23,
+      "rows": 377
+    }
+  ],
+  "overallSha256": "caec0bb7d77f48a1d05ed62e52be0f1f55a3276a0e40a919e7b9d7610fac4cb8"
+}

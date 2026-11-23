@@ -1,0 +1,16 @@
+{
+  "Alfalfa_Hay": {
+    "solver": "warning",
+    "warningMessage": "Synthetic mock warning (fixture only).",
+    "recommendation": "Synthetic mock recommendation (fixture only).",
+    "limits": {
+      "maxFraction": {
+        "value": 0.5
+      },
+      "warningFraction": {
+        "value": 0.4
+      }
+    }
+  },
+  "Oats_Grain": {}
+}

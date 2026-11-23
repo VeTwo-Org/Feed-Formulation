@@ -1,0 +1,73 @@
+{
+  "name": "@vetwo/feed-data-sheep",
+  "version": "1.0.0",
+  "description": "Sheep feed formulation data (generated — do not edit by hand)",
+  "keywords": [
+    "feed-data",
+    "sheep",
+    "vetwo"
+  ],
+  "license": "MIT",
+  "author": "VeTwo-dev",
+  "files": [
+    "dist",
+    "*.json"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./feedCatalog.json": {
+      "import": "./feedCatalog.json",
+      "default": "./feedCatalog.json"
+    },
+    "./feedConstraints.json": {
+      "import": "./feedConstraints.json",
+      "default": "./feedConstraints.json"
+    },
+    "./feedUnits.json": {
+      "import": "./feedUnits.json",
+      "default": "./feedUnits.json"
+    },
+    "./feeds.json": {
+      "import": "./feeds.json",
+      "default": "./feeds.json"
+    },
+    "./manifest.json": {
+      "import": "./manifest.json",
+      "default": "./manifest.json"
+    },
+    "./requirements.json": {
+      "import": "./requirements.json",
+      "default": "./requirements.json"
+    },
+    "./units.json": {
+      "import": "./units.json",
+      "default": "./units.json"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "check-types": "tsc --noEmit",
+    "clean": "rm -rf dist coverage temp",
+    "verify": "pnpm run check-types && pnpm run build && pnpm run test",
+    "lint": "echo \"(eslint disabled)\" && exit 0"
+  },
+  "devDependencies": {
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.0",
+    "vitest": "^4.1.10"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

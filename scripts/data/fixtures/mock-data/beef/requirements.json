@@ -1,0 +1,50 @@
+{
+  "heifer": {
+    "requirements": {
+      "100": [
+        {
+          "daily_gain": 0,
+          "dm": 2.1,
+          "roughage": 100,
+          "total_protein": 0.18,
+          "digestible_protein": 0.1,
+          "nem": 2.43,
+          "neg": 0,
+          "tdn": 1.2,
+          "ca": 4,
+          "p": 4
+        },
+        {
+          "daily_gain": 0.5,
+          "dm": 3,
+          "roughage": 70,
+          "total_protein": 0.37,
+          "digestible_protein": 0.25,
+          "nem": 2.43,
+          "neg": 0.99,
+          "tdn": 1.9,
+          "ca": 14,
+          "p": 11
+        }
+      ]
+    }
+  },
+  "steer": {
+    "requirements": {
+      "100": [
+        {
+          "daily_gain": 0,
+          "dm": 2.4,
+          "roughage": 100,
+          "total_protein": 0.2,
+          "digestible_protein": 0.11,
+          "nem": 2.5,
+          "neg": 0,
+          "tdn": 1.3,
+          "ca": 4,
+          "p": 4
+        }
+      ]
+    }
+  }
+}

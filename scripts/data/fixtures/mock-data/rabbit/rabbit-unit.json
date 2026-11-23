@@ -1,0 +1,13 @@
+{
+  "requirementsUnits": {
+    "de": "Kcal",
+    "tdn": "%",
+    "fiber": "%",
+    "fat": "%",
+    "protein": "%",
+    "ca": "%",
+    "p": "%",
+    "na": "%",
+    "cl": "%"
+  }
+}

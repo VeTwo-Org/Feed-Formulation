@@ -1,0 +1,46 @@
+{
+  "dataVersion": "1.0.0",
+  "datasets": [
+    {
+      "file": "derived:feeds",
+      "name": "feedCatalog",
+      "records": 66
+    },
+    {
+      "file": "feed-constraints.json",
+      "name": "feedConstraints",
+      "records": 66
+    },
+    {
+      "file": "shared/feed-units.json",
+      "name": "feedUnits",
+      "records": 2
+    },
+    {
+      "file": "shared/feeds.json",
+      "name": "feeds",
+      "records": 66
+    },
+    {
+      "file": "requirements.json",
+      "name": "requirements",
+      "records": 2
+    },
+    {
+      "file": "beef-unit.json",
+      "name": "units",
+      "records": 8
+    }
+  ],
+  "displayName": "Beef",
+  "embeddedShared": [
+    "shared/feed-units.json",
+    "shared/feeds.json",
+    "shared/units.json"
+  ],
+  "generator": "scripts/data",
+  "generatorVersion": "1.0.0",
+  "packageName": "@vetwo/feed-data-beef",
+  "sourceDir": "data/beef",
+  "speciesId": "beef"
+}

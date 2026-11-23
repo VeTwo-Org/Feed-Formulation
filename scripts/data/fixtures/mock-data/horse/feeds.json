@@ -1,0 +1,24 @@
+{
+  "Alfalfa_Hay": {
+    "dm": 90,
+    "de": 2,
+    "cp": 17,
+    "lys": 0.8,
+    "ee": 2.4,
+    "cf": 25,
+    "ca": 1.2,
+    "p": 0.2,
+    "type": "roughage"
+  },
+  "Oats_Grain": {
+    "dm": 89,
+    "de": 2.9,
+    "cp": 11,
+    "lys": 0.4,
+    "ee": 4,
+    "cf": 10,
+    "ca": 0.1,
+    "p": 0.3,
+    "type": "concentrate"
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "feeds": [
+    {
+      "id": "Alfalfa_Fresh_Full_Bloom",
+      "name": "Alfalfa_Fresh_Full_Bloom"
+    },
+    {
+      "id": "Alfalfa_Fresh_Late_Vegetation",
+      "name": "Alfalfa_Fresh_Late_Vegetation"
+    },
+    {
+      "id": "Alfalfa_Hay_Early_Bloom",
+      "name": "Alfalfa_Hay_Early_Bloom"
+    },
+    {
+      "id": "Alfalfa_Hay_Full_Bloom",
+      "name": "Alfalfa_Hay_Full_Bloom"
+    },
+    {
+      "id": "Alfalfa_Hay_Midbloom",
+      "name": "Alfalfa_Hay_Midbloom"
+    },
+    {
+      "id": "Barley_Grain",
+      "name": "Barley_Grain"
+    },
+    {
+      "id": "Barley_Hay",
+      "name": "Barley_Hay"
+    },
+    {
+      "id": "Barley_Straw_Horse",
+      "name": "Barley_Straw_Horse"
+    },
+    {
+      "id": "Barseem_Green",
+      "name": "Barseem_Green"
+    },
+    {
+      "id": "Barseem_Hay",
+      "name": "Barseem_Hay"
+    },
+    {
+      "id": "Beet",
+      "name": "Beet"
+    },
+    {
+      "id": "Bone_Meal_Horse",
+      "name": "Bone_Meal_Horse"
+    },
+    {
+      "id": "Calcium_Arbonate",
+      "name": "Calcium_Arbonate"
+    },
+    {
+      "id": "Corn",
+      "name": "Corn"
+    },
+    {
+      "id": "Corn_Grain",
+      "name": "Corn_Grain"
+    },
+    {
+      "id": "Corn_Silage_Horse",
+      "name": "Corn_Silage_Horse"
+    },
+    {
+      "id": "Corn_Stove",
+      "name": "Corn_Stove"
+    },
+    {
+      "id": "Cotton_Seeds",
+      "name": "Cotton_Seeds"
+    },
+    {
+      "id": "Dicalcium_Phosphate",
+      "name": "Dicalcium_Phosphate"
+    },
+    {
+      "id": "Fats_Animal",
+      "name": "Fats_Animal"
+    },
+    {
+      "id": "Fats_Oil_Vegetable",
+      "name": "Fats_Oil_Vegetable"
+    },
+    {
+      "id": "Fish_Menhaden",
+      "name": "Fish_Menhaden"
+    },
+    {
+      "id": "Horse_Beans",
+      "name": "Horse_Beans"
+    },
+    {
+      "id": "Limestone",
+      "name": "Limestone"
+    },
+    {
+      "id": "Linseed_Meal",
+      "name": "Linseed_Meal"
+    },
+    {
+      "id": "Millet_Horse",
+      "name": "Millet_Horse"
+    },
+    {
+      "id": "Molasses",
+      "name": "Molasses"
+    },
+    {
+      "id": "Oats_Grain",
+      "name": "Oats_Grain"
+    },
+    {
+      "id": "Oats_Hay",
+      "name": "Oats_Hay"
+    },
+    {
+      "id": "Oats_Straw",
+      "name": "Oats_Straw"
+    },
+    {
+      "id": "Oystershell",
+      "name": "Oystershell"
+    },
+    {
+      "id": "Peanut_Oil_Meal",
+      "name": "Peanut_Oil_Meal"
+    },
+    {
+      "id": "Rice_Bran_Horse",
+      "name": "Rice_Bran_Horse"
+    },
+    {
+      "id": "Rice_Grain",
+      "name": "Rice_Grain"
+    },
+    {
+      "id": "Sodium_Phosphate",
+      "name": "Sodium_Phosphate"
+    },
+    {
+      "id": "Sorghum_Grain",
+      "name": "Sorghum_Grain"
+    },
+    {
+      "id": "Soybean_Oil_Meal",
+      "name": "Soybean_Oil_Meal"
+    },
+    {
+      "id": "Sunflower_Oil_Meal",
+      "name": "Sunflower_Oil_Meal"
+    },
+    {
+      "id": "Wheat_Bran_Horse",
+      "name": "Wheat_Bran_Horse"
+    },
+    {
+      "id": "Wheat_Grain",
+      "name": "Wheat_Grain"
+    },
+    {
+      "id": "Wheat_Straw_Horse",
+      "name": "Wheat_Straw_Horse"
+    }
+  ],
+  "species": "horse"
+}

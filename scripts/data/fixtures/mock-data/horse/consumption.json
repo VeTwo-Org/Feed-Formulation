@@ -1,0 +1,7 @@
+{
+  "adult_minimum": {
+    "forage": [1.5, 1.75],
+    "concentrate": [0, 0],
+    "total": [1.5, 1.75]
+  }
+}

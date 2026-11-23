@@ -1,0 +1,10 @@
+section,subgroup,key,value
+dryMatterIntake,,units,% BW
+requirementsUnits,,ca,g
+requirementsUnits,,cp,g
+requirementsUnits,,me,Mcal
+requirementsUnits,,ne_l,Mcal
+requirementsUnits,,p,g
+requirementsUnits,,tdn,Kg
+requirementsUnits,,vit_a,UI
+requirementsUnits,,vit_d,UI

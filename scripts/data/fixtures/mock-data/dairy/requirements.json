@@ -1,0 +1,46 @@
+{
+  "maintenance_mature_lactating_cows": {
+    "400": {
+      "ne_l": 7,
+      "me": 12,
+      "tdn": 3,
+      "cp": 318,
+      "ca": 16,
+      "p": 11,
+      "vit_a": 30000,
+      "vit_d": 12000
+    },
+    "500": {
+      "ne_l": 8,
+      "me": 14,
+      "tdn": 4,
+      "cp": 364,
+      "ca": 20,
+      "p": 14,
+      "vit_a": 38000,
+      "vit_d": 15000
+    }
+  },
+  "maintenance_plus_last_2_months_gestation": {
+    "400": {
+      "ne_l": 9,
+      "me": 15,
+      "tdn": 4,
+      "cp": 890,
+      "ca": 26,
+      "p": 16,
+      "vit_a": 30000,
+      "vit_d": 12000
+    },
+    "500": {
+      "ne_l": 11,
+      "me": 18,
+      "tdn": 5,
+      "cp": 1053,
+      "ca": 33,
+      "p": 20,
+      "vit_a": 38000,
+      "vit_d": 15000
+    }
+  }
+}

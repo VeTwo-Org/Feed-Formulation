@@ -1,0 +1,28 @@
+{
+  "requirementsUnits": {
+    "heifer": {
+      "daily_gain": "Kg",
+      "dm": "Kg",
+      "roughage": "%",
+      "total_protein": "Kg",
+      "digestible_protein": "Kg",
+      "nem": "Mcal",
+      "neg": "Mcal",
+      "tdn": "Kg",
+      "ca": "g",
+      "p": "g"
+    },
+    "steer": {
+      "daily_gain": "Kg",
+      "dm": "Kg",
+      "roughage": "%",
+      "total_protein": "Kg",
+      "digestible_protein": "Kg",
+      "nem": "Mcal",
+      "neg": "Mcal",
+      "tdn": "Kg",
+      "ca": "g",
+      "p": "g"
+    }
+  }
+}

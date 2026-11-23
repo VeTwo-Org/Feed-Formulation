@@ -1,0 +1,60 @@
+# Bazel build for @vetwo/feed-data-dairy (Phase B, Batch 3).
+#
+# Generated dairy feed data package. Builds with tsup, tests with vitest.
+
+load("@npm//:defs.bzl", "npm_link_all_packages")
+load("@aspect_rules_js//npm:defs.bzl", "npm_package")
+load("//bazel/macros:bundle.bzl", "vetwo_bundle")
+load("//bazel/macros:tests.bzl", "vetwo_vitest")
+
+npm_link_all_packages()
+
+vetwo_bundle(
+    name = "build",
+    srcs = glob(["src/**/*.ts"]) + [
+        "package.json",
+        "tsconfig.json",
+    ],
+    deps = [
+        ":node_modules/typescript",
+        ":node_modules/tsup",
+    ],
+    config = "tsup.config.ts",
+    args = ["--no-dts"],
+    env = {
+        "VETWO_TSCONFIG_NO_ROOTDIR": "1",
+    },
+    tags = ["manual"],
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "package",
+    srcs = [
+        ":build",
+        "package.json",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+npm_package(
+    name = "pkg",
+    srcs = [":package"],
+    package = "@vetwo/feed-data-dairy",
+    version = "1.0.0",
+    visibility = ["//visibility:public"],
+)
+
+vetwo_vitest(
+    name = "test",
+    srcs = glob(["test/**/*.test.ts"]),
+    config = "vitest.config.ts",
+    data = glob(["src/**/*.ts"]) + [
+        "package.json",
+        "tsconfig.json",
+    ],
+    deps = [],
+    cwd = "Projects/OpenSource/Feed-Formulation/packages/feed-data-dairy",
+    tags = ["manual"],
+    visibility = ["//visibility:public"],
+)

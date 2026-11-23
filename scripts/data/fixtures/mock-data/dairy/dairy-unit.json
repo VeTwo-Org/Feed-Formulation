@@ -1,0 +1,15 @@
+{
+  "requirementsUnits": {
+    "ne_l": "Mcal",
+    "me": "Mcal",
+    "tdn": "Kg",
+    "cp": "g",
+    "ca": "g",
+    "p": "g",
+    "vit_a": "UI",
+    "vit_d": "UI"
+  },
+  "dryMatterIntake": {
+    "units": "% BW"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "goat_requirements": {
+    "maintenance_only": {
+      "10_kg": {
+        "tdn": 159,
+        "tp": 22,
+        "ca": 1,
+        "p": 0.7,
+        "dm_2_0_total": 0.28,
+        "dm_2_0_bw": 2.8
+      },
+      "20_kg": {
+        "tdn": 267,
+        "tp": 38,
+        "ca": 1,
+        "p": 0.7,
+        "dm_2_0_total": 0.48,
+        "dm_2_0_bw": 2.4
+      }
+    }
+  },
+  "additional_requirements": {
+    "late_pregnancy": {
+      "all_sizes": {
+        "tdn": 397,
+        "tp": 82,
+        "ca": 2,
+        "p": 1.4,
+        "dm_2_0_total": 0.71,
+        "dm_2_0_bw": 0
+      }
+    }
+  }
+}

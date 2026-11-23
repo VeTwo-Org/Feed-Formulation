@@ -1,0 +1,10 @@
+{
+  "feedUnits": {
+    "dm": "%",
+    "cp": "%"
+  },
+  "generalFeedsUnits": {
+    "dm": "%",
+    "cp": "%"
+  }
+}

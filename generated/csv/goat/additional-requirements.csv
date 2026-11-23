@@ -1,0 +1,11 @@
+category,subcategory,ca,dm_2_0_bw,dm_2_0_total,dm_2_4_bw,dm_2_4_total,p,tdn,tp
+growth_weight_gain,100g_per_day,1,0,0.36,0,0.3,0.7,200,28
+growth_weight_gain,300g_per_day,2,0,0.54,0,0.45,1.4,300,42
+growth_weight_gain,50g_per_day,1,0,0.18,0,0.15,0.7,100,14
+late_pregnancy,all_sizes,2,0,0.71,0,0.59,1.4,397,82
+milk_production_per_kg,2.5_fat,2,0,0,0,0,1.4,333,59
+milk_production_per_kg,3.0_fat,2,0,0,0,0,1.4,337,64
+milk_production_per_kg,3.5_fat,2,0,0,0,0,1.4,342,68
+milk_production_per_kg,4.0_fat,3,0,0,0,0,2.1,346,72
+milk_production_per_kg,4.5_fat,3,0,0,0,0,2.1,351,77
+milk_production_per_kg,5.0_fat,3,0,0,0,0,2.1,356,82

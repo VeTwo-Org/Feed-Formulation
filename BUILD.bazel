@@ -1,0 +1,23 @@
+# Bazel build for Projects/OpenSource/Feed-Formulation (workspace root).
+#
+# Workspace root aggregating packages/* and generated/*. Package marker only —
+# sub-packages have their own BUILD files.
+
+load("@npm//:defs.bzl", "npm_link_all_packages")
+load("@aspect_rules_js//npm:defs.bzl", "npm_package")
+
+npm_link_all_packages()
+
+filegroup(
+    name = "package",
+    srcs = ["package.json"],
+    visibility = ["//visibility:public"],
+)
+
+npm_package(
+    name = "pkg",
+    srcs = [":package"],
+    package = "vetwo-feed-formulation",
+    version = "0.0.0",
+    visibility = ["//visibility:public"],
+)

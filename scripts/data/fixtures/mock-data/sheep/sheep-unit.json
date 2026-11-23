@@ -1,0 +1,10 @@
+{
+  "requirementsUnits": {
+    "dm": "Kg",
+    "dm_percent": "% Body Weight",
+    "tdn": "Kg",
+    "cp": "g",
+    "ca": "g",
+    "p": "g"
+  }
+}
