@@ -3,5 +3,5 @@
   "name": "Rabbit",
   "schemaVersion": 1,
   "dataVersion": "1.0.0",
-  "requiredDatasets": []
+  "requiredDatasets": ["requirements", "feed-constraints", "rabbit-unit"]
 }

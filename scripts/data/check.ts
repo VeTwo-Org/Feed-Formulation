@@ -1,80 +1,31 @@
-import { mkdtemp, readdir, readFile, rm, stat } from "node:fs/promises";
-import { tmpdir } from "node:os";
-import { join, relative } from "node:path";
-import { DATA_DIR, GENERATED_DIR, REPO_ROOT } from "./paths";
-import { discoverSpecies } from "./discover";
-import { generateAll } from "./generate";
-import { validateDataRoot } from "./validate";
+import { readdir, readFile, stat } from "node:fs/promises";
+import { join, relative, sep } from "node:path";
+import { DATA_DIR, PACKAGES_DIR, REPO_ROOT } from "./paths";
+import { planAllPackages } from "./generator/generate";
+import { ALL_SPECIES } from "./generator/species";
 
 export interface SyncDiff {
-  /** Relative to repo root, e.g. `generated/horse/feeds.json`. */
+  /** Relative to repo root, e.g. `packages/feed-data-horse/feeds.json`. */
   file: string;
   kind: "missing" | "extra" | "changed";
 }
 
-/**
- * Verifies generated output is synchronized with source data by rebuilding
- * into a temporary directory and byte-comparing the trees.
- */
-export async function checkGenerated(
-  dataDir: string = DATA_DIR,
-  outDir: string = GENERATED_DIR,
-): Promise<{ inSync: boolean; diffs: SyncDiff[] }> {
-  const diffs: SyncDiff[] = [];
+/** Top-level paths in a feed-data package that are not generator output. */
+const IGNORED_TOP_LEVEL = new Set([
+  "BUILD.bazel",
+  "dist",
+  "node_modules",
+  "coverage",
+  "temp",
+]);
 
-  try {
-    await stat(outDir);
-  } catch {
-    return {
-      inSync: false,
-      diffs: [
-        {
-          file: relative(REPO_ROOT, outDir),
-          kind: "missing",
-        },
-      ],
-    };
-  }
+function isIgnoredArtifact(rel: string): boolean {
+  if (IGNORED_TOP_LEVEL.has(rel.split("/")[0] ?? "")) return true;
+  return rel.endsWith(".tsbuildinfo");
+}
 
-  const validation = await validateDataRoot(dataDir);
-  if (!validation.ok) {
-    throw new Error(
-      `cannot check generated output: source data is invalid (${validation.issues.length} issue(s); run \`pnpm data:validate\`)`,
-    );
-  }
-
-  const { entries } = await discoverSpecies(dataDir);
-  const expected = new Set(entries.map((e) => e.id));
-
-  const tmp = await mkdtemp(join(tmpdir(), "data-check-"));
-  try {
-    await generateAll(dataDir, tmp);
-
-    const actual = new Set(
-      (await readdir(outDir, { withFileTypes: true }))
-        .filter((e) => e.isDirectory())
-        .map((e) => e.name),
-    );
-    for (const id of expected) {
-      if (!actual.has(id)) {
-        diffs.push({ file: `generated/${id}`, kind: "missing" });
-      }
-    }
-    for (const id of actual) {
-      if (!expected.has(id)) {
-        diffs.push({ file: `generated/${id}`, kind: "extra" });
-      }
-    }
-
-    for (const id of expected) {
-      if (!actual.has(id)) continue;
-      diffs.push(...(await compareTrees(join(tmp, id), join(outDir, id))));
-    }
-  } finally {
-    await rm(tmp, { recursive: true, force: true });
-  }
-
-  return { inSync: diffs.length === 0, diffs };
+function repoRelative(abs: string): string {
+  return relative(REPO_ROOT, abs).split(sep).join("/");
 }
 
 async function listFiles(dir: string, base: string): Promise<string[]> {
@@ -94,47 +45,104 @@ async function listFiles(dir: string, base: string): Promise<string[]> {
   return out;
 }
 
-async function compareTrees(
-  fresh: string,
-  current: string,
-): Promise<SyncDiff[]> {
+/**
+ * Verifies the production generated packages under `packages/feed-data-*`
+ * match the canonical data source by planning every species from `data/` and
+ * byte-comparing each generated file with what is on disk.
+ */
+export async function checkGenerated(
+  dataDir: string = DATA_DIR,
+  packagesDir: string = PACKAGES_DIR,
+): Promise<{ inSync: boolean; diffs: SyncDiff[] }> {
   const diffs: SyncDiff[] = [];
-  const freshFiles = new Set(await listFiles(fresh, ""));
-  const currentFiles = new Set(await listFiles(current, ""));
-  const prefix = relative(REPO_ROOT, current);
 
-  for (const file of freshFiles) {
-    if (!currentFiles.has(file)) {
-      diffs.push({ file: `${prefix}/${file}`, kind: "missing" });
-    } else {
-      const [a, b] = await Promise.all([
-        readFile(join(fresh, file)),
-        readFile(join(current, file)),
-      ]);
-      if (!a.equals(b))
-        diffs.push({ file: `${prefix}/${file}`, kind: "changed" });
+  try {
+    await stat(packagesDir);
+  } catch {
+    return {
+      inSync: false,
+      diffs: [{ file: repoRelative(packagesDir), kind: "missing" }],
+    };
+  }
+
+  let planned;
+  try {
+    ({ planned } = await planAllPackages({
+      repoRoot: REPO_ROOT,
+      sourceRoot: dataDir,
+      outRoot: packagesDir,
+      definitions: ALL_SPECIES,
+      mode: "production",
+    }));
+  } catch (err) {
+    throw new Error(
+      `cannot check generated packages: source data is invalid (${(err as Error).message}; run \`pnpm data:validate\`)`,
+    );
+  }
+
+  const licenseText = await readFile(
+    join(REPO_ROOT, "packages", "core", "LICENSE"),
+    "utf-8",
+  );
+  const expectedDirs = new Set(planned.map((p) => p.definition.packageDir));
+
+  // Any extra feed-data-* package directory is unexpected generated output.
+  const existingDirs = (await readdir(packagesDir, { withFileTypes: true }))
+    .filter((e) => e.isDirectory() && e.name.startsWith("feed-data-"))
+    .map((e) => e.name);
+  for (const name of existingDirs) {
+    if (!expectedDirs.has(name)) {
+      diffs.push({
+        file: repoRelative(join(packagesDir, name)),
+        kind: "extra",
+      });
     }
   }
-  for (const file of currentFiles) {
-    if (!freshFiles.has(file)) {
-      diffs.push({ file: `${prefix}/${file}`, kind: "extra" });
+
+  for (const pkg of planned) {
+    const packageDir = join(packagesDir, pkg.definition.packageDir);
+    const plannedPaths = new Set(pkg.files.map((f) => f.path));
+
+    for (const file of pkg.files) {
+      const abs = join(packageDir, file.path);
+      const expected = file.path === "LICENSE" ? licenseText : file.bytes;
+      let actual;
+      try {
+        actual = await readFile(abs);
+      } catch {
+        diffs.push({ file: repoRelative(abs), kind: "missing" });
+        continue;
+      }
+      if (!actual.equals(Buffer.from(expected, "utf-8"))) {
+        diffs.push({ file: repoRelative(abs), kind: "changed" });
+      }
+    }
+
+    for (const current of await listFiles(packageDir, "")) {
+      if (plannedPaths.has(current) || isIgnoredArtifact(current)) continue;
+      diffs.push({
+        file: `${repoRelative(packageDir)}/${current}`,
+        kind: "extra",
+      });
     }
   }
-  return diffs.sort((a, b) => (a.file < b.file ? -1 : 1));
+
+  diffs.sort((a, b) => (a.file < b.file ? -1 : a.file > b.file ? 1 : 0));
+  return { inSync: diffs.length === 0, diffs };
 }
 
 /** CLI entry: `pnpm data:check`. */
 export async function runCheck(
   dataDir: string = DATA_DIR,
-  outDir: string = GENERATED_DIR,
+  packagesDir: string = PACKAGES_DIR,
 ): Promise<void> {
-  const { inSync, diffs } = await checkGenerated(dataDir, outDir);
+  const { inSync, diffs } = await checkGenerated(dataDir, packagesDir);
   if (inSync) {
-    console.log("generated output is synchronized with data/");
+    console.log("generated feed-data packages are synchronized with data/");
     return;
   }
-  console.error("generated output is stale:");
+  console.error("generated feed-data packages are stale:");
   for (const diff of diffs) console.error(`  ${diff.kind}  ${diff.file}`);
-  console.error("run `pnpm data:build` to regenerate");
+  console.error("run `pnpm data:generate` to regenerate");
   process.exit(1);
 }

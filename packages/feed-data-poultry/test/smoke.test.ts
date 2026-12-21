@@ -6,6 +6,7 @@ import requirementsJson from "../requirements.json";
 import unitsJson from "../units.json";
 import feedCatalogJson from "../feedCatalog.json";
 
+
 describe("@vetwo/feed-data-poultry", () => {
   it("exposes species identity", () => {
     expect((pkg as Record<string, unknown>)["species"]).toBe("poultry");
@@ -21,34 +22,29 @@ describe("@vetwo/feed-data-poultry", () => {
   });
 
   it("exposes every declared dataset", () => {
-    expect((pkg as Record<string, unknown>)["feeds"]).toBeDefined();
-    expect((pkg as Record<string, unknown>)["feedConstraints"]).toBeDefined();
-    expect((pkg as Record<string, unknown>)["requirements"]).toBeDefined();
-    expect((pkg as Record<string, unknown>)["units"]).toBeDefined();
-    expect((pkg as Record<string, unknown>)["feedCatalog"]).toBeDefined();
+  expect((pkg as Record<string, unknown>)["feeds"]).toBeDefined();
+  expect((pkg as Record<string, unknown>)["feedConstraints"]).toBeDefined();
+  expect((pkg as Record<string, unknown>)["requirements"]).toBeDefined();
+  expect((pkg as Record<string, unknown>)["units"]).toBeDefined();
+  expect((pkg as Record<string, unknown>)["feedCatalog"]).toBeDefined();
   });
 
   it("publishes raw JSON twins identical to the TS exports", () => {
-    expect(feedsJson).toEqual((pkg as Record<string, unknown>)["feeds"]);
-    expect(feedConstraintsJson).toEqual(
-      (pkg as Record<string, unknown>)["feedConstraints"],
-    );
-    expect(requirementsJson).toEqual(
-      (pkg as Record<string, unknown>)["requirements"],
-    );
-    expect(unitsJson).toEqual((pkg as Record<string, unknown>)["units"]);
-    expect(feedCatalogJson).toEqual(
-      (pkg as Record<string, unknown>)["feedCatalog"],
-    );
+  expect(feedsJson).toEqual((pkg as Record<string, unknown>)["feeds"]);
+  expect(feedConstraintsJson).toEqual((pkg as Record<string, unknown>)["feedConstraints"]);
+  expect(requirementsJson).toEqual((pkg as Record<string, unknown>)["requirements"]);
+  expect(unitsJson).toEqual((pkg as Record<string, unknown>)["units"]);
+  expect(feedCatalogJson).toEqual((pkg as Record<string, unknown>)["feedCatalog"]);
   });
 
   it("omits absent domains instead of fabricating them", () => {
-    expect("mineralRequirements" in pkg).toBe(false);
-    expect("mineralsLimits" in pkg).toBe(false);
-    expect("consumption" in pkg).toBe(false);
-    expect("dryMatterBasis" in pkg).toBe(false);
-    expect("milkProduction" in pkg).toBe(false);
-    expect("lactation" in pkg).toBe(false);
-    expect("dryMatterIntake" in pkg).toBe(false);
+  expect("mineralRequirements" in pkg).toBe(false);
+  expect("mineralsLimits" in pkg).toBe(false);
+  expect("consumption" in pkg).toBe(false);
+  expect("dryMatterBasis" in pkg).toBe(false);
+  expect("milkProduction" in pkg).toBe(false);
+  expect("lactation" in pkg).toBe(false);
+  expect("dryMatterIntake" in pkg).toBe(false);
   });
+
 });

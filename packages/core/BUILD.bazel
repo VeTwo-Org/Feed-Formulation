@@ -1,39 +1,78 @@
 # Bazel build for @vetwo/feed-core (Phase B, Batch 3).
 #
 # Core feed formulation logic. Builds with tsup, tests with vitest.
-# Tagged manual due to tsconfig extending base config outside Bazel sandbox.
 
 load("@npm//:defs.bzl", "npm_link_all_packages")
 load("@aspect_rules_js//npm:defs.bzl", "npm_package")
+load("@aspect_rules_ts//ts:defs.bzl", "ts_config")
 load("//bazel/macros:typecheck.bzl", "vetwo_typecheck")
 load("//bazel/macros:tests.bzl", "vetwo_vitest")
 
 npm_link_all_packages()
+
+ts_config(
+    name = "tsconfig",
+    src = "tsconfig.json",
+    deps = ["//:tsconfig.base"],
+    visibility = ["//visibility:public"],
+)
 
 vetwo_typecheck(
     name = "types",
     srcs = glob(["calc/**/*.ts"]),
     deps = [
         ":node_modules/@types/node",
+        ":node_modules/@vetwo/feed-data-beef",
+        ":node_modules/@vetwo/feed-data-dairy",
+        ":node_modules/@vetwo/feed-data-goat",
+        ":node_modules/@vetwo/feed-data-horse",
+        ":node_modules/@vetwo/feed-data-poultry",
+        ":node_modules/@vetwo/feed-data-rabbit",
+        ":node_modules/@vetwo/feed-data-sheep",
+        ":node_modules/@vetwo/nutrition-units",
+        ":node_modules/@vetwo/units",
         ":node_modules/typescript",
         ":node_modules/zod",
     ],
-    tsconfig_json = "tsconfig.json",
-    tags = ["manual"],
+    tsconfig = ":tsconfig",
+    root_dir = ".",
     visibility = ["//visibility:public"],
 )
 
 vetwo_vitest(
-    name = "test",
+    name = "vitest",
     srcs = glob(["test/**/*.test.ts"]),
     config = "vitest.config.ts",
-    data = glob(["calc/**/*.ts"]) + [
+    data = glob(["calc/**/*.ts", "scripts/**/*.ts"]) + [
         "package.json",
         "tsconfig.json",
         "tsconfig.test.json",
     ],
-    deps = [":node_modules/@types/node"],
+    deps = [
+        ":node_modules/@types/node",
+        ":node_modules/@vetwo/feed-data-beef",
+        ":node_modules/@vetwo/feed-data-dairy",
+        ":node_modules/@vetwo/feed-data-goat",
+        ":node_modules/@vetwo/feed-data-horse",
+        ":node_modules/@vetwo/feed-data-poultry",
+        ":node_modules/@vetwo/feed-data-rabbit",
+        ":node_modules/@vetwo/feed-data-sheep",
+        ":node_modules/@vetwo/nutrition-units",
+        ":node_modules/@vetwo/units",
+        ":node_modules/@pdf-lib/fontkit",
+        ":node_modules/pdf-lib",
+        ":node_modules/vitest",
+        ":node_modules/zod",
+    ],
+    cwd = "packages/core",
+    size = "large",
     tags = ["manual"],
+    visibility = ["//visibility:public"],
+)
+
+test_suite(
+    name = "test",
+    tests = [":vitest"],
     visibility = ["//visibility:public"],
 )
 

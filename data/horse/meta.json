@@ -3,5 +3,14 @@
   "name": "Horse",
   "schemaVersion": 1,
   "dataVersion": "1.0.0",
-  "requiredDatasets": ["feeds", "requirements", "minerals"]
+  "requiredDatasets": [
+    "feeds",
+    "feed-constraints",
+    "requirements",
+    "mineral-requirements",
+    "minerals-limits",
+    "horse-unit",
+    "consumption",
+    "dry-matter-basis"
+  ]
 }

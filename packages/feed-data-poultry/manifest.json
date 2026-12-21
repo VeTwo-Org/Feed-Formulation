@@ -28,7 +28,9 @@
     }
   ],
   "displayName": "Poultry",
-  "embeddedShared": ["shared/units.json"],
+  "embeddedShared": [
+    "shared/units.json"
+  ],
   "generator": "scripts/data",
   "generatorVersion": "1.0.0",
   "packageName": "@vetwo/feed-data-poultry",

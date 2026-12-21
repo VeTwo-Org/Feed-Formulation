@@ -26,10 +26,18 @@
         {
           "file": "units.csv",
           "rows": 20,
-          "columns": ["section", "subgroup", "key", "value"]
+          "columns": [
+            "section",
+            "subgroup",
+            "key",
+            "value"
+          ]
         }
       ],
-      "sourceFiles": ["beef/beef-unit.json", "beef/requirements.json"]
+      "sourceFiles": [
+        "beef/beef-unit.json",
+        "beef/requirements.json"
+      ]
     },
     "dairy": {
       "tables": [
@@ -52,22 +60,48 @@
         {
           "file": "milk-production.csv",
           "rows": 6,
-          "columns": ["fatPercentage", "ca", "cp", "me", "ne_l", "p", "tdn"]
+          "columns": [
+            "fatPercentage",
+            "ca",
+            "cp",
+            "me",
+            "ne_l",
+            "p",
+            "tdn"
+          ]
         },
         {
           "file": "lactation.csv",
           "rows": 2,
-          "columns": ["trend", "cp", "me", "ne_l", "tdn"]
+          "columns": [
+            "trend",
+            "cp",
+            "me",
+            "ne_l",
+            "tdn"
+          ]
         },
         {
           "file": "dry-matter-intake.csv",
           "rows": 11,
-          "columns": ["fcmYield", "400", "500", "600", "700", "800"]
+          "columns": [
+            "fcmYield",
+            "400",
+            "500",
+            "600",
+            "700",
+            "800"
+          ]
         },
         {
           "file": "units.csv",
           "rows": 9,
-          "columns": ["section", "subgroup", "key", "value"]
+          "columns": [
+            "section",
+            "subgroup",
+            "key",
+            "value"
+          ]
         }
       ],
       "sourceFiles": [
@@ -113,7 +147,9 @@
           ]
         }
       ],
-      "sourceFiles": ["goat/requirements.json"]
+      "sourceFiles": [
+        "goat/requirements.json"
+      ]
     },
     "horse": {
       "tables": [
@@ -170,12 +206,23 @@
         {
           "file": "minerals-limits.csv",
           "rows": 2,
-          "columns": ["mineral", "max", "min", "tolerancePercent", "unit"]
+          "columns": [
+            "mineral",
+            "max",
+            "min",
+            "tolerancePercent",
+            "unit"
+          ]
         },
         {
           "file": "consumption.csv",
           "rows": 37,
-          "columns": ["condition", "concentrate", "forage", "total"]
+          "columns": [
+            "condition",
+            "concentrate",
+            "forage",
+            "total"
+          ]
         },
         {
           "file": "dry-matter-basis.csv",
@@ -212,7 +259,12 @@
         {
           "file": "units.csv",
           "rows": 29,
-          "columns": ["section", "subgroup", "key", "value"]
+          "columns": [
+            "section",
+            "subgroup",
+            "key",
+            "value"
+          ]
         }
       ],
       "sourceFiles": [
@@ -257,10 +309,18 @@
         {
           "file": "units.csv",
           "rows": 15,
-          "columns": ["section", "subgroup", "key", "value"]
+          "columns": [
+            "section",
+            "subgroup",
+            "key",
+            "value"
+          ]
         }
       ],
-      "sourceFiles": ["rabbit/rabbit-unit.json", "rabbit/requirements.json"]
+      "sourceFiles": [
+        "rabbit/rabbit-unit.json",
+        "rabbit/requirements.json"
+      ]
     },
     "shared": {
       "tables": [
@@ -290,12 +350,22 @@
         {
           "file": "units.csv",
           "rows": 121,
-          "columns": ["section", "subgroup", "key", "value"]
+          "columns": [
+            "section",
+            "subgroup",
+            "key",
+            "value"
+          ]
         },
         {
           "file": "feed-units.csv",
           "rows": 23,
-          "columns": ["section", "subgroup", "key", "value"]
+          "columns": [
+            "section",
+            "subgroup",
+            "key",
+            "value"
+          ]
         }
       ],
       "sourceFiles": [
@@ -338,10 +408,18 @@
         {
           "file": "units.csv",
           "rows": 6,
-          "columns": ["section", "subgroup", "key", "value"]
+          "columns": [
+            "section",
+            "subgroup",
+            "key",
+            "value"
+          ]
         }
       ],
-      "sourceFiles": ["sheep/requirements.json", "sheep/sheep-unit.json"]
+      "sourceFiles": [
+        "sheep/requirements.json",
+        "sheep/sheep-unit.json"
+      ]
     }
   },
   "files": [
@@ -407,7 +485,7 @@
     },
     {
       "path": "horse/requirements.csv",
-      "sha256": "60bdb8e4fdb1799c4a27986529c5b5def955885f4152752a54721b63d22a7462"
+      "sha256": "6d50acf3504182eb4830fa4dd9641acc047cf224d317c67d0d79ee5cb8a5b383"
     },
     {
       "path": "horse/units.csv",
@@ -446,5 +524,5 @@
       "sha256": "f016458d7e6b90a0dbf50644df316a4b6cc6da7c22cb0213c5fd6124fa1d475f"
     }
   ],
-  "overallSha256": "4ad5fd22e261b7d114ac5c0d0d169cc07eb3c65e758ce422d7900b2a62efd012"
+  "overallSha256": "4b91326af314dec8368bc4098700c928beaafcb2715067deecb77c42d742e208"
 }

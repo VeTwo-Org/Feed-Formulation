@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtemp, mkdir, readFile, writeFile } from "node:fs/promises";
+import { cp, mkdtemp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
@@ -10,6 +10,17 @@ import {
   verifyGenerated,
 } from "./generate";
 import { discoverSpecies } from "./discover";
+import { DATA_DIR } from "./paths";
+
+const EXPECTED_SPECIES = [
+  "beef",
+  "dairy",
+  "goat",
+  "horse",
+  "poultry",
+  "rabbit",
+  "sheep",
+];
 
 const meta = (id: string, extra: Record<string, unknown> = {}) =>
   JSON.stringify({
@@ -35,6 +46,13 @@ async function makeRoot(
     }
   }
   return root;
+}
+
+async function makeRealRoot(): Promise<string> {
+  const root = await mkdtemp(join(tmpdir(), "data-generate-real-"));
+  const dataRoot = join(root, "data");
+  await cp(DATA_DIR, dataRoot, { recursive: true });
+  return dataRoot;
 }
 
 describe("generateSpeciesPackage", () => {
@@ -94,17 +112,11 @@ describe("generateSpeciesPackage", () => {
 
 describe("generateAll", () => {
   it("generates one package per species and verifies output", async () => {
-    const root = await makeRoot({
-      horse: { "meta.json": meta("horse"), "feeds.json": feeds },
-      sheep: {
-        "meta.json": meta("sheep"),
-        "requirements.json": JSON.stringify({ maintenance: {} }),
-      },
-    });
+    const root = await makeRealRoot();
     const out = await mkdtemp(join(tmpdir(), "data-gen-out-"));
     const report = await generateAll(root, out);
-    assert.deepEqual(report.species, ["horse", "sheep"]);
-    assert.equal(report.packages.length, 2);
+    assert.deepEqual(report.species, EXPECTED_SPECIES);
+    assert.equal(report.packages.length, EXPECTED_SPECIES.length);
     assert.ok(report.filesWritten > 0);
 
     const { entries } = await discoverSpecies(root);
@@ -112,10 +124,8 @@ describe("generateAll", () => {
   });
 
   it("writes nothing when source data is invalid", async () => {
-    const root = await makeRoot({
-      good: { "meta.json": meta("good"), "feeds.json": feeds },
-      bad: { "meta.json": meta("bad"), "feeds.json": "{broken" },
-    });
+    const root = await makeRealRoot();
+    await writeFile(join(root, "horse/feeds.json"), "{broken");
     const out = await mkdtemp(join(tmpdir(), "data-gen-out-"));
     await assert.rejects(generateAll(root, out), /validation failed/);
   });

@@ -9,13 +9,13 @@ optimization — those live in `@vetwo/feed-core` and friends.
 
 ## Datasets
 
-| Export            | Records |
-| ----------------- | ------- |
-| `feeds`           | 0       |
-| `feedConstraints` | 66      |
-| `requirements`    | 0       |
-| `units`           | 7       |
-| `feedCatalog`     | 0       |
+| Export | Records |
+| --- | --- |
+| `feeds` | 0 |
+| `feedConstraints` | 66 |
+| `requirements` | 0 |
+| `units` | 7 |
+| `feedCatalog` | 0 |
 
 The following domains have no source data and are therefore absent (not fabricated): `mineralRequirements`, `mineralsLimits`, `consumption`, `dryMatterBasis`, `milkProduction`, `lactation`, `dryMatterIntake`.
 
@@ -24,7 +24,7 @@ Present-but-empty (source file exists and is `{}`): `feeds`, `requirements`, `fe
 ## Consume
 
 ```ts
-import { metadata, feeds } from '@vetwo/feed-data-poultry';
+import { metadata, feeds } from "@vetwo/feed-data-poultry";
 ```
 
 ## Raw JSON access

@@ -7,7 +7,7 @@
   "files": [
     {
       "path": "all.sql",
-      "sha256": "4aed7efd213dc6f68393b534863abd64511e0ad5dce5be5c237300153dfecff0",
+      "sha256": "e89a458681b6aca52f61ea6fcb3549c823bb468bb0dd65b697069f240e57a88f",
       "tables": 23,
       "rows": 1577
     },
@@ -31,7 +31,7 @@
     },
     {
       "path": "horse.sql",
-      "sha256": "9c725307ba10ec37753056d3f18b299ef067eae27aa7c1f8598f40ac680d5854",
+      "sha256": "1bc5f4d0cae3abefb7347a580b4200089ced74d36370f8ea6cc64b5db4570bcc",
       "tables": 23,
       "rows": 807
     },
@@ -54,5 +54,5 @@
       "rows": 377
     }
   ],
-  "overallSha256": "caec0bb7d77f48a1d05ed62e52be0f1f55a3276a0e40a919e7b9d7610fac4cb8"
+  "overallSha256": "ea706dc5419eb05b6a4dd3e1369c0f3154afcba74aee1178c2828f3b86546273"
 }

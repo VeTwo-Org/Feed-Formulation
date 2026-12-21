@@ -60,7 +60,7 @@ export default function CloudinaryUploadWidget({
           } else if (result.info.resource_type === "video") {
             finalUrl = finalUrl.replace(
               "/upload/",
-              "/upload/f_auto,q_auto,vc_auto/"
+              "/upload/f_auto,q_auto,vc_auto/",
             );
           }
 
@@ -75,7 +75,7 @@ export default function CloudinaryUploadWidget({
           setIsUploading(false);
           toast.error("Upload failed or cancelled", { id: "upload-toast" });
         }
-      }
+      },
     );
     widget.open();
   };

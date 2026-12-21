@@ -94,6 +94,10 @@ function main() {
       // than the action cwd; an explicit rootDir then fails TS6059. Omitting it
       // lets tsc infer the common source directory from the real inputs.
       delete merged.rootDir;
+      // resolveJsonModule conflicts with tsup's classic moduleResolution
+      // during the dts sub-build; feed-data sources import no JSON, so dropping
+      // it here avoids TS5070 while Bundler resolution still works.
+      delete merged.resolveJsonModule;
       var leaf3 = chain3[chain3.length - 1];
       var flat3 = { "compilerOptions": merged };
       if (leaf3.include) flat3.include = leaf3.include;

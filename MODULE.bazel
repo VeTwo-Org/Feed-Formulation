@@ -6,14 +6,22 @@ module(
 bazel_dep(name = "aspect_rules_js", version = "3.6.1")
 bazel_dep(name = "aspect_rules_ts", version = "3.10.1")
 bazel_dep(name = "bazel_skylib", version = "1.9.2")
+bazel_dep(name = "bazel_lib", version = "3.7.0")
 bazel_dep(name = "platforms", version = "1.1.0")
 bazel_dep(name = "rules_nodejs", version = "6.7.7")
 bazel_dep(name = "rules_shell", version = "0.8.0")
 
 # --- pnpm dependency integration ---
-# pnpm resolves and installs JavaScript dependencies from the authoritative
-# root pnpm-lock.yaml into the local pnpm store. Bazel consumes the already
-# installed packages via node_modules/ filegroups, not through npm_translate_lock.
+# pnpm resolves and installs JavaScript dependencies from this Team's own
+# pnpm-lock.yaml. Bazel consumes the same graph via npm_translate_lock, using
+# the public registry configuration in .bazel.npmrc.
+npm = use_extension("@aspect_rules_js//npm:extensions.bzl", "npm")
+npm.npm_translate_lock(
+    name = "npm",
+    npmrc = "//:.bazel.npmrc",
+    pnpm_lock = "//:pnpm-lock.yaml",
+)
+use_repo(npm, "npm")
 
 node = use_extension("@rules_nodejs//nodejs:extensions.bzl", "node")
 node.toolchain(node_version = "24.16.0")

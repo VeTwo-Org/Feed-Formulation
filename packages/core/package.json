@@ -34,6 +34,21 @@
       "import": "./dist/softDynamicFormulation.js",
       "default": "./dist/softDynamicFormulation.js"
     },
+    "./requirements": {
+      "types": "./dist/requirements/index.d.ts",
+      "import": "./dist/requirements/index.js",
+      "default": "./dist/requirements/index.js"
+    },
+    "./consumption": {
+      "types": "./dist/consumption/index.d.ts",
+      "import": "./dist/consumption/index.js",
+      "default": "./dist/consumption/index.js"
+    },
+    "./workflow": {
+      "types": "./dist/workflow/index.d.ts",
+      "import": "./dist/workflow/index.js",
+      "default": "./dist/workflow/index.js"
+    },
     "./package.json": "./package.json"
   },
   "scripts": {
@@ -61,30 +76,18 @@
     "ci": "pnpm run circular",
     "verify": "pnpm run check-types && pnpm run test && pnpm run build",
     "verify:bun": "bun run check-types && bun run test && bun run build",
+    "cli:animal-condition": "tsx scripts/animal-condition-tui.ts",
+    "cli:animal-status-e2e": "tsx scripts/animal-status-e2e-runner.ts",
+    "pdf:generate": "tsx scripts/pdf-generator.ts",
+    "pdf:generate:all": "tsx scripts/pdf-generator.ts all deep-dive docs/pdf",
+    "workflow:audit": "tsx scripts/workflow-audit.ts",
+    "workflow:audit:update": "tsx scripts/workflow-audit.ts --update-manifest",
     "verify:bun:full": "bun run verify:bun && bun run pack:check",
     "verify:pnpm": "pnpm run check-types && pnpm run test && pnpm run build",
     "verify:pnpm:full": "pnpm run verify:pnpm && pnpm run pack:check:pnpm",
     "prepublish": "pnpm run verify:pnpm",
     "prepublish:full": "pnpm run verify:pnpm:full",
     "publish": "npm publish --access public",
-    "analyze": "madge --extensions ts calc cli",
-    "analyze:circular": "madge --extensions ts calc cli --circular",
-    "analyze:deps": "madge --extensions ts calc cli --json > reports/architecture/dependency-graph.json",
-    "deps": "pnpm list --depth 0",
-    "deps:check": "pnpm list --depth 0 && pnpm outdated",
-    "deps:dedupe": "pnpm dedupe",
-    "deps:list": "pnpm list",
-    "deps:outdated": "pnpm outdated",
-    "deps:update": "pnpm update",
-    "deps:why": "pnpm why",
-    "security": "pnpm run security:audit && pnpm run security:licenses && pnpm run security:sbom && pnpm run security:secrets",
-    "security:audit": "pnpm audit --audit-level=low",
-    "security:ci": "pnpm run security:audit && pnpm run security:licenses && pnpm run security:secrets:ci",
-    "security:fix": "pnpm audit --fix --audit-level=low",
-    "security:licenses": "node scripts/check-licenses.cjs",
-    "security:sbom": "cyclonedx-npm --output-format json",
-    "security:secrets": "secretlint \"**/*\"",
-    "security:secrets:ci": "secretlint --format github-actions \"**/*\"",
     "test:browser": "vitest run --browser.enabled",
     "test:ci": "vitest run",
     "test:debug": "vitest --inspect-brk",
@@ -95,15 +98,24 @@
     "analyze-bundle": "pnpm exec tsx scripts/analyze-bundle.ts",
     "check-license": "pnpm exec tsx scripts/check-license.ts",
     "validate-exports": "pnpm exec tsx scripts/validate-exports.ts",
-    "check-dependencies": "pnpm exec tsx scripts/check-dependencies.ts",
-    "dependency-graph": "pnpm exec tsx scripts/dependency-graph.ts"
+    "dependency-graph": "pnpm exec tsx scripts/dependency-graph.ts",
+    "diagrams:generate": "pnpm exec tsx scripts/generate-diagrams.ts",
+    "docs:educational:generate": "pnpm exec tsx scripts/educational-doc-generator.ts"
   },
   "dependencies": {
+    "@pdf-lib/fontkit": "^1.1.1",
+    "@vetwo/feed-data-beef": "workspace:*",
+    "@vetwo/feed-data-dairy": "workspace:*",
+    "@vetwo/feed-data-goat": "workspace:*",
     "@vetwo/feed-data-horse": "workspace:*",
+    "@vetwo/feed-data-poultry": "workspace:*",
+    "@vetwo/feed-data-rabbit": "workspace:*",
     "@vetwo/feed-data-sheep": "workspace:*",
-    "@vetwo/nutrition-units": "workspace:*",
+    "@vetwo/nutrition-units": "^1.0.0",
+    "@vetwo/units": "^1.0.0",
     "exceljs": "^4.4.0",
     "highs": "^1.14.2",
+    "pdf-lib": "^1.17.1",
     "zod": "catalog:"
   },
   "devDependencies": {
@@ -125,6 +137,7 @@
     "ora": "^9.4.1",
     "prettier": "catalog:",
     "pretty-ms": "^9.3.0",
+    "publint": "^0.2.11",
     "secretlint": "^13.0.4",
     "tsup": "catalog:",
     "tsx": "catalog:",
@@ -134,10 +147,5 @@
   "engines": {
     "node": ">=20"
   },
-  "packageManager": "pnpm@11.21.0",
-  "nx": {
-    "tags": [
-      "domain:feed"
-    ]
-  }
+  "packageManager": "pnpm@12.30.1"
 }

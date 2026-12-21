@@ -11,11 +11,19 @@ export const REPO_ROOT = join(
 /** Human-maintained source of truth. Never generated, always edited by hand. */
 export const DATA_DIR = join(REPO_ROOT, "data");
 
-/** Machine-generated output. Safe to delete; rebuilt via `pnpm data:build`. */
+/** Machine-generated auxiliary outputs (csv, sql, sqlite, mock). */
 export const GENERATED_DIR = join(REPO_ROOT, "generated");
 
+/** Production generated feed-data packages (`packages/feed-data-*`). */
+export const PACKAGES_DIR = join(REPO_ROOT, "packages");
+
 /** Directory names under data/ that are never treated as species. */
-export const IGNORED_DATA_DIRS = new Set(["_shared", "_source", "schema"]);
+export const IGNORED_DATA_DIRS = new Set([
+  "shared",
+  "_shared",
+  "_source",
+  "schema",
+]);
 
 /** Dataset files recognized inside a species directory (without extension). */
 export const SPECIES_DATASETS = ["feeds", "requirements", "minerals"] as const;

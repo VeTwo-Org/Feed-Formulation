@@ -1,187 +1,520 @@
 {
   "adult_average": {
-    "concentrate": [0, 0.5],
-    "forage": [1.5, 2],
-    "total": [1.5, 2]
+    "concentrate": [
+      0,
+      0.5
+    ],
+    "forage": [
+      1.5,
+      2
+    ],
+    "total": [
+      1.5,
+      2
+    ]
   },
   "adult_high": {
-    "concentrate": [0.25, 0.75],
-    "forage": [1.5, 2],
-    "total": [1.75, 2.25]
+    "concentrate": [
+      0.25,
+      0.75
+    ],
+    "forage": [
+      1.5,
+      2
+    ],
+    "total": [
+      1.75,
+      2.25
+    ]
   },
   "adult_minimum": {
-    "concentrate": [0, 0],
-    "forage": [1.5, 1.75],
-    "total": [1.5, 1.75]
+    "concentrate": [
+      0,
+      0
+    ],
+    "forage": [
+      1.5,
+      1.75
+    ],
+    "total": [
+      1.5,
+      1.75
+    ]
   },
   "growing_12m": {
-    "concentrate": [1, 2],
-    "forage": [1, 1.5],
-    "total": [2, 3]
+    "concentrate": [
+      1,
+      2
+    ],
+    "forage": [
+      1,
+      1.5
+    ],
+    "total": [
+      2,
+      3
+    ]
   },
   "growing_18m": {
-    "concentrate": [1, 1.5],
-    "forage": [1, 1.5],
-    "total": [2, 2.5]
+    "concentrate": [
+      1,
+      1.5
+    ],
+    "forage": [
+      1,
+      1.5
+    ],
+    "total": [
+      2,
+      2.5
+    ]
   },
   "growing_18m_light": {
-    "concentrate": [1, 1.75],
-    "forage": [1, 1.5],
-    "total": [2, 2.75]
+    "concentrate": [
+      1,
+      1.75
+    ],
+    "forage": [
+      1,
+      1.5
+    ],
+    "total": [
+      2,
+      2.75
+    ]
   },
   "growing_18m_moderate": {
-    "concentrate": [1.25, 2],
-    "forage": [1, 1.5],
-    "total": [2.25, 3]
+    "concentrate": [
+      1.25,
+      2
+    ],
+    "forage": [
+      1,
+      1.5
+    ],
+    "total": [
+      2.25,
+      3
+    ]
   },
   "growing_24m": {
-    "concentrate": [1, 1.5],
-    "forage": [1, 1.5],
-    "total": [1.75, 2.5]
+    "concentrate": [
+      1,
+      1.5
+    ],
+    "forage": [
+      1,
+      1.5
+    ],
+    "total": [
+      1.75,
+      2.5
+    ]
   },
   "growing_24m_heavy": {
-    "concentrate": [1.25, 2],
-    "forage": [1, 1.5],
-    "total": [2.25, 3]
+    "concentrate": [
+      1.25,
+      2
+    ],
+    "forage": [
+      1,
+      1.5
+    ],
+    "total": [
+      2.25,
+      3
+    ]
   },
   "growing_24m_light": {
-    "concentrate": [1, 1.5],
-    "forage": [1, 1.5],
-    "total": [2, 2.5]
+    "concentrate": [
+      1,
+      1.5
+    ],
+    "forage": [
+      1,
+      1.5
+    ],
+    "total": [
+      2,
+      2.5
+    ]
   },
   "growing_24m_moderate": {
-    "concentrate": [1, 1.75],
-    "forage": [1, 1.5],
-    "total": [2, 2.75]
+    "concentrate": [
+      1,
+      1.75
+    ],
+    "forage": [
+      1,
+      1.5
+    ],
+    "total": [
+      2,
+      2.75
+    ]
   },
   "growing_24m_very_heavy": {
-    "concentrate": [1.5, 2.25],
-    "forage": [0.75, 1.25],
-    "total": [2.25, 3.25]
+    "concentrate": [
+      1.5,
+      2.25
+    ],
+    "forage": [
+      0.75,
+      1.25
+    ],
+    "total": [
+      2.25,
+      3.25
+    ]
   },
   "growing_4m": {
-    "concentrate": [2, 3],
-    "forage": [0.5, 1],
-    "total": [2.5, 3.5]
+    "concentrate": [
+      2,
+      3
+    ],
+    "forage": [
+      0.5,
+      1
+    ],
+    "total": [
+      2.5,
+      3.5
+    ]
   },
   "growing_6m": {
-    "concentrate": [1.5, 3],
-    "forage": [0.5, 1],
-    "total": [2, 3.5]
+    "concentrate": [
+      1.5,
+      3
+    ],
+    "forage": [
+      0.5,
+      1
+    ],
+    "total": [
+      2,
+      3.5
+    ]
   },
   "lactating_1m": {
-    "concentrate": [1, 2],
-    "forage": [1, 2],
-    "total": [2, 3.25]
+    "concentrate": [
+      1,
+      2
+    ],
+    "forage": [
+      1,
+      2
+    ],
+    "total": [
+      2,
+      3.25
+    ]
   },
   "lactating_2m": {
-    "concentrate": [1, 2],
-    "forage": [1, 2],
-    "total": [2, 3.25]
+    "concentrate": [
+      1,
+      2
+    ],
+    "forage": [
+      1,
+      2
+    ],
+    "total": [
+      2,
+      3.25
+    ]
   },
   "lactating_3m": {
-    "concentrate": [0.5, 1.5],
-    "forage": [1, 2],
-    "total": [2, 2.75]
+    "concentrate": [
+      0.5,
+      1.5
+    ],
+    "forage": [
+      1,
+      2
+    ],
+    "total": [
+      2,
+      2.75
+    ]
   },
   "lactating_4m": {
-    "concentrate": [0.25, 1.25],
-    "forage": [1.25, 2],
-    "total": [1.75, 2.5]
+    "concentrate": [
+      0.25,
+      1.25
+    ],
+    "forage": [
+      1.25,
+      2
+    ],
+    "total": [
+      1.75,
+      2.5
+    ]
   },
   "lactating_5m": {
-    "concentrate": [0.25, 1],
-    "forage": [1.25, 2],
-    "total": [1.75, 2.25]
+    "concentrate": [
+      0.25,
+      1
+    ],
+    "forage": [
+      1.25,
+      2
+    ],
+    "total": [
+      1.75,
+      2.25
+    ]
   },
   "lactating_6m": {
-    "concentrate": [0, 0.75],
-    "forage": [1.5, 2],
-    "total": [1.5, 2.25]
+    "concentrate": [
+      0,
+      0.75
+    ],
+    "forage": [
+      1.5,
+      2
+    ],
+    "total": [
+      1.5,
+      2.25
+    ]
   },
   "pregnant_10m": {
-    "concentrate": [0.5, 1],
-    "forage": [1, 1.5],
-    "total": [1.5, 2]
+    "concentrate": [
+      0.5,
+      1
+    ],
+    "forage": [
+      1,
+      1.5
+    ],
+    "total": [
+      1.5,
+      2
+    ]
   },
   "pregnant_11m": {
-    "concentrate": [0.75, 1.25],
-    "forage": [1, 1.25],
-    "total": [1.75, 2.25]
+    "concentrate": [
+      0.75,
+      1.25
+    ],
+    "forage": [
+      1,
+      1.25
+    ],
+    "total": [
+      1.75,
+      2.25
+    ]
   },
   "pregnant_1m": {
-    "concentrate": [0, 0.5],
-    "forage": [1.5, 2],
-    "total": [1.5, 2]
+    "concentrate": [
+      0,
+      0.5
+    ],
+    "forage": [
+      1.5,
+      2
+    ],
+    "total": [
+      1.5,
+      2
+    ]
   },
   "pregnant_2m": {
-    "concentrate": [0, 0.5],
-    "forage": [1.5, 2],
-    "total": [1.5, 2]
+    "concentrate": [
+      0,
+      0.5
+    ],
+    "forage": [
+      1.5,
+      2
+    ],
+    "total": [
+      1.5,
+      2
+    ]
   },
   "pregnant_3m": {
-    "concentrate": [0, 0.5],
-    "forage": [1.5, 2],
-    "total": [1.5, 2]
+    "concentrate": [
+      0,
+      0.5
+    ],
+    "forage": [
+      1.5,
+      2
+    ],
+    "total": [
+      1.5,
+      2
+    ]
   },
   "pregnant_4m": {
-    "concentrate": [0, 0.5],
-    "forage": [1.5, 2],
-    "total": [1.5, 2]
+    "concentrate": [
+      0,
+      0.5
+    ],
+    "forage": [
+      1.5,
+      2
+    ],
+    "total": [
+      1.5,
+      2
+    ]
   },
   "pregnant_5m": {
-    "concentrate": [0.25, 0.5],
-    "forage": [1.25, 1.75],
-    "total": [1.5, 2]
+    "concentrate": [
+      0.25,
+      0.5
+    ],
+    "forage": [
+      1.25,
+      1.75
+    ],
+    "total": [
+      1.5,
+      2
+    ]
   },
   "pregnant_6m": {
-    "concentrate": [0.25, 0.5],
-    "forage": [1.25, 1.75],
-    "total": [1.5, 2]
+    "concentrate": [
+      0.25,
+      0.5
+    ],
+    "forage": [
+      1.25,
+      1.75
+    ],
+    "total": [
+      1.5,
+      2
+    ]
   },
   "pregnant_7m": {
-    "concentrate": [0.25, 0.75],
-    "forage": [1.25, 1.75],
-    "total": [1.75, 2.25]
+    "concentrate": [
+      0.25,
+      0.75
+    ],
+    "forage": [
+      1.25,
+      1.75
+    ],
+    "total": [
+      1.75,
+      2.25
+    ]
   },
   "pregnant_8m": {
-    "concentrate": [0.25, 0.75],
-    "forage": [1.25, 1.75],
-    "total": [1.75, 2.25]
+    "concentrate": [
+      0.25,
+      0.75
+    ],
+    "forage": [
+      1.25,
+      1.75
+    ],
+    "total": [
+      1.75,
+      2.25
+    ]
   },
   "pregnant_9m": {
-    "concentrate": [0.5, 1],
-    "forage": [1, 1.5],
-    "total": [1.5, 2]
+    "concentrate": [
+      0.5,
+      1
+    ],
+    "forage": [
+      1,
+      1.5
+    ],
+    "total": [
+      1.5,
+      2
+    ]
   },
   "stallions_breeding": {
-    "concentrate": [0.5, 1.25],
-    "forage": [1.25, 2],
-    "total": [1.75, 2.5]
+    "concentrate": [
+      0.5,
+      1.25
+    ],
+    "forage": [
+      1.25,
+      2
+    ],
+    "total": [
+      1.75,
+      2.5
+    ]
   },
   "stallions_nonbreeding": {
-    "concentrate": [0, 0.5],
-    "forage": [1.5, 2],
-    "total": [1.5, 2]
+    "concentrate": [
+      0,
+      0.5
+    ],
+    "forage": [
+      1.5,
+      2
+    ],
+    "total": [
+      1.5,
+      2
+    ]
   },
   "working_heavy": {
-    "concentrate": [1, 2],
-    "forage": [0.75, 1.5],
-    "total": [2, 3]
+    "concentrate": [
+      1,
+      2
+    ],
+    "forage": [
+      0.75,
+      1.5
+    ],
+    "total": [
+      2,
+      3
+    ]
   },
   "working_light": {
-    "concentrate": [0.5, 1],
-    "forage": [1, 2],
-    "total": [1.5, 2.5]
+    "concentrate": [
+      0.5,
+      1
+    ],
+    "forage": [
+      1,
+      2
+    ],
+    "total": [
+      1.5,
+      2.5
+    ]
   },
   "working_moderate": {
-    "concentrate": [0.75, 1.5],
-    "forage": [1, 2],
-    "total": [1.75, 2.5]
+    "concentrate": [
+      0.75,
+      1.5
+    ],
+    "forage": [
+      1,
+      2
+    ],
+    "total": [
+      1.75,
+      2.5
+    ]
   },
   "working_very_heavy": {
-    "concentrate": [1.5, 2.25],
-    "forage": [0.75, 1.25],
-    "total": [2.25, 3.25]
+    "concentrate": [
+      1.5,
+      2.25
+    ],
+    "forage": [
+      0.75,
+      1.25
+    ],
+    "total": [
+      2.25,
+      3.25
+    ]
   }
 }

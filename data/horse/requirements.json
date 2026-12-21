@@ -854,7 +854,7 @@
       "cl": 32.9,
       "s": 12.9
     },
-    "growing_24moderate": {
+    "growing_24m_moderate": {
       "de": 19.9,
       "cp": 710,
       "lys": 30.6,
@@ -1300,7 +1300,7 @@
       "cl": 41.1,
       "s": 16.1
     },
-    "growing_24moderate": {
+    "growing_24m_moderate": {
       "de": 24.8,
       "cp": 888,
       "lys": 38.2,
@@ -1746,7 +1746,7 @@
       "cl": 49.3,
       "s": 19.3
     },
-    "growing_24moderate": {
+    "growing_24m_moderate": {
       "de": 29.8,
       "cp": 1066,
       "lys": 45.8,

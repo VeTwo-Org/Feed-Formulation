@@ -108,7 +108,10 @@
     "co": "mg/Kg",
     "cu": "mg/Kg",
     "fe": "mg/Kg",
-    "i": ["mg/Kg", "mg/Kg"],
+    "i": [
+      "mg/Kg",
+      "mg/Kg"
+    ],
     "mn": "mg/Kg",
     "na": "%",
     "s": "%",

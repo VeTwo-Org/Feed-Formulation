@@ -1,0 +1,8 @@
+dist
+reports
+node_modules
+coverage
+temp
+# Vendored emscripten loader and legacy generator script.
+lib/highs.js
+scripts/check-licenses.cjs

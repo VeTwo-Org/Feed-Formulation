@@ -14,7 +14,6 @@ tsconfig.test.json
 tsup.config.ts
 vitest.config.ts
 typedoc.json
-knip.json
 eslint.config.mjs
 .editorconfig
 .gitattributes

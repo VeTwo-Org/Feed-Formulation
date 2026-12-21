@@ -5,3 +5,12 @@
 
 node_modules
 .pnpm-store
+apps/web/node_modules
+packages/core/node_modules
+packages/feed-data-beef/node_modules
+packages/feed-data-dairy/node_modules
+packages/feed-data-goat/node_modules
+packages/feed-data-horse/node_modules
+packages/feed-data-poultry/node_modules
+packages/feed-data-rabbit/node_modules
+packages/feed-data-sheep/node_modules

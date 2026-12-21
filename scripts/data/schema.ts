@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod/v4";
 
 /**
  * Contracts for the human-maintained source data under `data/`.
@@ -33,7 +33,9 @@ export const SpeciesMetadataSchema = z.looseObject({
   dataVersion: DataVersionSchema,
   /**
    * Dataset names (without `.json`) that must exist for this species.
-   * Everything else under `data/<species>/*.json` is optional.
+   * These must match the generator contract's required source datasets;
+   * `validate.ts` enforces that consistency. Everything else under
+   * `data/<species>/*.json` must still be a declared source dataset.
    */
   requiredDatasets: z.array(z.string().min(1)).optional(),
 });
@@ -100,6 +102,36 @@ export const FeedDatasetSchema = z.record(FeedIdSchema, FeedEntrySchema);
  */
 export const RequirementsDatasetSchema = z.record(z.string(), z.unknown());
 
+/**
+ * Feed constraints: a feed-id -> constraint-entry map. Entries are objects
+ * (they may be empty) and may carry solver/warning/recommendation/limits
+ * fields; their shape is intentionally structural because horse constraints
+ * add nested limit objects while many species use empty entries.
+ */
+export const FeedConstraintsDatasetSchema = z.record(
+  z.string(),
+  z.record(z.string(), z.unknown()),
+);
+
+/**
+ * Mineral requirements: condition -> mineral object. The mineral keys and
+ * units vary by species/units file, so this stays structural.
+ */
+export const MineralRequirementsDatasetSchema = z.record(
+  z.string(),
+  z.unknown(),
+);
+
+/**
+ * Any remaining source dataset (units, consumption, dry-matter basis,
+ * milk production, lactation, dry-matter intake) must be a JSON object or
+ * array. Shape is species/file-specific and validated by the generator.
+ */
+export const GenericDatasetSchema = z.union([
+  z.record(z.string(), z.unknown()),
+  z.array(z.unknown()),
+]);
+
 const MineralLimitSchema = z
   .looseObject({
     unit: z.string().min(1, "mineral unit must not be empty"),
@@ -117,7 +149,7 @@ export const MineralLimitsDatasetSchema = z.looseObject({
 });
 
 /**
- * Genuinely species-independent data (`data/_shared/`).
+ * Genuinely species-independent data (`data/shared/`).
  * Unit tables must contain only string leaves; other shared datasets must
  * be non-trivial JSON objects.
  */

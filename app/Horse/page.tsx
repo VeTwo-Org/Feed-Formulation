@@ -1,17 +1,13 @@
+import type { Metadata } from "next";
 
+import { SpeciesView } from "@/components/SpeciesView";
+import { horse } from "@/lib/species";
 
-const page = () => {
-  return (
-    <div className='' >
-      <form action="">
-        <select name="sel" id="">
-          <option value="tibn">tibin</option>
-          <option value="wheat">wheat</option>
-          <option value="corn">corn</option>
-        </select>
-      </form>
-    </div>
-  )
+export const metadata: Metadata = {
+  title: "Horse | Feed Formulation",
+  description: horse.description,
+};
+
+export default function HorsePage() {
+  return <SpeciesView species={horse} />;
 }
-
-export default page

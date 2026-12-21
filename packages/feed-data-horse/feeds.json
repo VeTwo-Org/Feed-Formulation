@@ -206,7 +206,10 @@
     "ee": 0,
     "lys": 0,
     "p": 19.03,
-    "type": ["mineral_phosphorus", "mineral_calcium"]
+    "type": [
+      "mineral_phosphorus",
+      "mineral_calcium"
+    ]
   },
   "Fats_Animal": {
     "ca": 0,

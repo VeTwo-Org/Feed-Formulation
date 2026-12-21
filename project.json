@@ -1,6 +1,0 @@
-{
-  "name": "vetwo-feed-formulation",
-  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
-  "tags": ["domain:feed", "type:app", "scope:private"],
-  "implicitDependencies": []
-}

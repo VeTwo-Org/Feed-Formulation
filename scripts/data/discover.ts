@@ -18,7 +18,8 @@ export interface SpeciesEntry {
 /**
  * Discovers species source directories under `data/`.
  *
- * - Ignores `_shared` and `schema` (never species).
+ * - Ignores `shared`/`_shared` and `schema` (never species; shared is
+ *   validated separately against the generator contract).
  * - Requires every other directory to carry a valid `meta.json`.
  * - Returns entries sorted by species id for deterministic builds.
  *

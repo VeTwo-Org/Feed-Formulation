@@ -53,7 +53,10 @@
     }
   ],
   "displayName": "Horse",
-  "embeddedShared": ["shared/feed-units.json", "shared/units.json"],
+  "embeddedShared": [
+    "shared/feed-units.json",
+    "shared/units.json"
+  ],
   "generator": "scripts/data",
   "generatorVersion": "1.0.0",
   "packageName": "@vetwo/feed-data-horse",

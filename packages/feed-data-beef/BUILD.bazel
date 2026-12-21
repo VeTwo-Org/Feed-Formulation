@@ -20,7 +20,7 @@ vetwo_bundle(
         ":node_modules/tsup",
     ],
     config = "tsup.config.ts",
-    args = ["--no-dts"],
+    args = [],
     env = {
         "VETWO_TSCONFIG_NO_ROOTDIR": "1",
     },
@@ -32,8 +32,9 @@ filegroup(
     name = "package",
     srcs = [
         ":build",
-        "package.json",
-    ],
+        "LICENSE",
+        "README.md",
+    ] + glob(["*.json"]),
     visibility = ["//visibility:public"],
 )
 
@@ -46,7 +47,7 @@ npm_package(
 )
 
 vetwo_vitest(
-    name = "test",
+    name = "vitest",
     srcs = glob(["test/**/*.test.ts"]),
     config = "vitest.config.ts",
     data = glob(["src/**/*.ts"]) + [
@@ -61,7 +62,13 @@ vetwo_vitest(
         "units.json",
     ],
     deps = [],
-    cwd = "Projects/OpenSource/Feed-Formulation/packages/feed-data-beef",
+    cwd = "packages/feed-data-beef",
     tags = ["manual"],
+    visibility = ["//visibility:public"],
+)
+
+test_suite(
+    name = "test",
+    tests = [":vitest"],
     visibility = ["//visibility:public"],
 )

@@ -2,52 +2,52 @@
 // Source: dairy/milk-production.json · dataVersion 1.0.0
 export const milkProduction = {
   "3.0_fat": {
-    ca: 3,
-    cp: 78,
-    me: 1,
-    ne_l: 1,
-    p: 2,
-    tdn: 0,
+    "ca": 3,
+    "cp": 78,
+    "me": 1,
+    "ne_l": 1,
+    "p": 2,
+    "tdn": 0
   },
   "3.5_fat": {
-    ca: 3,
-    cp: 84,
-    me: 1,
-    ne_l: 1,
-    p: 2,
-    tdn: 0,
+    "ca": 3,
+    "cp": 84,
+    "me": 1,
+    "ne_l": 1,
+    "p": 2,
+    "tdn": 0
   },
   "4.0_fat": {
-    ca: 3,
-    cp: 90,
-    me: 1,
-    ne_l: 1,
-    p: 2,
-    tdn: 0,
+    "ca": 3,
+    "cp": 90,
+    "me": 1,
+    "ne_l": 1,
+    "p": 2,
+    "tdn": 0
   },
   "4.5_fat": {
-    ca: 3,
-    cp: 96,
-    me: 1,
-    ne_l: 1,
-    p: 2,
-    tdn: 0,
+    "ca": 3,
+    "cp": 96,
+    "me": 1,
+    "ne_l": 1,
+    "p": 2,
+    "tdn": 0
   },
   "5.0_fat": {
-    ca: 4,
-    cp: 101,
-    me: 1,
-    ne_l: 1,
-    p: 2,
-    tdn: 0,
+    "ca": 4,
+    "cp": 101,
+    "me": 1,
+    "ne_l": 1,
+    "p": 2,
+    "tdn": 0
   },
   "5.5_fat": {
-    ca: 4,
-    cp: 107,
-    me: 1,
-    ne_l: 1,
-    p: 2,
-    tdn: 0,
-  },
+    "ca": 4,
+    "cp": 107,
+    "me": 1,
+    "ne_l": 1,
+    "p": 2,
+    "tdn": 0
+  }
 } as const;
 export type milkProduction = typeof milkProduction;

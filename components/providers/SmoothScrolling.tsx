@@ -4,8 +4,8 @@ import {
   useContext,
   useEffect,
   useRef,
+  useState,
   ReactNode,
-  useMemo,
 } from "react";
 import Lenis from "lenis";
 import { gsap } from "gsap";
@@ -15,11 +15,12 @@ type LenisContextType = Lenis | null;
 const LenisContext = createContext<LenisContextType>(null);
 
 export const SmoothScrollProvider = ({ children }: { children: ReactNode }) => {
+  const [lenis, setLenis] = useState<Lenis | null>(null);
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
     // 1. تعريف Lenis
-    const lenis = new Lenis({
+    const instance = new Lenis({
       duration: 1.5,
       lerp: 0.04,
       wheelMultiplier: 1,
@@ -29,12 +30,15 @@ export const SmoothScrollProvider = ({ children }: { children: ReactNode }) => {
       autoResize: true,
     });
 
-    lenisRef.current = lenis;
+    lenisRef.current = instance;
+    // Initialize the external Lenis instance once; legitimate effect, not a cascading update.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setLenis(instance);
 
     // 2. مزامنة GSAP مع Lenis (الحل السحري للتعليق)
     // بنخلي GSAP هي اللي تدير التوقيت بدلاً من requestAnimationFrame اليدوية
     const updateLenis = (time: number) => {
-      lenis.raf(time * 1000);
+      instance.raf(time * 1000);
     };
 
     gsap.ticker.add(updateLenis);
@@ -43,7 +47,7 @@ export const SmoothScrollProvider = ({ children }: { children: ReactNode }) => {
     gsap.ticker.lagSmoothing(0);
 
     // ربط ScrollTrigger بـ Lenis عشان الأنميشن ما يقطعش
-    lenis.on("scroll", () => {
+    instance.on("scroll", () => {
       ScrollTrigger.update();
     });
 
@@ -59,23 +63,20 @@ export const SmoothScrollProvider = ({ children }: { children: ReactNode }) => {
       }, 150);
     };
 
-    lenis.on("scroll", onScroll);
+    instance.on("scroll", onScroll);
 
     // 4. التنظيف (Cleanup)
     return () => {
       gsap.ticker.remove(updateLenis);
-      lenis.off("scroll", onScroll);
-      lenis.destroy();
+      instance.off("scroll", onScroll);
+      instance.destroy();
       clearTimeout(scrollTimeout);
+      setLenis(null);
     };
   }, []);
 
-  // ملاحظة: بما أن lenisRef.current بيتغير بعد أول ريندر، الـ useMemo كدة صح
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const value = useMemo(() => lenisRef.current, [lenisRef.current]);
-
   return (
-    <LenisContext.Provider value={value}>{children}</LenisContext.Provider>
+    <LenisContext.Provider value={lenis}>{children}</LenisContext.Provider>
   );
 };
 
