@@ -24,6 +24,7 @@ It builds on the completed W5 Runtime Tracing and W6 Web/PDF Publishing layers.
 **File:** `packages/core/scripts/workflow-audit.ts`
 
 Exports:
+
 - `auditWorkflows(options: { updateManifest?: boolean; manifestPath?: string }): AuditResult`
 - `auditCrossDefinition(definitions)`
 - `auditFreshness(manifest, currentHashes)`
@@ -34,20 +35,20 @@ Exports:
 `AuditResult` carries `valid` (true when zero ERRORs) plus `errors`, `warnings`,
 `infos` and a `summary`. Diagnostics use stable codes:
 
-| Code | Severity | Meaning |
-|------|----------|---------|
-| `WORKFLOW_INVALID` / `PUBLISHING_MODEL_INVALID` | ERROR | Definition or model fails validation |
-| `DUPLICATE_WORKFLOW_ID` / `DUPLICATE_STEP_ID` | ERROR | Cross-definition ID collision |
-| `IMPLEMENTATION_FILE_MISSING` | ERROR | Referenced implementation file does not exist |
-| `PROVENANCE_INCOMPLETE` / `PROVENANCE_MISSING_DESCRIPTION` | ERROR | Data source metadata incomplete |
-| `DIAGRAM_MISSING` | ERROR | Required SVG/PNG diagram absent |
-| `IMPLEMENTATION_EXPORT_NOT_FOUND` | WARNING | Export not found by heuristic scan |
-| `EDUCATIONAL_DOC_MISSING` / `PDF_MISSING` / `EDUCATIONAL_METADATA_MISSING` | WARNING | Generated artifact/metadata absent |
-| `EDUCATIONAL_STEP_COVERAGE_MISSING` | WARNING | Canonical step absent from educational metadata (cross-format consistency) |
-| `FRESHNESS_MANIFEST_MISSING` | INFO | No manifest to compare against |
-| `FRESHNESS_NOT_RECORDED` | WARNING | Workflow has no manifest entry |
-| `FRESHNESS_STALE` | WARNING | Manifest `sourceHash` differs from current |
-| `IMPLEMENTATION_NOT_VERIFIED` | INFO | Implementation exists but not marked verified |
+| Code                                                                       | Severity | Meaning                                                                    |
+| -------------------------------------------------------------------------- | -------- | -------------------------------------------------------------------------- |
+| `WORKFLOW_INVALID` / `PUBLISHING_MODEL_INVALID`                            | ERROR    | Definition or model fails validation                                       |
+| `DUPLICATE_WORKFLOW_ID` / `DUPLICATE_STEP_ID`                              | ERROR    | Cross-definition ID collision                                              |
+| `IMPLEMENTATION_FILE_MISSING`                                              | ERROR    | Referenced implementation file does not exist                              |
+| `PROVENANCE_INCOMPLETE` / `PROVENANCE_MISSING_DESCRIPTION`                 | ERROR    | Data source metadata incomplete                                            |
+| `DIAGRAM_MISSING`                                                          | ERROR    | Required SVG/PNG diagram absent                                            |
+| `IMPLEMENTATION_EXPORT_NOT_FOUND`                                          | WARNING  | Export not found by heuristic scan                                         |
+| `EDUCATIONAL_DOC_MISSING` / `PDF_MISSING` / `EDUCATIONAL_METADATA_MISSING` | WARNING  | Generated artifact/metadata absent                                         |
+| `EDUCATIONAL_STEP_COVERAGE_MISSING`                                        | WARNING  | Canonical step absent from educational metadata (cross-format consistency) |
+| `FRESHNESS_MANIFEST_MISSING`                                               | INFO     | No manifest to compare against                                             |
+| `FRESHNESS_NOT_RECORDED`                                                   | WARNING  | Workflow has no manifest entry                                             |
+| `FRESHNESS_STALE`                                                          | WARNING  | Manifest `sourceHash` differs from current                                 |
+| `IMPLEMENTATION_NOT_VERIFIED`                                              | INFO     | Implementation exists but not marked verified                              |
 
 The audit reuses the canonical definitions directly (no competing schema), the
 existing `validateWorkflow`, and `buildPublishingModel`/`validatePublishingModel`
@@ -79,6 +80,7 @@ suffices. The manifest is regenerated via `workflow:audit:update`.
 ## 4. CLI and scripts
 
 `packages/core/package.json`:
+
 - `workflow:audit` → `tsx scripts/workflow-audit.ts` (exit non-zero on any ERROR)
 - `workflow:audit:update` → `tsx scripts/workflow-audit.ts --update-manifest`
 

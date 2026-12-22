@@ -16,7 +16,8 @@ export interface LineageRecordOptions {
   readonly context: TraceContext;
   readonly fromValueId: string;
   readonly toValueId: string;
-  readonly relationship: "retrieved" | "validated" | "operand" | "derived" | "consumed" | "output";
+  readonly relationship:
+    "retrieved" | "validated" | "operand" | "derived" | "consumed" | "output";
   readonly stepId?: string;
 }
 

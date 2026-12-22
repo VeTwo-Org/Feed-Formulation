@@ -67,7 +67,7 @@ Guidance for AI agents working in this repository.
 - `docs/testing/` — testing documentation (includes animal-status-e2e-runner).
 - `ROADMAP.md` — project roadmap.
 - See `README.md` for the full command list (`pnpm build:domain/test:domain/
-  typecheck:domain/verify:domain/ci`, `pnpm data:*`). Run tasks through the
+typecheck:domain/verify:domain/ci`, `pnpm data:*`). Run tasks through the
   pnpm-native `:domain` scripts from the Root and installs from the Root only
   — never add a nested workspace or switch package managers.
 - Website lint uses the root flat `eslint.config.mjs`. Its global ignores use
@@ -150,7 +150,6 @@ For every operation, document:
 
 - Mathematical formulas whenever applicable.
 
-
 Do not invent missing formulas, scientific values, data sources, or execution steps.
 
 ### 2. Mathematical Transparency
@@ -170,7 +169,6 @@ For every mathematical operation:
 - Preserve the original precision unless an explicit rounding rule exists.
 
 - Document the source of every input value.
-
 
 If an operation does not perform a mathematical calculation, explicitly document that it is a lookup, validation, transformation, or other non-mathematical operation.
 
@@ -194,7 +192,6 @@ Where runtime tracing is supported, record:
 
 - Errors and the exact stage where they occurred.
 
-
 Never present expected behavior as actual execution.
 
 ### 4. Generated Educational Artifacts
@@ -212,7 +209,6 @@ Every completed phase must generate or update applicable artifacts:
 - PDF study guide.
 
 - Execution trace example or report when runtime tracing is applicable.
-
 
 All artifacts MUST be generated from the canonical workflow definitions and verified implementation contracts.
 
@@ -250,7 +246,6 @@ A phase cannot be marked SUCCESS until:
 
 10. AGENTS.md and ROADMAP.md reflect the actual phase status.
 
-
 If any required artifact cannot be generated, report the exact reason and mark the relevant gate BLOCKED or FAILED.
 
 ### 7. Previous Phase Continuity
@@ -267,7 +262,6 @@ Before starting a new phase:
 
 - Resolve relevant documentation inconsistencies before proceeding.
 
-
 ### 8. Change Safety
 
 - Do not change scientific calculations merely to make diagrams or explanations easier.
@@ -283,7 +277,6 @@ Before starting a new phase:
 - Preserve existing APIs, features, data, and unrelated working-tree changes.
 
 - Do not commit, merge, or push unless explicitly authorized.
-
 
 ### 9. Documentation Governance (Phase W1–W7)
 
@@ -329,7 +322,6 @@ A feature is not fully documented merely because its API or implementation is de
 
 Its logical workflow, data provenance, mathematical reasoning, actual execution behavior where supported, and educational outputs must also be traceable and verifiable.
 
-
 ### 11. Canonical Workflow Diagram Generation (Phase W3)
 
 Phase W3 implements the Educational Design System and Workflow Diagram Generator that consumes canonical Workflow Definitions (W2) and produces SVG (+ PNG via ImageMagick) workflow diagrams. All visual output must meet professional educational design standards, not merely technical correctness.
@@ -343,11 +335,11 @@ Phase W3 implements the Educational Design System and Workflow Diagram Generator
 
 Generated diagrams:
 
-| Workflow ID | Name | SVG | PNG | Steps |
-|-------------|------|-----|-----|-------|
-| `ANIMAL_STATUS` | Animal Status Resolution | `docs/diagrams/ANIMAL_STATUS.svg` | `docs/diagrams/ANIMAL_STATUS.png` | 7 |
-| `NUTRIENT_REQUIREMENTS` | Nutrient Requirements Resolution | `docs/diagrams/NUTRIENT_REQUIREMENTS.svg` | `docs/diagrams/NUTRIENT_REQUIREMENTS.png` | 3 |
-| `HORSE_DFI` | Horse Daily Feed Intake | `docs/diagrams/HORSE_DFI.svg` | `docs/diagrams/HORSE_DFI.png` | 4 |
+| Workflow ID             | Name                             | SVG                                       | PNG                                       | Steps |
+| ----------------------- | -------------------------------- | ----------------------------------------- | ----------------------------------------- | ----- |
+| `ANIMAL_STATUS`         | Animal Status Resolution         | `docs/diagrams/ANIMAL_STATUS.svg`         | `docs/diagrams/ANIMAL_STATUS.png`         | 7     |
+| `NUTRIENT_REQUIREMENTS` | Nutrient Requirements Resolution | `docs/diagrams/NUTRIENT_REQUIREMENTS.svg` | `docs/diagrams/NUTRIENT_REQUIREMENTS.png` | 3     |
+| `HORSE_DFI`             | Horse Daily Feed Intake          | `docs/diagrams/HORSE_DFI.svg`             | `docs/diagrams/HORSE_DFI.png`             | 4     |
 
 **Permanent rules for W3:**
 
@@ -362,12 +354,12 @@ Generated diagrams:
 **Test file:** `packages/core/test/diagram-generator.test.ts` (95 tests, all passing).
 
 **Design constraints:**
+
 - No new dependencies introduced (uses existing zod, tsx, ImageMagick `convert`).
 - No tsup entry point or Bazel BUILD.bazel changes (scripts are not package source).
 - Relative imports from `../calc/workflow` match existing script conventions.
 - SVG output is deterministic (byte-identical for identical input).
 - Preserves stable workflow and step IDs from W2 definitions.
-
 
 ### 12. Educational Documentation Generation (Phase W4)
 
@@ -384,11 +376,11 @@ Phase W4 implements the Educational Documentation Generator that consumes canoni
 
 Generated documents:
 
-| Workflow ID | Name | Levels | Steps | Docs |
-|-------------|------|--------|-------|------|
-| `ANIMAL_STATUS` | Animal Status Resolution | overview, standard, deep-dive | 7 | `docs/educational/ANIMAL_STATUS-*.md` |
-| `NUTRIENT_REQUIREMENTS` | Nutrient Requirements Resolution | overview, standard, deep-dive | 3 | `docs/educational/NUTRIENT_REQUIREMENTS-*.md` |
-| `HORSE_DFI` | Horse Daily Feed Intake | overview, standard, deep-dive | 4 | `docs/educational/HORSE_DFI-*.md` |
+| Workflow ID             | Name                             | Levels                        | Steps | Docs                                          |
+| ----------------------- | -------------------------------- | ----------------------------- | ----- | --------------------------------------------- |
+| `ANIMAL_STATUS`         | Animal Status Resolution         | overview, standard, deep-dive | 7     | `docs/educational/ANIMAL_STATUS-*.md`         |
+| `NUTRIENT_REQUIREMENTS` | Nutrient Requirements Resolution | overview, standard, deep-dive | 3     | `docs/educational/NUTRIENT_REQUIREMENTS-*.md` |
+| `HORSE_DFI`             | Horse Daily Feed Intake          | overview, standard, deep-dive | 4     | `docs/educational/HORSE_DFI-*.md`             |
 
 **Permanent rules for W4:**
 
@@ -404,12 +396,12 @@ Generated documents:
 **Test file:** `packages/core/test/educational-doc-generator.test.ts` (17 tests, all passing).
 
 **Design constraints:**
+
 - No new dependencies introduced (uses existing fs, path, tsx).
 - No tsup entry point or Bazel BUILD.bazel changes (scripts are not package source).
 - Relative imports from `../calc/workflow` match existing script conventions.
 - Document output is deterministic (byte-identical for identical input).
 - Preserves stable workflow and step IDs from W2 definitions.
-
 
 ### 13. Runtime Execution Trace (Phase W5)
 
@@ -421,18 +413,18 @@ Phase W5 implements the runtime execution trace system for Feed Formulation work
 
 **Files:**
 
-| File | Purpose |
-|------|---------|
-| `trace-event.ts` | Zod schemas and types for `TraceEvent`, `TraceValue`, `LineageLink`, `ExecutionTrace`, `ErrorInfo`, `ProvenanceRef`, `TraceStatus`, `TraceEventCategory`, `TraceEventType`, `TraceStatusResult` |
-| `trace-context.ts` | `TraceContext`, `TraceRecordingPolicy`, `DEFAULT_RECORDING_POLICY`, `createTraceContext()`, `createChildContext()`, `redactValue()`, `isTracingEnabled()` type guard |
-| `trace-collector.ts` | `TraceCollector`, `TraceEventInput` — bounded ordered event store with truncation, value/lineage/instrumentation-error tracking, assembly, serialization |
-| `trace-provenance.ts` | `recordProvenanceValue()`, `canonicalProvenance()`, `generatedProvenance()`, `runtimeProvenance()`, `derivedProvenance()`, `incompleteProvenance()` — four-way provenance classification |
-| `trace-calculation.ts` | `recordCalculation()`, `recordCalculationFailure()` — records actual mathematical operations: operands, substitutions, intermediate results, final results, provenance, lineage |
-| `trace-lineage.ts` | `recordLineage()`, `recordLineageChain()` — records lineage links between traced values |
-| `trace-validator.ts` | `TraceValidator` — validates assembled traces: identity, step references, sequence, event type/category pairing, lifecycle transitions, provenance completeness, value references, completion/failure consistency |
-| `trace-serializer.ts` | `serializeEvent()`, `serializeTrace()`, `traceToJson()` — JSON-safe serialization |
-| `educational-trace-adapter.ts` | `EducationalTraceAdapter` — converts `ExecutionTrace` to presentation model for W6/W7 rendering |
-| `index.ts` | Public API barrel exports |
+| File                           | Purpose                                                                                                                                                                                                           |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `trace-event.ts`               | Zod schemas and types for `TraceEvent`, `TraceValue`, `LineageLink`, `ExecutionTrace`, `ErrorInfo`, `ProvenanceRef`, `TraceStatus`, `TraceEventCategory`, `TraceEventType`, `TraceStatusResult`                   |
+| `trace-context.ts`             | `TraceContext`, `TraceRecordingPolicy`, `DEFAULT_RECORDING_POLICY`, `createTraceContext()`, `createChildContext()`, `redactValue()`, `isTracingEnabled()` type guard                                              |
+| `trace-collector.ts`           | `TraceCollector`, `TraceEventInput` — bounded ordered event store with truncation, value/lineage/instrumentation-error tracking, assembly, serialization                                                          |
+| `trace-provenance.ts`          | `recordProvenanceValue()`, `canonicalProvenance()`, `generatedProvenance()`, `runtimeProvenance()`, `derivedProvenance()`, `incompleteProvenance()` — four-way provenance classification                          |
+| `trace-calculation.ts`         | `recordCalculation()`, `recordCalculationFailure()` — records actual mathematical operations: operands, substitutions, intermediate results, final results, provenance, lineage                                   |
+| `trace-lineage.ts`             | `recordLineage()`, `recordLineageChain()` — records lineage links between traced values                                                                                                                           |
+| `trace-validator.ts`           | `TraceValidator` — validates assembled traces: identity, step references, sequence, event type/category pairing, lifecycle transitions, provenance completeness, value references, completion/failure consistency |
+| `trace-serializer.ts`          | `serializeEvent()`, `serializeTrace()`, `traceToJson()` — JSON-safe serialization                                                                                                                                 |
+| `educational-trace-adapter.ts` | `EducationalTraceAdapter` — converts `ExecutionTrace` to presentation model for W6/W7 rendering                                                                                                                   |
+| `index.ts`                     | Public API barrel exports                                                                                                                                                                                         |
 
 **Core design principles:**
 
@@ -463,11 +455,11 @@ study-guide generator, so the two formats never maintain independent copies of e
 
 **Files:**
 
-| File | Purpose |
-|------|---------|
-| `packages/core/scripts/publishing-model.ts` | `buildPublishingModel()`, `validatePublishingModel()`, `listPublishableWorkflows()`; types `FormulaPresentation`, `StepPresentation`, `WorkflowPresentation`, `TracePresentation`, `PublishingModel` |
-| `packages/core/scripts/pdf-generator.ts` | `generatePdf()` library API + CLI (`tsx scripts/pdf-generator.ts <workflowId\|all> [level] [outputDir] [--trace]`); US Letter, embedded Noto Sans fonts via `@pdf-lib/fontkit`, two-pass accurate TOC, conditional formulas/trace sections |
-| `packages/core/test/pdf-generator.test.ts` | 16 tests (model + PDF) |
+| File                                        | Purpose                                                                                                                                                                                                                                    |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `packages/core/scripts/publishing-model.ts` | `buildPublishingModel()`, `validatePublishingModel()`, `listPublishableWorkflows()`; types `FormulaPresentation`, `StepPresentation`, `WorkflowPresentation`, `TracePresentation`, `PublishingModel`                                       |
+| `packages/core/scripts/pdf-generator.ts`    | `generatePdf()` library API + CLI (`tsx scripts/pdf-generator.ts <workflowId\|all> [level] [outputDir] [--trace]`); US Letter, embedded Noto Sans fonts via `@pdf-lib/fontkit`, two-pass accurate TOC, conditional formulas/trace sections |
+| `packages/core/test/pdf-generator.test.ts`  | 16 tests (model + PDF)                                                                                                                                                                                                                     |
 
 **Fonts:** Standard base-14 fonts (Helvetica) cannot encode Unicode (→, ×, –, em-dashes), so the
 PDF generator embeds Noto Sans (Regular/Bold/Italic/BoldItalic) from
@@ -570,6 +562,7 @@ Never invent values or calculations. Every substitution must be traceable to ver
 ### 5. Output-Specific Quality
 
 **SVG and PNG**
+
 - Professional infographic composition.
 - Clear hierarchy and readable labels.
 - Carefully routed connectors.
@@ -577,6 +570,7 @@ Never invent values or calculations. Every substitution must be traceable to ver
 - Suitable scaling and high-resolution output.
 
 **Web**
+
 - Excellent long-form reading experience.
 - Responsive layouts.
 - Navigation and section hierarchy.
@@ -584,6 +578,7 @@ Never invent values or calculations. Every substitution must be traceable to ver
 - Interactive elements only when they improve understanding.
 
 **PDF**
+
 - Professional publication layout.
 - Consistent page templates.
 - Proper page breaks and pagination.
@@ -610,6 +605,7 @@ Where practical, generate representative visual previews and inspect them before
 ### 7. Design Quality Is Not Optional
 
 Do not accept a deliverable solely because:
+
 - The generator runs successfully.
 - The output file exists.
 - The SVG or PDF is technically valid.
@@ -621,13 +617,14 @@ Each phase report must document its visual review, representative outputs inspec
 
 ---
 
-## Phase W7 — Completeness & Freshness Validation (in progress)
+## Phase W7 — Completeness & Freshness Validation (complete)
 
 W7 adds a structured completeness/freshness validator over the canonical workflow
 definitions and their generated artifacts (diagrams, educational docs, PDFs), plus a
 freshness manifest keyed by the publishing model's stable `sourceHash`.
 
 **Validator:** `packages/core/scripts/workflow-audit.ts`
+
 - Exports `auditWorkflows({ updateManifest?, manifestPath? })`, `auditCrossDefinition`,
   `auditFreshness`, `computeCurrentHashes`, `getCanonicalDefinitions`, and the
   `AuditResult`/`AuditDiagnostic`/`AuditOptions` types.
@@ -694,7 +691,6 @@ and tsup 8/9), advisory esbuild peer warning (tsup→bundle-require 0.24.2 vs vi
 
 ---
 
-
 ## Workflow Learning Operating Procedure (permanent)
 
 A repeatable, species-agnostic process for adding any operation/workflow
@@ -723,6 +719,7 @@ for full detail).
 15. Generate Web and PDF outputs (`pdf:generate:all`; web page renders).
 
 ### Rules
+
 - Canonical W2 definitions are the single source of truth; no competing schemas.
 - Web and PDF both consume `buildPublishingModel()` only.
 - Do not treat unsupported capabilities as errors when explicitly declared unsupported.
@@ -736,32 +733,33 @@ for full detail).
 The repository is migrating to a Bun-first execution environment while preserving
 pnpm as the exclusive dependency and workspace management system. Phase 01
 (Repository Audit & Migration Architecture) is complete; Phase 02 (Bun Runtime
-Foundation) is in progress.
+Foundation) is complete; Phase 03 (TypeScript 7.1.2 evaluation) is complete —
+TypeScript 7.1.2 was evaluated and NOT adopted, and the repo is pinned to 6.0.3
+(latest fully-functional; see `phase-03-typescript-7-migration.md`).
 
 ### Tool Ownership Boundaries
 
-| Responsibility | Owner |
-|----------------|-------|
-| Runtime execution | Bun >= 1.5.0 |
-| Script execution | Bun |
-| Package installation | pnpm |
-| Dependency resolution | pnpm |
-| Workspace management | pnpm |
-| Workspace package linking | pnpm |
-| Lockfile ownership | pnpm (`pnpm-lock.yaml` only) |
-| TypeScript language baseline | TypeScript 7.x (Phase 03) |
-| Formatting | Bun tooling (Phase 04) |
-| Linting | Bun tooling (Phase 04) |
-| Testing | Bun Test Runner (Phase 04) |
-| Bundling | Bun where appropriate (Phase 04) |
-| Build orchestration | Bazel |
+| Responsibility               | Owner                                            |
+| ---------------------------- | ------------------------------------------------ |
+| Runtime execution            | Bun >= 1.5.0                                     |
+| Script execution             | Bun                                              |
+| Package installation         | pnpm                                             |
+| Dependency resolution        | pnpm                                             |
+| Workspace management         | pnpm                                             |
+| Workspace package linking    | pnpm                                             |
+| Lockfile ownership           | pnpm (`pnpm-lock.yaml` only)                     |
+| TypeScript language baseline | TypeScript 6.0.3 (7.1.2 deferred — see Phase 03) |
+| Formatting                   | Bun tooling (Phase 04)                           |
+| Linting                      | Bun tooling (Phase 04)                           |
+| Testing                      | Bun Test Runner (Phase 04)                       |
+| Bundling                     | Bun where appropriate (Phase 04)                 |
+| Build orchestration          | Bazel                                            |
 
 ### Bun Version Policy
 
 - Minimum supported Bun version: **1.5.0**
-- Installed Bun (1.4.0) is **below minimum** — must be upgraded before Phase 02
-- Version management via `mise` (mise.toml currently empty — to be configured)
-- Machine-enforced check: `bun run runtime:check`
+- Bun 1.5.0 pinned via `mise.toml` (`mise use -g bun@1.5.0`); version management via `mise` (configured)
+- Machine-enforced check: `bun run runtime:check` (passes under the mise-managed Bun 1.5.0; a bare-shell 1.4.0 shadowing the shim is an environment PATH artifact — invoke under mise)
 - CI and Bazel must enforce Bun >= 1.5.0
 
 ### pnpm Restrictions
@@ -790,8 +788,28 @@ Foundation) is in progress.
 ### Migration Documents
 
 - `docs/migrations/bun-first/phase-01-repository-audit-and-migration-architecture.md` — Phase 01 report (SUCCESS)
-- `docs/migrations/bun-first/phase-02-bun-runtime-foundation.md` — Phase 02 report (planned)
+- `docs/migrations/bun-first/phase-02-bun-runtime-foundation.md` — Phase 02 report (SUCCESS)
+- `docs/migrations/bun-first/phase-03-typescript-7-migration.md` — Phase 03 report (SUCCESS; TS 7.1.2 not adopted, pinned 6.0.3)
+- `docs/migrations/bun-first/phase-04-bun-build-and-compiler-migration.md` — Phase 04 report (SUCCESS; all 7 feed-data packages migrated to bun build + rollup-plugin-dts, dts byte-identical, all gates green; packages/core retains tsup due to Bazel build_tool coupling)
 - `docs/migrations/bun-first/compatibility-matrix.md` — Tool compatibility classifications
 - `docs/migrations/bun-first/node-dependency-inventory.md` — Node.js dependency inventory
 - `docs/migrations/bun-first/typescript-7-readiness.md` — TypeScript 7 readiness audit
 - `docs/migrations/bun-first/migration-risk-register.md` — Migration risk register
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

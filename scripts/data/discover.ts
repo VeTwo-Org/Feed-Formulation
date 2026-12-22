@@ -1,9 +1,9 @@
-import { readdir, readFile } from "node:fs/promises";
-import { join, relative } from "node:path";
-import { DATA_DIR, GENERATED_DIR, IGNORED_DATA_DIRS, REPO_ROOT } from "./paths";
-import type { DataIssue } from "./errors";
-import { SpeciesMetadataSchema } from "./schema";
-import type { SpeciesMetadata } from "./schema";
+import { readdir, readFile } from 'node:fs/promises';
+import { join, relative } from 'node:path';
+import { DATA_DIR, GENERATED_DIR, IGNORED_DATA_DIRS, REPO_ROOT } from './paths';
+import type { DataIssue } from './errors';
+import { SpeciesMetadataSchema } from './schema';
+import type { SpeciesMetadata } from './schema';
 
 /** One discovered species source directory with its parsed metadata. */
 export interface SpeciesEntry {
@@ -27,7 +27,7 @@ export interface SpeciesEntry {
  * can report every problem in one pass.
  */
 export async function discoverSpecies(
-  dataDir: string = DATA_DIR,
+  dataDir: string = DATA_DIR
 ): Promise<{ entries: SpeciesEntry[]; issues: DataIssue[] }> {
   const issues: DataIssue[] = [];
   const entries: SpeciesEntry[] = [];
@@ -40,9 +40,9 @@ export async function discoverSpecies(
       .sort();
   } catch (err) {
     issues.push({
-      species: "_repo",
+      species: '_repo',
       file: relative(REPO_ROOT, dataDir),
-      path: "",
+      path: '',
       reason: `cannot read data directory: ${(err as Error).message}`,
     });
     return { entries, issues };
@@ -51,18 +51,18 @@ export async function discoverSpecies(
   for (const name of names) {
     if (IGNORED_DATA_DIRS.has(name)) continue;
     const dir = join(dataDir, name);
-    const metaFile = join(dir, "meta.json");
+    const metaFile = join(dir, 'meta.json');
     const relFile = relative(REPO_ROOT, metaFile);
 
     let raw: string;
     try {
-      raw = await readFile(metaFile, "utf-8");
+      raw = await readFile(metaFile, 'utf-8');
     } catch {
       issues.push({
         species: name,
         file: relFile,
-        path: "",
-        reason: "missing meta.json (every species directory needs one)",
+        path: '',
+        reason: 'missing meta.json (every species directory needs one)',
       });
       continue;
     }
@@ -70,8 +70,8 @@ export async function discoverSpecies(
       issues.push({
         species: name,
         file: relFile,
-        path: "",
-        reason: "meta.json is empty (zero-byte files are never valid)",
+        path: '',
+        reason: 'meta.json is empty (zero-byte files are never valid)',
       });
       continue;
     }
@@ -83,7 +83,7 @@ export async function discoverSpecies(
       issues.push({
         species: name,
         file: relFile,
-        path: "",
+        path: '',
         reason: `invalid JSON: ${(err as Error).message}`,
       });
       continue;
@@ -95,7 +95,7 @@ export async function discoverSpecies(
         issues.push({
           species: name,
           file: relFile,
-          path: zIssue.path.join("."),
+          path: zIssue.path.join('.'),
           reason: zIssue.message,
         });
       }
@@ -105,7 +105,7 @@ export async function discoverSpecies(
       issues.push({
         species: name,
         file: relFile,
-        path: "id",
+        path: 'id',
         reason: `meta id \`${result.data.id}\` does not match directory name \`${name}\``,
       });
       continue;

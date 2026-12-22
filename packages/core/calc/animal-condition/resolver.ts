@@ -37,10 +37,7 @@ function workIntensityFromStatus(
 ): "light" | "moderate" | "heavy" | "very_heavy" {
   if (status.startsWith("working_")) {
     return status.replace("working_", "") as
-      | "light"
-      | "moderate"
-      | "heavy"
-      | "very_heavy";
+      "light" | "moderate" | "heavy" | "very_heavy";
   }
   throw new Error(`Unexpected working status: ${status}`);
 }

@@ -3,60 +3,52 @@
 //  Entry point for the educational web experience. Lists all publishable workflows.        //
 //==========================================================================================//
 
-import Link from "next/link";
-import { BookOpen, Microscope, Scale, Calculator } from "lucide-react";
+import Link from 'next/link';
+import { BookOpen, Microscope, Scale, Calculator } from 'lucide-react';
 
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
 
 const WORKFLOWS = [
   {
-    id: "ANIMAL_STATUS",
-    title: "Animal Status Resolution",
-    domain: "Animal Status",
+    id: 'ANIMAL_STATUS',
+    title: 'Animal Status Resolution',
+    domain: 'Animal Status',
     description:
       "Resolve an animal's nutritional status from species, age, weight, and production stage. Supports horse with built-in resolver.",
     icon: Microscope,
     steps: 7,
-    levels: ["overview", "standard", "deep-dive"],
-    species: ["horse"],
+    levels: ['overview', 'standard', 'deep-dive'],
+    species: ['horse'],
   },
   {
-    id: "NUTRIENT_REQUIREMENTS",
-    title: "Nutrient Requirements Resolution",
-    domain: "Nutrition",
+    id: 'NUTRIENT_REQUIREMENTS',
+    title: 'Nutrient Requirements Resolution',
+    domain: 'Nutrition',
     description:
-      "Look up nutrient requirements for all seven species. Handles weight-based lookups, units, and species-specific data gaps.",
+      'Look up nutrient requirements for all seven species. Handles weight-based lookups, units, and species-specific data gaps.',
     icon: Scale,
     steps: 3,
-    levels: ["overview", "standard", "deep-dive"],
-    species: [
-      "horse",
-      "dairy",
-      "beef",
-      "goat",
-      "sheep",
-      "rabbit",
-      "poultry",
-    ],
+    levels: ['overview', 'standard', 'deep-dive'],
+    species: ['horse', 'dairy', 'beef', 'goat', 'sheep', 'rabbit', 'poultry'],
   },
   {
-    id: "HORSE_DFI",
-    title: "Horse Daily Feed Intake",
-    domain: "Consumption",
+    id: 'HORSE_DFI',
+    title: 'Horse Daily Feed Intake',
+    domain: 'Consumption',
     description:
-      "Calculate daily feed intake range for horses from consumption percentage and body weight using the DFI formula.",
+      'Calculate daily feed intake range for horses from consumption percentage and body weight using the DFI formula.',
     icon: Calculator,
     steps: 4,
-    levels: ["overview", "standard", "deep-dive"],
-    species: ["horse"],
+    levels: ['overview', 'standard', 'deep-dive'],
+    species: ['horse'],
   },
 ];
 
 export const metadata = {
-  title: "Learning — Feed Formulation",
+  title: 'Learning — Feed Formulation',
   description:
-    "Educational workflow guides for animal feed formulation: animal status, nutrient requirements, and daily feed intake.",
+    'Educational workflow guides for animal feed formulation: animal status, nutrient requirements, and daily feed intake.',
 };
 
 export default function LearningHub() {
@@ -73,9 +65,9 @@ export default function LearningHub() {
         </h1>
 
         <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-          Step-by-step educational guides for each feed formulation workflow.
-          Every page is generated from verified canonical definitions, with
-          formulas, data provenance, and optional runtime trace evidence.
+          Step-by-step educational guides for each feed formulation workflow. Every page is
+          generated from verified canonical definitions, with formulas, data provenance, and
+          optional runtime trace evidence.
         </p>
       </section>
 
@@ -86,39 +78,36 @@ export default function LearningHub() {
       </section>
 
       <section className="mt-16 border-t border-border pt-12">
-        <h2 className="text-2xl font-semibold tracking-tight mb-6">
-          How to use these guides
-        </h2>
+        <h2 className="text-2xl font-semibold tracking-tight mb-6">How to use these guides</h2>
         <div className="grid gap-4 md:grid-cols-3">
-          <div className="Card">
+          <Card className="p-6 sm:p-8">
             <h3 className="text-lg font-semibold">1. Choose a level</h3>
             <p className="mt-2 text-sm text-muted-foreground">
-              Overview for orientation, Standard for step-by-step detail, Deep
-              Dive for implementation references and provenance.
+              Overview for orientation, Standard for step-by-step detail, Deep Dive for
+              implementation references and provenance.
             </p>
-          </div>
-          <div className="Card">
+          </Card>
+          <Card className="p-6 sm:p-8">
             <h3 className="text-lg font-semibold">2. Follow the diagram</h3>
             <p className="mt-2 text-sm text-muted-foreground">
-              Each workflow opens with an SVG diagram showing the execution
-              flow. Click nodes to jump to step explanations.
+              Each workflow opens with an SVG diagram showing the execution flow. Click nodes to
+              jump to step explanations.
             </p>
-          </div>
-          <div className="Card">
+          </Card>
+          <Card className="p-6 sm:p-8">
             <h3 className="text-lg font-semibold">3. Study formulas and traces</h3>
             <p className="mt-2 text-sm text-muted-foreground">
-              Worked calculations show symbol definitions, substitutions, and
-              intermediate results. Runtime traces show actual execution data
-              where available.
+              Worked calculations show symbol definitions, substitutions, and intermediate results.
+              Runtime traces show actual execution data where available.
             </p>
-          </div>
+          </Card>
         </div>
       </section>
     </div>
   );
 }
 
-function WorkflowCard({ wf }: { wf: typeof WORKFLOWS[number] }) {
+function WorkflowCard({ wf }: { wf: (typeof WORKFLOWS)[number] }) {
   const Icon = wf.icon;
   return (
     <Card className="group hover:border-primary/50 transition-colors">
@@ -132,9 +121,7 @@ function WorkflowCard({ wf }: { wf: typeof WORKFLOWS[number] }) {
           </span>
         </div>
         <h3 className="text-lg font-semibold mb-2">{wf.title}</h3>
-        <p className="text-sm text-muted-foreground mb-6 line-clamp-3">
-          {wf.description}
-        </p>
+        <p className="text-sm text-muted-foreground mb-6 line-clamp-3">{wf.description}</p>
         <div className="flex flex-wrap gap-2 mb-4">
           <span className="inline-flex items-center rounded-full border border-border px-2.5 py-0.5 text-xs font-semibold text-muted-foreground">
             {wf.steps} steps

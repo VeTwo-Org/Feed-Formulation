@@ -1,9 +1,9 @@
-import { createHash } from "node:crypto";
+import { createHash } from 'node:crypto';
 
 /** Recursively sorts object keys. Arrays keep their order (ordered data). */
 export function sortKeysDeep(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(sortKeysDeep);
-  if (value !== null && typeof value === "object") {
+  if (value !== null && typeof value === 'object') {
     const out: Record<string, unknown> = {};
     for (const key of Object.keys(value).sort()) {
       out[key] = sortKeysDeep((value as Record<string, unknown>)[key]);
@@ -24,16 +24,14 @@ export function serializeCanonical(value: unknown): string {
 }
 
 /** sha256 hex over (relative path + "\n" + bytes) pairs, paths sorted. */
-export function hashTree(
-  files: { readonly path: string; readonly bytes: string }[],
-): string {
-  const hash = createHash("sha256");
+export function hashTree(files: { readonly path: string; readonly bytes: string }[]): string {
+  const hash = createHash('sha256');
   const sorted = [...files].sort((a, b) => (a.path < b.path ? -1 : 1));
   for (const file of sorted) {
     hash.update(file.path);
-    hash.update("\n");
+    hash.update('\n');
     hash.update(file.bytes);
-    hash.update("\n");
+    hash.update('\n');
   }
-  return hash.digest("hex");
+  return hash.digest('hex');
 }

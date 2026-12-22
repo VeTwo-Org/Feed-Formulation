@@ -28,7 +28,7 @@ tree.
 `eslint.config.mjs`. Its `globalIgnores` entries were:
 
 ```js
-(".next/**", "out/**", "build/**", "next-env.d.ts");
+('.next/**', 'out/**', 'build/**', 'next-env.d.ts');
 ```
 
 Flat-config ignore patterns are resolved relative to the config file location

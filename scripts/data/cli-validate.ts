@@ -1,5 +1,5 @@
-import { DATA_DIR } from "./paths";
-import { runValidate } from "./validate";
+import { DATA_DIR } from './paths';
+import { runValidate } from './validate';
 
 try {
   await runValidate(DATA_DIR);

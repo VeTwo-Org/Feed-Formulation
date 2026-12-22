@@ -1,7 +1,7 @@
-import Link from "next/link";
-import { Leaf } from "lucide-react";
+import Link from 'next/link';
+import { Leaf } from 'lucide-react';
 
-import { speciesList } from "@/lib/species";
+import { speciesList } from '@/lib/species';
 
 export function SiteFooter() {
   return (
@@ -16,15 +16,19 @@ export function SiteFooter() {
               <span className="text-sm font-semibold">Feed Formulation</span>
             </div>
             <p className="mt-3 max-w-sm text-sm text-muted-foreground">
-              Species-specific feed formulation references for veterinary
-              learning and feed program planning.
+              Species-specific feed formulation references for veterinary learning and feed program
+              planning.
             </p>
+            <Link
+              href="/learn"
+              className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+            >
+              Browse workflow guides
+              <span aria-hidden>→</span>
+            </Link>
           </div>
 
-          <nav
-            aria-label="Species"
-            className="grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3"
-          >
+          <nav aria-label="Species" className="grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3">
             {speciesList.map((species) => (
               <Link
                 key={species.route}

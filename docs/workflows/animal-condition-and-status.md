@@ -36,9 +36,9 @@ condition strings from `requirements.json`.
 
 ```typescript
 resolveAnimalCondition({
-  mode: "manual",
-  season: "summer",
-  status: "pregnant_8m",
+  mode: 'manual',
+  season: 'summer',
+  status: 'pregnant_8m',
   weightKg: 550,
 });
 ```
@@ -76,23 +76,23 @@ than 24 proceed to adult classification.
 
 ```typescript
 interface AutomaticConditionInput {
-  mode: "automatic";
-  season: "summer" | "winter";
+  mode: 'automatic';
+  season: 'summer' | 'winter';
   weightKg: number; // kg, finite, positive
-  species: "horse";
+  species: 'horse';
   ageInMonths: number; // >= 0
 
   // Adult-only (age > 24)
-  productionCategory?: "worker" | "maintained" | "breeder";
+  productionCategory?: 'worker' | 'maintained' | 'breeder';
 
   // worker
-  workIntensity?: "light" | "moderate" | "heavy" | "very_heavy";
+  workIntensity?: 'light' | 'moderate' | 'heavy' | 'very_heavy';
 
   // maintained
-  maintenanceLevel?: "minimum" | "average" | "high";
+  maintenanceLevel?: 'minimum' | 'average' | 'high';
 
   // breeder
-  sex?: "male" | "female" | "gelding";
+  sex?: 'male' | 'female' | 'gelding';
 
   // Legacy fields
   isBreeding?: boolean; // male breeder only
@@ -100,7 +100,7 @@ interface AutomaticConditionInput {
   lactatingMonth?: number; // 1-6, female breeder only
 
   // Unified breeding status (spec extension)
-  breedingStatus?: "breeding" | "nonbreeding" | "pregnant" | "lactating";
+  breedingStatus?: 'breeding' | 'nonbreeding' | 'pregnant' | 'lactating';
   pregnancyMonth?: number; // 1-11, female breeder only (alias)
   lactationMonth?: number; // 1-6, female breeder only (alias)
 }

@@ -489,7 +489,6 @@ var requirements = {
     }
   }
 };
-
 // src/feedConstraints.ts
 var feedConstraints = {
   "Alfalfa_Hay": {},
@@ -559,7 +558,6 @@ var feedConstraints = {
   "White_Corn": {},
   "Yellow_Corn": {}
 };
-
 // src/units.ts
 var units = {
   "animal": {
@@ -702,7 +700,6 @@ var units = {
     "traceMinerals": "mg/day"
   }
 };
-
 // src/feeds.ts
 var feeds = {
   "Alfalfa_Hay": {
@@ -755,7 +752,7 @@ var feeds = {
     "pAvailable": 0.17,
     "pTotal": 0.35,
     "poultryMe": 2600,
-    "rabbitDe": 3e3,
+    "rabbitDe": 3000,
     "ruminantTdn": 75,
     "type": "energy"
   },
@@ -1385,7 +1382,7 @@ var feeds = {
     "pAvailable": 3.5,
     "pTotal": 3.9,
     "poultryMe": 2500,
-    "rabbitDe": 3e3,
+    "rabbitDe": 3000,
     "ruminantTdn": 66,
     "type": "protein"
   },
@@ -1637,7 +1634,7 @@ var feeds = {
     "pAvailable": 1,
     "pTotal": 1,
     "poultryMe": 2650,
-    "rabbitDe": 4e3,
+    "rabbitDe": 4000,
     "ruminantTdn": 82,
     "type": "protein"
   },
@@ -1894,7 +1891,6 @@ var feeds = {
     "type": "energy"
   }
 };
-
 // src/feedUnits.ts
 var feedUnits = {
   "feedUnits": {
@@ -1925,7 +1921,6 @@ var feedUnits = {
     "ruminantTdn": "%"
   }
 };
-
 // src/feedCatalog.ts
 var feedCatalog = {
   "feeds": [
@@ -2196,7 +2191,6 @@ var feedCatalog = {
   ],
   "species": "goat"
 };
-
 // src/manifest.ts
 var manifest = {
   "dataVersion": "1.0.0",
@@ -2257,4 +2251,5 @@ export {
   species,
   units
 };
-//# sourceMappingURL=index.js.map
+
+//# debugId=D4DA52D8AE747AC564756E2164756E21

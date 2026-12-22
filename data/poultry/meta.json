@@ -3,10 +3,5 @@
   "name": "Poultry",
   "schemaVersion": 1,
   "dataVersion": "1.0.0",
-  "requiredDatasets": [
-    "feeds",
-    "feed-constraints",
-    "requirements",
-    "poultry-unit"
-  ]
+  "requiredDatasets": ["feeds", "feed-constraints", "requirements", "poultry-unit"]
 }

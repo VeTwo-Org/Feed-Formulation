@@ -12,6 +12,7 @@ import path from "path";
 import readline from "readline";
 import { z } from "zod";
 import { Quantity } from "@vetwo/units";
+import { fileURLToPath } from "url";
 
 // Portable script directory: works under both vitest (CJS interop provides
 // __dirname) and direct ESM execution (tsx/node) via import.meta.dirname.
@@ -1772,7 +1773,16 @@ export {
   type SpeciesCoverage,
 };
 
-if (typeof process.env.VITEST === "undefined") {
+// Only run the E2E runner when this script is invoked directly as a CLI
+// entry point. When imported by a test runner (vitest, Bun test, etc.), main()
+// must not execute: it has side effects (process exit, mock resolver
+// registration) that would leak into unrelated test files.
+const isDirectRun =
+  typeof process !== "undefined" &&
+  process.argv[1] !== undefined &&
+  fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
+
+if (isDirectRun) {
   main().catch((error) => {
     console.error("Runner failed:", error);
     process.exit(2);

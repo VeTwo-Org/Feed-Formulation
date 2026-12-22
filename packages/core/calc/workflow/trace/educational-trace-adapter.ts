@@ -22,7 +22,14 @@ export interface TraceStepPresentation {
   readonly stepNumber: number;
   readonly title: string;
   readonly category: string;
-  readonly status: "started" | "completed" | "failed" | "skipped" | "rejected" | "cancelled" | "not-executed";
+  readonly status:
+    | "started"
+    | "completed"
+    | "failed"
+    | "skipped"
+    | "rejected"
+    | "cancelled"
+    | "not-executed";
   readonly events: readonly TraceEventPresentation[];
   readonly inputs: readonly TraceValuePresentation[];
   readonly outputs: readonly TraceValuePresentation[];
@@ -211,7 +218,9 @@ export class EducationalTraceAdapter {
     finalValueId: string,
   ): TraceLineagePresentation[] {
     const valuesById = new Map(trace.values.map((v) => [v.valueId, v]));
-    const valuePresentations = trace.values.map((v) => this.valueToPresentation(v));
+    const valuePresentations = trace.values.map((v) =>
+      this.valueToPresentation(v),
+    );
     const getPres = (id: string) =>
       valuePresentations.find((v) => v.valueId === id);
 
@@ -330,7 +339,9 @@ export class EducationalTraceAdapter {
     };
   }
 
-  private valuesToPresentations(values: readonly TraceValue[]): TraceValuePresentation[] {
+  private valuesToPresentations(
+    values: readonly TraceValue[],
+  ): TraceValuePresentation[] {
     return values.map((v) => this.valueToPresentation(v));
   }
 

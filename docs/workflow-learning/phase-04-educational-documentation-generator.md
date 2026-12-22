@@ -7,16 +7,17 @@ Stable workflow identifier: `W4-EDU`
 Phase W4 implements the educational Markdown documentation generator for canonical Workflow Definitions (W2). It converts canonical workflow definitions plus human-authored educational explanation metadata into structured Markdown educational documents at three explanation levels: `overview`, `standard`, and `deep-dive`.
 
 The generator consumes:
+
 - Canonical W2 workflow definitions from `@vetwo/feed-core` (`./calc/workflow/definitions/`)
 - Educational explanation metadata from `packages/core/calc/workflow/educational/` (separate from canonical definitions, referencing stable workflow/step IDs)
 
 It produces professional educational Markdown documents for three verified workflows:
 
-| Workflow ID | Name | Levels | Steps | Docs |
-|-------------|------|--------|-------|------|
-| `ANIMAL_STATUS` | Animal Status Resolution | overview, standard, deep-dive | 7 | `docs/educational/ANIMAL_STATUS-*.md` |
-| `NUTRIENT_REQUIREMENTS` | Nutrient Requirements Resolution | overview, standard, deep-dive | 3 | `docs/educational/NUTRIENT_REQUIREMENTS-*.md` |
-| `HORSE_DFI` | Horse Daily Feed Intake | overview, standard, deep-dive | 4 | `docs/educational/HORSE_DFI-*.md` |
+| Workflow ID             | Name                             | Levels                        | Steps | Docs                                          |
+| ----------------------- | -------------------------------- | ----------------------------- | ----- | --------------------------------------------- |
+| `ANIMAL_STATUS`         | Animal Status Resolution         | overview, standard, deep-dive | 7     | `docs/educational/ANIMAL_STATUS-*.md`         |
+| `NUTRIENT_REQUIREMENTS` | Nutrient Requirements Resolution | overview, standard, deep-dive | 3     | `docs/educational/NUTRIENT_REQUIREMENTS-*.md` |
+| `HORSE_DFI`             | Horse Daily Feed Intake          | overview, standard, deep-dive | 4     | `docs/educational/HORSE_DFI-*.md`             |
 
 Visual quality, educational readability, and technical correctness are equally mandatory acceptance criteria. Scientific calculations, domain logic, public APIs, and data are unchanged.
 
@@ -50,11 +51,11 @@ Visual quality, educational readability, and technical correctness are equally m
 
 Human-authored educational metadata is stored separately from canonical W2 definitions:
 
-| File | Workflow | Steps | Formula Examples | Data Sources |
-|------|----------|-------|-----------------|--------------|
-| `horse-dfi.ts` | HORSE_DFI | 4 | DFI formula (synthetic example, marked as synthetic) | `data/horse/consumption.json` |
-| `animal-status.ts` | ANIMAL_STATUS | 7 | None (lookup/validation only) | `registry.ts`, `horse/definitions.ts` |
-| `nutrient-requirements.ts` | NUTRIENT_REQUIREMENTS | 3 | None (lookup only) | Animal Status engine, `@vetwo/feed-data-*` |
+| File                       | Workflow              | Steps | Formula Examples                                     | Data Sources                               |
+| -------------------------- | --------------------- | ----- | ---------------------------------------------------- | ------------------------------------------ |
+| `horse-dfi.ts`             | HORSE_DFI             | 4     | DFI formula (synthetic example, marked as synthetic) | `data/horse/consumption.json`              |
+| `animal-status.ts`         | ANIMAL_STATUS         | 7     | None (lookup/validation only)                        | `registry.ts`, `horse/definitions.ts`      |
+| `nutrient-requirements.ts` | NUTRIENT_REQUIREMENTS | 3     | None (lookup only)                                   | Animal Status engine, `@vetwo/feed-data-*` |
 
 Formula examples use actual values from canonical data sources where available; synthetic examples are explicitly labeled as synthetic when runtime values are not available.
 
@@ -120,27 +121,27 @@ W4 follows the mandatory workflow documentation standards from AGENTS.md Section
 
 ## E. Verification
 
-| Check | Result |
-|-------|--------|
-| Typecheck (`tsc --noEmit`) | Pass |
-| Tests (vitest) | 17/17 educational generator tests pass; 972/972 total core tests pass |
-| Prettier format check | Pass (new files) |
-| `git diff --check` | Clean (no trailing whitespace in new files) |
-| Content integrity validation | Zero errors, zero warnings across all 9 documents |
+| Check                        | Result                                                                |
+| ---------------------------- | --------------------------------------------------------------------- |
+| Typecheck (`tsc --noEmit`)   | Pass                                                                  |
+| Tests (vitest)               | 17/17 educational generator tests pass; 972/972 total core tests pass |
+| Prettier format check        | Pass (new files)                                                      |
+| `git diff --check`           | Clean (no trailing whitespace in new files)                           |
+| Content integrity validation | Zero errors, zero warnings across all 9 documents                     |
 
 ## F. Files Created
 
-| File | Purpose |
-|------|---------|
-| `packages/core/calc/workflow/educational/schema.ts` | Educational content types and ExplanationLevel |
-| `packages/core/calc/workflow/educational/horse-dfi.ts` | HORSE_DFI educational metadata (4 steps) |
-| `packages/core/calc/workflow/educational/animal-status.ts` | ANIMAL_STATUS educational metadata (7 steps) |
-| `packages/core/calc/workflow/educational/nutrient-requirements.ts` | NUTRIENT_REQUIREMENTS educational metadata (3 steps) |
-| `packages/core/calc/workflow/educational/index.ts` | Educational registry barrel exports |
-| `packages/core/scripts/educational-doc-generator.ts` | W4 document generation engine + CLI |
-| `packages/core/test/educational-doc-generator.test.ts` | 17 tests: registry, integrity, generation |
-| `packages/core/package.json` | Added `docs:educational:generate` script |
-| `docs/educational/*.md` | 9 generated educational documents (3 workflows × 3 levels) |
+| File                                                               | Purpose                                                    |
+| ------------------------------------------------------------------ | ---------------------------------------------------------- |
+| `packages/core/calc/workflow/educational/schema.ts`                | Educational content types and ExplanationLevel             |
+| `packages/core/calc/workflow/educational/horse-dfi.ts`             | HORSE_DFI educational metadata (4 steps)                   |
+| `packages/core/calc/workflow/educational/animal-status.ts`         | ANIMAL_STATUS educational metadata (7 steps)               |
+| `packages/core/calc/workflow/educational/nutrient-requirements.ts` | NUTRIENT_REQUIREMENTS educational metadata (3 steps)       |
+| `packages/core/calc/workflow/educational/index.ts`                 | Educational registry barrel exports                        |
+| `packages/core/scripts/educational-doc-generator.ts`               | W4 document generation engine + CLI                        |
+| `packages/core/test/educational-doc-generator.test.ts`             | 17 tests: registry, integrity, generation                  |
+| `packages/core/package.json`                                       | Added `docs:educational:generate` script                   |
+| `docs/educational/*.md`                                            | 9 generated educational documents (3 workflows × 3 levels) |
 
 ## G. Next Phases
 

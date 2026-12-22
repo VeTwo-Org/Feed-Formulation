@@ -55,6 +55,7 @@ Formula metadata includes `formulaId`, `name`, `expression` (textual), `variable
 ### Validation Architecture
 
 Two-layer validation:
+
 1. **Structural**: Zod schema validation via `validateWorkflowDefinition()` and `validateWorkflowStep()`.
 2. **Semantic**: Custom checks in `validateWorkflow()` for unique IDs, step order, transition integrity, input/output references, formula references, provenance validity, species validity, cycle detection, and unreachable step warnings.
 
@@ -68,84 +69,84 @@ Four statuses: `draft`, `incomplete`, `verified`, `deprecated`. All three initia
 
 ### WorkflowDefinition
 
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `workflowId` | `WorkflowId` | Yes | Stable uppercase identifier |
-| `name` | `string` | Yes | Human-readable name |
-| `description` | `string` | Yes | Human-readable description |
-| `domain` | `string` | Yes | Domain/category (e.g. "animal-status") |
-| `version` | `string` | No (default "1.0.0") | Semantic version |
-| `supportedSpecies` | `SpeciesId[]` | No (default []) | Species supported; empty = species-agnostic |
-| `status` | `WorkflowStatus` | No (default "draft") | draft \| incomplete \| verified \| deprecated |
-| `steps` | `WorkflowStep[]` | Yes | At least one step required |
-| `entryPoints` | `StepId[]` | No (default []) | Entry point step IDs |
-| `exitPoints` | `StepId[]` | No (default []) | Terminal step IDs |
-| `relatedWorkflows` | `WorkflowId[]` | No (default []) | Related workflow IDs |
-| `documentationMetadata` | `object` | No | phase, reportPath, lastReviewed |
+| Field                   | Type             | Required             | Description                                   |
+| ----------------------- | ---------------- | -------------------- | --------------------------------------------- |
+| `workflowId`            | `WorkflowId`     | Yes                  | Stable uppercase identifier                   |
+| `name`                  | `string`         | Yes                  | Human-readable name                           |
+| `description`           | `string`         | Yes                  | Human-readable description                    |
+| `domain`                | `string`         | Yes                  | Domain/category (e.g. "animal-status")        |
+| `version`               | `string`         | No (default "1.0.0") | Semantic version                              |
+| `supportedSpecies`      | `SpeciesId[]`    | No (default [])      | Species supported; empty = species-agnostic   |
+| `status`                | `WorkflowStatus` | No (default "draft") | draft \| incomplete \| verified \| deprecated |
+| `steps`                 | `WorkflowStep[]` | Yes                  | At least one step required                    |
+| `entryPoints`           | `StepId[]`       | No (default [])      | Entry point step IDs                          |
+| `exitPoints`            | `StepId[]`       | No (default [])      | Terminal step IDs                             |
+| `relatedWorkflows`      | `WorkflowId[]`   | No (default [])      | Related workflow IDs                          |
+| `documentationMetadata` | `object`         | No                   | phase, reportPath, lastReviewed               |
 
 ### WorkflowStep
 
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `stepId` | `StepId` | Yes | WORKFLOW_ID-NN format |
-| `order` | `number` | Yes | 1-based execution order |
-| `title` | `string` | Yes | Human-readable title |
-| `description` | `string` | Yes | Human-readable description |
-| `operationType` | `OperationType` | Yes | validation \| lookup \| calculation \| orchestration \| transformation \| error |
-| `implementationRef` | `ImplementationReference` | Yes | Verified reference to actual implementation |
-| `inputs` | `StepInput[]` | No (default []) | Declared inputs |
-| `outputs` | `StepOutput[]` | No (default []) | Declared outputs |
-| `dataSources` | `DataProvenance[]` | No (default []) | Data provenance declarations |
-| `formulas` | `FormulaMetadata[]` | No (default []) | Formula metadata |
-| `validationRules` | `string[]` | No (default []) | Validation rules |
-| `preconditions` | `string[]` | No (default []) | Preconditions |
-| `successTransitions` | `StepId[]` | No (default []) | Success transition targets |
-| `failureTransitions` | `StepId[]` | No (default []) | Failure transition targets |
-| `relatedSteps` | `StepId[]` | No (default []) | Related step IDs |
-| `educationalExplanation` | `string` | No | Documentation generator hint |
+| Field                    | Type                      | Required        | Description                                                                     |
+| ------------------------ | ------------------------- | --------------- | ------------------------------------------------------------------------------- |
+| `stepId`                 | `StepId`                  | Yes             | WORKFLOW_ID-NN format                                                           |
+| `order`                  | `number`                  | Yes             | 1-based execution order                                                         |
+| `title`                  | `string`                  | Yes             | Human-readable title                                                            |
+| `description`            | `string`                  | Yes             | Human-readable description                                                      |
+| `operationType`          | `OperationType`           | Yes             | validation \| lookup \| calculation \| orchestration \| transformation \| error |
+| `implementationRef`      | `ImplementationReference` | Yes             | Verified reference to actual implementation                                     |
+| `inputs`                 | `StepInput[]`             | No (default []) | Declared inputs                                                                 |
+| `outputs`                | `StepOutput[]`            | No (default []) | Declared outputs                                                                |
+| `dataSources`            | `DataProvenance[]`        | No (default []) | Data provenance declarations                                                    |
+| `formulas`               | `FormulaMetadata[]`       | No (default []) | Formula metadata                                                                |
+| `validationRules`        | `string[]`                | No (default []) | Validation rules                                                                |
+| `preconditions`          | `string[]`                | No (default []) | Preconditions                                                                   |
+| `successTransitions`     | `StepId[]`                | No (default []) | Success transition targets                                                      |
+| `failureTransitions`     | `StepId[]`                | No (default []) | Failure transition targets                                                      |
+| `relatedSteps`           | `StepId[]`                | No (default []) | Related step IDs                                                                |
+| `educationalExplanation` | `string`                  | No              | Documentation generator hint                                                    |
 
 ### ImplementationReference
 
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `package` | `string` | Yes | Package name (e.g. "@vetwo/feed-core") |
-| `module` | `string` | Yes | Module path within package |
-| `filePath` | `string` | Yes | Repository-relative file path |
-| `exportedName` | `string` | Yes | Exported function/class name |
-| `methodName` | `string` | No | Method name for class exports |
-| `verified` | `boolean` | No (default false) | Statically verified against repository |
+| Field          | Type      | Required           | Description                            |
+| -------------- | --------- | ------------------ | -------------------------------------- |
+| `package`      | `string`  | Yes                | Package name (e.g. "@vetwo/feed-core") |
+| `module`       | `string`  | Yes                | Module path within package             |
+| `filePath`     | `string`  | Yes                | Repository-relative file path          |
+| `exportedName` | `string`  | Yes                | Exported function/class name           |
+| `methodName`   | `string`  | No                 | Method name for class exports          |
+| `verified`     | `boolean` | No (default false) | Statically verified against repository |
 
 ### DataProvenance
 
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `category` | `ProvenanceCategory` | Yes | canonical \| generated \| runtime \| derived |
-| `sourceName` | `string` | Yes | Human-readable source name |
-| `sourcePath` | `string` | No | File path or resource reference |
-| `datasetId` | `string` | No | Dataset identifier |
-| `provider` | `string` | No | Provider/loader identifier |
-| `lookupKey` | `string` | No | Lookup key |
-| `field` | `string` | No | Field/property reference |
-| `species` | `SpeciesId` | No | Applicable species |
-| `status` | `string` | No | Applicable status |
-| `unit` | `string` | No | Unit of data value |
-| `description` | `string` | Yes | Description of data source role |
+| Field         | Type                 | Required | Description                                  |
+| ------------- | -------------------- | -------- | -------------------------------------------- |
+| `category`    | `ProvenanceCategory` | Yes      | canonical \| generated \| runtime \| derived |
+| `sourceName`  | `string`             | Yes      | Human-readable source name                   |
+| `sourcePath`  | `string`             | No       | File path or resource reference              |
+| `datasetId`   | `string`             | No       | Dataset identifier                           |
+| `provider`    | `string`             | No       | Provider/loader identifier                   |
+| `lookupKey`   | `string`             | No       | Lookup key                                   |
+| `field`       | `string`             | No       | Field/property reference                     |
+| `species`     | `SpeciesId`          | No       | Applicable species                           |
+| `status`      | `string`             | No       | Applicable status                            |
+| `unit`        | `string`             | No       | Unit of data value                           |
+| `description` | `string`             | Yes      | Description of data source role              |
 
 ### FormulaMetadata
 
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `formulaId` | `FormulaId` | Yes | Stable formula identifier |
-| `name` | `string` | Yes | Formula name |
-| `expression` | `string` | Yes | Textual mathematical expression |
-| `variables` | `FormulaVariable[]` | Yes | Variable definitions |
-| `inputRefs` | `InputId[]` | Yes | Referenced step input IDs |
-| `outputRefs` | `OutputId[]` | Yes | Referenced step output IDs |
-| `unit` | `string` | No | Result unit |
-| `conversions` | `FormulaConversion[]` | No (default []) | Unit conversions |
-| `precision` | `number` | No | Decimal precision |
-| `roundingPolicy` | `string` | No | Rounding policy description |
-| `explanation` | `string` | No | Educational explanation |
+| Field            | Type                  | Required        | Description                     |
+| ---------------- | --------------------- | --------------- | ------------------------------- |
+| `formulaId`      | `FormulaId`           | Yes             | Stable formula identifier       |
+| `name`           | `string`              | Yes             | Formula name                    |
+| `expression`     | `string`              | Yes             | Textual mathematical expression |
+| `variables`      | `FormulaVariable[]`   | Yes             | Variable definitions            |
+| `inputRefs`      | `InputId[]`           | Yes             | Referenced step input IDs       |
+| `outputRefs`     | `OutputId[]`          | Yes             | Referenced step output IDs      |
+| `unit`           | `string`              | No              | Result unit                     |
+| `conversions`    | `FormulaConversion[]` | No (default []) | Unit conversions                |
+| `precision`      | `number`              | No              | Decimal precision               |
+| `roundingPolicy` | `string`              | No              | Rounding policy description     |
+| `explanation`    | `string`              | No              | Educational explanation         |
 
 ## D. Validation Capabilities
 
@@ -188,29 +189,29 @@ Four statuses: `draft`, `incomplete`, `verified`, `deprecated`. All three initia
 
 ### Validation Error Codes
 
-| Code | Meaning |
-|------|---------|
-| `DUPLICATE_WORKFLOW_ID` | Workflow ID defined more than once |
-| `DUPLICATE_STEP_ID` | Step ID declared more than once |
-| `STEP_ORDER_GAP` | Missing step order in sequence |
-| `STEP_ORDER_DUPLICATE` | Same order assigned to multiple steps |
-| `MISSING_ENTRY_POINT` | Entry point references nonexistent step |
-| `MISSING_EXIT_POINT` | Exit point references nonexistent step |
-| `INVALID_SUCCESS_TRANSITION` | Success transition targets unknown step |
-| `INVALID_FAILURE_TRANSITION` | Failure transition targets unknown step |
-| `INVALID_CONSUMER_STEP` | Output consumer references unknown step |
-| `INVALID_RELATED_STEP` | Related step references unknown step |
-| `UNREACHABLE_STEP` | Step not reachable from entry points (warning) |
-| `CYCLE_DETECTED` | Cycle in success transitions |
-| `DUPLICATE_INPUT_ID` | Input ID duplicated within step |
-| `DUPLICATE_OUTPUT_ID` | Output ID duplicated within step |
-| `FORMULA_INPUT_NOT_DECLARED` | Formula references undeclared input |
-| `FORMULA_OUTPUT_NOT_DECLARED` | Formula references undeclared output |
-| `INVALID_PROVENANCE_CATEGORY` | Invalid provenance category |
-| `MISSING_PROVENANCE_DESCRIPTION` | Provenance missing description |
-| `INVALID_SPECIES` | Unrecognized species ID |
-| `INVALID_WORKFLOW_STATUS` | Invalid workflow status |
-| `SCHEMA_VALIDATION_ERROR` | Zod schema validation failure |
+| Code                             | Meaning                                        |
+| -------------------------------- | ---------------------------------------------- |
+| `DUPLICATE_WORKFLOW_ID`          | Workflow ID defined more than once             |
+| `DUPLICATE_STEP_ID`              | Step ID declared more than once                |
+| `STEP_ORDER_GAP`                 | Missing step order in sequence                 |
+| `STEP_ORDER_DUPLICATE`           | Same order assigned to multiple steps          |
+| `MISSING_ENTRY_POINT`            | Entry point references nonexistent step        |
+| `MISSING_EXIT_POINT`             | Exit point references nonexistent step         |
+| `INVALID_SUCCESS_TRANSITION`     | Success transition targets unknown step        |
+| `INVALID_FAILURE_TRANSITION`     | Failure transition targets unknown step        |
+| `INVALID_CONSUMER_STEP`          | Output consumer references unknown step        |
+| `INVALID_RELATED_STEP`           | Related step references unknown step           |
+| `UNREACHABLE_STEP`               | Step not reachable from entry points (warning) |
+| `CYCLE_DETECTED`                 | Cycle in success transitions                   |
+| `DUPLICATE_INPUT_ID`             | Input ID duplicated within step                |
+| `DUPLICATE_OUTPUT_ID`            | Output ID duplicated within step               |
+| `FORMULA_INPUT_NOT_DECLARED`     | Formula references undeclared input            |
+| `FORMULA_OUTPUT_NOT_DECLARED`    | Formula references undeclared output           |
+| `INVALID_PROVENANCE_CATEGORY`    | Invalid provenance category                    |
+| `MISSING_PROVENANCE_DESCRIPTION` | Provenance missing description                 |
+| `INVALID_SPECIES`                | Unrecognized species ID                        |
+| `INVALID_WORKFLOW_STATUS`        | Invalid workflow status                        |
+| `SCHEMA_VALIDATION_ERROR`        | Zod schema validation failure                  |
 
 ## E. Initial Workflow Definitions
 
@@ -274,22 +275,22 @@ Four statuses: `draft`, `incomplete`, `verified`, `deprecated`. All three initia
 
 ### Test Files
 
-| File | Tests | Description |
-|------|-------|-------------|
-| `packages/core/test/workflow-schema.test.ts` | 69 | Schema validation: valid/invalid definitions, steps, provenance, formulas, inputs/outputs, implementation references, identifiers |
-| `packages/core/test/workflow-validator.test.ts` | 32 | Validation engine: valid definitions, duplicates, order gaps, invalid transitions, cycles, unreachable steps, provenance, species, formulas, batch validation |
-| `packages/core/test/workflow-definitions.test.ts` | 39 | Real workflow definitions: ANIMAL_STATUS, NUTRIENT_REQUIREMENTS, HORSE_DFI — identity, steps, order, implementation refs, data sources, formulas, cross-workflow validation |
+| File                                              | Tests | Description                                                                                                                                                                 |
+| ------------------------------------------------- | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/core/test/workflow-schema.test.ts`      | 69    | Schema validation: valid/invalid definitions, steps, provenance, formulas, inputs/outputs, implementation references, identifiers                                           |
+| `packages/core/test/workflow-validator.test.ts`   | 32    | Validation engine: valid definitions, duplicates, order gaps, invalid transitions, cycles, unreachable steps, provenance, species, formulas, batch validation               |
+| `packages/core/test/workflow-definitions.test.ts` | 39    | Real workflow definitions: ANIMAL_STATUS, NUTRIENT_REQUIREMENTS, HORSE_DFI — identity, steps, order, implementation refs, data sources, formulas, cross-workflow validation |
 
 ### Test Results
 
-| Suite | Status | Tests |
-|-------|--------|-------|
-| workflow-schema.test.ts | Pass | 69 |
-| workflow-validator.test.ts | Pass | 32 |
-| workflow-definitions.test.ts | Pass | 39 |
-| **Total new** | **Pass** | **140** |
-| All pre-existing tests | Pass | 720 |
-| **Grand total** | **Pass** | **860** |
+| Suite                        | Status   | Tests   |
+| ---------------------------- | -------- | ------- |
+| workflow-schema.test.ts      | Pass     | 69      |
+| workflow-validator.test.ts   | Pass     | 32      |
+| workflow-definitions.test.ts | Pass     | 39      |
+| **Total new**                | **Pass** | **140** |
+| All pre-existing tests       | Pass     | 720     |
+| **Grand total**              | **Pass** | **860** |
 
 ### Regression
 

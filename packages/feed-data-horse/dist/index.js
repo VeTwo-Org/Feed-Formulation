@@ -455,7 +455,6 @@ var feeds = {
     "type": "roughage"
   }
 };
-
 // src/feedConstraints.ts
 var feedConstraints = {
   "Alfalfa_Fresh_Full_Bloom": {
@@ -1056,7 +1055,6 @@ var feedConstraints = {
     "warningMessage": "High levels of wheat straw reduce digestibility and may increase the risk of impaction colic."
   }
 };
-
 // src/requirements.ts
 var requirements = {
   "200": {
@@ -4050,7 +4048,6 @@ var requirements = {
     }
   }
 };
-
 // src/mineralRequirements.ts
 var mineralRequirements = {
   "adult_average": {
@@ -4572,7 +4569,6 @@ var mineralRequirements = {
     "zn": 40
   }
 };
-
 // src/mineralsLimits.ts
 var mineralsLimits = {
   "calcium": {
@@ -4588,7 +4584,6 @@ var mineralsLimits = {
     "unit": "g/day"
   }
 };
-
 // src/units.ts
 var units = {
   "animal": {
@@ -4769,7 +4764,6 @@ var units = {
     "traceMinerals": "mg/day"
   }
 };
-
 // src/consumption.ts
 var consumption = {
   "adult_average": {
@@ -5291,7 +5285,6 @@ var consumption = {
     ]
   }
 };
-
 // src/dryMatterBasis.ts
 var dryMatterBasis = {
   "DMbasis100": {
@@ -5425,7 +5418,7 @@ var dryMatterBasis = {
       "lys": 0.47,
       "mg": 0.1,
       "p": 0.24,
-      "vita": 2e3
+      "vita": 2000
     },
     "growing_24m_not_training": {
       "ca": 0.31,
@@ -5557,7 +5550,7 @@ var dryMatterBasis = {
       "lys": 0.29,
       "mg": 0.09,
       "p": 0.18,
-      "vita": 2e3
+      "vita": 2000
     },
     "pregnant_10m": {
       "ca": 0.43,
@@ -5593,7 +5586,7 @@ var dryMatterBasis = {
       "lys": 0.28,
       "mg": 0.09,
       "p": 0.17,
-      "vita": 3e3
+      "vita": 3000
     },
     "pregnant_2m": {
       "ca": 0.24,
@@ -5605,7 +5598,7 @@ var dryMatterBasis = {
       "lys": 0.28,
       "mg": 0.09,
       "p": 0.17,
-      "vita": 3e3
+      "vita": 3000
     },
     "pregnant_3m": {
       "ca": 0.24,
@@ -5617,7 +5610,7 @@ var dryMatterBasis = {
       "lys": 0.29,
       "mg": 0.09,
       "p": 0.18,
-      "vita": 3e3
+      "vita": 3000
     },
     "pregnant_4m": {
       "ca": 0.24,
@@ -5629,7 +5622,7 @@ var dryMatterBasis = {
       "lys": 0.29,
       "mg": 0.09,
       "p": 0.18,
-      "vita": 3e3
+      "vita": 3000
     },
     "pregnant_5m": {
       "ca": 0.26,
@@ -5641,7 +5634,7 @@ var dryMatterBasis = {
       "lys": 0.29,
       "mg": 0.09,
       "p": 0.19,
-      "vita": 3e3
+      "vita": 3000
     },
     "pregnant_6m": {
       "ca": 0.27,
@@ -5713,7 +5706,7 @@ var dryMatterBasis = {
       "lys": 0.27,
       "mg": 0.09,
       "p": 0.16,
-      "vita": 2e3
+      "vita": 2000
     },
     "working_heavy": {
       "ca": 0.35,
@@ -6199,7 +6192,6 @@ var dryMatterBasis = {
     }
   }
 };
-
 // src/feedUnits.ts
 var feedUnits = {
   "feedUnits": {
@@ -6230,7 +6222,6 @@ var feedUnits = {
     "ruminantTdn": "%"
   }
 };
-
 // src/feedCatalog.ts
 var feedCatalog = {
   "feeds": [
@@ -6401,7 +6392,6 @@ var feedCatalog = {
   ],
   "species": "horse"
 };
-
 // src/manifest.ts
 var manifest = {
   "dataVersion": "1.0.0",
@@ -6485,4 +6475,5 @@ export {
   species,
   units
 };
-//# sourceMappingURL=index.js.map
+
+//# debugId=1915A10D4019E12A64756E2164756E21

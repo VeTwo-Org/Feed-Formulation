@@ -1,10 +1,10 @@
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import Link from 'next/link';
+import { ArrowLeft } from 'lucide-react';
 
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { SpeciesCard } from "@/components/SpeciesCard";
-import { accentStyles, speciesList, type Species } from "@/lib/species";
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { SpeciesCard } from '@/components/SpeciesCard';
+import { accentStyles, speciesList, type Species } from '@/lib/species';
 
 export function SpeciesView({ species }: { species: Species }) {
   const Icon = species.icon;
@@ -23,7 +23,9 @@ export function SpeciesView({ species }: { species: Species }) {
 
       <section className="mt-6 rounded-3xl border border-border p-6 sm:p-10">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
-          <div className={`flex size-16 shrink-0 items-center justify-center rounded-3xl ${accent.icon}`}>
+          <div
+            className={`flex size-16 shrink-0 items-center justify-center rounded-3xl ${accent.icon}`}
+          >
             <Icon className="size-8" aria-hidden />
           </div>
           <div className="min-w-0">

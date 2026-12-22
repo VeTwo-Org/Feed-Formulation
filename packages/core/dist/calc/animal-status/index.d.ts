@@ -1,0 +1,10 @@
+export type { Season, AnimalStatusInput, AnimalStatusResult, AnimalStatusResultSuccess, AnimalStatusResultError, SpeciesResolverConfig, } from "./types";
+export { AnimalStatusErrorCode, MINIMUM_FORMULATION_AGE_MONTHS } from "./types";
+export { AnimalStatusError } from "./types";
+export { resolveAnimalStatus } from "./engine";
+export { speciesResolverRegistry, type SpeciesResolverRegistry, } from "./registry";
+export { horseResolverConfig } from "./horse";
+export type { HorseParameters } from "./horse/schema";
+export { HorseParameterSchema, HorseAgeMonthsSchema, HorseWorkIntensitySchema, HorseMaintenanceLevelSchema, HorseProductionCategorySchema, HorseSexSchema, HorsePregnantMonthSchema, HorseLactatingMonthSchema, HorseBreedingStatusSchema, HorsePregnancyMonthSchema, HorseLactationMonthSchema, HORSE_REQUIRED_PARAMETERS, HORSE_OPTIONAL_PARAMETERS, } from "./horse/schema";
+export { loadHorseStatusDefinitions, HORSE_STATUS_IDS, } from "./horse/definitions";
+//# sourceMappingURL=index.d.ts.map

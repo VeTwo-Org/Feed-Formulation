@@ -8,8 +8,8 @@ var requirements = {
       "ne_l": 7,
       "p": 11,
       "tdn": 3,
-      "vit_a": 3e4,
-      "vit_d": 12e3
+      "vit_a": 30000,
+      "vit_d": 12000
     },
     "450": {
       "ca": 18,
@@ -18,8 +18,8 @@ var requirements = {
       "ne_l": 8,
       "p": 13,
       "tdn": 3,
-      "vit_a": 34e3,
-      "vit_d": 14e3
+      "vit_a": 34000,
+      "vit_d": 14000
     },
     "500": {
       "ca": 20,
@@ -28,8 +28,8 @@ var requirements = {
       "ne_l": 8,
       "p": 14,
       "tdn": 4,
-      "vit_a": 38e3,
-      "vit_d": 15e3
+      "vit_a": 38000,
+      "vit_d": 15000
     },
     "550": {
       "ca": 22,
@@ -38,8 +38,8 @@ var requirements = {
       "ne_l": 9,
       "p": 16,
       "tdn": 4,
-      "vit_a": 42e3,
-      "vit_d": 17e3
+      "vit_a": 42000,
+      "vit_d": 17000
     },
     "600": {
       "ca": 24,
@@ -48,8 +48,8 @@ var requirements = {
       "ne_l": 10,
       "p": 17,
       "tdn": 4,
-      "vit_a": 46e3,
-      "vit_d": 18e3
+      "vit_a": 46000,
+      "vit_d": 18000
     },
     "650": {
       "ca": 26,
@@ -58,8 +58,8 @@ var requirements = {
       "ne_l": 10,
       "p": 19,
       "tdn": 5,
-      "vit_a": 49e3,
-      "vit_d": 2e4
+      "vit_a": 49000,
+      "vit_d": 20000
     },
     "700": {
       "ca": 28,
@@ -68,8 +68,8 @@ var requirements = {
       "ne_l": 11,
       "p": 20,
       "tdn": 5,
-      "vit_a": 53e3,
-      "vit_d": 21e3
+      "vit_a": 53000,
+      "vit_d": 21000
     },
     "750": {
       "ca": 30,
@@ -78,8 +78,8 @@ var requirements = {
       "ne_l": 11,
       "p": 21,
       "tdn": 5,
-      "vit_a": 57e3,
-      "vit_d": 23e3
+      "vit_a": 57000,
+      "vit_d": 23000
     },
     "800": {
       "ca": 32,
@@ -88,8 +88,8 @@ var requirements = {
       "ne_l": 12,
       "p": 23,
       "tdn": 5,
-      "vit_a": 61e3,
-      "vit_d": 24e3
+      "vit_a": 61000,
+      "vit_d": 24000
     }
   },
   "maintenance_plus_last_2_months_gestation": {
@@ -100,8 +100,8 @@ var requirements = {
       "ne_l": 9,
       "p": 16,
       "tdn": 4,
-      "vit_a": 3e4,
-      "vit_d": 12e3
+      "vit_a": 30000,
+      "vit_d": 12000
     },
     "450": {
       "ca": 30,
@@ -110,8 +110,8 @@ var requirements = {
       "ne_l": 10,
       "p": 18,
       "tdn": 5,
-      "vit_a": 34e3,
-      "vit_d": 14e3
+      "vit_a": 34000,
+      "vit_d": 14000
     },
     "500": {
       "ca": 33,
@@ -120,8 +120,8 @@ var requirements = {
       "ne_l": 11,
       "p": 20,
       "tdn": 5,
-      "vit_a": 38e3,
-      "vit_d": 15e3
+      "vit_a": 38000,
+      "vit_d": 15000
     },
     "550": {
       "ca": 36,
@@ -130,8 +130,8 @@ var requirements = {
       "ne_l": 12,
       "p": 22,
       "tdn": 5,
-      "vit_a": 42e3,
-      "vit_d": 17e3
+      "vit_a": 42000,
+      "vit_d": 17000
     },
     "600": {
       "ca": 39,
@@ -140,8 +140,8 @@ var requirements = {
       "ne_l": 13,
       "p": 24,
       "tdn": 6,
-      "vit_a": 46e3,
-      "vit_d": 18e3
+      "vit_a": 46000,
+      "vit_d": 18000
     },
     "650": {
       "ca": 43,
@@ -150,8 +150,8 @@ var requirements = {
       "ne_l": 13,
       "p": 26,
       "tdn": 6,
-      "vit_a": 49e3,
-      "vit_d": 2e4
+      "vit_a": 49000,
+      "vit_d": 20000
     },
     "700": {
       "ca": 46,
@@ -160,8 +160,8 @@ var requirements = {
       "ne_l": 14,
       "p": 28,
       "tdn": 6,
-      "vit_a": 53e3,
-      "vit_d": 21e3
+      "vit_a": 53000,
+      "vit_d": 21000
     },
     "750": {
       "ca": 49,
@@ -170,8 +170,8 @@ var requirements = {
       "ne_l": 15,
       "p": 30,
       "tdn": 7,
-      "vit_a": 57e3,
-      "vit_d": 23e3
+      "vit_a": 57000,
+      "vit_d": 23000
     },
     "800": {
       "ca": 53,
@@ -180,12 +180,11 @@ var requirements = {
       "ne_l": 16,
       "p": 32,
       "tdn": 7,
-      "vit_a": 61e3,
-      "vit_d": 24e3
+      "vit_a": 61000,
+      "vit_d": 24000
     }
   }
 };
-
 // src/milkProduction.ts
 var milkProduction = {
   "3.0_fat": {
@@ -237,7 +236,6 @@ var milkProduction = {
     "tdn": 0
   }
 };
-
 // src/lactation.ts
 var lactation = {
   "weight_gain": {
@@ -253,7 +251,6 @@ var lactation = {
     "tdn": -2
   }
 };
-
 // src/dryMatterIntake.ts
 var dryMatterIntake = {
   "data": {
@@ -336,7 +333,6 @@ var dryMatterIntake = {
     }
   }
 };
-
 // src/feedConstraints.ts
 var feedConstraints = {
   "Alfalfa_Hay": {},
@@ -406,7 +402,6 @@ var feedConstraints = {
   "White_Corn": {},
   "Yellow_Corn": {}
 };
-
 // src/units.ts
 var units = {
   "animal": {
@@ -562,7 +557,6 @@ var units = {
     "traceMinerals": "mg/day"
   }
 };
-
 // src/feeds.ts
 var feeds = {
   "Alfalfa_Hay": {
@@ -615,7 +609,7 @@ var feeds = {
     "pAvailable": 0.17,
     "pTotal": 0.35,
     "poultryMe": 2600,
-    "rabbitDe": 3e3,
+    "rabbitDe": 3000,
     "ruminantTdn": 75,
     "type": "energy"
   },
@@ -1245,7 +1239,7 @@ var feeds = {
     "pAvailable": 3.5,
     "pTotal": 3.9,
     "poultryMe": 2500,
-    "rabbitDe": 3e3,
+    "rabbitDe": 3000,
     "ruminantTdn": 66,
     "type": "protein"
   },
@@ -1497,7 +1491,7 @@ var feeds = {
     "pAvailable": 1,
     "pTotal": 1,
     "poultryMe": 2650,
-    "rabbitDe": 4e3,
+    "rabbitDe": 4000,
     "ruminantTdn": 82,
     "type": "protein"
   },
@@ -1754,7 +1748,6 @@ var feeds = {
     "type": "energy"
   }
 };
-
 // src/feedUnits.ts
 var feedUnits = {
   "feedUnits": {
@@ -1785,7 +1778,6 @@ var feedUnits = {
     "ruminantTdn": "%"
   }
 };
-
 // src/feedCatalog.ts
 var feedCatalog = {
   "feeds": [
@@ -2056,7 +2048,6 @@ var feedCatalog = {
   ],
   "species": "dairy"
 };
-
 // src/manifest.ts
 var manifest = {
   "dataVersion": "1.0.0",
@@ -2135,4 +2126,5 @@ export {
   species,
   units
 };
-//# sourceMappingURL=index.js.map
+
+//# debugId=16B408715E91F7C664756E2164756E21

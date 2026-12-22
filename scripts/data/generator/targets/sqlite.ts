@@ -17,15 +17,10 @@
  *   (integrity_check + foreign_key_check + row counts), then atomically
  *   rename. Failures unlink the temp file — no partial `.sqlite` output.
  */
-import { renameSync, statSync, unlinkSync } from "node:fs";
-import { DatabaseSync } from "node:sqlite";
-import type {
-  RelationalModel,
-  RelRow,
-  RelTable,
-  Scalar,
-} from "../relational.js";
-import { rowsForSpecies } from "../relational.js";
+import { renameSync, statSync, unlinkSync } from 'node:fs';
+import { DatabaseSync } from 'node:sqlite';
+import type { RelationalModel, RelRow, RelTable, Scalar } from '../relational.js';
+import { rowsForSpecies } from '../relational.js';
 
 export interface SqliteResult {
   readonly scope: string;
@@ -39,28 +34,26 @@ function quoteIdent(name: string): string {
   return `"${name.replace(/"/g, '""')}"`;
 }
 
-function sqliteColumnType(
-  kind: "text" | "numeric" | "integer" | "boolean",
-): string {
+function sqliteColumnType(kind: 'text' | 'numeric' | 'integer' | 'boolean'): string {
   switch (kind) {
-    case "text":
-      return "TEXT";
-    case "numeric":
-      return "NUMERIC";
-    case "integer":
-      return "INTEGER";
-    case "boolean":
-      return "INTEGER";
+    case 'text':
+      return 'TEXT';
+    case 'numeric':
+      return 'NUMERIC';
+    case 'integer':
+      return 'INTEGER';
+    case 'boolean':
+      return 'INTEGER';
   }
 }
 
 function toStored(
-  kind: "text" | "numeric" | "integer" | "boolean",
-  value: Scalar,
+  kind: 'text' | 'numeric' | 'integer' | 'boolean',
+  value: Scalar
 ): number | string | null {
   if (value === null) return null;
-  if (kind === "boolean") return value === true ? 1 : 0;
-  if (typeof value === "boolean") return value ? 1 : 0;
+  if (kind === 'boolean') return value === true ? 1 : 0;
+  if (typeof value === 'boolean') return value ? 1 : 0;
   return value;
 }
 
@@ -69,19 +62,19 @@ export function sqliteCreateTable(table: RelTable): string {
   for (const col of table.columns) {
     const nullable = table.pk.includes(col.name) ? false : col.nullable;
     lines.push(
-      `  ${quoteIdent(col.name)} ${sqliteColumnType(col.kind)}${nullable ? "" : " NOT NULL"}`,
+      `  ${quoteIdent(col.name)} ${sqliteColumnType(col.kind)}${nullable ? '' : ' NOT NULL'}`
     );
   }
-  lines.push(`  PRIMARY KEY (${table.pk.map(quoteIdent).join(", ")})`);
+  lines.push(`  PRIMARY KEY (${table.pk.map(quoteIdent).join(', ')})`);
   for (const fk of table.fks) {
     lines.push(
-      `  FOREIGN KEY (${fk.columns.map(quoteIdent).join(", ")}) REFERENCES ${quoteIdent(fk.refTable)} (${fk.refColumns.map(quoteIdent).join(", ")})`,
+      `  FOREIGN KEY (${fk.columns.map(quoteIdent).join(', ')}) REFERENCES ${quoteIdent(fk.refTable)} (${fk.refColumns.map(quoteIdent).join(', ')})`
     );
   }
   for (const unique of table.uniques) {
-    lines.push(`  UNIQUE (${unique.map(quoteIdent).join(", ")})`);
+    lines.push(`  UNIQUE (${unique.map(quoteIdent).join(', ')})`);
   }
-  return `CREATE TABLE ${quoteIdent(table.name)} (\n${lines.join(",\n")}\n);`;
+  return `CREATE TABLE ${quoteIdent(table.name)} (\n${lines.join(',\n')}\n);`;
 }
 
 function sortRows(table: RelTable, rows: RelRow[]): RelRow[] {
@@ -89,23 +82,21 @@ function sortRows(table: RelTable, rows: RelRow[]): RelRow[] {
     table.pk
       .map((c) => {
         const v = r.values[c];
-        return typeof v === "number" ? `n:${v}` : `s:${String(v)}`;
+        return typeof v === 'number' ? `n:${v}` : `s:${String(v)}`;
       })
-      .join("|");
-  return [...rows].sort((a, b) =>
-    key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0,
-  );
+      .join('|');
+  return [...rows].sort((a, b) => (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0));
 }
 
 export function writeSqliteFile(
   rel: RelationalModel,
   scope: string,
-  outPath: string,
+  outPath: string
 ): SqliteResult {
-  if (scope !== "all" && !rel.speciesIds.includes(scope)) {
+  if (scope !== 'all' && !rel.speciesIds.includes(scope)) {
     throw new Error(`sqlite: unknown species scope ${JSON.stringify(scope)}`);
   }
-  const rows = scope === "all" ? [...rel.rows] : rowsForSpecies(rel, scope);
+  const rows = scope === 'all' ? [...rel.rows] : rowsForSpecies(rel, scope);
   const byTable = new Map<string, RelRow[]>();
   for (const row of rows) {
     let list = byTable.get(row.table);
@@ -118,8 +109,8 @@ export function writeSqliteFile(
   const tmpPath = `${outPath}.tmp-${process.pid}`;
   const db = new DatabaseSync(tmpPath);
   try {
-    db.exec("PRAGMA foreign_keys = ON;");
-    db.exec("BEGIN IMMEDIATE;");
+    db.exec('PRAGMA foreign_keys = ON;');
+    db.exec('BEGIN IMMEDIATE;');
     for (const table of rel.tables) {
       db.exec(sqliteCreateTable(table));
     }
@@ -128,44 +119,34 @@ export function writeSqliteFile(
       if (tableRows.length === 0) continue;
       const cols = table.columns.map((c) => c.name);
       const stmt = db.prepare(
-        `INSERT INTO ${quoteIdent(table.name)} (${cols.map(quoteIdent).join(", ")}) VALUES (${cols.map(() => "?").join(", ")})`,
+        `INSERT INTO ${quoteIdent(table.name)} (${cols.map(quoteIdent).join(', ')}) VALUES (${cols.map(() => '?').join(', ')})`
       );
       for (const row of tableRows) {
         const kinds = new Map(table.columns.map((c) => [c.name, c.kind]));
-        stmt.run(
-          ...cols.map((c) =>
-            toStored(kinds.get(c) ?? "text", row.values[c] ?? null),
-          ),
-        );
+        stmt.run(...cols.map((c) => toStored(kinds.get(c) ?? 'text', row.values[c] ?? null)));
       }
     }
     for (const table of rel.tables) {
       for (const index of table.indexes) {
         db.exec(
-          `CREATE INDEX IF NOT EXISTS ${quoteIdent(index.name)} ON ${quoteIdent(table.name)} (${index.columns.map(quoteIdent).join(", ")});`,
+          `CREATE INDEX IF NOT EXISTS ${quoteIdent(index.name)} ON ${quoteIdent(table.name)} (${index.columns.map(quoteIdent).join(', ')});`
         );
       }
     }
-    db.exec("COMMIT;");
+    db.exec('COMMIT;');
     // Validate before publishing: integrity + FK enforcement + counts.
-    const integrity = db.prepare("PRAGMA integrity_check;").all() as {
+    const integrity = db.prepare('PRAGMA integrity_check;').all() as {
       integrity_check: string;
     }[];
-    if (integrity.length !== 1 || integrity[0]?.integrity_check !== "ok") {
-      throw new Error(
-        `sqlite (${scope}): integrity_check failed: ${JSON.stringify(integrity)}`,
-      );
+    if (integrity.length !== 1 || integrity[0]?.integrity_check !== 'ok') {
+      throw new Error(`sqlite (${scope}): integrity_check failed: ${JSON.stringify(integrity)}`);
     }
-    const fkViolations = db
-      .prepare("PRAGMA foreign_key_check;")
-      .all() as unknown[];
+    const fkViolations = db.prepare('PRAGMA foreign_key_check;').all() as unknown[];
     if (fkViolations.length > 0) {
-      throw new Error(
-        `sqlite (${scope}): ${fkViolations.length} foreign-key violations`,
-      );
+      throw new Error(`sqlite (${scope}): ${fkViolations.length} foreign-key violations`);
     }
     const counted = (
-      db.prepare("SELECT COUNT(*) AS n FROM " + quoteIdent("meta")).get() as {
+      db.prepare('SELECT COUNT(*) AS n FROM ' + quoteIdent('meta')).get() as {
         n: number;
       }
     ).n;
@@ -190,7 +171,7 @@ export function writeSqliteFile(
   const bytes = statSync(outPath).size;
   return {
     scope,
-    fileName: outPath.slice(outPath.lastIndexOf("/") + 1),
+    fileName: outPath.slice(outPath.lastIndexOf('/') + 1),
     tables: rel.tables.length,
     rows: rows.length,
     bytes,

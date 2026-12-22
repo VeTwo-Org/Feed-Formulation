@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata } from 'next';
 
-import { SpeciesView } from "@/components/SpeciesView";
-import { poultryLayer } from "@/lib/species";
+import { SpeciesView } from '@/components/SpeciesView';
+import { poultryLayer } from '@/lib/species';
 
 export const metadata: Metadata = {
-  title: "Poultry — Layer | Feed Formulation",
+  title: 'Poultry — Layer | Feed Formulation',
   description: poultryLayer.description,
 };
 

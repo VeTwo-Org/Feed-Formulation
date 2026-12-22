@@ -2423,9 +2423,10 @@ var Module = (() => {
             var xhr = new XMLHttpRequest();
             xhr.open("HEAD", url, false);
             xhr.send(null);
-            if (
-              !((xhr.status >= 200 && xhr.status < 300) || xhr.status === 304)
-            )
+            if (!(
+              (xhr.status >= 200 && xhr.status < 300) ||
+              xhr.status === 304
+            ))
               abort("Couldn't load " + url + ". Status: " + xhr.status);
             var datalength = Number(xhr.getResponseHeader("Content-length"));
             var header;
@@ -2459,9 +2460,10 @@ var Module = (() => {
                 xhr.overrideMimeType("text/plain; charset=x-user-defined");
               }
               xhr.send(null);
-              if (
-                !((xhr.status >= 200 && xhr.status < 300) || xhr.status === 304)
-              )
+              if (!(
+                (xhr.status >= 200 && xhr.status < 300) ||
+                xhr.status === 304
+              ))
                 abort("Couldn't load " + url + ". Status: " + xhr.status);
               if (xhr.response !== undefined) {
                 return new Uint8Array(xhr.response || []);

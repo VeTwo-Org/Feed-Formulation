@@ -1,9 +1,9 @@
-import { canonicalize } from "./canonical.js";
-import { assertValidExportName, assertValidPackageName } from "./discover.js";
-import type { SpeciesContext, ValidationIssue } from "./types.js";
+import { canonicalize } from './canonical.js';
+import { assertValidExportName, assertValidPackageName } from './discover.js';
+import type { SpeciesContext, ValidationIssue } from './types.js';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
-  return value !== null && typeof value === "object" && !Array.isArray(value);
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
 
 /**
@@ -14,52 +14,41 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 export function validateSpecies(context: SpeciesContext): ValidationIssue[] {
   const issues: ValidationIssue[] = [];
   const { definition: def, meta, datasets } = context;
-  const fail = (file: string, reason: string) =>
-    issues.push({ species: def.id, file, reason });
+  const fail = (file: string, reason: string) => issues.push({ species: def.id, file, reason });
 
-  if (typeof meta["id"] !== "string" || meta["id"] !== def.id) {
-    fail(
-      "meta.json",
-      `meta.id must equal the species id ${JSON.stringify(def.id)}`,
-    );
+  if (typeof meta['id'] !== 'string' || meta['id'] !== def.id) {
+    fail('meta.json', `meta.id must equal the species id ${JSON.stringify(def.id)}`);
   }
-  if (typeof meta["name"] !== "string" || meta["name"].length === 0) {
-    fail("meta.json", "meta.name must be a non-empty string");
+  if (typeof meta['name'] !== 'string' || meta['name'].length === 0) {
+    fail('meta.json', 'meta.name must be a non-empty string');
   }
-  if (
-    typeof meta["dataVersion"] !== "string" ||
-    meta["dataVersion"].length === 0
-  ) {
-    fail("meta.json", "meta.dataVersion must be a non-empty string");
+  if (typeof meta['dataVersion'] !== 'string' || meta['dataVersion'].length === 0) {
+    fail('meta.json', 'meta.dataVersion must be a non-empty string');
   }
   try {
     assertValidPackageName(def.packageName);
   } catch (err) {
-    fail("meta.json", (err as Error).message);
+    fail('meta.json', (err as Error).message);
   }
 
   const seenExports = new Set<string>();
   for (const dataset of datasets) {
     try {
-      assertValidExportName(
-        def.id,
-        dataset.definition.file,
-        dataset.definition.exportName,
-      );
+      assertValidExportName(def.id, dataset.definition.file, dataset.definition.exportName);
     } catch (err) {
       fail(dataset.definition.file, (err as Error).message);
     }
     if (seenExports.has(dataset.definition.exportName)) {
       fail(
         dataset.definition.file,
-        `duplicate export name ${JSON.stringify(dataset.definition.exportName)} within ${def.id}`,
+        `duplicate export name ${JSON.stringify(dataset.definition.exportName)} within ${def.id}`
       );
     }
     seenExports.add(dataset.definition.exportName);
     if (!isRecord(dataset.data) && !Array.isArray(dataset.data)) {
       fail(
         dataset.definition.file,
-        `dataset must be a JSON object or array, found ${Array.isArray(dataset.data) ? "array" : typeof dataset.data}`,
+        `dataset must be a JSON object or array, found ${Array.isArray(dataset.data) ? 'array' : typeof dataset.data}`
       );
     }
   }
@@ -75,22 +64,19 @@ export function validateSpecies(context: SpeciesContext): ValidationIssue[] {
       if (prev !== undefined && prev !== key) {
         fail(
           dataset.definition.file,
-          `case-insensitive duplicate feed id: ${JSON.stringify(prev)} vs ${JSON.stringify(key)}`,
+          `case-insensitive duplicate feed id: ${JSON.stringify(prev)} vs ${JSON.stringify(key)}`
         );
       } else {
         lowered.set(low, key);
       }
     }
     if (
-      dataset.definition.exportName === "feeds" ||
-      dataset.definition.exportName === "feedConstraints"
+      dataset.definition.exportName === 'feeds' ||
+      dataset.definition.exportName === 'feedConstraints'
     ) {
       for (const [key, value] of Object.entries(dataset.data)) {
         if (!isRecord(value)) {
-          fail(
-            dataset.definition.file,
-            `feed entry ${JSON.stringify(key)} must be an object`,
-          );
+          fail(dataset.definition.file, `feed entry ${JSON.stringify(key)} must be an object`);
         }
       }
     }
@@ -106,7 +92,7 @@ export function validateSpecies(context: SpeciesContext): ValidationIssue[] {
 export function validateConstraintReferences(
   speciesId: string,
   constraints: unknown,
-  knownFeedIds: ReadonlySet<string>,
+  knownFeedIds: ReadonlySet<string>
 ): ValidationIssue[] {
   const issues: ValidationIssue[] = [];
   if (!isRecord(constraints)) return issues;
@@ -114,7 +100,7 @@ export function validateConstraintReferences(
     if (!knownFeedIds.has(key)) {
       issues.push({
         species: speciesId,
-        file: "feed-constraints.json",
+        file: 'feed-constraints.json',
         reason: `constraint references unknown feed id ${JSON.stringify(key)} (not in species feeds nor shared catalog)`,
       });
     }
@@ -130,30 +116,28 @@ export function validateConstraintReferences(
  * - mock requires every loaded source to be flagged.
  */
 export function validateSourceMode(
-  mode: "production" | "mock",
-  sources: readonly { speciesId: string; meta: Record<string, unknown> }[],
+  mode: 'production' | 'mock',
+  sources: readonly { speciesId: string; meta: Record<string, unknown> }[]
 ): ValidationIssue[] {
   const issues: ValidationIssue[] = [];
-  if (mode === "production") {
+  if (mode === 'production') {
     for (const source of sources) {
-      if (source.meta["mock"] === true) {
+      if (source.meta['mock'] === true) {
         issues.push({
           species: source.speciesId,
-          file: "meta.json",
-          reason:
-            "source is flagged as mock data (mock fixtures are test-only)",
+          file: 'meta.json',
+          reason: 'source is flagged as mock data (mock fixtures are test-only)',
         });
       }
     }
     return issues;
   }
   for (const source of sources) {
-    if (source.meta["mock"] !== true) {
+    if (source.meta['mock'] !== true) {
       issues.push({
         species: source.speciesId,
-        file: "meta.json",
-        reason:
-          'mock generation requires every source to be flagged with "mock": true',
+        file: 'meta.json',
+        reason: 'mock generation requires every source to be flagged with "mock": true',
       });
     }
   }
@@ -170,12 +154,12 @@ export function checkSharedConflict(
   speciesId: string,
   feedId: string,
   speciesValue: unknown,
-  sharedValue: unknown,
+  sharedValue: unknown
 ): ValidationIssue | null {
   if (canonicalize(speciesValue) === canonicalize(sharedValue)) return null;
   return {
     species: speciesId,
-    file: "feeds.json",
+    file: 'feeds.json',
     reason:
       `conflicting definitions for feed id ${JSON.stringify(feedId)}: ` +
       `species table and shared catalog disagree — resolve manually, the generator will not choose`,
@@ -186,6 +170,6 @@ export function throwIfIssues(issues: ValidationIssue[]): void {
   if (issues.length === 0) return;
   throw new Error(
     `validation failed with ${issues.length} issue(s):\n` +
-      issues.map((i) => `  - [${i.species}] ${i.file}: ${i.reason}`).join("\n"),
+      issues.map((i) => `  - [${i.species}] ${i.file}: ${i.reason}`).join('\n')
   );
 }

@@ -1,14 +1,9 @@
-import { readdir, readFile } from "node:fs/promises";
-import { join } from "node:path";
-import type { FileInventory } from "./forensics-scan";
+import { readdir, readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import type { FileInventory } from './forensics-scan';
 
 export type Ownership =
-  | "species-specific"
-  | "shared"
-  | "partially-shared"
-  | "provenance"
-  | "documentation"
-  | "unclear";
+  'species-specific' | 'shared' | 'partially-shared' | 'provenance' | 'documentation' | 'unclear';
 
 export interface Classification {
   path: string;
@@ -20,49 +15,45 @@ export interface Classification {
 export interface Relationship {
   from: string;
   to: string;
-  kind:
-    | "snapshot-of"
-    | "consumed-by-core"
-    | "embeds-species-content"
-    | "id-overlap";
+  kind: 'snapshot-of' | 'consumed-by-core' | 'embeds-species-content' | 'id-overlap';
   detail: string;
 }
 
 export interface CleanupFinding {
   path: string;
   issue: string;
-  severity: "review" | "note";
+  severity: 'review' | 'note';
   detail: string;
 }
 
 /** Species tokens searched for inside file contents (word-boundary match). */
 const SPECIES_TOKENS = [
-  "horse",
-  "dairy",
-  "beef",
-  "sheep",
-  "goat",
-  "poultry",
-  "rabbit",
-  "steer",
-  "heifer",
-  "ruminant",
+  'horse',
+  'dairy',
+  'beef',
+  'sheep',
+  'goat',
+  'poultry',
+  'rabbit',
+  'steer',
+  'heifer',
+  'ruminant',
 ] as const;
 
 const KNOWN_SPECIES_DIRS = new Set([
-  "horse",
-  "dairy",
-  "beef",
-  "sheep",
-  "goat",
-  "poultry",
-  "rabbit",
+  'horse',
+  'dairy',
+  'beef',
+  'sheep',
+  'goat',
+  'poultry',
+  'rabbit',
 ]);
 
 /** Split identifiers into words: camelCase, snake_case and kebab-case. */
 function wordsOf(id: string): string[] {
   return id
-    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
     .split(/[^a-zA-Z0-9]+/)
     .filter(Boolean)
     .map((w) => w.toLowerCase());
@@ -72,7 +63,7 @@ function wordsOf(id: string): string[] {
 function keySpeciesTokens(value: unknown): string[] {
   const found = new Set<string>();
   const walk = (node: unknown, depth: number): void => {
-    if (node === null || typeof node !== "object" || depth > 3) return;
+    if (node === null || typeof node !== 'object' || depth > 3) return;
     for (const key of Object.keys(node)) {
       for (const word of wordsOf(key)) {
         if ((SPECIES_TOKENS as readonly string[]).includes(word)) {
@@ -103,89 +94,76 @@ export async function classifyAll(input: ClassifyInput): Promise<{
   const relationships: Relationship[] = [];
 
   for (const file of input.files) {
-    const dir = file.path.includes("/")
-      ? file.path.slice(0, file.path.lastIndexOf("/"))
-      : "";
+    const dir = file.path.includes('/') ? file.path.slice(0, file.path.lastIndexOf('/')) : '';
     const cls: Classification = {
       path: file.path,
-      ownership: "unclear",
+      ownership: 'unclear',
       reasons: [],
     };
 
     if (!file.json) {
-      cls.ownership = "documentation";
-      cls.reasons.push("non-JSON file — documentation, not a dataset");
+      cls.ownership = 'documentation';
+      cls.reasons.push('non-JSON file — documentation, not a dataset');
       classifications.push(cls);
       continue;
     }
-    if (dir === "_source") {
-      cls.ownership = "provenance";
-      cls.reasons.push(
-        "legacy pre-migration snapshot retained for provenance; not a live dataset",
-      );
+    if (dir === '_source') {
+      cls.ownership = 'provenance';
+      cls.reasons.push('legacy pre-migration snapshot retained for provenance; not a live dataset');
       classifications.push(cls);
       continue;
     }
 
-    const tokens = file.jsonValid
-      ? keySpeciesTokens(input.parsed.get(file.path))
-      : [];
+    const tokens = file.jsonValid ? keySpeciesTokens(input.parsed.get(file.path)) : [];
 
-    if (dir === "_shared") {
-      const speciesTokens = tokens.filter((t) =>
-        (KNOWN_SPECIES_DIRS as Set<string>).has(t),
-      );
+    if (dir === '_shared') {
+      const speciesTokens = tokens.filter((t) => (KNOWN_SPECIES_DIRS as Set<string>).has(t));
       const columnTokens = tokens.filter((t) => !speciesTokens.includes(t));
       if (speciesTokens.length > 0 || columnTokens.length > 0) {
-        cls.ownership = "partially-shared";
+        cls.ownership = 'partially-shared';
         cls.reasons.push(
-          `shared location but embeds species-scoped content (${tokens.join(", ")}) — e.g. per-species columns in a common table`,
+          `shared location but embeds species-scoped content (${tokens.join(', ')}) — e.g. per-species columns in a common table`
         );
         for (const t of tokens) {
           relationships.push({
             from: file.path,
             to: t,
-            kind: "embeds-species-content",
+            kind: 'embeds-species-content',
             detail: `contains species token \`${t}\``,
           });
         }
       } else {
-        cls.ownership = "shared";
-        cls.reasons.push("no species-scoped content detected");
+        cls.ownership = 'shared';
+        cls.reasons.push('no species-scoped content detected');
       }
       classifications.push(cls);
       continue;
     }
 
     if (KNOWN_SPECIES_DIRS.has(dir)) {
-      cls.ownership = "species-specific";
+      cls.ownership = 'species-specific';
       cls.species = dir;
       cls.reasons.push(`lives under the species directory \`data/${dir}/\``);
       const foreign = tokens.filter(
-        (t) =>
-          t !== dir && !(dir === "beef" && (t === "steer" || t === "heifer")),
+        (t) => t !== dir && !(dir === 'beef' && (t === 'steer' || t === 'heifer'))
       );
       if (foreign.length > 0) {
         cls.reasons.push(
-          `also mentions other species tokens (${foreign.join(", ")}) — inspect before assuming purity`,
+          `also mentions other species tokens (${foreign.join(', ')}) — inspect before assuming purity`
         );
       }
       classifications.push(cls);
       continue;
     }
 
-    cls.reasons.push(
-      `directory \`${dir || "(root)"}\` is not a known species scope`,
-    );
+    cls.reasons.push(`directory \`${dir || '(root)'}\` is not a known species scope`);
     classifications.push(cls);
   }
 
   relationships.push(...(await findCoreConsumption(input.repoRoot)));
   return {
     classifications: classifications.sort((a, b) => (a.path < b.path ? -1 : 1)),
-    relationships: relationships.sort((a, b) =>
-      `${a.from}${a.to}` < `${b.from}${b.to}` ? -1 : 1,
-    ),
+    relationships: relationships.sort((a, b) => (`${a.from}${a.to}` < `${b.from}${b.to}` ? -1 : 1)),
   };
 }
 
@@ -203,32 +181,30 @@ async function findCoreConsumption(repoRoot: string): Promise<Relationship[]> {
     } catch {
       return;
     }
-    for (const entry of [...entries].sort((a, b) =>
-      a.name < b.name ? -1 : 1,
-    )) {
-      if (entry.name === "node_modules" || entry.name === "dist") continue;
+    for (const entry of [...entries].sort((a, b) => (a.name < b.name ? -1 : 1))) {
+      if (entry.name === 'node_modules' || entry.name === 'dist') continue;
       const abs = join(dir, entry.name);
       if (entry.isDirectory()) {
         await walk(abs);
       } else if (/\.(ts|tsx)$/.test(entry.name)) {
-        const text = await readFile(abs, "utf-8");
+        const text = await readFile(abs, 'utf-8');
         for (const m of text.matchAll(
-          /from\s+["'](@vetwo\/feed-data[^"']*|(\.\.?\/)+generated\/[^"']*)["']/g,
+          /from\s+["'](@vetwo\/feed-data[^"']*|(\.\.?\/)+generated\/[^"']*)["']/g
         )) {
           const set = hits.get(m[1]!) ?? new Set<string>();
-          set.add(abs.replace(`${repoRoot}/`, ""));
+          set.add(abs.replace(`${repoRoot}/`, ''));
           hits.set(m[1]!, set);
         }
       }
     }
   }
-  await walk(join(repoRoot, "packages", "core"));
+  await walk(join(repoRoot, 'packages', 'core'));
   for (const [spec, users] of [...hits.entries()].sort()) {
     out.push({
       from: spec,
-      to: "packages/core",
-      kind: "consumed-by-core",
-      detail: `imported by ${[...users].sort().join(", ")}`,
+      to: 'packages/core',
+      kind: 'consumed-by-core',
+      detail: `imported by ${[...users].sort().join(', ')}`,
     });
   }
   return out;
@@ -239,49 +215,42 @@ async function findCoreConsumption(repoRoot: string): Promise<Relationship[]> {
  * Feed maps (many uniform entries) and meta manifests are excluded —
  * their key counts reflect records, not concepts.
  */
-function mixedContentFindings(
-  path: string,
-  value: Record<string, unknown>,
-): CleanupFinding[] {
+function mixedContentFindings(path: string, value: Record<string, unknown>): CleanupFinding[] {
   const out: CleanupFinding[] = [];
-  if (path.endsWith("/meta.json")) return out;
+  if (path.endsWith('/meta.json')) return out;
   const topEntries = Object.entries(value);
   if (
     topEntries.length > 0 &&
     topEntries.every(([, v]) => {
-      if (v === null || typeof v !== "object" || Array.isArray(v)) return false;
-      const t = (v as Record<string, unknown>)["type"];
-      return typeof t === "string" || Array.isArray(t);
+      if (v === null || typeof v !== 'object' || Array.isArray(v)) return false;
+      const t = (v as Record<string, unknown>)['type'];
+      return typeof t === 'string' || Array.isArray(t);
     })
   ) {
     return out; // uniform feed map — keys are records, not concepts
   }
   const CONCEPTS = [
-    "requirements",
-    "minerals",
-    "feeds",
-    "feedstuff",
-    "units",
-    "unites",
-    "consumptionrange",
-    "limits",
+    'requirements',
+    'minerals',
+    'feeds',
+    'feedstuff',
+    'units',
+    'unites',
+    'consumptionrange',
+    'limits',
   ];
-  const norm = (k: string) => k.toLowerCase().replace(/[^a-z]/g, "");
+  const norm = (k: string) => k.toLowerCase().replace(/[^a-z]/g, '');
   const topKeys = Object.keys(value);
   const conceptHits = topKeys.filter((k) => {
     const n = norm(k);
-    return (
-      CONCEPTS.includes(n) ||
-      n.startsWith("dmbasis") ||
-      n.startsWith("drymatter")
-    );
+    return CONCEPTS.includes(n) || n.startsWith('dmbasis') || n.startsWith('drymatter');
   });
   if (conceptHits.length >= 2) {
     out.push({
       path,
-      issue: "mixed concepts in one file",
-      severity: "review",
-      detail: `top-level keys (${topKeys.join(", ")}) span multiple concepts (${conceptHits.join(", ")}) — split candidate, needs a human decision`,
+      issue: 'mixed concepts in one file',
+      severity: 'review',
+      detail: `top-level keys (${topKeys.join(', ')}) span multiple concepts (${conceptHits.join(', ')}) — split candidate, needs a human decision`,
     });
     return out;
   }
@@ -289,16 +258,16 @@ function mixedContentFindings(
   // like a dataset of their own (e.g. beef {heifer:{requirements,units},…}).
   const embedded = topKeys.filter((k) => {
     const v = value[k];
-    if (v === null || typeof v !== "object" || Array.isArray(v)) return false;
+    if (v === null || typeof v !== 'object' || Array.isArray(v)) return false;
     const sub = Object.keys(v as Record<string, unknown>).map(norm);
-    return sub.includes("requirements") || sub.includes("units");
+    return sub.includes('requirements') || sub.includes('units');
   });
   if (embedded.length >= 2) {
     out.push({
       path,
-      issue: "multiple embedded datasets in one file",
-      severity: "review",
-      detail: `top-level keys (${embedded.join(", ")}) each contain their own requirements/units tables — split-or-keep needs a human decision`,
+      issue: 'multiple embedded datasets in one file',
+      severity: 'review',
+      detail: `top-level keys (${embedded.join(', ')}) each contain their own requirements/units tables — split-or-keep needs a human decision`,
     });
   }
   return out;
@@ -306,13 +275,13 @@ function mixedContentFindings(
 
 /** Digit runs masked: `pregnant_10m` and `pregnant_1m` are a series, not a typo. */
 function maskDigits(key: string): string {
-  return key.replace(/\d+(\.\d+)?/g, "#");
+  return key.replace(/\d+(\.\d+)?/g, '#');
 }
 
 function words(key: string): string[] {
   return key
-    .replace(/([a-z0-9])([A-Z])/g, "$1_$2")
-    .split("_")
+    .replace(/([a-z0-9])([A-Z])/g, '$1_$2')
+    .split('_')
     .filter(Boolean);
 }
 function editDistance(a: string, b: string): number {
@@ -326,7 +295,7 @@ function editDistance(a: string, b: string): number {
       dp[i]![j] = Math.min(
         dp[i - 1]![j]! + 1,
         dp[i]![j - 1]! + 1,
-        dp[i - 1]![j - 1]! + (a[i - 1] === b[j - 1] ? 0 : 1),
+        dp[i - 1]![j - 1]! + (a[i - 1] === b[j - 1] ? 0 : 1)
       );
     }
   }
@@ -339,50 +308,39 @@ function editDistance(a: string, b: string): number {
  */
 export function findCleanupIssues(
   files: FileInventory[],
-  parsed: Map<string, unknown>,
+  parsed: Map<string, unknown>
 ): CleanupFinding[] {
   const out: CleanupFinding[] = [];
-  const push = (
-    path: string,
-    issue: string,
-    severity: "review" | "note",
-    detail: string,
-  ) => out.push({ path, issue, severity, detail });
+  const push = (path: string, issue: string, severity: 'review' | 'note', detail: string) =>
+    out.push({ path, issue, severity, detail });
 
   for (const file of files) {
     if (!file.json) continue;
     if (file.zeroByte) {
       push(
         file.path,
-        "zero-byte file",
-        "review",
-        "never valid input; use `{}` for intentionally empty data",
+        'zero-byte file',
+        'review',
+        'never valid input; use `{}` for intentionally empty data'
       );
       continue;
     }
     if (!file.jsonValid) {
-      push(
-        file.path,
-        "malformed JSON",
-        "review",
-        file.jsonError ?? "parse error",
-      );
+      push(file.path, 'malformed JSON', 'review', file.jsonError ?? 'parse error');
       continue;
     }
     const value = parsed.get(file.path);
-    if (value !== null && typeof value === "object" && !Array.isArray(value)) {
+    if (value !== null && typeof value === 'object' && !Array.isArray(value)) {
       const keys = Object.keys(value);
       if (keys.length === 0) {
         push(
           file.path,
-          "explicitly empty object",
-          "note",
-          "schema-valid placeholder — confirm the emptiness is intentional",
+          'explicitly empty object',
+          'note',
+          'schema-valid placeholder — confirm the emptiness is intentional'
         );
       } else {
-        out.push(
-          ...mixedContentFindings(file.path, value as Record<string, unknown>),
-        );
+        out.push(...mixedContentFindings(file.path, value as Record<string, unknown>));
       }
     }
   }
@@ -390,9 +348,9 @@ export function findCleanupIssues(
   // Near-duplicate keys across the corpus (typos / inconsistent naming).
   const keyOwners = new Map<string, { raw: string; file: string }[]>();
   for (const [path, value] of parsed) {
-    if (path.includes("_source")) continue;
+    if (path.includes('_source')) continue;
     const collect = (node: unknown, depth: number) => {
-      if (node === null || typeof node !== "object" || depth > 2) return;
+      if (node === null || typeof node !== 'object' || depth > 2) return;
       for (const key of Object.keys(node)) {
         const list = keyOwners.get(key) ?? [];
         list.push({ raw: key, file: path });
@@ -415,14 +373,14 @@ export function findCleanupIssues(
   const keys = [...keyOwners.keys()].sort();
   const seen = new Set<string>();
   const flag = (a: string, b: string, why: string) => {
-    const id = [a, b].sort().join("|");
+    const id = [a, b].sort().join('|');
     if (seen.has(id)) return;
     seen.add(id);
     push(
       keyOwners.get(a)![0]!.file,
       why,
-      "review",
-      `\`${a}\` (${keyOwners.get(a)![0]!.file}) ↔ \`${b}\` (${keyOwners.get(b)![0]!.file})`,
+      'review',
+      `\`${a}\` (${keyOwners.get(a)![0]!.file}) ↔ \`${b}\` (${keyOwners.get(b)![0]!.file})`
     );
   };
   /** Case-insensitive common prefix/suffix lengths. */
@@ -447,7 +405,7 @@ export function findCleanupIssues(
       const b = keys[j]!;
       if (a === b) continue;
       if (a.toLowerCase() === b.toLowerCase()) {
-        flag(a, b, "inconsistent key casing");
+        flag(a, b, 'inconsistent key casing');
         continue;
       }
       if (maskDigits(a) === maskDigits(b)) continue; // numeric series
@@ -458,17 +416,14 @@ export function findCleanupIssues(
         Math.abs(a.length - b.length) <= 2 &&
         longer.toLowerCase().includes(shorter.toLowerCase())
       ) {
-        flag(a, b, "possible key typo / inconsistent naming");
+        flag(a, b, 'possible key typo / inconsistent naming');
         continue;
       }
       const wa = words(a);
       const wb = words(b);
       if (wa.length > 1 && wa.length === wb.length) {
         const diffs = wa.filter((w, k) => w !== wb[k]);
-        if (
-          diffs.length === 1 &&
-          diffs.every((w) => w.length >= 3 && !/^\d+$/.test(w))
-        ) {
+        if (diffs.length === 1 && diffs.every((w) => w.length >= 3 && !/^\d+$/.test(w))) {
           continue; // related records sharing all-but-one word
         }
       }
@@ -490,7 +445,7 @@ export function findCleanupIssues(
         Math.abs(a.length - b.length) <= 2 &&
         editDistance(a.toLowerCase(), b.toLowerCase()) <= 2
       ) {
-        flag(a, b, "possible key typo / inconsistent naming");
+        flag(a, b, 'possible key typo / inconsistent naming');
       }
     }
   }
@@ -500,24 +455,22 @@ export function findCleanupIssues(
   const snake = new Set<string>();
   for (const [path, value] of parsed) {
     if (!/feeds?\.json$|general-feeds\.json$/.test(path)) continue;
-    if (path.includes("_source")) continue;
-    if (value === null || typeof value !== "object") continue;
+    if (path.includes('_source')) continue;
+    if (value === null || typeof value !== 'object') continue;
     const entries = Object.entries(value);
     for (const [k] of entries) {
       if (/[A-Z]/.test(k)) camel.add(`${path}#${k}`);
-      if (k.includes("_")) snake.add(`${path}#${k}`);
+      if (k.includes('_')) snake.add(`${path}#${k}`);
     }
   }
   if (camel.size > 0 && snake.size > 0) {
     push(
-      "_shared/general-feeds.json",
-      "naming-convention split across catalogs",
-      "review",
-      `shared catalog uses camelCase (${camel.size} keys) while species feeds use Snake_Case (${snake.size} keys) — agree on one convention before any id-based join`,
+      '_shared/general-feeds.json',
+      'naming-convention split across catalogs',
+      'review',
+      `shared catalog uses camelCase (${camel.size} keys) while species feeds use Snake_Case (${snake.size} keys) — agree on one convention before any id-based join`
     );
   }
 
-  return out.sort((a, b) =>
-    `${a.path}${a.issue}` < `${b.path}${b.issue}` ? -1 : 1,
-  );
+  return out.sort((a, b) => (`${a.path}${a.issue}` < `${b.path}${b.issue}` ? -1 : 1));
 }

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1945" viewBox="0 0 800 1945" font-family="sans-serif" font-size="11">
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#333"/>
+    </marker>
+
+    <style>
+      .box { fill: #e6f3ff; stroke: #0066cc; stroke-width: 2; rx: 6; ry: 6; }
+      .lookup { fill: #e6ffe6; stroke: #00aa00; stroke-width: 2; rx: 6; ry: 6; }
+      .calculation { fill: #fff0e6; stroke: #ff6600; stroke-width: 2; rx: 6; ry: 6; }
+      .validation { fill: #fff9e6; stroke: #ffaa00; stroke-width: 2; rx: 6; ry: 6; }
+      .decision { fill: #fff9e6; stroke: #ffaa00; stroke-width: 2; rx: 6; ry: 6; }
+      .terminal { fill: #e6ffe6; stroke: #00aa00; stroke-width: 2; rx: 6; ry: 6; }
+      .error { fill: #ffe6e6; stroke: #cc0000; stroke-width: 2; rx: 6; ry: 6; }
+      .box-text { fill: #000000; text-anchor: middle; dominant-baseline: middle; pointer-events: none; font-family: sans-serif; }
+      .line { stroke: #333333; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .line-failure { stroke: #cc0000; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .label { fill: #000000; font-size: 10px; text-anchor: middle; dominant-baseline: central; font-family: sans-serif; }
+      .title { fill: #000000; font-size: 16px; font-weight: bold; text-anchor: middle; font-family: sans-serif; }
+      .subtitle { fill: #555555; font-size: 12px; text-anchor: middle; font-family: sans-serif; }
+      .step-id { fill: #666666; font-size: 10px; font-weight: bold; text-anchor: start; font-family: sans-serif; }
+      .formula { fill: #333333; font-size: 11px; font-family: monospace; text-anchor: start; }
+      .legend-box { fill: #f0f0f0; stroke: #666666; stroke-width: 1; rx: 4; ry: 4; }
+      .legend-text { fill: #000000; font-size: 11px; font-family: sans-serif; }
+    </style>
+  
+  </defs>
+  <text x="400" y="25" class="title">Animal Status Resolution</text>
+  <text x="400" y="45" class="subtitle">Resolve a standardized feed-formulation status for an animal through a species-agnostic pipeline: validate generic input, resolve species, enforce minimum formulation age, delegate to species resolver, verify status against authoritative definitions, and return standardized output.</text>
+  <text x="400" y="62" class="subtitle">Workflow: ANIMAL_STATUS v1.0.0 | Status: verified | Species: horse</text>
+  <line x1="460" y1="218" x2="460" y2="298" class="line"/>
+  <text x="460" y="252" class="label">success</text>
+  <line x1="460" y1="476" x2="460" y2="556" class="line"/>
+  <text x="460" y="510" class="label">success</text>
+  <line x1="460" y1="709" x2="460" y2="789" class="line"/>
+  <text x="460" y="743" class="label">success</text>
+  <line x1="460" y1="967" x2="460" y2="1047" class="line"/>
+  <text x="460" y="1001" class="label">success</text>
+  <line x1="460" y1="1226" x2="460" y2="1306" class="line"/>
+  <text x="460" y="1260" class="label">success</text>
+  <line x1="460" y1="1468" x2="460" y2="1548" class="line"/>
+  <text x="460" y="1502" class="label">success</text>
+  <rect x="350" y="40" width="220" height="178" class="validation"/>
+  <text x="358" y="56" class="step-id">Step 01</text>
+  <text x="358" y="70" class="step-id" style="font-size:9px; font-weight:normal;">ANIMAL_STATUS-01</text>
+  <text x="460" y="84" class="box-text">Validate generic input</text>
+  <text x="460" y="99" class="box-text">structure</text>
+  <text x="460" y="116" class="box-text" style="font-size:10px; fill:#555555;">Validate the incoming</text>
+  <text x="460" y="129" class="box-text" style="font-size:10px; fill:#555555;">AnimalStatusInput against the</text>
+  <text x="460" y="142" class="box-text" style="font-size:10px; fill:#555555;">shared Zod schema (species,</text>
+  <text x="460" y="155" class="box-text" style="font-size:10px; fill:#555555;">season, weightKg). Reject</text>
+  <text x="460" y="168" class="box-text" style="font-size:10px; fill:#555555;">malformed input with</text>
+  <text x="460" y="181" class="box-text" style="font-size:10px; fill:#555555;">INVALID_PARAMETERS.</text>
+  <text x="358" y="198" class="box-text" style="font-size:9px; fill:#0066cc;">IN: Animal Status Input</text>
+  <text x="358" y="214" class="box-text" style="font-size:9px; fill:#00aa00;">OUT: Validated Animal Input</text>
+  <rect x="350" y="298" width="220" height="178" class="validation"/>
+  <text x="358" y="314" class="step-id">Step 02</text>
+  <text x="358" y="328" class="step-id" style="font-size:9px; font-weight:normal;">ANIMAL_STATUS-02</text>
+  <text x="460" y="342" class="box-text">Validate six-field contract</text>
+  <text x="460" y="357" class="box-text">fields</text>
+  <text x="460" y="374" class="box-text" style="font-size:10px; fill:#555555;">When the six-field user contract</text>
+  <text x="460" y="387" class="box-text" style="font-size:10px; fill:#555555;">is used (age, sex, working are</text>
+  <text x="460" y="400" class="box-text" style="font-size:10px; fill:#555555;">present), validate age as</text>
+  <text x="460" y="413" class="box-text" style="font-size:10px; fill:#555555;">non-negative finite number, sex as</text>
+  <text x="460" y="426" class="box-text" style="font-size:10px; fill:#555555;">&apos;male&apos; or &apos;female&apos;, and working as</text>
+  <text x="460" y="439" class="box-text" style="font-size:10px; fill:#555555;">boolean.</text>
+  <text x="358" y="456" class="box-text" style="font-size:9px; fill:#0066cc;">IN: Validated Animal Input</text>
+  <text x="358" y="472" class="box-text" style="font-size:9px; fill:#00aa00;">OUT: Species Parameters</text>
+  <rect x="350" y="556" width="220" height="153" class="lookup"/>
+  <text x="358" y="572" class="step-id">Step 03</text>
+  <text x="358" y="586" class="step-id" style="font-size:9px; font-weight:normal;">ANIMAL_STATUS-03</text>
+  <text x="460" y="600" class="box-text">Lookup species registration</text>
+  <text x="460" y="617" class="box-text" style="font-size:10px; fill:#555555;">Look up the species resolver in</text>
+  <text x="460" y="630" class="box-text" style="font-size:10px; fill:#555555;">the SpeciesResolverRegistry.</text>
+  <text x="460" y="643" class="box-text" style="font-size:10px; fill:#555555;">Reject with UNREGISTERED_SPECIES</text>
+  <text x="460" y="656" class="box-text" style="font-size:10px; fill:#555555;">if no resolver is registered.</text>
+  <text x="358" y="673" class="box-text" style="font-size:9px; fill:#0066cc;">IN: Species Identifier</text>
+  <text x="358" y="689" class="box-text" style="font-size:9px; fill:#00aa00;">OUT: Species Resolver</text>
+  <text x="562" y="703" class="step-id" style="text-anchor:end; font-size:9px;">[canonical]</text>
+  <rect x="350" y="789" width="220" height="178" class="validation"/>
+  <text x="358" y="805" class="step-id">Step 04</text>
+  <text x="358" y="819" class="step-id" style="font-size:9px; font-weight:normal;">ANIMAL_STATUS-04</text>
+  <text x="460" y="833" class="box-text">Enforce minimum formulation</text>
+  <text x="460" y="848" class="box-text">age</text>
+  <text x="460" y="865" class="box-text" style="font-size:10px; fill:#555555;">Reject animals younger than 4</text>
+  <text x="460" y="878" class="box-text" style="font-size:10px; fill:#555555;">months</text>
+  <text x="460" y="891" class="box-text" style="font-size:10px; fill:#555555;">(AGE_BELOW_FORMULATION_MINIMUM)</text>
+  <text x="460" y="904" class="box-text" style="font-size:10px; fill:#555555;">before any species-specific</text>
+  <text x="460" y="917" class="box-text" style="font-size:10px; fill:#555555;">resolver hook runs. Age is never</text>
+  <text x="460" y="930" class="box-text" style="font-size:10px; fill:#555555;">rounded.</text>
+  <text x="358" y="947" class="box-text" style="font-size:9px; fill:#0066cc;">IN: Age in Months</text>
+  <text x="358" y="963" class="box-text" style="font-size:9px; fill:#00aa00;">OUT: Age Clearance</text>
+  <rect x="350" y="1047" width="220" height="179" class="lookup"/>
+  <text x="358" y="1063" class="step-id">Step 05</text>
+  <text x="358" y="1077" class="step-id" style="font-size:9px; font-weight:normal;">ANIMAL_STATUS-05</text>
+  <text x="460" y="1091" class="box-text">Load authoritative definitions</text>
+  <text x="460" y="1108" class="box-text" style="font-size:10px; fill:#555555;">Load the species-specific</text>
+  <text x="460" y="1121" class="box-text" style="font-size:10px; fill:#555555;">authoritative status definitions</text>
+  <text x="460" y="1134" class="box-text" style="font-size:10px; fill:#555555;">via the resolver&apos;s</text>
+  <text x="460" y="1147" class="box-text" style="font-size:10px; fill:#555555;">loadDefinitions() method. Reject</text>
+  <text x="460" y="1160" class="box-text" style="font-size:10px; fill:#555555;">if definitions are missing or</text>
+  <text x="460" y="1173" class="box-text" style="font-size:10px; fill:#555555;">malformed.</text>
+  <text x="358" y="1190" class="box-text" style="font-size:9px; fill:#0066cc;">IN: Species Resolver</text>
+  <text x="358" y="1206" class="box-text" style="font-size:9px; fill:#00aa00;">OUT: Authoritative Definitions</text>
+  <text x="562" y="1220" class="step-id" style="text-anchor:end; font-size:9px;">[canonical]</text>
+  <rect x="350" y="1306" width="220" height="162" class="calculation"/>
+  <text x="358" y="1322" class="step-id">Step 06</text>
+  <text x="358" y="1336" class="step-id" style="font-size:9px; font-weight:normal;">ANIMAL_STATUS-06</text>
+  <text x="460" y="1350" class="box-text">Delegate to species resolver</text>
+  <text x="460" y="1367" class="box-text" style="font-size:10px; fill:#555555;">Validate species-specific</text>
+  <text x="460" y="1380" class="box-text" style="font-size:10px; fill:#555555;">parameters against the resolver&apos;s</text>
+  <text x="460" y="1393" class="box-text" style="font-size:10px; fill:#555555;">Zod schema, then call</text>
+  <text x="460" y="1406" class="box-text" style="font-size:10px; fill:#555555;">resolveStatusId() to calculate the</text>
+  <text x="460" y="1419" class="box-text" style="font-size:10px; fill:#555555;">status ID.</text>
+  <text x="358" y="1436" class="box-text" style="font-size:9px; fill:#0066cc;">IN: Species Parameters</text>
+  <text x="358" y="1452" class="box-text" style="font-size:9px; fill:#00aa00;">OUT: Resolved Status ID, OUT:</text>
+  <text x="358" y="1464" class="box-text" style="font-size:9px; fill:#00aa00;">Resolver Metadata</text>
+  <rect x="350" y="1548" width="220" height="177" class="box"/>
+  <text x="358" y="1564" class="step-id">Step 07</text>
+  <text x="358" y="1578" class="step-id" style="font-size:9px; font-weight:normal;">ANIMAL_STATUS-07</text>
+  <text x="460" y="1592" class="box-text">Verify status and return</text>
+  <text x="460" y="1607" class="box-text">result</text>
+  <text x="460" y="1624" class="box-text" style="font-size:10px; fill:#555555;">Verify the calculated status ID</text>
+  <text x="460" y="1637" class="box-text" style="font-size:10px; fill:#555555;">exists in authoritative</text>
+  <text x="460" y="1650" class="box-text" style="font-size:10px; fill:#555555;">definitions and return a</text>
+  <text x="460" y="1663" class="box-text" style="font-size:10px; fill:#555555;">standardized success or error</text>
+  <text x="460" y="1676" class="box-text" style="font-size:10px; fill:#555555;">result.</text>
+  <text x="358" y="1693" class="box-text" style="font-size:9px; fill:#0066cc;">IN: Resolved Status ID, IN:</text>
+  <text x="358" y="1705" class="box-text" style="font-size:9px; fill:#0066cc;">Authoritative Definitions</text>
+  <text x="358" y="1721" class="box-text" style="font-size:9px; fill:#00aa00;">OUT: Animal Status Result</text>
+  <rect x="60" y="1855" width="680" height="90" class="legend-box"/>
+  <text x="70" y="1875" class="legend-text" style="font-weight:bold;">Data Provenance:</text>
+  <rect x="70" y="1885" width="16" height="16" fill="#0066cc" stroke="#333"/>
+  <text x="90" y="1897" class="legend-text">canonical</text>
+</svg>

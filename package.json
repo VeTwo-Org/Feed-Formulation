@@ -32,6 +32,7 @@
     "web:start": "next start",
     "web:lint": "eslint app components lib",
     "web:test": "playwright test",
+    "web:audit": "playwright test e2e/visual-audit.spec.ts",
     "web:test:ui": "playwright test --ui",
     "web:test:report": "playwright show-report",
     "dev:domain": "pnpm run -r --if-present dev",
@@ -53,7 +54,8 @@
     "sync-workspace": "pnpm exec tsx scripts/sync-workspace.ts",
     "changeset": "changeset",
     "version": "changeset version",
-    "release": "changeset publish"
+    "release": "changeset publish",
+    "runtime:check": "bun scripts/runtime-check.ts"
   },
   "dependencies": {
     "@pdf-lib/fontkit": "^1.1.1",
@@ -81,17 +83,19 @@
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
+    "@typescript/typescript6": "^6.0.2",
     "eslint": "catalog:",
     "eslint-config-next": "16.5.3",
     "prettier": "catalog:",
     "tailwindcss": "catalog:",
-    "tsup": "9.0.0",
+    "tsup": "catalog:",
     "tsx": "catalog:",
-    "typescript": "6.0.3",
+    "typescript": "catalog:",
     "vitest": "catalog:",
     "zod": "4.6.7"
   },
   "engines": {
     "node": ">=20"
-  }
+  },
+  "packageManager": "pnpm@12.21.0"
 }

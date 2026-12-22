@@ -1,13 +1,9 @@
-"use client";
+'use client';
 
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useState } from "react";
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { useState } from 'react';
 
-export default function QueryProvider({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function QueryProvider({ children }: { children: React.ReactNode }) {
   const [queryClient] = useState(
     () =>
       new QueryClient({
@@ -18,8 +14,7 @@ export default function QueryProvider({
 
             // 2. تقليل إعادة الطلب عند فشل الشبكة (للمستخدمين بإنترنت ضعيف)
             retry: 2, // يحاول مرتين فقط بدل 3 لتقليل الحمل
-            retryDelay: (attemptIndex) =>
-              Math.min(1000 * 2 ** attemptIndex, 30000),
+            retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 30000),
 
             // 3. التحديث في الخلفية (Polling)
             // نصيحة: للمستخدمين الكثيرين، يفضل تقليل الـ Background Polling
@@ -30,10 +25,8 @@ export default function QueryProvider({
             refetchOnWindowFocus: false, // لا تطلب البيانات لمجرد أن المستخدم حرك الماوس أو فتح التبويب
           },
         },
-      }),
+      })
   );
 
-  return (
-    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
-  );
+  return <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>;
 }

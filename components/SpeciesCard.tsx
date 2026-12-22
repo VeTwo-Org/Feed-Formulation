@@ -1,8 +1,8 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 
-import { Card, CardContent } from "@/components/ui/card";
-import { accentStyles, type Species } from "@/lib/species";
+import { Card, CardContent } from '@/components/ui/card';
+import { accentStyles, type Species } from '@/lib/species';
 
 export function SpeciesCard({ species }: { species: Species }) {
   const Icon = species.icon;
@@ -10,7 +10,7 @@ export function SpeciesCard({ species }: { species: Species }) {
 
   return (
     <Card
-      className={`group flex flex-col p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg ${accent.hover} focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50`}
+      className={`group flex flex-col p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg ${accent.hover}`}
     >
       <div className={`flex size-12 items-center justify-center rounded-2xl ${accent.icon}`}>
         <Icon className="size-6" aria-hidden />
@@ -27,7 +27,7 @@ export function SpeciesCard({ species }: { species: Species }) {
       <div className="mt-5 flex items-center justify-between gap-3 border-t border-border pt-4">
         <Link
           href={`/${species.route}`}
-          className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium transition-colors ${accent.chip} hover:bg-accent`}
+          className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${accent.chip} hover:bg-accent`}
         >
           View page
           <ArrowRight className="size-3.5" aria-hidden />

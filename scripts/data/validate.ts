@@ -1,10 +1,11 @@
-import { readdir, readFile } from "node:fs/promises";
-import { join, relative } from "node:path";
-import { DATA_DIR, REPO_ROOT } from "./paths";
-import type { DataIssue } from "./errors";
-import { DataValidationError, formatIssue } from "./errors";
-import { discoverSpecies } from "./discover";
-import type { SpeciesEntry } from "./discover";
+import { readdir, readFile } from 'node:fs/promises';
+import { join, relative } from 'node:path';
+import { DATA_DIR, REPO_ROOT } from './paths';
+import type { DataIssue } from './errors';
+import { DataValidationError, formatIssue } from './errors';
+import { discoverSpecies } from './discover';
+import type { SpeciesEntry } from './discover';
+import { z } from 'zod/v4';
 import {
   FeedConstraintsDatasetSchema,
   FeedDatasetSchema,
@@ -13,13 +14,10 @@ import {
   MineralRequirementsDatasetSchema,
   RequirementsDatasetSchema,
   validateSharedDataset,
-} from "./schema";
-import { ALL_DEFINITIONS } from "./generator/species";
-import type {
-  DatasetDefinition,
-  SpeciesDataDefinition,
-} from "./generator/types";
-import { findDuplicateTopLevelKeys } from "./duplicateKeys";
+} from './schema';
+import { ALL_DEFINITIONS } from './generator/species';
+import type { DatasetDefinition, SpeciesDataDefinition } from './generator/types';
+import { findDuplicateTopLevelKeys } from './duplicateKeys';
 
 export interface ValidationResult {
   ok: boolean;
@@ -32,12 +30,10 @@ const definitionsById = new Map(ALL_DEFINITIONS.map((def) => [def.id, def]));
 
 /** Source datasets (not derived outputs) declared by one generator adapter. */
 function sourceDatasets(def: SpeciesDataDefinition): DatasetDefinition[] {
-  return def.datasets.filter((dataset) => dataset.file !== "derived:feeds");
+  return def.datasets.filter((dataset) => dataset.file !== 'derived:feeds');
 }
 
-function requiredSourceDatasets(
-  def: SpeciesDataDefinition,
-): DatasetDefinition[] {
+function requiredSourceDatasets(def: SpeciesDataDefinition): DatasetDefinition[] {
   return sourceDatasets(def).filter((dataset) => dataset.required);
 }
 
@@ -50,25 +46,14 @@ function requiredSourceFiles(def: SpeciesDataDefinition): Set<string> {
 }
 
 function requiredDatasetNames(def: SpeciesDataDefinition): Set<string> {
-  return new Set(
-    requiredSourceDatasets(def).map((dataset) =>
-      dataset.file.replace(/\.json$/, ""),
-    ),
-  );
+  return new Set(requiredSourceDatasets(def).map((dataset) => dataset.file.replace(/\.json$/, '')));
 }
 
-function datasetByFile(
-  def: SpeciesDataDefinition,
-): Map<string, DatasetDefinition> {
+function datasetByFile(def: SpeciesDataDefinition): Map<string, DatasetDefinition> {
   return new Map(sourceDatasets(def).map((dataset) => [dataset.file, dataset]));
 }
 
-type DatasetSchema = {
-  safeParse: (data: unknown) => {
-    success: boolean;
-    error?: { issues: { path: (string | number)[]; message: string }[] };
-  };
-};
+type DatasetSchema = z.ZodTypeAny;
 
 const DATASET_SCHEMAS: Record<string, DatasetSchema> = {
   feeds: FeedDatasetSchema,
@@ -89,21 +74,19 @@ function schemaFor(exportName: string): DatasetSchema {
  * contract: discovery → meta → definition → required datasets → per-file
  * JSON/schema/ID checks → shared data. Returns every issue found.
  */
-export async function validateDataRoot(
-  dataDir: string = DATA_DIR,
-): Promise<ValidationResult> {
+export async function validateDataRoot(dataDir: string = DATA_DIR): Promise<ValidationResult> {
   const issues: DataIssue[] = [];
   const { entries, issues: discoveryIssues } = await discoverSpecies(dataDir);
   issues.push(...discoveryIssues);
 
   const entryIds = new Set(entries.map((entry) => entry.id));
   for (const def of ALL_DEFINITIONS) {
-    if (def.id === "shared") continue;
+    if (def.id === 'shared') continue;
     if (!entryIds.has(def.id)) {
       issues.push({
         species: def.id,
-        file: relative(REPO_ROOT, join(dataDir, def.id, "meta.json")),
-        path: "",
+        file: relative(REPO_ROOT, join(dataDir, def.id, 'meta.json')),
+        path: '',
         reason: `species \`${def.id}\` is defined in the generator contract but missing from data/`,
       });
     }
@@ -114,8 +97,8 @@ export async function validateDataRoot(
     if (!def) {
       issues.push({
         species: entry.id,
-        file: relative(REPO_ROOT, join(entry.dir, "meta.json")),
-        path: "",
+        file: relative(REPO_ROOT, join(entry.dir, 'meta.json')),
+        path: '',
         reason: `species \`${entry.id}\` is not defined in the generator dataset contract`,
       });
       continue;
@@ -134,7 +117,7 @@ export async function validateDataRoot(
 
 async function validateSpecies(
   entry: SpeciesEntry,
-  def: SpeciesDataDefinition,
+  def: SpeciesDataDefinition
 ): Promise<DataIssue[]> {
   const issues: DataIssue[] = [];
   const { id, dir } = entry;
@@ -147,7 +130,7 @@ async function validateSpecies(
       {
         species: id,
         file: relative(REPO_ROOT, dir),
-        path: "",
+        path: '',
         reason: `cannot read species directory: ${(err as Error).message}`,
       },
     ];
@@ -160,13 +143,13 @@ async function validateSpecies(
   const declaredRequired = new Set(entry.meta.requiredDatasets ?? []);
 
   for (const file of files) {
-    if (file === "meta.json" || file === ".gitkeep") continue;
-    if (!file.endsWith(".json")) {
+    if (file === 'meta.json' || file === '.gitkeep') continue;
+    if (!file.endsWith('.json')) {
       issues.push({
         species: id,
         file: relative(REPO_ROOT, join(dir, file)),
-        path: "",
-        reason: "unexpected non-JSON file in species directory",
+        path: '',
+        reason: 'unexpected non-JSON file in species directory',
       });
       continue;
     }
@@ -174,8 +157,8 @@ async function validateSpecies(
       issues.push({
         species: id,
         file: relative(REPO_ROOT, join(dir, file)),
-        path: "",
-        reason: `unsupported dataset \`${file}\` (expected one of: ${[...allowed].sort().join(", ")})`,
+        path: '',
+        reason: `unsupported dataset \`${file}\` (expected one of: ${[...allowed].sort().join(', ')})`,
       });
     }
   }
@@ -185,7 +168,7 @@ async function validateSpecies(
       issues.push({
         species: id,
         file: relative(REPO_ROOT, join(dir, file)),
-        path: "",
+        path: '',
         reason: `required dataset \`${file}\` (generator contract) is missing`,
       });
     }
@@ -195,8 +178,8 @@ async function validateSpecies(
     if (!declaredRequired.has(name)) {
       issues.push({
         species: id,
-        file: relative(REPO_ROOT, join(dir, "meta.json")),
-        path: "requiredDatasets",
+        file: relative(REPO_ROOT, join(dir, 'meta.json')),
+        path: 'requiredDatasets',
         reason: `meta.requiredDatasets must include \`${name}\` (generator contract requires it)`,
       });
     }
@@ -205,19 +188,15 @@ async function validateSpecies(
     if (!expectedRequired.has(name)) {
       issues.push({
         species: id,
-        file: relative(REPO_ROOT, join(dir, "meta.json")),
-        path: "requiredDatasets",
+        file: relative(REPO_ROOT, join(dir, 'meta.json')),
+        path: 'requiredDatasets',
         reason: `meta.requiredDatasets names \`${name}\`, which is not required by the generator contract`,
       });
     }
   }
 
   for (const file of files) {
-    if (
-      !file.endsWith(".json") ||
-      file === "meta.json" ||
-      file === ".gitkeep"
-    ) {
+    if (!file.endsWith('.json') || file === 'meta.json' || file === '.gitkeep') {
       continue;
     }
     if (!allowed.has(file)) continue;
@@ -226,12 +205,12 @@ async function validateSpecies(
     const relFile = relative(REPO_ROOT, join(dir, file));
     let raw: string;
     try {
-      raw = await readFile(join(dir, file), "utf-8");
+      raw = await readFile(join(dir, file), 'utf-8');
     } catch (err) {
       issues.push({
         species: id,
         file: relFile,
-        path: "",
+        path: '',
         reason: `cannot read file: ${(err as Error).message}`,
       });
       continue;
@@ -246,7 +225,7 @@ function validateJsonFile(
   species: string,
   relFile: string,
   raw: string,
-  dataset: DatasetDefinition,
+  dataset: DatasetDefinition
 ): DataIssue[] {
   const issues: DataIssue[] = [];
 
@@ -254,9 +233,9 @@ function validateJsonFile(
     issues.push({
       species,
       file: relFile,
-      path: "",
+      path: '',
       reason:
-        "file is empty (zero-byte files are never valid; use `{}` for intentionally empty datasets)",
+        'file is empty (zero-byte files are never valid; use `{}` for intentionally empty datasets)',
     });
     return issues;
   }
@@ -268,7 +247,7 @@ function validateJsonFile(
     issues.push({
       species,
       file: relFile,
-      path: "",
+      path: '',
       reason: `invalid JSON: ${(err as Error).message}`,
     });
     return issues;
@@ -279,7 +258,7 @@ function validateJsonFile(
       species,
       file: relFile,
       path: dup.key,
-      reason: `duplicate id \`${dup.key}\` (lines ${dup.lines.join(", ")}) — JSON keeps only the last occurrence`,
+      reason: `duplicate id \`${dup.key}\` (lines ${dup.lines.join(', ')}) — JSON keeps only the last occurrence`,
     });
   }
 
@@ -289,7 +268,7 @@ function validateJsonFile(
       issues.push({
         species,
         file: relFile,
-        path: zIssue.path.map(String).join("."),
+        path: zIssue.path.map(String).join('.'),
         reason: zIssue.message,
       });
     }
@@ -299,19 +278,19 @@ function validateJsonFile(
 
 async function validateShared(dataDir: string): Promise<DataIssue[]> {
   const issues: DataIssue[] = [];
-  const sharedDef = definitionsById.get("shared");
+  const sharedDef = definitionsById.get('shared');
   if (!sharedDef) return issues;
 
-  const dir = join(dataDir, "shared");
+  const dir = join(dataDir, 'shared');
   let files: string[];
   try {
     files = (await readdir(dir)).sort();
   } catch (err) {
     return [
       {
-        species: "_shared",
+        species: '_shared',
         file: relative(REPO_ROOT, dir),
-        path: "",
+        path: '',
         reason: `cannot read shared data directory: ${(err as Error).message}`,
       },
     ];
@@ -322,21 +301,21 @@ async function validateShared(dataDir: string): Promise<DataIssue[]> {
   const byFile = datasetByFile(sharedDef);
 
   for (const file of files) {
-    if (!file.endsWith(".json")) {
+    if (!file.endsWith('.json')) {
       issues.push({
-        species: "_shared",
+        species: '_shared',
         file: relative(REPO_ROOT, join(dir, file)),
-        path: "",
-        reason: "unexpected non-JSON file in shared directory",
+        path: '',
+        reason: 'unexpected non-JSON file in shared directory',
       });
       continue;
     }
     if (!allowed.has(file)) {
       issues.push({
-        species: "_shared",
+        species: '_shared',
         file: relative(REPO_ROOT, join(dir, file)),
-        path: "",
-        reason: `unsupported shared dataset \`${file}\` (expected one of: ${[...allowed].sort().join(", ")})`,
+        path: '',
+        reason: `unsupported shared dataset \`${file}\` (expected one of: ${[...allowed].sort().join(', ')})`,
       });
     }
   }
@@ -344,38 +323,38 @@ async function validateShared(dataDir: string): Promise<DataIssue[]> {
   for (const file of required) {
     if (!files.includes(file)) {
       issues.push({
-        species: "_shared",
+        species: '_shared',
         file: relative(REPO_ROOT, join(dir, file)),
-        path: "",
+        path: '',
         reason: `required shared dataset \`${file}\` is missing`,
       });
     }
   }
 
   for (const file of files) {
-    if (!file.endsWith(".json") || !allowed.has(file)) continue;
+    if (!file.endsWith('.json') || !allowed.has(file)) continue;
     const definition = byFile.get(file);
     if (!definition) continue;
     const abs = join(dir, file);
     const relFile = relative(REPO_ROOT, abs);
     let raw: string;
     try {
-      raw = await readFile(abs, "utf-8");
+      raw = await readFile(abs, 'utf-8');
     } catch (err) {
       issues.push({
-        species: "_shared",
+        species: '_shared',
         file: relFile,
-        path: "",
+        path: '',
         reason: `cannot read file: ${(err as Error).message}`,
       });
       continue;
     }
     if (raw.trim().length === 0) {
       issues.push({
-        species: "_shared",
+        species: '_shared',
         file: relFile,
-        path: "",
-        reason: "file is empty (zero-byte files are never valid)",
+        path: '',
+        reason: 'file is empty (zero-byte files are never valid)',
       });
       continue;
     }
@@ -384,25 +363,25 @@ async function validateShared(dataDir: string): Promise<DataIssue[]> {
       parsed = JSON.parse(raw);
     } catch (err) {
       issues.push({
-        species: "_shared",
+        species: '_shared',
         file: relFile,
-        path: "",
+        path: '',
         reason: `invalid JSON: ${(err as Error).message}`,
       });
       continue;
     }
     for (const dup of findDuplicateTopLevelKeys(raw)) {
       issues.push({
-        species: "_shared",
+        species: '_shared',
         file: relFile,
         path: dup.key,
-        reason: `duplicate id \`${dup.key}\` (lines ${dup.lines.join(", ")})`,
+        reason: `duplicate id \`${dup.key}\` (lines ${dup.lines.join(', ')})`,
       });
     }
     if (/(^|-)units\.json$/.test(file)) {
       const reason = validateSharedDataset(file, parsed);
       if (reason) {
-        issues.push({ species: "_shared", file: relFile, path: "", reason });
+        issues.push({ species: '_shared', file: relFile, path: '', reason });
       }
       continue;
     }
@@ -410,9 +389,9 @@ async function validateShared(dataDir: string): Promise<DataIssue[]> {
     if (!result.success && result.error) {
       for (const zIssue of result.error.issues) {
         issues.push({
-          species: "_shared",
+          species: '_shared',
           file: relFile,
-          path: zIssue.path.map(String).join("."),
+          path: zIssue.path.map(String).join('.'),
           reason: zIssue.message,
         });
       }
@@ -426,7 +405,7 @@ export async function runValidate(dataDir: string = DATA_DIR): Promise<void> {
   const result = await validateDataRoot(dataDir);
   if (result.ok) {
     console.log(
-      `data validation passed (${result.species.length} species: ${result.species.join(", ")})`,
+      `data validation passed (${result.species.length} species: ${result.species.join(', ')})`
     );
     return;
   }

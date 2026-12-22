@@ -432,23 +432,77 @@ Report: `docs/migrations/bun-first/phase-01-repository-audit-and-migration-archi
 - Baseline: all 1038 tests pass, typecheck clean, workflow audit PASS, Bazel build/test pass
 
 Supporting documents:
+
 - `docs/migrations/bun-first/compatibility-matrix.md`
 - `docs/migrations/bun-first/node-dependency-inventory.md`
 - `docs/migrations/bun-first/typescript-7-readiness.md`
 - `docs/migrations/bun-first/migration-risk-register.md`
 
-### Phase 02 — Bun Runtime Foundation (**Status: planned**)
+### Phase 02 — Bun Runtime Foundation (**Status: complete**)
 
-Report: `docs/migrations/bun-first/phase-02-bun-runtime-foundation.md` (to be created)
+Report: `docs/migrations/bun-first/phase-02-bun-runtime-foundation.md`
 
-- Upgrade Bun to >= 1.5.0 via mise
-- Configure `mise.toml` with pinned Bun version
-- Implement Bun runtime guard (`bun run runtime:check`)
-- Migrate script invocation from `node`/`tsx` to `bun`
-- Preserve pnpm as exclusive workspace manager
-- Establish root runtime commands using Bun
-- Prepare Bazel for Bun execution
-- Add runtime verification commands
+- Bun upgraded to 1.5.0 via mise; `mise.toml` pins bun/node/pnpm (`idiomatic_version_file_enable_tools = ["bun"]`)
+- Runtime guard `scripts/runtime-check.ts` + `runtime:check` script enforce Bun >= 1.5.0, pnpm-lock presence, `packageManager=pnpm@12.21.0`, and no Bun-owned lockfile (strays = preserved warnings)
+- `packageManager: pnpm@12.21.0` set; pnpm remains exclusive (no bun/npm install; no bun.lock created); pre-existing stray lockfiles preserved
+- Verified under mise-managed Bun 1.5.0 (`mise exec bun@1.5.0 -- bun run runtime:check` PASSES; bare-shell 1.4.0 is a PATH artifact, not a repo defect)
+
+### Phase 03 — TypeScript 7.1.2 Evaluation & Version Decision (**Status: complete / SUCCESS**)
+
+Report: `docs/migrations/bun-first/phase-03-typescript-7-migration.md`
+
+- TypeScript 7.1.2 evaluated and **NOT adopted**: native port with no full JS Compiler API (`createProgram`/`createLanguageService`/`sys` undefined), no `tsserver`, and breaks latest lint peer range (`typescript-eslint`/`eslint-config-next` require TS `<6.1.0`)
+- Repository pinned to **6.0.3** (latest fully-functional: full API + `tsserver` + lint-compatible); root `typescript` reverted `7.1.2` → `catalog:` (6.0.3); lockfile regenerated; all gates green
+- Bazel now uses TS 6.0.3 (`aspect_rules_ts 3.10.1`, aligned with pnpm catalog); full typecheck and vitest targets verified under Bazel's TS 6.0.3
+- Revisit TS 7.1.2 only when lint tooling + full API + `tsserver` support land (go/no-go in report)
+- Verified at 6.0.3: core 1038/1038, typecheck:domain (8 pkgs) clean, web lint 0 errors, web build OK, workflow:audit PASS, frozen-lockfile in sync, bazel build/test PASSED, pdf suite 19/19
+
+### Phase 04 — Bun Build / tsup-esbuild Replacement (**Status: executed on feed-data packages; core retained on tsup**)
+
+Report: `docs/migrations/bun-first/phase-04-bun-build-and-compiler-migration.md`
+
+- All 7 `@vetwo/feed-data-*` packages migrated from tsup to `bun build` (JS) + `rollup`/`rollup-plugin-dts` (bundled `dts`). `index.d.ts` byte-identical to tsup baseline for every package; JS exports/values equivalent.
+- Gates green: per-package tests, `typecheck:domain` (8 pkgs), `web build`, core suite 1038/1038, `bazel build`/`test //packages/core:vitest` PASSED, `pnpm install --frozen-lockfile` up to date.
+- `packages/core` retains tsup (multi-entry `noExternal` build + Bazel build_tool coupling); tsup retained as a devDependency in feed-data packages solely as Bazel's `node_modules/tsup` input (each feed-data `BUILD.bazel:12` build_tool copies `node_modules/tsup`).
+- Full tsup removal from the repo deferred (would require rewiring Bazel's build_tool away from tsup).
+
+### Phase 05 — Bun Test Migration Evaluation (**Status: complete / SUCCESS**)
+
+Report: `docs/migrations/bun-first/phase-05-bun-test-migration.md`
+
+- Evaluated vitest → Bun Test Runner migration.
+- **Decision: RETAIN vitest.** Bun Test Runner lacks browser test mode, `--project` multi-project filtering, `--ui` mode, and Vite plugin integration; Bazel `vetwo_vitest` macro would need replacement. All 1073 tests pass on vitest.
+- Follow-up: vitest version alignment (feed-data `^4.1.10` → catalog `5.1.2`).
+
+### Phase 06 — Bun Lint/Format Migration Evaluation (**Status: complete / SUCCESS**)
+
+Report: `docs/migrations/bun-first/phase-06-bun-lint-format-migration.md`
+
+- Evaluated ESLint + Prettier → Bun tooling migration.
+- **Decision: RETAIN ESLint + Prettier.** Bun 1.5.0 ships no linter or formatter. AGENTS.md designates this as non-goal ("do NOT replace ESLint/Prettier").
+
+### Phase 07 — Bazel, CI & Developer Experience Integration (**Status: complete / SUCCESS**)
+
+Report: `docs/migrations/bun-first/phase-07-bazel-ci-and-developer-experience.md`
+
+- Created `.github/workflows/ci.yml` — GitHub Actions pipeline with pinned Bun 1.5.0, pnpm 12.21.0, frozen-lockfile, and the required execution order (lint/format → typecheck → test → data validation → workflow audit → build → Bazel).
+- No `turbo.json` existed; Turbo not introduced — root `package.json` scripts serve as task orchestrator per change-safety rules.
+- Bazel already functional and hermetic (9.3.2, rules_nodejs 6.7.7, aspect_rules_ts 3.10.1); no changes needed.
+- Created `docs/migrations/bun-first/final-architecture.md` — consolidated architecture document with tool ownership matrix, canonical commands, compatibility exceptions, known limitations.
+- Developer command reference established for setup, install, verification, typecheck, test, lint, format, build, Bazel, data validation, and workflow audit.
+
+### Phase 08 — Final Migration, Consolidation & Comprehensive Verification (**Status: complete / SUCCESS**)
+
+Report: `docs/migrations/bun-first/phase-08-final-migration-and-comprehensive-verification.md`
+
+- Consolidated status matrix across all 8 migration phases (all SUCCESS).
+- Dependency and configuration consolidation: all candidates evaluated, none removed (each has a documented technical reason for retention).
+- TypeScript 6.0.3 baseline confirmed; Issue B (core tsup dts at `validator.ts:59:35`) resolved; Issue A (`scripts/data/` Zod diagnostics) all resolved — `tsc --noEmit` reports 0 errors across the entire repository.
+- Testing integrity: 1073 tests across 8 packages, all passing; no test suites removed; scientific workflows verified.
+- Build and output integrity: feed-data dts byte-identical to tsup baseline; core ESM + DTS build green; web build passes; Bazel build/test pass.
+- Lockfile integrity: `pnpm-lock.yaml` sole authority; no Bun lockfile; `--frozen-lockfile` passes.
+- Final architecture document created; AGENTS.md and ROADMAP.md updated.
+- **Overall migration verdict: ALL GO**
 
 ### Dependency Maintenance (2026-12-21) — latest versions upgraded
 
@@ -462,9 +516,7 @@ and 2 ESLint 10 react-hooks errors (SmoothScrolling ref-during-render + latent
 context bug; ThemeProvider setState-in-effect → useSyncExternalStore). All 7
 feed-data `vitest` pinned to `catalog:`. Verification: core 1038/1038, feed-data
 35/35, web build+lint, data validate/check/test (300), madge circular, workflow
-audit PASS, Bazel build/test PASS. Pre-existing out-of-scope: 12 `scripts/data/`
-typecheck errors (zod-type-shape, present under zod 3 too), core tsup `--dts`
-sourcemap error in untracked `validator.ts`, advisory esbuild peer warning.
+audit PASS, Bazel build/test PASS. All `scripts/data/` typecheck errors resolved (0 remaining); core tsup `--dts` sourcemap error fixed in `validator.ts`; advisory esbuild peer warning.
 
 ## Backlog
 

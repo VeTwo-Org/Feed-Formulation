@@ -167,8 +167,7 @@ export interface NutrientRequirementError {
 
 /** Resolver output — success or error. */
 export type NutrientRequirementOutput =
-  | NutrientRequirementSuccess
-  | NutrientRequirementError;
+  NutrientRequirementSuccess | NutrientRequirementError;
 
 /** Resolver result — the successful payload. */
 export interface NutrientRequirementResult {

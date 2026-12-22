@@ -1,5 +1,5 @@
-import { DATA_DIR, PACKAGES_DIR } from "./paths";
-import { runCheck } from "./check";
+import { DATA_DIR, PACKAGES_DIR } from './paths';
+import { runCheck } from './check';
 
 try {
   await runCheck(DATA_DIR, PACKAGES_DIR);

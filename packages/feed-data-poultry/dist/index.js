@@ -1,6 +1,5 @@
 // src/feeds.ts
 var feeds = {};
-
 // src/feedConstraints.ts
 var feedConstraints = {
   "Alfalfa_Hay": {},
@@ -70,10 +69,8 @@ var feedConstraints = {
   "White_Corn": {},
   "Yellow_Corn": {}
 };
-
 // src/requirements.ts
 var requirements = {};
-
 // src/units.ts
 var units = {
   "animal": {
@@ -216,13 +213,11 @@ var units = {
     "traceMinerals": "mg/day"
   }
 };
-
 // src/feedCatalog.ts
 var feedCatalog = {
   "feeds": [],
   "species": "poultry"
 };
-
 // src/manifest.ts
 var manifest = {
   "dataVersion": "1.0.0",
@@ -275,4 +270,5 @@ export {
   species,
   units
 };
-//# sourceMappingURL=index.js.map
+
+//# debugId=5D4C7A05FCD9F56E64756E2164756E21

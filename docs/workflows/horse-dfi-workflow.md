@@ -13,14 +13,14 @@ Workflow for the complete Horse DFI pipeline, covering Tasks 1 through 6:
 
 ## Stable Workflow Identifiers
 
-| Workflow ID | Step ID | Step Name | Responsible Operation |
-|-------------|---------|-----------|----------------------|
-| `DFI` | `DFI-01` | Data Audit | Audit of `data/horse/consumption.json` |
-| `DFI` | `DFI-02` | Data Load & Validate | `HorseConsumptionProvider.fromCanonical()` |
-| `DFI` | `DFI-03` | Status Resolution | `resolveAnimalStatus()` (existing) |
-| `DFI` | `DFI-04` | Consumption Range Resolve | `resolveConsumptionRange()` |
-| `DFI` | `DFI-05` | DFI Calculation | `calculateDailyFeedIntake()` |
-| `DFI` | `DFI-06` | Public API Orchestration | `dailyFeedIntake()` |
+| Workflow ID | Step ID  | Step Name                 | Responsible Operation                      |
+| ----------- | -------- | ------------------------- | ------------------------------------------ |
+| `DFI`       | `DFI-01` | Data Audit                | Audit of `data/horse/consumption.json`     |
+| `DFI`       | `DFI-02` | Data Load & Validate      | `HorseConsumptionProvider.fromCanonical()` |
+| `DFI`       | `DFI-03` | Status Resolution         | `resolveAnimalStatus()` (existing)         |
+| `DFI`       | `DFI-04` | Consumption Range Resolve | `resolveConsumptionRange()`                |
+| `DFI`       | `DFI-05` | DFI Calculation           | `calculateDailyFeedIntake()`               |
+| `DFI`       | `DFI-06` | Public API Orchestration  | `dailyFeedIntake()`                        |
 
 ## Mermaid Flowchart
 
@@ -160,45 +160,45 @@ flowchart TD
 
 ## Data Provenance
 
-| Dataset | Path | Format | Canonical? | Generated? |
-|---------|------|--------|------------|------------|
-| Horse Consumption | `data/horse/consumption.json` | JSON | Yes | No |
-| Generated Horse Consumption | `packages/feed-data-horse/consumption.json` | JSON | No | Yes (via `pnpm data:generate`) |
-| Generated Horse Consumption TS | `packages/feed-data-horse/src/consumption.ts` | TypeScript | No | Yes |
-| Generated Horse Consumption CSV | `generated/csv/horse/consumption.csv` | CSV | No | Yes |
+| Dataset                         | Path                                          | Format     | Canonical? | Generated?                     |
+| ------------------------------- | --------------------------------------------- | ---------- | ---------- | ------------------------------ |
+| Horse Consumption               | `data/horse/consumption.json`                 | JSON       | Yes        | No                             |
+| Generated Horse Consumption     | `packages/feed-data-horse/consumption.json`   | JSON       | No         | Yes (via `pnpm data:generate`) |
+| Generated Horse Consumption TS  | `packages/feed-data-horse/src/consumption.ts` | TypeScript | No         | Yes                            |
+| Generated Horse Consumption CSV | `generated/csv/horse/consumption.csv`         | CSV        | No         | Yes                            |
 
 Synchronization: `pnpm data:generate` builds generated packages from `data/`; `pnpm data:check` verifies they match.
 
 ## Units, Dimensions, and Conversions
 
-| Quantity | Unit | Dimension | Conversion |
-|----------|------|-----------|------------|
-| Consumption percentage | `%` | Dimensionless (ratio) | `toBaseFactor = 0.01` → fraction |
-| Animal weight | `kg` | Mass | Base unit |
-| DFI result | `kg/day` | Mass/Time | Computed: fraction × kg |
+| Quantity               | Unit     | Dimension             | Conversion                       |
+| ---------------------- | -------- | --------------------- | -------------------------------- |
+| Consumption percentage | `%`      | Dimensionless (ratio) | `toBaseFactor = 0.01` → fraction |
+| Animal weight          | `kg`     | Mass                  | Base unit                        |
+| DFI result             | `kg/day` | Mass/Time             | Computed: fraction × kg          |
 
 No conversion is applied in the provider or resolver. The division by 100 occurs exactly once in the calculator via `@vetwo/units`.
 
 ## Validation Rules and Failure Paths
 
-| Stage | Error Code | Condition |
-|-------|-----------|-----------|
-| DFI-06 species validation | `UNSUPPORTED_SPECIES` | `species !== "horse"` |
-| DFI-04 lookup | `HORSE_STATUS_NOT_FOUND` | status not in provider data |
-| DFI-05 weight | `INVALID_CONSUMPTION_WEIGHT` | weight NaN/Infinity/≤0/invalid type |
-| DFI-05 range | `INVALID_CONSUMPTION_RANGE` | range missing endpoints, reversed, invalid unit |
-| DFI-02 load | `INVALID_CONSUMPTION_DATA` / `MISSING_TOTAL_CONSUMPTION` / `INVALID_CONSUMPTION_RANGE` | malformed dataset |
+| Stage                     | Error Code                                                                             | Condition                                       |
+| ------------------------- | -------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| DFI-06 species validation | `UNSUPPORTED_SPECIES`                                                                  | `species !== "horse"`                           |
+| DFI-04 lookup             | `HORSE_STATUS_NOT_FOUND`                                                               | status not in provider data                     |
+| DFI-05 weight             | `INVALID_CONSUMPTION_WEIGHT`                                                           | weight NaN/Infinity/≤0/invalid type             |
+| DFI-05 range              | `INVALID_CONSUMPTION_RANGE`                                                            | range missing endpoints, reversed, invalid unit |
+| DFI-02 load               | `INVALID_CONSUMPTION_DATA` / `MISSING_TOTAL_CONSUMPTION` / `INVALID_CONSUMPTION_RANGE` | malformed dataset                               |
 
 ## Implemented vs Not Implemented
 
-| Component | Status |
-|-----------|--------|
-| DFI-01 Data Audit | Implemented (`READY`) |
-| DFI-02 Data Load & Validate | Implemented |
-| DFI-03 Status Resolution | Existing (unchanged) |
-| DFI-04 Consumption Range Resolve | Implemented |
-| DFI-05 DFI Calculation | Implemented |
-| DFI-06 Public API Orchestration | Implemented |
-| Other species (dairy, beef, goat, sheep, rabbit, poultry) | Not implemented |
-| `forage`/`concentrate` in DFI | Not used (total only) |
-| Presentation rounding | Not applied (full precision preserved) |
+| Component                                                 | Status                                 |
+| --------------------------------------------------------- | -------------------------------------- |
+| DFI-01 Data Audit                                         | Implemented (`READY`)                  |
+| DFI-02 Data Load & Validate                               | Implemented                            |
+| DFI-03 Status Resolution                                  | Existing (unchanged)                   |
+| DFI-04 Consumption Range Resolve                          | Implemented                            |
+| DFI-05 DFI Calculation                                    | Implemented                            |
+| DFI-06 Public API Orchestration                           | Implemented                            |
+| Other species (dairy, beef, goat, sheep, rabbit, poultry) | Not implemented                        |
+| `forage`/`concentrate` in DFI                             | Not used (total only)                  |
+| Presentation rounding                                     | Not applied (full precision preserved) |

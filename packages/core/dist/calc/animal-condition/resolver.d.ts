@@ -1,0 +1,10 @@
+import { type AnimalConditionResult, type BreedingStallionCondition, type GrowingCondition, type LactatingCondition, type MaintainedCondition, type PregnantCondition, type StallionCondition, UNRESOLVED_24MONTH_BOUNDARY, type WorkingCondition } from "./types";
+export declare function resolveAnimalCondition(input: unknown): AnimalConditionResult;
+export declare function isGrowingCondition(condition: GrowingCondition | WorkingCondition | MaintainedCondition | StallionCondition | BreedingStallionCondition | PregnantCondition | LactatingCondition): condition is GrowingCondition;
+export declare function isWorkingCondition(condition: GrowingCondition | WorkingCondition | MaintainedCondition | StallionCondition | BreedingStallionCondition | PregnantCondition | LactatingCondition): condition is WorkingCondition;
+export declare function isMaintainedCondition(condition: GrowingCondition | WorkingCondition | MaintainedCondition | StallionCondition | BreedingStallionCondition | PregnantCondition | LactatingCondition): condition is MaintainedCondition;
+export declare function isStallionCondition(condition: GrowingCondition | WorkingCondition | MaintainedCondition | StallionCondition | BreedingStallionCondition | PregnantCondition | LactatingCondition): condition is StallionCondition;
+export declare function isPregnantCondition(condition: GrowingCondition | WorkingCondition | MaintainedCondition | StallionCondition | BreedingStallionCondition | PregnantCondition | LactatingCondition): condition is PregnantCondition;
+export declare function isLactatingCondition(condition: GrowingCondition | WorkingCondition | MaintainedCondition | StallionCondition | BreedingStallionCondition | PregnantCondition | LactatingCondition): condition is LactatingCondition;
+export { UNRESOLVED_24MONTH_BOUNDARY };
+//# sourceMappingURL=resolver.d.ts.map

@@ -36,18 +36,18 @@ pnpm owns the lockfile; stray npm and Bun lockfiles must be documented and evalu
 
 ### Workspace Inventory
 
-| Package | Location | Name | Type | Build System | Test Framework | Bazel Target |
-|---------|----------|------|------|-------------|----------------|--------------|
-| Root | `.` | `vetwo-feed-formulation` | Workspace root | tsconfig / Bazel | Vitest (via core) | `//:pkg` |
-| Core | `packages/core` | `@vetwo/feed-core` | Library | tsup | Vitest | `//packages/core:vitest` |
-| Feed Data Beef | `packages/feed-data-beef` | `@vetwo/feed-data-beef` | Data package | — | — | — |
-| Feed Data Dairy | `packages/feed-data-dairy` | `@vetwo/feed-data-dairy` | Data package | — | — | — |
-| Feed Data Goat | `packages/feed-data-goat` | `@vetwo/feed-data-goat` | Data package | — | — | — |
-| Feed Data Horse | `packages/feed-data-horse` | `@vetwo/feed-data-horse` | Data package | — | — | — |
-| Feed Data Poultry | `packages/feed-data-poultry` | `@vetwo/feed-data-poultry` | Data package | — | — | — |
-| Feed Data Rabbit | `packages/feed-data-rabbit` | `@vetwo/feed-data-rabbit` | Data package | — | — | — |
-| Feed Data Sheep | `packages/feed-data-sheep` | `@vetwo/feed-data-sheep` | Data package | — | — | — |
-| Web App | `apps/web` | — | Next.js app | Next.js | Playwright | — |
+| Package           | Location                     | Name                       | Type           | Build System     | Test Framework    | Bazel Target             |
+| ----------------- | ---------------------------- | -------------------------- | -------------- | ---------------- | ----------------- | ------------------------ |
+| Root              | `.`                          | `vetwo-feed-formulation`   | Workspace root | tsconfig / Bazel | Vitest (via core) | `//:pkg`                 |
+| Core              | `packages/core`              | `@vetwo/feed-core`         | Library        | tsup             | Vitest            | `//packages/core:vitest` |
+| Feed Data Beef    | `packages/feed-data-beef`    | `@vetwo/feed-data-beef`    | Data package   | —                | —                 | —                        |
+| Feed Data Dairy   | `packages/feed-data-dairy`   | `@vetwo/feed-data-dairy`   | Data package   | —                | —                 | —                        |
+| Feed Data Goat    | `packages/feed-data-goat`    | `@vetwo/feed-data-goat`    | Data package   | —                | —                 | —                        |
+| Feed Data Horse   | `packages/feed-data-horse`   | `@vetwo/feed-data-horse`   | Data package   | —                | —                 | —                        |
+| Feed Data Poultry | `packages/feed-data-poultry` | `@vetwo/feed-data-poultry` | Data package   | —                | —                 | —                        |
+| Feed Data Rabbit  | `packages/feed-data-rabbit`  | `@vetwo/feed-data-rabbit`  | Data package   | —                | —                 | —                        |
+| Feed Data Sheep   | `packages/feed-data-sheep`   | `@vetwo/feed-data-sheep`   | Data package   | —                | —                 | —                        |
+| Web App           | `apps/web`                   | —                          | Next.js app    | Next.js          | Playwright        | —                        |
 
 **Note:** `apps/web` is listed in `pnpm-workspace.yaml` but the directory does not
 exist. The actual web application lives at root-level `app/`. This is a dangling
@@ -57,8 +57,8 @@ workspace reference (RISK-009).
 
 ```yaml
 packages:
-  - "."
-  - apps/web        # DANGLING: directory does not exist
+  - '.'
+  - apps/web # DANGLING: directory does not exist
   - packages/*
 ```
 
@@ -68,23 +68,23 @@ react 19.3.1, etc.
 
 ### Key Configuration Files
 
-| File | Purpose |
-|------|---------|
-| `package.json` (root) | Root workspace, scripts, dependencies, engines: node >=20 |
-| `pnpm-workspace.yaml` | Workspace definition, catalog versions |
-| `pnpm-lock.yaml` | pnpm lockfile (exclusive owner per migration rules) |
-| `MODULE.bazel` | Bazel module, rules_nodejs 6.7.7, aspect_rules_js 3.6.1, aspect_rules_ts 3.10.1 |
-| `BUILD.bazel` (root) | Workspace root Bazel target |
-| `packages/core/BUILD.bazel` | Core package Bazel target (tsup build, vitest test) |
-| `tsconfig.json` (root) | Root typecheck, ES2017, excludes packages/ |
-| `tsconfig.base.json` | Base config, ES2022, extended by packages |
-| `packages/core/tsconfig.json` | Core typecheck + build, extends base |
-| `next.config.ts` | Next.js 16 config with Turbopack |
-| `vitest.config.ts` | Core test config |
-| `tsup.config.ts` | Core bundle config |
-| `.bazelrc` | Bazel 9.3.2 configuration, strict sandboxing |
-| `.bazelversion` | 9.3.2 |
-| `mise.toml` | Empty (no version management configured) |
+| File                          | Purpose                                                                         |
+| ----------------------------- | ------------------------------------------------------------------------------- |
+| `package.json` (root)         | Root workspace, scripts, dependencies, engines: node >=20                       |
+| `pnpm-workspace.yaml`         | Workspace definition, catalog versions                                          |
+| `pnpm-lock.yaml`              | pnpm lockfile (exclusive owner per migration rules)                             |
+| `MODULE.bazel`                | Bazel module, rules_nodejs 6.7.7, aspect_rules_js 3.6.1, aspect_rules_ts 3.10.1 |
+| `BUILD.bazel` (root)          | Workspace root Bazel target                                                     |
+| `packages/core/BUILD.bazel`   | Core package Bazel target (tsup build, vitest test)                             |
+| `tsconfig.json` (root)        | Root typecheck, ES2017, excludes packages/                                      |
+| `tsconfig.base.json`          | Base config, ES2022, extended by packages                                       |
+| `packages/core/tsconfig.json` | Core typecheck + build, extends base                                            |
+| `next.config.ts`              | Next.js 16 config with Turbopack                                                |
+| `vitest.config.ts`            | Core test config                                                                |
+| `tsup.config.ts`              | Core bundle config                                                              |
+| `.bazelrc`                    | Bazel 9.3.2 configuration, strict sandboxing                                    |
+| `.bazelversion`               | 9.3.2                                                                           |
+| `mise.toml`                   | Empty (no version management configured)                                        |
 
 ---
 
@@ -104,12 +104,12 @@ See `docs/migrations/bun-first/node-dependency-inventory.md` for the full invent
 
 ### Lockfile Situation
 
-| Lockfile | Location | Status |
-|----------|----------|--------|
-| `pnpm-lock.yaml` | Root | pnpm exclusive (correct) |
-| `package-lock.json` | Root | Stray npm lockfile |
-| `packages/core/package-lock.json` | packages/core | Stray npm lockfile |
-| `packages/core/bun.lock` | packages/core | Bun format lockfile |
+| Lockfile                          | Location      | Status                   |
+| --------------------------------- | ------------- | ------------------------ |
+| `pnpm-lock.yaml`                  | Root          | pnpm exclusive (correct) |
+| `package-lock.json`               | Root          | Stray npm lockfile       |
+| `packages/core/package-lock.json` | packages/core | Stray npm lockfile       |
+| `packages/core/bun.lock`          | packages/core | Bun format lockfile      |
 
 Per migration rules, pnpm owns the lockfile. Stray npm and Bun lockfiles must be
 documented and evaluated but not deleted without verifying ownership.
@@ -122,15 +122,15 @@ See `docs/migrations/bun-first/compatibility-matrix.md` for the full matrix.
 
 **Classification Summary:**
 
-| Classification | Count |
-|----------------|-------|
-| BUN_NATIVE_REPLACEMENT | 4 |
-| BUN_COMPATIBLE | 9 |
-| SPECIALIZED_TOOL_REQUIRED | 10 |
-| BAZEL_MANAGED | 6 |
-| INCOMPATIBLE | 0 |
-| DEPRECATED | 3 |
-| UNKNOWN | 3 |
+| Classification            | Count |
+| ------------------------- | ----- |
+| BUN_NATIVE_REPLACEMENT    | 4     |
+| BUN_COMPATIBLE            | 9     |
+| SPECIALIZED_TOOL_REQUIRED | 10    |
+| BAZEL_MANAGED             | 6     |
+| INCOMPATIBLE              | 0     |
+| DEPRECATED                | 3     |
+| UNKNOWN                   | 3     |
 
 **No tools are INCOMPATIBLE with Bun.** The migration path is straightforward:
 replace `node` and `tsx` invocation with `bun`, keep specialized tools unchanged.
@@ -158,13 +158,13 @@ documented for Phase 03.
 All checks were run against the actual repository state. No source code was
 modified to make results appear cleaner.
 
-| Check | Command | Result |
-|-------|---------|--------|
-| Core tests | `pnpm --filter @vetwo/feed-core test` | **PASS** — 27 files / 1038 tests |
-| Core typecheck | `pnpm --filter @vetwo/feed-core exec tsc --noEmit` | **PASS** — clean |
-| Workflow audit | `pnpm --dir packages/core workflow:audit` | **PASS** — 0 ERRORs / 0 WARNINGs / 0 INFOs |
-| Bazel build | `bazel build //packages/core:vitest` | **PASS** |
-| Bazel test | `bazel test //packages/core:vitest` | **PASS** — 1038 tests |
+| Check          | Command                                            | Result                                     |
+| -------------- | -------------------------------------------------- | ------------------------------------------ |
+| Core tests     | `pnpm --filter @vetwo/feed-core test`              | **PASS** — 27 files / 1038 tests           |
+| Core typecheck | `pnpm --filter @vetwo/feed-core exec tsc --noEmit` | **PASS** — clean                           |
+| Workflow audit | `pnpm --dir packages/core workflow:audit`          | **PASS** — 0 ERRORs / 0 WARNINGs / 0 INFOs |
+| Bazel build    | `bazel build //packages/core:vitest`               | **PASS**                                   |
+| Bazel test     | `bazel test //packages/core:vitest`                | **PASS** — 1038 tests                      |
 
 All baseline results are **green**. No pre-existing failures were found.
 
@@ -206,24 +206,24 @@ Developer / CI
 
 **Ownership boundaries:**
 
-| Responsibility | Owner |
-|----------------|-------|
-| Runtime execution | Bun >= 1.5.0 |
-| Script execution | Bun |
-| Package installation | pnpm |
-| Dependency resolution | pnpm |
-| Workspace management | pnpm |
-| Workspace package linking | pnpm |
-| Lockfile ownership | pnpm (`pnpm-lock.yaml` only) |
-| TypeScript language baseline | TypeScript 7.x (Phase 03) |
-| Type checking execution | Bun-compatible TypeScript tooling |
-| Formatting | Bun tooling (Phase 04) |
-| Linting | Bun tooling (Phase 04) |
-| Testing | Bun Test Runner (Phase 04) |
-| Bundling | Bun where appropriate (Phase 04) |
-| Build orchestration | Bazel |
-| Web application framework | Next.js (unchanged) |
-| Documentation generation | Existing architecture, Bun execution |
+| Responsibility               | Owner                                |
+| ---------------------------- | ------------------------------------ |
+| Runtime execution            | Bun >= 1.5.0                         |
+| Script execution             | Bun                                  |
+| Package installation         | pnpm                                 |
+| Dependency resolution        | pnpm                                 |
+| Workspace management         | pnpm                                 |
+| Workspace package linking    | pnpm                                 |
+| Lockfile ownership           | pnpm (`pnpm-lock.yaml` only)         |
+| TypeScript language baseline | TypeScript 7.x (Phase 03)            |
+| Type checking execution      | Bun-compatible TypeScript tooling    |
+| Formatting                   | Bun tooling (Phase 04)               |
+| Linting                      | Bun tooling (Phase 04)               |
+| Testing                      | Bun Test Runner (Phase 04)           |
+| Bundling                     | Bun where appropriate (Phase 04)     |
+| Build orchestration          | Bazel                                |
+| Web application framework    | Next.js (unchanged)                  |
+| Documentation generation     | Existing architecture, Bun execution |
 
 ---
 
@@ -231,22 +231,23 @@ Developer / CI
 
 Proposed root command interface (names are proposals, not blind replacements):
 
-| Command | Owner | Implementation | Scope | Bazel-Compatible | Outputs |
-|---------|-------|----------------|-------|------------------|---------|
-| `pnpm install` | pnpm | pnpm install | Root | No | node_modules, pnpm-lock.yaml |
-| `bun run dev` | Bun | Root script | Root | No | Dev server |
-| `bun run build` | Bun | Root script / package scripts | Root + workspaces | No | dist/ output |
-| `bun run test` | Bun | Bun test / vitest under Bun | Root + workspaces | No | Test results |
-| `bun run typecheck` | Bun | tsc under Bun / Bun TS checker | Root + workspaces | No | Type errors |
-| `bun run lint` | Bun | Bun lint / ESLint under Bun | Root + workspaces | No | Lint errors |
-| `bun run fmt` | Bun | Bun fmt / Prettier under Bun | Root + workspaces | No | Formatted files |
-| `bun run check` | Bun | typecheck + test | Root + workspaces | No | Validation result |
-| `bun run data:validate` | Bun | tsx → bun migration | Root | No | Validation report |
-| `bun run workflow:audit` | Bun | tsx → bun migration | packages/core | No | Audit report |
-| `bazel build //...` | Bazel | Bazel build | Root | Yes | Build artifacts |
-| `bazel test //...` | Bazel | Bazel test | Root | Yes | Test results |
+| Command                  | Owner | Implementation                 | Scope             | Bazel-Compatible | Outputs                      |
+| ------------------------ | ----- | ------------------------------ | ----------------- | ---------------- | ---------------------------- |
+| `pnpm install`           | pnpm  | pnpm install                   | Root              | No               | node_modules, pnpm-lock.yaml |
+| `bun run dev`            | Bun   | Root script                    | Root              | No               | Dev server                   |
+| `bun run build`          | Bun   | Root script / package scripts  | Root + workspaces | No               | dist/ output                 |
+| `bun run test`           | Bun   | Bun test / vitest under Bun    | Root + workspaces | No               | Test results                 |
+| `bun run typecheck`      | Bun   | tsc under Bun / Bun TS checker | Root + workspaces | No               | Type errors                  |
+| `bun run lint`           | Bun   | Bun lint / ESLint under Bun    | Root + workspaces | No               | Lint errors                  |
+| `bun run fmt`            | Bun   | Bun fmt / Prettier under Bun   | Root + workspaces | No               | Formatted files              |
+| `bun run check`          | Bun   | typecheck + test               | Root + workspaces | No               | Validation result            |
+| `bun run data:validate`  | Bun   | tsx → bun migration            | Root              | No               | Validation report            |
+| `bun run workflow:audit` | Bun   | tsx → bun migration            | packages/core     | No               | Audit report                 |
+| `bazel build //...`      | Bazel | Bazel build                    | Root              | Yes              | Build artifacts              |
+| `bazel test //...`       | Bazel | Bazel test                     | Root              | Yes              | Test results                 |
 
 **Rules:**
+
 - No duplicate orchestration layers between pnpm, Turbo, Bun, and Bazel.
 - Existing command names preserved where possible.
 - Turbo not currently configured (no `turbo.json`); task orchestration via root `package.json` scripts.
@@ -259,10 +260,10 @@ See `docs/migrations/bun-first/migration-risk-register.md` for the full register
 
 **Risks blocking migration (must be resolved before Phase 02):**
 
-| ID | Severity | Probability | Description |
-|----|----------|-------------|-------------|
-| RISK-001 | Critical | High | Installed Bun is 1.4.0; minimum required is 1.5.0 |
-| RISK-002 | High | High | `mise.toml` is empty; no centralized Bun version management |
+| ID       | Severity | Probability | Description                                                 |
+| -------- | -------- | ----------- | ----------------------------------------------------------- |
+| RISK-001 | Critical | High        | Installed Bun is 1.4.0; minimum required is 1.5.0           |
+| RISK-002 | High     | High        | `mise.toml` is empty; no centralized Bun version management |
 
 **Other risks** (managed during Phase 02 or deferred): RISK-003 through RISK-012.
 
@@ -270,18 +271,18 @@ See `docs/migrations/bun-first/migration-risk-register.md` for the full register
 
 ## 10. Phase 01 Acceptance Criteria
 
-| Criterion | Status | Evidence |
-|-----------|--------|----------|
-| Workspace structure documented | PASS | Section 2 |
-| Node dependencies inventoried | PASS | Section 3 + node-dependency-inventory.md |
-| Tools classified with evidence | PASS | Section 4 + compatibility-matrix.md |
-| Bun compatibility risks identified | PASS | Section 9 + migration-risk-register.md |
-| Bazel architecture inspected | PASS | Section 2 (MODULE.bazel, BUILD.bazel, .bazelrc) |
-| TypeScript 7 readiness assessed | PASS | Section 5 + typescript-7-readiness.md |
-| Baseline results recorded | PASS | Section 6 |
-| Target runtime architecture documented | PASS | Section 7 |
-| Migration decisions explicit | PASS | Throughout |
-| Phase 02 can proceed without guessing | PASS | Architecture and risks fully documented |
+| Criterion                              | Status | Evidence                                        |
+| -------------------------------------- | ------ | ----------------------------------------------- |
+| Workspace structure documented         | PASS   | Section 2                                       |
+| Node dependencies inventoried          | PASS   | Section 3 + node-dependency-inventory.md        |
+| Tools classified with evidence         | PASS   | Section 4 + compatibility-matrix.md             |
+| Bun compatibility risks identified     | PASS   | Section 9 + migration-risk-register.md          |
+| Bazel architecture inspected           | PASS   | Section 2 (MODULE.bazel, BUILD.bazel, .bazelrc) |
+| TypeScript 7 readiness assessed        | PASS   | Section 5 + typescript-7-readiness.md           |
+| Baseline results recorded              | PASS   | Section 6                                       |
+| Target runtime architecture documented | PASS   | Section 7                                       |
+| Migration decisions explicit           | PASS   | Throughout                                      |
+| Phase 02 can proceed without guessing  | PASS   | Architecture and risks fully documented         |
 
 **Blocker:** RISK-001 (Bun 1.4.0 < 1.5.0 minimum) and RISK-002 (no centralized version
 management) must be resolved before Phase 02 begins.
@@ -290,13 +291,13 @@ management) must be resolved before Phase 02 begins.
 
 ## 11. Phase 01 Deliverables
 
-| Document | Location |
-|----------|----------|
+| Document                        | Location                                                                            |
+| ------------------------------- | ----------------------------------------------------------------------------------- |
 | Phase 01 Report (this document) | `docs/migrations/bun-first/phase-01-repository-audit-and-migration-architecture.md` |
-| Compatibility Matrix | `docs/migrations/bun-first/compatibility-matrix.md` |
-| Node Dependency Inventory | `docs/migrations/bun-first/node-dependency-inventory.md` |
-| TypeScript 7 Readiness | `docs/migrations/bun-first/typescript-7-readiness.md` |
-| Migration Risk Register | `docs/migrations/bun-first/migration-risk-register.md` |
+| Compatibility Matrix            | `docs/migrations/bun-first/compatibility-matrix.md`                                 |
+| Node Dependency Inventory       | `docs/migrations/bun-first/node-dependency-inventory.md`                            |
+| TypeScript 7 Readiness          | `docs/migrations/bun-first/typescript-7-readiness.md`                               |
+| Migration Risk Register         | `docs/migrations/bun-first/migration-risk-register.md`                              |
 
 ---
 

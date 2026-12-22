@@ -23,22 +23,22 @@ commands: typescript 5.9.3→6.0.3, tsup 8.3.5→9.0.0, eslint 9.39.5→10.17.0)
 
 ## Key version changes
 
-| Package | Before | After | Notes |
-|---------|--------|-------|-------|
-| next | 16.3.6 | 16.5.3 | |
-| react / react-dom | 19.3.1 | 19.3.1 | already latest |
-| typescript | 5.7.2 | 6.0.3 | see "TypeScript 7 deferral" below |
-| vitest | 2.1.8 | 5.1.2 | major; @vitest/ui + @vitest/coverage-v8 bumped to match |
-| zod | 3.25.76 | 4.6.7 | major; see "zod 4" below |
-| eslint | 9.39.5 | 10.17.0 | major; see "ESLint 10 fixes" below |
-| tsup | 8.3.5 | 9.0.0 | |
-| tsx | 4.22.4 | 4.23.16 | |
-| prettier | 3.9.1 | 3.10.3 | |
-| @types/node | 22.13.4 | 26.6.12 | major |
-| @types/react | 19.3.0 | 19.3.4 | |
-| lucide-react | 1.70.0 | 1.94.0 | |
-| lenis | 1.3.27 | 1.3.32 | |
-| @tanstack/react-query | 5.108.8 | 5.108.9 | |
+| Package               | Before  | After   | Notes                                                   |
+| --------------------- | ------- | ------- | ------------------------------------------------------- |
+| next                  | 16.3.6  | 16.5.3  |                                                         |
+| react / react-dom     | 19.3.1  | 19.3.1  | already latest                                          |
+| typescript            | 5.7.2   | 6.0.3   | see "TypeScript 7 deferral" below                       |
+| vitest                | 2.1.8   | 5.1.2   | major; @vitest/ui + @vitest/coverage-v8 bumped to match |
+| zod                   | 3.25.76 | 4.6.7   | major; see "zod 4" below                                |
+| eslint                | 9.39.5  | 10.17.0 | major; see "ESLint 10 fixes" below                      |
+| tsup                  | 8.3.5   | 9.0.0   |                                                         |
+| tsx                   | 4.22.4  | 4.23.16 |                                                         |
+| prettier              | 3.9.1   | 3.10.3  |                                                         |
+| @types/node           | 22.13.4 | 26.6.12 | major                                                   |
+| @types/react          | 19.3.0  | 19.3.4  |                                                         |
+| lucide-react          | 1.70.0  | 1.94.0  |                                                         |
+| lenis                 | 1.3.27  | 1.3.32  |                                                         |
+| @tanstack/react-query | 5.108.8 | 5.108.9 |                                                         |
 
 feed-data packages: `vitest` pinned `^4.1.10` explicitly; switched all seven to
 `catalog:` so they track the single vitest 5.1.2 catalog entry (removed peer

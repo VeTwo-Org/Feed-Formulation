@@ -693,7 +693,10 @@ export function resolveHorseStatus(
   }
 
   // Growing pathway (age <= 24) or adult pathway (age > 24).
-  let resolution: { readonly statusId: string; readonly metadata?: Record<string, unknown> };
+  let resolution: {
+    readonly statusId: string;
+    readonly metadata?: Record<string, unknown>;
+  };
   if (ageInMonths <= 24) {
     resolution = resolveGrowing(params, ageInMonths);
   } else {

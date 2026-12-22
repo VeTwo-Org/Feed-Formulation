@@ -59,25 +59,25 @@ DFI_high = fraction_high × Weight
 
 ### Variable Definitions
 
-| Variable | Symbol | Unit | Source | Meaning |
-|----------|--------|------|--------|---------|
-| `Consumption_low` | `CL` | `%` (percentage points) | `data/horse/consumption.json` via provider | Lower end of `total` range |
-| `Consumption_high` | `CH` | `%` (percentage points) | `data/horse/consumption.json` via provider | Upper end of `total` range |
-| `Weight` | `W` | `kg` | Caller-supplied `weightKg` | Actual animal weight in kilograms |
-| `DFI_low` | `DL` | `kg/day` | Calculated | Lower daily feed intake bound |
-| `DFI_high` | `DH` | `kg/day` | Calculated | Upper daily feed intake bound |
+| Variable           | Symbol | Unit                    | Source                                     | Meaning                           |
+| ------------------ | ------ | ----------------------- | ------------------------------------------ | --------------------------------- |
+| `Consumption_low`  | `CL`   | `%` (percentage points) | `data/horse/consumption.json` via provider | Lower end of `total` range        |
+| `Consumption_high` | `CH`   | `%` (percentage points) | `data/horse/consumption.json` via provider | Upper end of `total` range        |
+| `Weight`           | `W`    | `kg`                    | Caller-supplied `weightKg`                 | Actual animal weight in kilograms |
+| `DFI_low`          | `DL`   | `kg/day`                | Calculated                                 | Lower daily feed intake bound     |
+| `DFI_high`         | `DH`   | `kg/day`                | Calculated                                 | Upper daily feed intake bound     |
 
 ### Implementation Location
 
 `packages/core/calc/consumption/calculator.ts`, function `calculateDailyFeedIntake()`:
 
 ```ts
-const lowFraction = Quantity.of(range.lowEnd, "%").toBase().value;
-const highFraction = Quantity.of(range.highEnd, "%").toBase().value;
+const lowFraction = Quantity.of(range.lowEnd, '%').toBase().value;
+const highFraction = Quantity.of(range.highEnd, '%').toBase().value;
 return {
   lowEnd: lowFraction * weightKg,
   highEnd: highFraction * weightKg,
-  unit: "kg/day",
+  unit: 'kg/day',
 };
 ```
 
@@ -376,44 +376,44 @@ DFI_high = 0.025 × 450 = 11.25 kg/day
 
 ## 5. Numerical Precision Policy
 
-| Policy | Implementation |
-|--------|---------------|
-| Rounding | None applied |
-| Intermediate rounding | None |
-| String formatting | None |
-| Integer conversion | None |
+| Policy                      | Implementation                         |
+| --------------------------- | -------------------------------------- |
+| Rounding                    | None applied                           |
+| Intermediate rounding       | None                                   |
+| String formatting           | None                                   |
+| Integer conversion          | None                                   |
 | Floating-point preservation | Full precision (e.g. `4.995`, `7.875`) |
-| Presentation rounding | Deferred to future presentation layer |
+| Presentation rounding       | Deferred to future presentation layer  |
 
 ## 6. Operations That Are Not Mathematical
 
-| Operation | Type | Location |
-|-----------|------|----------|
-| Data audit | Lookup/validation | `docs/nutrients/horse-consumption-data-audit.md` |
-| Data load & validate | Lookup/validation | `provider.ts` |
-| Status resolution | Lookup/classification | `resolveAnimalStatus()` (existing) |
-| Consumption range resolve | Lookup | `resolver.ts` |
-| Public API orchestration | Orchestration | `workflow.ts` |
+| Operation                 | Type                  | Location                                         |
+| ------------------------- | --------------------- | ------------------------------------------------ |
+| Data audit                | Lookup/validation     | `docs/nutrients/horse-consumption-data-audit.md` |
+| Data load & validate      | Lookup/validation     | `provider.ts`                                    |
+| Status resolution         | Lookup/classification | `resolveAnimalStatus()` (existing)               |
+| Consumption range resolve | Lookup                | `resolver.ts`                                    |
+| Public API orchestration  | Orchestration         | `workflow.ts`                                    |
 
 Only DFI-05 (`calculateDailyFeedIntake`) performs a mathematical calculation.
 
 ## 7. Source of Every Input Value
 
-| Input | Source | File |
-|-------|--------|------|
-| `Consumption_low`, `Consumption_high` | `data/horse/consumption.json` → `@vetwo/feed-data-horse` | `packages/feed-data-horse/consumption.json` |
-| `Weight` | Caller-supplied `weightKg` | E2E test input |
-| `%` unit definition | `@vetwo/units` atomic units registry | `node_modules/@vetwo/units/dist/index.d.ts` (`toBaseFactor = 0.01`) |
+| Input                                 | Source                                                   | File                                                                |
+| ------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------- |
+| `Consumption_low`, `Consumption_high` | `data/horse/consumption.json` → `@vetwo/feed-data-horse` | `packages/feed-data-horse/consumption.json`                         |
+| `Weight`                              | Caller-supplied `weightKg`                               | E2E test input                                                      |
+| `%` unit definition                   | `@vetwo/units` atomic units registry                     | `node_modules/@vetwo/units/dist/index.d.ts` (`toBaseFactor = 0.01`) |
 
 ## 8. Validation Rules (Non-Mathematical)
 
-| Rule | Check | Error Code |
-|------|-------|------------|
-| Species supported | `species === "horse"` | `UNSUPPORTED_SPECIES` |
-| Status exists | status in provider data | `HORSE_STATUS_NOT_FOUND` |
-| Weight finite | `Number.isFinite(weightKg)` | `INVALID_CONSUMPTION_WEIGHT` |
-| Weight > 0 | `weightKg > 0` | `INVALID_CONSUMPTION_WEIGHT` |
-| Range endpoints finite | `Number.isFinite(lowEnd)`, `Number.isFinite(highEnd)` | `INVALID_CONSUMPTION_RANGE` |
-| Range non-negative | `lowEnd >= 0`, `highEnd >= 0` | `INVALID_CONSUMPTION_RANGE` |
-| Range ordered | `lowEnd <= highEnd` | `INVALID_CONSUMPTION_RANGE` |
-| Range unit | `unit === "%"` | `INVALID_CONSUMPTION_RANGE` |
+| Rule                   | Check                                                 | Error Code                   |
+| ---------------------- | ----------------------------------------------------- | ---------------------------- |
+| Species supported      | `species === "horse"`                                 | `UNSUPPORTED_SPECIES`        |
+| Status exists          | status in provider data                               | `HORSE_STATUS_NOT_FOUND`     |
+| Weight finite          | `Number.isFinite(weightKg)`                           | `INVALID_CONSUMPTION_WEIGHT` |
+| Weight > 0             | `weightKg > 0`                                        | `INVALID_CONSUMPTION_WEIGHT` |
+| Range endpoints finite | `Number.isFinite(lowEnd)`, `Number.isFinite(highEnd)` | `INVALID_CONSUMPTION_RANGE`  |
+| Range non-negative     | `lowEnd >= 0`, `highEnd >= 0`                         | `INVALID_CONSUMPTION_RANGE`  |
+| Range ordered          | `lowEnd <= highEnd`                                   | `INVALID_CONSUMPTION_RANGE`  |
+| Range unit             | `unit === "%"`                                        | `INVALID_CONSUMPTION_RANGE`  |

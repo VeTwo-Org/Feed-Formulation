@@ -1,15 +1,15 @@
-import { createHash } from "node:crypto";
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
-import { join, relative } from "node:path";
-import { DATA_DIR, GENERATED_DIR, REPO_ROOT, SPECIES_DATASETS } from "./paths";
-import type { SpeciesDataset } from "./paths";
-import type { DataIssue } from "./errors";
-import { DataValidationError } from "./errors";
-import { discoverSpecies } from "./discover";
-import type { SpeciesEntry } from "./discover";
-import { validateDataRoot } from "./validate";
+import { createHash } from 'node:crypto';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { join, relative } from 'node:path';
+import { DATA_DIR, GENERATED_DIR, REPO_ROOT, SPECIES_DATASETS } from './paths';
+import type { SpeciesDataset } from './paths';
+import type { DataIssue } from './errors';
+import { DataValidationError } from './errors';
+import { discoverSpecies } from './discover';
+import type { SpeciesEntry } from './discover';
+import { validateDataRoot } from './validate';
 
-export const GENERATED_PACKAGE_SCOPE = "@vetwo/feed-data-";
+export const GENERATED_PACKAGE_SCOPE = '@vetwo/feed-data-';
 
 /** `horse` → `@vetwo/feed-data-horse`. Ids are kebab-case by schema. */
 export function packageNameFor(speciesId: string): string {
@@ -52,18 +52,18 @@ interface SourceFile {
 
 /** Deterministic sha256 over sorted `rel + "\n" + content` pairs. */
 export function hashSources(files: SourceFile[]): string {
-  const hash = createHash("sha256");
+  const hash = createHash('sha256');
   for (const file of [...files].sort((a, b) => (a.rel < b.rel ? -1 : 1))) {
     hash.update(file.rel);
-    hash.update("\n");
+    hash.update('\n');
     hash.update(file.content);
-    hash.update("\n");
+    hash.update('\n');
   }
-  return hash.digest("hex");
+  return hash.digest('hex');
 }
 
 async function readSourceFile(abs: string, rel: string): Promise<SourceFile> {
-  return { rel, content: await readFile(abs, "utf-8") };
+  return { rel, content: await readFile(abs, 'utf-8') };
 }
 
 /**
@@ -72,20 +72,20 @@ async function readSourceFile(abs: string, rel: string): Promise<SourceFile> {
  */
 export async function generateSpeciesPackage(
   entry: SpeciesEntry,
-  outDir: string,
+  outDir: string
 ): Promise<GeneratedPackageInfo> {
   const present: SpeciesDataset[] = [];
   const sources: SourceFile[] = [];
 
   const metaRel = `data/${entry.id}/meta.json`;
-  const metaRaw = await readFile(join(entry.dir, "meta.json"), "utf-8");
+  const metaRaw = await readFile(join(entry.dir, 'meta.json'), 'utf-8');
   sources.push({ rel: metaRel, content: metaRaw });
 
   for (const dataset of SPECIES_DATASETS) {
     const fileName = `${dataset}.json`;
     let content: string;
     try {
-      content = await readFile(join(entry.dir, fileName), "utf-8");
+      content = await readFile(join(entry.dir, fileName), 'utf-8');
     } catch {
       continue; // Only generate files that actually exist. No fake datasets.
     }
@@ -103,7 +103,7 @@ export async function generateSpeciesPackage(
     package: packageName,
     datasets,
     sourceHash: hashSources(sources),
-    generator: "feed-data-build",
+    generator: 'feed-data-build',
   };
 
   const packageJson = {
@@ -111,33 +111,31 @@ export async function generateSpeciesPackage(
     version: entry.meta.dataVersion,
     private: true,
     description: `${entry.meta.name} feed formulation datasets (generated — do not edit)`,
-    type: "module",
+    type: 'module',
     sideEffects: false,
     exports: {
-      ".": { types: "./index.d.ts", default: "./index.js" },
-      "./*.json": "./*.json",
-      "./package.json": "./package.json",
+      '.': { types: './index.d.ts', default: './index.js' },
+      './*.json': './*.json',
+      './package.json': './package.json',
     },
   };
 
   const indexJs = [
-    "// GENERATED FILE — do not edit by hand.",
+    '// GENERATED FILE — do not edit by hand.',
     `// Source: data/${entry.id}/. Rebuild with \`pnpm data:build\`.`,
     'import { createRequire } from "node:module";',
-    "const require = createRequire(import.meta.url);",
-    ...datasets.map(
-      (dataset) => `export const ${dataset} = require("./${dataset}.json");`,
-    ),
+    'const require = createRequire(import.meta.url);',
+    ...datasets.map((dataset) => `export const ${dataset} = require("./${dataset}.json");`),
     'export const manifest = require("./manifest.json");',
-    "",
-  ].join("\n");
+    '',
+  ].join('\n');
 
   const indexDts = [
-    "// GENERATED FILE — do not edit by hand.",
+    '// GENERATED FILE — do not edit by hand.',
     ...datasets.map((dataset) => `export declare const ${dataset}: unknown;`),
-    "export declare const manifest: unknown;",
-    "",
-  ].join("\n");
+    'export declare const manifest: unknown;',
+    '',
+  ].join('\n');
 
   const dir = join(outDir, entry.id);
   await mkdir(dir, { recursive: true });
@@ -150,15 +148,13 @@ export async function generateSpeciesPackage(
 
   // Dataset bytes are copied verbatim from source.
   for (const dataset of present) {
-    const source = sources.find(
-      (s) => s.rel === `data/${entry.id}/${dataset}.json`,
-    );
+    const source = sources.find((s) => s.rel === `data/${entry.id}/${dataset}.json`);
     if (source) await write(`${dataset}.json`, source.content);
   }
-  await write("manifest.json", `${JSON.stringify(manifest, null, 2)}\n`);
-  await write("package.json", `${JSON.stringify(packageJson, null, 2)}\n`);
-  await write("index.js", indexJs);
-  await write("index.d.ts", indexDts);
+  await write('manifest.json', `${JSON.stringify(manifest, null, 2)}\n`);
+  await write('package.json', `${JSON.stringify(packageJson, null, 2)}\n`);
+  await write('index.js', indexJs);
+  await write('index.d.ts', indexDts);
 
   return {
     species: entry.id,
@@ -175,7 +171,7 @@ export async function generateSpeciesPackage(
  */
 export async function generateAll(
   dataDir: string = DATA_DIR,
-  outDir: string = GENERATED_DIR,
+  outDir: string = GENERATED_DIR
 ): Promise<BuildReport> {
   const validation = await validateDataRoot(dataDir);
   if (!validation.ok) throw new DataValidationError(validation.issues);
@@ -203,7 +199,7 @@ export async function generateAll(
  */
 export async function verifyGenerated(
   outDir: string,
-  entries: SpeciesEntry[],
+  entries: SpeciesEntry[]
 ): Promise<DataIssue[]> {
   const issues: DataIssue[] = [];
   for (const entry of entries) {
@@ -212,23 +208,23 @@ export async function verifyGenerated(
 
     const readJson = async (file: string): Promise<unknown | null> => {
       try {
-        return JSON.parse(await readFile(join(dir, file), "utf-8"));
+        return JSON.parse(await readFile(join(dir, file), 'utf-8'));
       } catch {
         issues.push({
           species: entry.id,
           file: rel(file),
-          path: "",
+          path: '',
           reason: `generated file \`${file}\` is missing or invalid JSON`,
         });
         return null;
       }
     };
 
-    const manifest = (await readJson("manifest.json")) as {
+    const manifest = (await readJson('manifest.json')) as {
       datasets?: unknown;
       package?: unknown;
     } | null;
-    const packageJson = (await readJson("package.json")) as {
+    const packageJson = (await readJson('package.json')) as {
       name?: unknown;
       exports?: unknown;
     } | null;
@@ -238,18 +234,16 @@ export async function verifyGenerated(
       if (manifest.package !== expected) {
         issues.push({
           species: entry.id,
-          file: rel("manifest.json"),
-          path: "package",
+          file: rel('manifest.json'),
+          path: 'package',
           reason: `expected \`${expected}\``,
         });
       }
       for (const dataset of SPECIES_DATASETS) {
-        const declared =
-          Array.isArray(manifest.datasets) &&
-          manifest.datasets.includes(dataset);
+        const declared = Array.isArray(manifest.datasets) && manifest.datasets.includes(dataset);
         let raw: string | null = null;
         try {
-          raw = await readFile(join(dir, `${dataset}.json`), "utf-8");
+          raw = await readFile(join(dir, `${dataset}.json`), 'utf-8');
         } catch {
           raw = null;
         }
@@ -267,23 +261,23 @@ export async function verifyGenerated(
           issues.push({
             species: entry.id,
             file: rel(`${dataset}.json`),
-            path: "",
-            reason: "dataset declared in manifest but not generated",
+            path: '',
+            reason: 'dataset declared in manifest but not generated',
           });
         }
         if (declared && exists && !parses) {
           issues.push({
             species: entry.id,
             file: rel(`${dataset}.json`),
-            path: "",
-            reason: "generated dataset is invalid JSON",
+            path: '',
+            reason: 'generated dataset is invalid JSON',
           });
         }
         if (!declared && exists) {
           issues.push({
             species: entry.id,
-            file: rel("manifest.json"),
-            path: "datasets",
+            file: rel('manifest.json'),
+            path: 'datasets',
             reason: `generated \`${dataset}.json\` is missing from the manifest`,
           });
         }
@@ -294,32 +288,30 @@ export async function verifyGenerated(
       if (packageJson.name !== packageNameFor(entry.id)) {
         issues.push({
           species: entry.id,
-          file: rel("package.json"),
-          path: "name",
+          file: rel('package.json'),
+          path: 'name',
           reason: `expected \`${packageNameFor(entry.id)}\``,
         });
       }
-      const exportsMap = packageJson.exports as
-        | Record<string, unknown>
-        | undefined;
-      if (!exportsMap || typeof exportsMap["."] === "undefined") {
+      const exportsMap = packageJson.exports as Record<string, unknown> | undefined;
+      if (!exportsMap || typeof exportsMap['.'] === 'undefined') {
         issues.push({
           species: entry.id,
-          file: rel("package.json"),
-          path: "exports",
+          file: rel('package.json'),
+          path: 'exports',
           reason: 'missing root "." export',
         });
       }
     }
 
-    for (const file of ["index.js", "index.d.ts"]) {
+    for (const file of ['index.js', 'index.d.ts']) {
       try {
-        await readFile(join(dir, file), "utf-8");
+        await readFile(join(dir, file), 'utf-8');
       } catch {
         issues.push({
           species: entry.id,
           file: rel(file),
-          path: "",
+          path: '',
           reason: `generated file \`${file}\` is missing`,
         });
       }
@@ -341,18 +333,16 @@ export async function verifyGenerated(
  *
  * Never touches `data/`.
  */
-export async function cleanGenerated(
-  outDir: string = GENERATED_DIR,
-): Promise<void> {
+export async function cleanGenerated(outDir: string = GENERATED_DIR): Promise<void> {
   await mkdir(outDir, { recursive: true });
-  const { readdir: readDir } = await import("node:fs/promises");
+  const { readdir: readDir } = await import('node:fs/promises');
   const entries = await readDir(outDir, { withFileTypes: true });
   for (const entry of entries) {
     if (!entry.isDirectory()) continue;
     const dir = join(outDir, entry.name);
     const files = await readDir(dir);
     for (const file of files) {
-      if (file === "package.json") continue; // membership stub — see above
+      if (file === 'package.json') continue; // membership stub — see above
       await rm(join(dir, file), { recursive: true, force: true });
     }
   }

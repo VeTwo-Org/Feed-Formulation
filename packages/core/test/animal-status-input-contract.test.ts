@@ -1,10 +1,11 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, beforeEach } from "vitest";
 
 import {
   resolveAnimalStatus,
   AnimalStatusErrorCode,
   type AnimalStatusResult,
 } from "../calc/animal-status";
+import { speciesResolverRegistry } from "../calc/animal-status/registry";
 
 //==========================================================================================//
 //  Test helpers                                                                            //
@@ -559,6 +560,15 @@ describe("Animal Status — Six-Field Contract: Breeding and Reproductive Compat
 //==========================================================================================//
 
 describe("Animal Status — Six-Field Contract: Other Species", () => {
+  // Unregister any non-horse species mock resolvers leaked by other test
+  // files so cattle, sheep, goat, rabbit, and poultry are correctly treated
+  // as unregistered. Horse is intentionally left registered.
+  beforeEach(() => {
+    for (const species of ["cattle", "sheep", "goat", "rabbit", "poultry"]) {
+      speciesResolverRegistry.unregister(species);
+    }
+  });
+
   it("unregistered species returns UNREGISTERED_SPECIES", () => {
     for (const species of ["cattle", "sheep", "goat", "rabbit", "poultry"]) {
       const result = resolveAnimalStatus({

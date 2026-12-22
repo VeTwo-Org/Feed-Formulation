@@ -1,6 +1,6 @@
 # Bazel build for @vetwo/feed-data-goat (Phase B, Batch 3).
 #
-# Generated goat feed data package. Builds with tsup, tests with vitest.
+# Generated goat feed data package. Builds with tsc, tests with vitest.
 
 load("@npm//:defs.bzl", "npm_link_all_packages")
 load("@aspect_rules_js//npm:defs.bzl", "npm_package")
@@ -11,19 +11,16 @@ npm_link_all_packages()
 
 vetwo_bundle(
     name = "build",
+    tool = "typescript",
     srcs = glob(["src/**/*.ts"]) + [
         "package.json",
         "tsconfig.json",
+        "tsconfig.build.json",
     ],
     deps = [
         ":node_modules/typescript",
-        ":node_modules/tsup",
     ],
-    config = "tsup.config.ts",
-    args = [],
-    env = {
-        "VETWO_TSCONFIG_NO_ROOTDIR": "1",
-    },
+    args = ["-p", "tsconfig.build.json"],
     tags = ["manual"],
     visibility = ["//visibility:public"],
 )

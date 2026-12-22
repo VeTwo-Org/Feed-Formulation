@@ -54,7 +54,7 @@ export const ValidationErrorCodeConst = {
   SCHEMA_VALIDATION_ERROR: "SCHEMA_VALIDATION_ERROR",
 } as const;
 
-export type ValidationErrorCode = keyof typeof ValidationErrorCodeConst;
+type ValidationErrorCode = keyof typeof ValidationErrorCodeConst;
 
 // -----------------------------------------------------------------------------
 // Helper: create a validation error

@@ -1,28 +1,17 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono, Inter } from "next/font/google";
-import "@/styles/globals.css";
-import { SmoothScrollProvider } from "@/components/providers/SmoothScrolling";
-import { ThemeProvider } from "@/components/providers/ThemeProvider";
-import { SiteHeader } from "@/components/SiteHeader";
-import { SiteFooter } from "@/components/SiteFooter";
-import { cn } from "@/lib/utils";
+import type { Metadata } from 'next';
+import { Inter } from 'next/font/google';
+import '@/styles/globals.css';
+import { SmoothScrollProvider } from '@/components/providers/SmoothScrolling';
+import { ThemeProvider } from '@/components/providers/ThemeProvider';
+import { SiteHeader } from '@/components/SiteHeader';
+import { SiteFooter } from '@/components/SiteFooter';
+import { cn } from '@/lib/utils';
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
 
 export const metadata: Metadata = {
-  title: "Feed Formulation",
-  description:
-    "Powerfull app that manage and create th animal feed formulation for vet studints",
+  title: 'Feed Formulation',
+  description: 'Powerfull app that manage and create th animal feed formulation for vet studints',
 };
 
 export default function RootLayout({
@@ -31,10 +20,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={cn("font-sans", inter.variable)} suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+    <html lang="en" className={cn('font-sans', inter.variable)} suppressHydrationWarning>
+      <body className="antialiased">
         <SmoothScrollProvider>
           <ThemeProvider attribute="class" defaultTheme="light">
             <SiteHeader />

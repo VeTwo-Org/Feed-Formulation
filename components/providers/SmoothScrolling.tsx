@@ -1,83 +1,12 @@
-"use client";
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useRef,
-  useState,
-  ReactNode,
-} from "react";
-import Lenis from "lenis";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger"; // مهم جداً تربطيهم ببعض
+'use client';
 
-type LenisContextType = Lenis | null;
-const LenisContext = createContext<LenisContextType>(null);
+import type { ReactNode } from 'react';
 
-export const SmoothScrollProvider = ({ children }: { children: ReactNode }) => {
-  const [lenis, setLenis] = useState<Lenis | null>(null);
-  const lenisRef = useRef<Lenis | null>(null);
-
-  useEffect(() => {
-    // 1. تعريف Lenis
-    const instance = new Lenis({
-      duration: 1.5,
-      lerp: 0.04,
-      wheelMultiplier: 1,
-      touchMultiplier: 1.5,
-      smoothWheel: true,
-      syncTouch: true,
-      autoResize: true,
-    });
-
-    lenisRef.current = instance;
-    // Initialize the external Lenis instance once; legitimate effect, not a cascading update.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setLenis(instance);
-
-    // 2. مزامنة GSAP مع Lenis (الحل السحري للتعليق)
-    // بنخلي GSAP هي اللي تدير التوقيت بدلاً من requestAnimationFrame اليدوية
-    const updateLenis = (time: number) => {
-      instance.raf(time * 1000);
-    };
-
-    gsap.ticker.add(updateLenis);
-
-    // منع GSAP من القفز عند حدوث lag بسيط
-    gsap.ticker.lagSmoothing(0);
-
-    // ربط ScrollTrigger بـ Lenis عشان الأنميشن ما يقطعش
-    instance.on("scroll", () => {
-      ScrollTrigger.update();
-    });
-
-    // 3. ميزة تعطيل الـ Hover أثناء السكرول
-    let scrollTimeout: NodeJS.Timeout;
-    const onScroll = () => {
-      if (!document.body.classList.contains("is-scrolling")) {
-        document.body.classList.add("is-scrolling");
-      }
-      clearTimeout(scrollTimeout);
-      scrollTimeout = setTimeout(() => {
-        document.body.classList.remove("is-scrolling");
-      }, 150);
-    };
-
-    instance.on("scroll", onScroll);
-
-    // 4. التنظيف (Cleanup)
-    return () => {
-      gsap.ticker.remove(updateLenis);
-      instance.off("scroll", onScroll);
-      instance.destroy();
-      clearTimeout(scrollTimeout);
-      setLenis(null);
-    };
-  }, []);
-
-  return (
-    <LenisContext.Provider value={lenis}>{children}</LenisContext.Provider>
-  );
-};
-
-export const useLenis = () => useContext(LenisContext);
+/**
+ * Anchor scrolling is handled natively by styles/globals.css with reduced-motion
+ * support. The provider is kept as a stable layout boundary without loading
+ * Lenis/GSAP just to scroll to in-page anchors.
+ */
+export function SmoothScrollProvider({ children }: { children: ReactNode }) {
+  return <>{children}</>;
+}

@@ -277,9 +277,7 @@ export const ExecutionTraceSchema = z.object({
   truncated: z.boolean().default(false),
   /** Diagnostic explaining truncation or incompleteness, when applicable. */
   truncationDiagnostic: z.string().optional(),
-  instrumentationErrors: z
-    .array(ErrorInfoSchema)
-    .default([]),
+  instrumentationErrors: z.array(ErrorInfoSchema).default([]),
 });
 
 export type ExecutionTrace = z.infer<typeof ExecutionTraceSchema>;

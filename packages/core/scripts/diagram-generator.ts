@@ -674,10 +674,14 @@ export function renderPNG(
   fs.writeFileSync(tmpSvg, svgContent);
 
   try {
-    // png:exclude-chunks=tIME prevents ImageMagick from writing a non-deterministic
-    // modification-time chunk, so repeated PNG renders are byte-identical.
+    // Use `-density` alone to control output resolution instead of the
+    // slower two-step `-density` + `-resize` pipeline. Rendering once at
+    // the target resolution is significantly faster than rendering at a
+    // lower density then upscaling with `-resize`. The `png:exclude-chunks=tIME`
+    // define keeps repeated renders byte-identical (no modification-time chunk).
+    const density = Math.round(96 * scale);
     execSync(
-      `convert -density 150 -background none -define png:exclude-chunks=tIME -resize ${scale * 100}% "${tmpSvg}" "${outputPath}"`,
+      `convert -density ${density} -background none -define png:exclude-chunks=tIME "${tmpSvg}" "${outputPath}"`,
       {
         stdio: "pipe",
       },

@@ -31,11 +31,11 @@ Bazel owns those generated artifacts; they are build outputs, not hand-authored 
 
 ## 3. Exact Files and Components Changed
 
-| File | Change | Purpose |
-|------|--------|---------|
-| `packages/core/scripts/pdf-generator.ts` | Set deterministic `CreationDate`/`ModDate` derived from `model.sourceHash` before `doc.save()` | Eliminates wall-clock timestamp nondeterminism in PDF header |
-| `packages/core/test/pdf-generator.test.ts` | Added `pdf reproducibility` describe block (byte-identical + sourceHash tests); fixed stale comment claiming bytes were non-identical; added timeouts to slow PDF tests | Automated reproducibility verification with diagnostic classification |
-| `tsconfig.json` (root) | Added `bazel-Feed-Formulation`, `bazel-bin`, `bazel-out`, `bazel-testlogs`, `packages` to `exclude` | Stops root tsc from scanning Bazel-generated artifacts and workspace-package sources (each package owns its own type-check) |
+| File                                       | Change                                                                                                                                                                  | Purpose                                                                                                                     |
+| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `packages/core/scripts/pdf-generator.ts`   | Set deterministic `CreationDate`/`ModDate` derived from `model.sourceHash` before `doc.save()`                                                                          | Eliminates wall-clock timestamp nondeterminism in PDF header                                                                |
+| `packages/core/test/pdf-generator.test.ts` | Added `pdf reproducibility` describe block (byte-identical + sourceHash tests); fixed stale comment claiming bytes were non-identical; added timeouts to slow PDF tests | Automated reproducibility verification with diagnostic classification                                                       |
+| `tsconfig.json` (root)                     | Added `bazel-Feed-Formulation`, `bazel-bin`, `bazel-out`, `bazel-testlogs`, `packages` to `exclude`                                                                     | Stops root tsc from scanning Bazel-generated artifacts and workspace-package sources (each package owns its own type-check) |
 
 No domain, scientific, formula, dataset, resolver, or public API files were modified.
 
@@ -48,11 +48,13 @@ The fix targets **source of truth determinism**:
 - **C. Visual/content reproducibility:** Verified — identical text, formulas, substitutions, symbols, input values, intermediate results, ranges, interpretation, diagram ordering, provenance categories, units, and numerical values across builds.
 
 ### What is byte-deterministic (after fix)
+
 - PDF bytes: identical across repeated builds for all 3 workflows × 3 levels (9 PDFs), confirmed via `cmp` and md5.
 - PDF metadata dates: stable (derived from sourceHash).
 - Font embedding/subsetting: deterministic.
 
 ### What is intentionally NOT byte-deterministic
+
 - Nothing remains nondeterministic in the render pipeline. Full byte-identical output is achieved.
 
 **Documented contract:** Same canonical input → same publishing model → same `sourceHash` → byte-identical PDF. `generatedAt` (model wall-clock timestamp) remains informational and is excluded from `sourceHash`; it is not part of reproducibility.
@@ -62,6 +64,7 @@ The fix targets **source of truth determinism**:
 `computeSourceHash(workflowDef, educational, trace)` hashes: `workflowId`, `version`, step `stepId`+`order`, educational stepIds, and optional trace traceId/executionId. `level` is intentionally excluded (it is a rendering choice, not source content).
 
 Verification:
+
 - Same workflow + same level → identical `sourceHash` across repeated `buildPublishingModel` calls. ✓
 - Same workflow + different level → identical `sourceHash` (by design; sourceHash fingerprints source content, not rendering level). ✓
 - Different workflow → different `sourceHash`. ✓
@@ -74,19 +77,22 @@ Before fix: 217 root `tsc` errors, 100% under `bazel-Feed-Formulation/` (Bazel-g
 After fix: 0 bazel-generated errors. Remaining **12 errors** in `scripts/data/` (data-platform validation tooling, zod type-compatibility issues) — **pre-existing** (confirmed present in the original `tsconfig.json` before this change) and **outside W6.5 scope** (unrelated to publishing, not Bazel-generated, not stale artifacts). Classified and documented; not fixed per scope restrictions ("do not modify unrelated code", "no broad TypeScript migration").
 
 Root TypeScript errors are now correctly classified:
-| Source | Count | Status |
-|--------|-------|--------|
-| Bazel-generated artifacts (`bazel-out`, `bazel-bin`, `bazel-testlogs`, `external/`) | 205 | ELIMINATED by exclude |
-| Workspace package sources/tests (`packages/core/test/...`) | previously hidden among bazel errors | excluded from root (each package owns check-types) |
-| `scripts/data/` (pre-existing zod issues) | 12 | pre-existing, out of scope, documented |
+
+| Source                                                                              | Count                                | Status                                             |
+| ----------------------------------------------------------------------------------- | ------------------------------------ | -------------------------------------------------- |
+| Bazel-generated artifacts (`bazel-out`, `bazel-bin`, `bazel-testlogs`, `external/`) | 205                                  | ELIMINATED by exclude                              |
+| Workspace package sources/tests (`packages/core/test/...`)                          | previously hidden among bazel errors | excluded from root (each package owns check-types) |
+| `scripts/data/` (pre-existing zod issues)                                           | 12                                   | pre-existing, out of scope, documented             |
 
 ## 7. Tests and Commands Executed
 
 **New tests** (`packages/core/test/pdf-generator.test.ts`, 18 total, all passing):
+
 - `pdf reproducibility > builds byte-identical PDFs for every workflow and level across repeated builds` — 3 builds × 9 PDFs, `cmp` byte-identical, `sourceHash` stable, text identical via pdftotext.
 - `pdf reproducibility > produces identical publishing-model content and sourceHash across builds` — sourceHash stability, cross-level hash contract, cross-workflow hash difference, validation passes.
 
 **Executed validation:**
+
 - `pnpm --dir packages/core run check-types` — clean (0 errors).
 - `npx tsc --noEmit -p tsconfig.json` (root) — 0 bazel-generated errors; 12 pre-existing `scripts/data` errors (documented).
 - `pnpm --dir packages/core exec vitest run` — 1023 tests passing across 26 files.
@@ -96,15 +102,15 @@ Root TypeScript errors are now correctly classified:
 
 ## 8. Before/After Results
 
-| Metric | Before W6.5 | After W6.5 |
-|--------|-------------|------------|
-| PDF bytes across 3 identical builds (HORSE_DFI deep-dive) | 3 different md5 hashes | 1 identical md5 hash (byte-identical) |
-| PDF bytes across all 9 docs (pairwise) | differed | all byte-identical |
-| Root tsc bazel-generated errors | 205 | 0 |
-| Root tsc total errors | 217 | 12 (pre-existing scripts/data, out of scope) |
-| Core tests | 1021 | 1023 (+2 reproducibility) |
-| Core typecheck | clean | clean |
-| Web build | succeeds | succeeds |
+| Metric                                                    | Before W6.5            | After W6.5                                   |
+| --------------------------------------------------------- | ---------------------- | -------------------------------------------- |
+| PDF bytes across 3 identical builds (HORSE_DFI deep-dive) | 3 different md5 hashes | 1 identical md5 hash (byte-identical)        |
+| PDF bytes across all 9 docs (pairwise)                    | differed               | all byte-identical                           |
+| Root tsc bazel-generated errors                           | 205                    | 0                                            |
+| Root tsc total errors                                     | 217                    | 12 (pre-existing scripts/data, out of scope) |
+| Core tests                                                | 1021                   | 1023 (+2 reproducibility)                    |
+| Core typecheck                                            | clean                  | clean                                        |
+| Web build                                                 | succeeds               | succeeds                                     |
 
 ## 9. Remaining Limitations
 
@@ -117,6 +123,7 @@ Root TypeScript errors are now correctly classified:
 **W6.5 — SUCCESS**
 
 Both remediation objectives achieved:
+
 1. PDF rendering is now byte-deterministic (only timestamps were nondeterministic; now pinned). Font subsetting/typography unchanged.
 2. Stale Bazel artifacts no longer cause root TypeScript failures; errors correctly classified; TypeScript strictness intact.
 
