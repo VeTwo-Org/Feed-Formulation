@@ -795,3 +795,93 @@ Foundation) is in progress.
 - `docs/migrations/bun-first/node-dependency-inventory.md` — Node.js dependency inventory
 - `docs/migrations/bun-first/typescript-7-readiness.md` — TypeScript 7 readiness audit
 - `docs/migrations/bun-first/migration-risk-register.md` — Migration risk register
+
+## Educational Extraction — `@vetwo/feed-workflow-learning`
+
+The educational workflow system (workflow definitions, educational metadata,
+runtime traces, publishing models, diagram/SVG/PDF generation, and validation)
+is being extracted from `@vetwo/feed-core` into a new standalone package:
+
+- **Package:** `@vetwo/feed-workflow-learning` at `packages/workflow-learning/`
+- **Reports:** `docs/migrations/educational-extraction/task-01-architecture-audit-and-extraction-boundary.md`, `task-02-standalone-package-foundation.md`, `task-03-workflow-definitions-and-publishing-extraction.md`, `task-04-runtime-trace-and-core-integration.md`, `task-05-svg-diagrams-and-web-rendering-extraction.md`, `task-06-pdf-and-educational-documents-extraction.md`
+
+### Strict dependency direction (enforced)
+
+```text
+Educational Edition
+       |
+       +--------------------------+
+       |                          |
+       v                          v
+   feed-core           feed-workflow-learning
+                              |
+                              v
+                           feed-core
+```
+
+- `@vetwo/feed-core` must NOT depend on `@vetwo/feed-workflow-learning`.
+- `@vetwo/feed-workflow-learning` MAY depend on `@vetwo/feed-core` (one-way only).
+- Core must not import PDF, SVG, diagram, publishing, trace, educational-document,
+  or educational-rendering implementations.
+- Educational rendering libraries must not become dependencies of Core.
+
+### Planned tasks (Task 01–07 complete; 08 pending)
+
+1. Task 01 — Architecture Audit & Extraction Boundary (SUCCESS)
+2. Task 02 — Standalone Package Foundation (SUCCESS)
+3. Task 03 — Workflow Definitions & Publishing Model (SUCCESS)
+   - Report: `docs/migrations/educational-extraction/task-03-workflow-definitions-and-publishing-extraction.md`
+   - Migrated: `schema.ts`, `validator.ts`, 3 workflow definitions, educational schema + metadata, `publishing-model.ts`
+4. Task 04 — Runtime Trace & Core Integration (SUCCESS)
+   - Report: `docs/migrations/educational-extraction/task-04-runtime-trace-and-core-integration.md`
+   - Migrated: `educational-trace-adapter.ts` (imports `ExecutionTrace` types from Core via `@vetwo/feed-core/workflow`)
+   - Core change: additive type-only trace re-exports in `calc/workflow/index.ts` (no behavior change)
+5. Task 05 — SVG, Diagrams & Web Rendering Extraction (SUCCESS)
+   - Report: `docs/migrations/educational-extraction/task-05-svg-diagrams-and-web-rendering-extraction.md`
+   - Migrated: `src/svg/design-tokens.ts`, `src/svg/diagram-generator.ts` (+ `./svg` export), `generateAllDiagrams`/`generateDiagram` (PNG non-fatal, deterministic SVG)
+   - Web repoint: `app/learn/[workflowId]/page.tsx` now imports `buildPublishingModel`/`listPublishableWorkflows`/`WorkflowId`/publishing types from `@vetwo/feed-workflow-learning`; root `package.json` gained `"@vetwo/feed-workflow-learning": "workspace:*"`. Model equivalence verified (identical except `generatedAt`); `next build` EXIT:0, `/learn/[workflowId]` builds.
+6. Task 06 — PDF & Educational Documents Extraction (SUCCESS)
+   - Report: `docs/migrations/educational-extraction/task-06-pdf-and-educational-documents-extraction.md`
+   - Migrated: `src/pdf/pdf-generator.ts` (+ `./pdf` export; embedded Noto Sans, sourceHash-pinned deterministic timestamps, byte-identical PDFs) and `src/educational-docs/educational-doc-generator.ts` (+ `./educational-docs` export; `main()` guarded for Bazel/vitest, REPO_ROOT-resolved)
+   - Tests: `test/pdf-generator.test.ts`, `test/educational-doc-generator.test.ts`; full suite 58 passing
+7. Task 07 — Testing, Build & Package Independence (SUCCESS)
+   - Report: `docs/migrations/educational-extraction/task-07-testing-build-and-package-independence.md`
+   - `verify` = `check-types && test && build && lint` (all pass): `check-types` clean (src+test), `build` (tsup ESM + `tsc -p tsconfig.build-types.json` declarations), `test` 73 tests across 7 files, `lint` 0 errors via flat `eslint.config.mjs`
+   - `format:check` passes via Prettier; `format` applied
+   - Bazel: `bazel build //packages/workflow-learning:vitest` and `bazel test //packages/workflow-learning:vitest` both pass (BUILD.bazel uses `size = "large"`; `forceExit: true` in vitest.config.ts)
+   - Isolated consumer test (3.6): temp TS/ESM project symlinking the package; all entrypoints (`.`, `./svg`, `./pdf`, `./educational-docs`, `./definitions`, `./validation`, `./trace`, `./audit`) resolve; TS typecheck clean; PDF/SVG/educational-doc generation and audit all work at runtime
+   - `workflow:audit` and `workflow:audit:update` scripts wired; audit reports PASS (0/0/0)
+   - Regression: Core tests 1038/1038 pass (pre-existing tsup DTS sourcemap error at `validator.ts:59` unchanged)
+
+Change-safety: no Core source files modified; no educational files moved/deleted;
+no scientific formulas/data changed; no new package manager; pnpm remains
+exclusive for installation and the lockfile.
+
+### Build / test commands (new package)
+
+- `pnpm --dir packages/workflow-learning run check-types`
+- `pnpm --dir packages/workflow-learning run build`
+- `pnpm --dir packages/workflow-learning run test`
+- `pnpm --dir packages/workflow-learning run lint`
+- `pnpm --dir packages/workflow-learning run format:check`
+- `pnpm --dir packages/workflow-learning run verify`
+- `pnpm --dir packages/workflow-learning run workflow:audit`
+- `pnpm --dir packages/workflow-learning run workflow:audit:update`
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

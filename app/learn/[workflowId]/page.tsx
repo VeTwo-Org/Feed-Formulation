@@ -4,20 +4,86 @@
 //  Consumes the shared publishing model (W5) — single source of truth for Web and PDF.     //
 //==========================================================================================//
 
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import {
+  ArrowDown,
+  ArrowLeft,
+  Check,
+  CircleAlert,
+  TriangleAlert,
+} from "lucide-react";
 
-import type { WorkflowId } from "../../../packages/core/calc/workflow/schema";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Badge } from "@/components/ui/badge";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
+import { Button } from "@/components/ui/button";
+import { LevelSwitcher } from "@/components/LevelSwitcher";
 import type {
   FormulaPresentation,
   PublishingModel,
   StepPresentation,
-} from "../../../packages/core/scripts/publishing-model";
-import { buildPublishingModel, listPublishableWorkflows } from "../../../packages/core/scripts/publishing-model";
+  WorkflowId,
+} from "@vetwo/feed-workflow-learning";
+import { buildPublishingModel, listPublishableWorkflows } from "@vetwo/feed-workflow-learning";
 
 const LEVEL_LABELS: Record<string, string> = {
   overview: "Overview",
   standard: "Standard",
   "deep-dive": "Deep Dive",
+};
+
+const OPERATION_STYLES: Record<string, { dot: string; text: string }> = {
+  validation: {
+    dot: "bg-chart-3",
+    text: "text-muted-foreground",
+  },
+  lookup: {
+    dot: "bg-chart-1",
+    text: "text-foreground",
+  },
+  calculation: {
+    dot: "bg-accent",
+    text: "text-accent",
+  },
+  orchestration: {
+    dot: "bg-chart-2",
+    text: "text-muted-foreground",
+  },
+  transformation: {
+    dot: "bg-chart-4",
+    text: "text-muted-foreground",
+  },
+  error: {
+    dot: "bg-destructive",
+    text: "text-destructive",
+  },
+};
+
+const CATEGORY_STYLES: Record<string, { dot: string; text: string }> = {
+  canonical: {
+    dot: "bg-chart-1",
+    text: "text-muted-foreground",
+  },
+  generated: {
+    dot: "bg-chart-3",
+    text: "text-muted-foreground",
+  },
+  runtime: {
+    dot: "bg-chart-2",
+    text: "text-muted-foreground",
+  },
+  derived: {
+    dot: "bg-chart-4",
+    text: "text-muted-foreground",
+  },
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ workflowId: string }> }) {
@@ -69,23 +135,39 @@ export default async function WorkflowPage({
   }
 
   return (
-    <div className="mx-auto w-full max-w-4xl px-5 py-8 sm:px-8 lg:py-12 lg:max-w-5xl">
+    <div className="mx-auto w-full max-w-[1320px] px-5 py-8 sm:px-8 lg:py-12">
       <WorkflowHeader model={model} level={level} />
-      <nav className="mt-8 mb-12 hidden sm:block" aria-label="Workflow sections">
-        <SectionNavigation model={model} />
-      </nav>
-      <article className="prose prose-lg sm:prose-xl max-w-none">
-        <WorkflowIntroduction model={model} />
-        <WorkflowDiagramSection model={model} />
-        <WorkflowStepsSection model={model} level={level} />
-        <WorkflowFormulasSection model={model} level={level} />
-        <WorkflowDataSourcesSection model={model} level={level} />
-        <WorkflowSummarySection model={model} />
-        <WorkflowGlossarySection model={model} />
-        <WorkflowReferencesSection model={model} />
-      </article>
-      {model.trace && <RuntimeTraceSection trace={model.trace} />}
-      <WorkflowFooter model={model} />
+
+      <div className="mt-12 grid gap-10 lg:grid-cols-[210px_minmax(0,1fr)] xl:grid-cols-[220px_minmax(0,780px)] xl:justify-between xl:gap-16">
+        <aside className="hidden lg:block">
+          <div className="sticky top-28">
+            <p className="editorial-label border-b border-border pb-3 text-muted-foreground">
+              Contents
+            </p>
+            <SectionNavigation model={model} className="mt-3" />
+          </div>
+        </aside>
+
+        <div className="min-w-0">
+          <nav className="mb-10 lg:hidden" aria-label="Workflow sections">
+            <SectionNavigation model={model} horizontal />
+          </nav>
+
+          <article className="workflow-body">
+            <WorkflowIntroduction model={model} />
+            <WorkflowDiagramSection model={model} />
+            <WorkflowStepsSection model={model} />
+            <WorkflowFormulasSection model={model} />
+            <WorkflowDataSourcesSection model={model} />
+            <WorkflowSummarySection model={model} />
+            <WorkflowGlossarySection model={model} />
+            <WorkflowReferencesSection model={model} />
+          </article>
+
+          {model.trace && <RuntimeTraceSection trace={model.trace} />}
+          <WorkflowFooter model={model} />
+        </div>
+      </div>
     </div>
   );
 }
@@ -98,82 +180,214 @@ function WorkflowHeader({
   level: string;
 }) {
   return (
-    <header className="mb-12">
-      <div className="flex items-center gap-2 mb-2">
-        <span className="inline-flex items-center rounded-full border border-border px-2.5 py-0.5 text-xs font-semibold text-muted-foreground">
-          {model.workflow.domain}
-        </span>
-        <span className="inline-flex items-center rounded-full border border-border px-2.5 py-0.5 text-xs font-semibold text-muted-foreground">
-          {LEVEL_LABELS[level]}
-        </span>
+    <header>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink asChild>
+                <Link href="/">Home</Link>
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbLink asChild>
+                <Link href="/learn">Learning hub</Link>
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>{model.workflow.title}</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+
+        <LevelSwitcher level={level} />
       </div>
-      <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{model.workflow.title}</h1>
-      <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
+
+      <h1 className="hero-rise mt-8 max-w-4xl font-display text-[clamp(2.6rem,5vw,4.4rem)] leading-[0.98] font-semibold tracking-[-0.03em] text-balance">
+        {model.workflow.title}
+      </h1>
+      <p className="hero-rise-delay mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
         {model.workflow.introduction}
       </p>
-      {model.warnings.length > 0 && (
-        <div className="mt-6 rounded-lg border border-yellow-200 bg-yellow-50/50 p-4">
-          <h4 className="text-sm font-semibold text-yellow-900">Content notes</h4>
-          <ul className="mt-2 text-sm text-yellow-800 list-disc list-inside space-y-1">
-            {model.warnings.map((w) => (
-              <li key={w}>{w}</li>
-            ))}
-          </ul>
+
+      <dl className="mt-8 flex flex-wrap gap-x-8 gap-y-3 border-y border-foreground/20 py-4">
+        <div className="flex items-baseline gap-2">
+          <dt className="editorial-label text-muted-foreground">Domain</dt>
+          <dd className="text-sm font-medium">{model.workflow.domain}</dd>
         </div>
+        <div className="flex items-baseline gap-2">
+          <dt className="editorial-label text-muted-foreground">Level</dt>
+          <dd className="text-sm font-medium">
+            {LEVEL_LABELS[level] ?? level}
+          </dd>
+        </div>
+        <div className="flex items-baseline gap-2">
+          <dt className="editorial-label text-muted-foreground">Steps</dt>
+          <dd className="font-mono text-xs">{model.workflow.steps.length}</dd>
+        </div>
+        <div className="flex items-baseline gap-2">
+          <dt className="editorial-label text-muted-foreground">ID</dt>
+          <dd className="font-mono text-xs">{model.workflow.workflowId}</dd>
+        </div>
+      </dl>
+
+      {model.warnings.length > 0 && (
+        <Alert variant="warning" className="mt-6">
+          <TriangleAlert className="size-4" aria-hidden />
+          <AlertTitle>Content notes</AlertTitle>
+          <AlertDescription>
+            <ul className="list-disc space-y-1 pl-4">
+              {model.warnings.map((w) => (
+                <li key={w}>{w}</li>
+              ))}
+            </ul>
+          </AlertDescription>
+        </Alert>
       )}
     </header>
   );
 }
 
-function SectionNavigation({ model }: { model: NonNullable<PublishingModel> }) {
+function getSections(model: NonNullable<PublishingModel>) {
   const sections = [
-    { id: "introduction", label: "Introduction" },
-    { id: "diagram", label: "Workflow Diagram" },
-    { id: "steps", label: "Step-by-Step" },
-    { id: "formulas", label: "Formulas" },
-    { id: "data-sources", label: "Data Sources" },
-    { id: "summary", label: "Summary" },
-    { id: "glossary", label: "Glossary" },
-    { id: "references", label: "References" },
+    { id: "introduction", label: "Introduction", present: true },
+    {
+      id: "diagram",
+      label: "Workflow Diagram",
+      present: Boolean(model.workflow.diagramReference),
+    },
+    { id: "steps", label: "Step-by-Step", present: true },
+    {
+      id: "formulas",
+      label: "Formulas",
+      present: model.workflow.steps.some((step) => step.formula !== undefined),
+    },
+    {
+      id: "data-sources",
+      label: "Data Sources",
+      present: model.workflow.steps.some((step) => step.dataSource !== undefined),
+    },
+    { id: "summary", label: "Summary", present: true },
+    {
+      id: "glossary",
+      label: "Glossary",
+      present: model.workflow.glossary.length > 0,
+    },
+    {
+      id: "references",
+      label: "References",
+      present: model.workflow.references.length > 0,
+    },
+    { id: "runtime-trace", label: "Runtime Trace", present: Boolean(model.trace) },
   ];
+
+  return sections.filter((section) => section.present);
+}
+
+function SectionNavigation({
+  model,
+  className,
+  horizontal = false,
+}: {
+  model: NonNullable<PublishingModel>;
+  className?: string;
+  horizontal?: boolean;
+}) {
+  const sections = getSections(model);
+
+  if (horizontal) {
+    return (
+      <div className="flex flex-wrap gap-x-4 gap-y-2 border-y border-border py-3">
+        {sections.map((section) => (
+          <a
+            key={section.id}
+            href={`#${section.id}`}
+            className="text-xs text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+          >
+            {section.label}
+          </a>
+        ))}
+      </div>
+    );
+  }
+
   return (
-    <div className="flex flex-wrap gap-1 text-xs">
-      {sections.map((s) => (
-        <a
-          key={s.id}
-          href={`#${s.id}`}
-          className="px-3 py-1.5 rounded-md border border-border text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
-        >
-          {s.label}
-        </a>
+    <ul className={`border-l border-border ${className ?? ""}`}>
+      {sections.map((section) => (
+        <li key={section.id}>
+          <a
+            href={`#${section.id}`}
+            className="-ml-px block border-l border-transparent py-1.5 pl-4 text-sm text-muted-foreground transition-colors hover:border-accent hover:text-foreground"
+          >
+            {section.label}
+          </a>
+        </li>
       ))}
-    </div>
+    </ul>
+  );
+}
+
+function SectionHeading({
+  children,
+  id,
+}: {
+  children: React.ReactNode;
+  id?: string;
+}) {
+  return (
+    <h2
+      id={id}
+      className="font-display text-3xl font-semibold tracking-[-0.02em] sm:text-4xl"
+    >
+      {children}
+    </h2>
   );
 }
 
 function WorkflowIntroduction({ model }: { model: NonNullable<PublishingModel> }) {
   return (
-    <section id="introduction" className="mb-16">
-      <h2 className="text-2xl font-semibold tracking-tight mb-4">Introduction</h2>
-      <p className="text-muted-foreground leading-relaxed">
+    <section id="introduction" className="scroll-mt-28">
+      <SectionHeading>Introduction</SectionHeading>
+      <p className="mt-4 max-w-[68ch] text-lg leading-relaxed text-muted-foreground">
         {model.workflow.introduction}
       </p>
 
-      <div className="mt-8">
-        <h3 className="text-lg font-semibold mb-3">Learning objectives</h3>
-        <ul className="list-disc list-inside space-y-2 text-muted-foreground">
-          {model.workflow.learningObjectives.map((obj) => (
-            <li key={obj}>{obj}</li>
+      <div className="mt-9">
+        <h3 className="font-display text-xl font-semibold tracking-[-0.01em]">
+          Learning objectives
+        </h3>
+        <ul className="mt-3 border-t border-border">
+          {model.workflow.learningObjectives.map((objective) => (
+            <li
+              key={objective}
+              className="flex gap-3 border-b border-border py-3 text-[0.95rem] leading-relaxed"
+            >
+              <Check className="mt-1 size-3.5 shrink-0 text-accent" aria-hidden />
+              <span>{objective}</span>
+            </li>
           ))}
         </ul>
       </div>
 
       {model.workflow.prerequisites.length > 0 && (
-        <div className="mt-8">
-          <h3 className="text-lg font-semibold mb-3">Prerequisites</h3>
-          <ul className="list-disc list-inside space-y-2 text-muted-foreground">
-            {model.workflow.prerequisites.map((p) => (
-              <li key={p}>{p}</li>
+        <div className="mt-8 border border-border bg-card p-5">
+          <h3 className="editorial-label text-muted-foreground">
+            Prerequisites
+          </h3>
+          <ul className="mt-3 space-y-2">
+            {model.workflow.prerequisites.map((prerequisite) => (
+              <li
+                key={prerequisite}
+                className="flex gap-3 text-sm leading-relaxed text-muted-foreground"
+              >
+                <span
+                  className="mt-2 size-1.5 shrink-0 bg-accent"
+                  aria-hidden
+                />
+                {prerequisite}
+              </li>
             ))}
           </ul>
         </div>
@@ -185,170 +399,226 @@ function WorkflowIntroduction({ model }: { model: NonNullable<PublishingModel> }
 function WorkflowDiagramSection({ model }: { model: NonNullable<PublishingModel> }) {
   if (!model.workflow.diagramReference) return null;
   return (
-    <section id="diagram" className="mb-16">
-      <h2 className="text-2xl font-semibold tracking-tight mb-4">
-        Workflow Diagram
-      </h2>
-      <div className="rounded-xl border border-border bg-muted/50 p-4 sm:p-6 overflow-x-auto">
-        <img
-          src={`/${model.workflow.diagramReference.replace(/^\//, "")}`}
-          alt={`${model.workflow.title} workflow diagram`}
-          className="w-auto max-w-full h-auto"
-          loading="lazy"
-        />
-      </div>
-      <p className="mt-3 text-xs text-muted-foreground text-center">
-        Diagram generated from canonical workflow definition (W3). Stable step
-        IDs link to step explanations below.
-      </p>
+    <section className="mt-12 scroll-mt-28 border-t border-border pt-10">
+      <SectionHeading>Workflow Diagram</SectionHeading>
+      <figure className="mt-6">
+        <div className="overflow-x-auto border border-border bg-card p-4 sm:p-6">
+          <img
+            src={`/${model.workflow.diagramReference.replace(/^\//, "")}`}
+            alt={`${model.workflow.title} workflow diagram`}
+            className="mx-auto h-auto w-full max-w-[680px]"
+            loading="lazy"
+          />
+        </div>
+        <figcaption className="mt-3 flex gap-2 text-xs leading-relaxed text-muted-foreground">
+          <span className="editorial-label mt-0.5 shrink-0 text-accent">
+            Fig.
+          </span>
+          Diagram generated from canonical workflow definition (W3). Stable
+          step IDs link to step explanations below.
+        </figcaption>
+      </figure>
     </section>
   );
 }
 
 function WorkflowStepsSection({
   model,
-  level,
 }: {
   model: NonNullable<PublishingModel>;
-  level: string;
 }) {
   return (
-    <section id="steps" className="mb-16">
-      <h2 className="text-2xl font-semibold tracking-tight mb-8">Step-by-Step Explanation</h2>
-      <div className="space-y-8">
+    <section
+      id="steps"
+      className="mt-12 scroll-mt-28 border-t border-border pt-10"
+    >
+      <SectionHeading>Step-by-Step Explanation</SectionHeading>
+      <div className="mt-8">
         {model.workflow.steps.map((step) => (
-          <StepCard key={step.stepId} step={step} level={level} />
+          <StepCard key={step.stepId} step={step} />
         ))}
       </div>
     </section>
   );
 }
 
-function StepCard({
-  step,
-  level,
-}: {
-  step: StepPresentation;
-  level: string;
-}) {
-  const operationColors: Record<string, string> = {
-    validation: "border-amber-200 bg-amber-50/50",
-    lookup: "border-emerald-200 bg-emerald-50/50",
-    calculation: "border-orange-200 bg-orange-50/50",
-    orchestration: "border-blue-200 bg-blue-50/50",
-    transformation: "border-purple-200 bg-purple-50/50",
-    error: "border-rose-200 bg-rose-50/50",
+function StepCard({ step }: { step: StepPresentation }) {
+  const opStyle = OPERATION_STYLES[step.operationType] ?? {
+    dot: "bg-muted-foreground",
+    text: "text-muted-foreground",
   };
-  const opColor = operationColors[step.operationType] || "border-border bg-muted/50";
 
   return (
-    <div
+    <article
       id={`step-${step.stepId.toLowerCase()}`}
-      className={`rounded-xl border p-6 sm:p-8 mb-6 ${opColor}`}
+      className="scroll-mt-28 border-t border-border py-9 first:border-t-0 first:pt-1"
     >
-      <div className="flex items-center justify-between mb-3">
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
-            {step.stepId}
+      <div className="grid gap-4 sm:grid-cols-[4.25rem_1fr] sm:gap-5">
+        <div>
+          <span
+            className="font-display text-5xl leading-none font-normal text-accent/85 italic"
+            aria-hidden
+          >
+            {String(step.stepNumber).padStart(2, "0")}
           </span>
-          <span className="text-xs font-medium text-muted-foreground">
-            Step {step.stepNumber}
-          </span>
         </div>
-        <span className="text-xs px-2 py-0.5 rounded border border-current text-current font-medium">
-          {step.operationType}
-        </span>
-      </div>
-      <h3 className="text-lg font-semibold mb-2">{step.title}</h3>
-      <p className="text-muted-foreground leading-relaxed mb-4">{step.purpose}</p>
 
-      {step.whyNecessary && (
-        <div className="mb-4">
-          <p className="text-xs font-semibold text-muted-foreground mb-1">
-            Why this step is necessary
-          </p>
-          <p className="text-sm text-muted-foreground">{step.whyNecessary}</p>
-        </div>
-      )}
+        <div className="min-w-0">
+          <h3 className="font-display text-2xl leading-tight font-semibold tracking-[-0.015em] sm:text-[1.75rem]">
+            <span className="sr-only">Step {step.stepNumber}: </span>
+            {step.title}
+          </h3>
 
-      {step.logicalExplanation && (
-        <div className="mb-4">
-          <p className="text-sm text-muted-foreground">{step.logicalExplanation}</p>
-        </div>
-      )}
-
-      {step.inputs.length > 0 && (
-        <div className="mt-6">
-          <h4 className="text-sm font-semibold text-muted-foreground mb-3">
-            Inputs
-          </h4>
-          <div className="space-y-2">
-            {step.inputs.map((input) => (
-              <div key={input.inputId} className="flex gap-4">
-                <span className="w-20 text-xs font-medium text-muted-foreground shrink-0">
-                  {input.name}
-                </span>
-                <div className="flex-1">
-                  <p className="text-sm text-foreground">{input.meaning}</p>
-                  <p className="text-xs text-muted-foreground mt-0.5">
-                    Source: {input.source} •
-                    {input.required ? "Required" : "Optional"} •
-                    {input.expectedType}
-                    {input.unit ? ` • Unit: ${input.unit}` : ""}
-                  </p>
-                </div>
-              </div>
-            ))}
+          <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-2">
+            <span
+              className={`inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.12em] uppercase ${opStyle.text}`}
+            >
+              <span className={`size-1.5 ${opStyle.dot}`} aria-hidden />
+              {step.operationType}
+            </span>
+            <span className="text-muted-foreground/40" aria-hidden>
+              /
+            </span>
+            <span className="font-mono text-[10px] tracking-[0.1em] text-muted-foreground uppercase">
+              {step.stepId}
+            </span>
           </div>
-        </div>
-      )}
 
-      {step.validationRules.length > 0 && (
-        <div className="mt-6">
-          <h4 className="text-sm font-semibold text-muted-foreground mb-3">
-            Validation rules
-          </h4>
-          <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-            {step.validationRules.map((rule) => (
-              <li key={rule}>{rule}</li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      {step.failureConditions.length > 0 && (
-        <div className="mt-6">
-          <h4 className="text-sm font-semibold text-muted-foreground mb-3">
-            Failure conditions
-          </h4>
-          <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-            {step.failureConditions.map((c) => (
-              <li key={c}>{c}</li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      {step.relationshipWithNextStep && (
-        <div className="mt-6 pt-4 border-t border-current/30">
-          <p className="text-xs font-semibold text-muted-foreground mb-1">
-            Next step relationship
+          <p className="mt-4 max-w-[68ch] text-base leading-relaxed text-muted-foreground">
+            {step.purpose}
           </p>
-          <p className="text-sm text-muted-foreground">
-            {step.relationshipWithNextStep}
-          </p>
+
+          {step.whyNecessary && (
+            <div className="mt-5">
+              <p className="editorial-label text-muted-foreground">
+                Why this step is necessary
+              </p>
+              <p className="mt-1.5 max-w-[68ch] text-sm leading-relaxed text-muted-foreground">
+                {step.whyNecessary}
+              </p>
+            </div>
+          )}
+
+          {step.logicalExplanation && (
+            <p className="mt-4 max-w-[68ch] text-sm leading-relaxed text-muted-foreground">
+              {step.logicalExplanation}
+            </p>
+          )}
+
+          {step.inputs.length > 0 && (
+            <div className="mt-7">
+              <h4 className="editorial-label text-muted-foreground">Inputs</h4>
+              <div className="mt-3 border-y border-border">
+                {step.inputs.map((input) => (
+                  <div
+                    key={input.inputId}
+                    className="grid gap-2 border-b border-border py-4 last:border-b-0 sm:grid-cols-[150px_1fr] sm:gap-5"
+                  >
+                    <div>
+                      <span className="font-mono text-xs font-medium text-foreground">
+                        {input.name}
+                      </span>
+                      <div className="mt-1.5">
+                        <span
+                          className={`font-mono text-[10px] tracking-[0.1em] uppercase ${
+                            input.required
+                              ? "text-accent"
+                              : "text-muted-foreground"
+                          }`}
+                        >
+                          {input.required ? "Required" : "Optional"}
+                        </span>
+                      </div>
+                    </div>
+                    <div>
+                      <p className="text-sm leading-relaxed text-foreground">
+                        {input.meaning}
+                      </p>
+                      <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                        Source: {input.source} · Type: {input.expectedType}
+                        {input.unit ? ` · Unit: ${input.unit}` : ""}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {(step.validationRules.length > 0 ||
+            step.failureConditions.length > 0) && (
+            <div className="mt-7 grid gap-7 sm:grid-cols-2">
+              {step.validationRules.length > 0 && (
+                <div>
+                  <h4 className="editorial-label flex items-center gap-2 text-muted-foreground">
+                    <Check className="size-3.5 text-primary dark:text-[var(--chart-1)]" aria-hidden />
+                    Validation rules
+                  </h4>
+                  <ul className="mt-3 space-y-2">
+                    {step.validationRules.map((rule) => (
+                      <li
+                        key={rule}
+                        className="flex gap-2.5 text-sm leading-relaxed text-muted-foreground"
+                      >
+                        <span
+                          className="mt-2 size-1 shrink-0 bg-muted-foreground/70"
+                          aria-hidden
+                        />
+                        {rule}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {step.failureConditions.length > 0 && (
+                <div>
+                  <h4 className="editorial-label flex items-center gap-2 text-muted-foreground">
+                    <CircleAlert className="size-3.5 text-accent" aria-hidden />
+                    Failure conditions
+                  </h4>
+                  <ul className="mt-3 space-y-2">
+                    {step.failureConditions.map((condition) => (
+                      <li
+                        key={condition}
+                        className="flex gap-2.5 text-sm leading-relaxed text-muted-foreground"
+                      >
+                        <span
+                          className="mt-2 size-1 shrink-0 bg-accent/70"
+                          aria-hidden
+                        />
+                        {condition}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          )}
+
+          {step.relationshipWithNextStep && (
+            <div className="mt-7 flex gap-3 border-t border-border pt-4">
+              <ArrowDown className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
+              <div>
+                <p className="editorial-label text-muted-foreground">
+                  Next step relationship
+                </p>
+                <p className="mt-1 max-w-[68ch] text-sm leading-relaxed text-muted-foreground">
+                  {step.relationshipWithNextStep}
+                </p>
+              </div>
+            </div>
+          )}
         </div>
-      )}
-    </div>
+      </div>
+    </article>
   );
 }
 
 function WorkflowFormulasSection({
   model,
-  level,
 }: {
   model: NonNullable<PublishingModel>;
-  level: string;
 }) {
   const stepsWithFormulas = model.workflow.steps.filter(
     (s): s is StepPresentation & { formula: FormulaPresentation } => s.formula !== undefined,
@@ -356,14 +626,17 @@ function WorkflowFormulasSection({
   if (stepsWithFormulas.length === 0) return null;
 
   return (
-    <section id="formulas" className="mb-16">
-      <h2 className="text-2xl font-semibold tracking-tight mb-8">Formulas &amp; Calculations</h2>
-      <div className="space-y-8">
+    <section
+      id="formulas"
+      className="mt-12 scroll-mt-28 border-t border-border pt-10"
+    >
+      <SectionHeading>Formulas &amp; Calculations</SectionHeading>
+      <div className="mt-8 space-y-12">
         {stepsWithFormulas.map((step) => (
           <FormulaCard key={step.stepId} step={step} />
         ))}
       </div>
-      <p className="mt-8 text-xs text-muted-foreground text-center">
+      <p className="mt-8 max-w-[68ch] text-xs leading-relaxed text-muted-foreground">
         All formulas are derived from canonical workflow definitions (W2).
         Examples in educational metadata are synthetic unless backed by actual
         runtime trace data (W5).
@@ -379,95 +652,151 @@ function FormulaCard({
 }) {
   const formula = step.formula!;
   return (
-    <div className="rounded-xl border border-border bg-muted/50 p-6 sm:p-8">
-      <div className="flex items-center justify-between mb-4">
-        <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
+    <article className="border-t border-border pt-8 first:border-t-0 first:pt-0">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <span className="editorial-label text-accent">
           {formula.formulaId}
         </span>
-        <span className="text-xs px-2 py-0.5 rounded border border-blue-200 bg-blue-50 text-blue-900 font-medium">
-          Synthetic example
-        </span>
+        <Badge variant="outline">
+          {formula.isSynthetic ? "Synthetic example" : "Recorded values"}
+        </Badge>
       </div>
-      <h3 className="text-lg font-semibold mb-2">{formula.name}</h3>
-      <p className="text-muted-foreground mb-4">{formula.purpose}</p>
 
-      <div className="mb-4">
-        <p className="text-xs font-semibold text-muted-foreground mb-1">
-          General formula
-        </p>
-        <div className="font-mono text-sm bg-background p-3 rounded border border-border overflow-x-auto">
+      <h3 className="mt-3 font-display text-2xl leading-tight font-semibold tracking-[-0.015em] sm:text-3xl">
+        {formula.name}
+      </h3>
+      <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-muted-foreground">
+        {formula.purpose}
+      </p>
+
+      <div className="mt-7">
+        <p className="editorial-label text-muted-foreground">General formula</p>
+        <div className="mt-2 overflow-x-auto border-y border-foreground/20 bg-card px-4 py-4 font-mono text-[0.9rem] leading-relaxed text-foreground sm:px-5">
           {formula.expression}
         </div>
       </div>
 
-      <div className="mb-4">
-        <p className="text-xs font-semibold text-muted-foreground mb-1">
-          Symbols
-        </p>
-        <dl className="grid gap-2 sm:grid-cols-2 text-sm">
+      <div className="mt-7">
+        <p className="editorial-label text-muted-foreground">Symbols</p>
+        <dl className="mt-2 grid gap-x-8 gap-y-3 sm:grid-cols-2">
           {formula.symbols.map((sym) => (
-            <div key={sym.name}>
-              <dt className="font-semibold text-foreground">{sym.name}</dt>
-              <dd className="text-muted-foreground">
-                {sym.meaning}{sym.unit ? ` (${sym.unit})` : ""}
+            <div key={sym.name} className="border-b border-border/70 pb-3">
+              <dt className="font-mono text-sm font-medium text-foreground">
+                {sym.name}
+              </dt>
+              <dd className="mt-0.5 text-sm leading-relaxed text-muted-foreground">
+                {sym.meaning}
+                {sym.unit ? ` (${sym.unit})` : ""}
               </dd>
             </div>
           ))}
         </dl>
       </div>
 
-      <div className="mb-4">
-        <p className="text-xs font-semibold text-muted-foreground mb-1">
-          Substitution
-        </p>
-        <div className="font-mono text-sm bg-background p-3 rounded border border-border overflow-x-auto">
+      {formula.inputValues.length > 0 && (
+        <div className="mt-7">
+          <p className="editorial-label text-muted-foreground">Input values</p>
+          <dl className="mt-2 border-t border-border">
+            {formula.inputValues.map((input) => (
+              <div
+                key={input.symbol}
+                className="grid gap-1 border-b border-border py-3 sm:grid-cols-[120px_minmax(170px,0.9fr)_1fr] sm:gap-4"
+              >
+                <dt className="font-mono text-xs font-medium">{input.symbol}</dt>
+                <dd className="font-mono text-sm font-medium">{input.value}</dd>
+                <dd className="text-xs leading-relaxed text-muted-foreground">
+                  {input.source}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )}
+
+      <div className="mt-7">
+        <p className="editorial-label text-muted-foreground">Substitution</p>
+        <div className="mt-2 overflow-x-auto rounded-[2px] border border-border bg-background px-4 py-3 font-mono text-sm leading-relaxed">
           {formula.substitution}
         </div>
       </div>
 
       {formula.intermediateResults.length > 0 && (
-        <div className="mb-4">
-          <p className="text-xs font-semibold text-muted-foreground mb-1">
+        <div className="mt-7">
+          <p className="editorial-label text-muted-foreground">
             Intermediate results
           </p>
-          <ul className="space-y-1 text-sm">
-            {formula.intermediateResults.map((ir) => (
-              <li key={ir.step} className="flex justify-between">
-                <span className="text-muted-foreground">{ir.step}</span>
-                <span className="font-mono">{ir.expression} = {ir.result}</span>
-                {ir.unit && <span className="text-muted-foreground">{ir.unit}</span>}
-              </li>
+          <div className="mt-2 border-y border-border">
+            {formula.intermediateResults.map((result) => (
+              <div
+                key={result.step}
+                className="grid gap-2 border-b border-border py-3 last:border-b-0 sm:grid-cols-[1fr_auto] sm:items-baseline"
+              >
+                <div>
+                  <span className="font-mono text-[10px] tracking-[0.1em] text-muted-foreground uppercase">
+                    {result.step}
+                  </span>
+                  <p className="mt-1 font-mono text-sm">
+                    {result.expression} = {result.result}
+                  </p>
+                </div>
+                {result.unit && (
+                  <span className="font-mono text-xs text-muted-foreground sm:text-right">
+                    {result.unit}
+                  </span>
+                )}
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       )}
 
-      <div className="mb-4">
-        <p className="text-xs font-semibold text-muted-foreground mb-1">
-          Final result
-        </p>
-        <div className="font-mono text-sm font-semibold bg-background p-3 rounded border border-border overflow-x-auto">
-          {formula.finalResult}
-          {formula.finalUnit && <span className="text-muted-foreground ml-1">{formula.finalUnit}</span>}
+      <div className="mt-7">
+        <p className="editorial-label text-muted-foreground">Final result</p>
+        <div className="mt-2 flex flex-wrap items-baseline justify-between gap-2 border border-primary/25 bg-primary px-4 py-4 text-primary-foreground">
+          <span className="font-mono text-base font-medium">
+            {formula.finalResult}
+          </span>
+          {formula.finalUnit && (
+            <span className="font-mono text-sm text-primary-foreground/80">
+              {formula.finalUnit}
+            </span>
+          )}
         </div>
       </div>
 
-      <div className="mt-4">
-        <p className="text-xs font-semibold text-muted-foreground mb-1">
-          Interpretation
+      {(formula.precision || (formula.ranges && formula.ranges.length > 0)) && (
+        <dl className="mt-5 grid gap-3 text-sm sm:grid-cols-[auto_1fr] sm:gap-x-5">
+          {formula.precision && (
+            <>
+              <dt className="editorial-label text-muted-foreground">Precision</dt>
+              <dd className="text-muted-foreground">{formula.precision}</dd>
+            </>
+          )}
+          {formula.ranges && formula.ranges.length > 0 && (
+            <>
+              <dt className="editorial-label text-muted-foreground">Ranges</dt>
+              <dd className="text-muted-foreground">
+                {formula.ranges.join("; ")}
+              </dd>
+            </>
+          )}
+        </dl>
+      )}
+
+      <div className="mt-6">
+        <p className="editorial-label text-muted-foreground">Interpretation</p>
+        <p className="mt-1.5 max-w-[68ch] text-sm leading-relaxed text-muted-foreground">
+          {formula.interpretation}
         </p>
-        <p className="text-sm text-muted-foreground">{formula.interpretation}</p>
       </div>
-    </div>
+    </article>
   );
 }
 
 function WorkflowDataSourcesSection({
   model,
-  level,
 }: {
   model: NonNullable<PublishingModel>;
-  level: string;
 }) {
   const stepsWithSources = model.workflow.steps.filter(
     (s): s is StepPresentation & { dataSource: NonNullable<StepPresentation["dataSource"]> } =>
@@ -476,9 +805,12 @@ function WorkflowDataSourcesSection({
   if (stepsWithSources.length === 0) return null;
 
   return (
-    <section id="data-sources" className="mb-16">
-      <h2 className="text-2xl font-semibold tracking-tight mb-8">Data Sources &amp; Provenance</h2>
-      <div className="space-y-6">
+    <section
+      id="data-sources"
+      className="mt-12 scroll-mt-28 border-t border-border pt-10"
+    >
+      <SectionHeading>Data Sources &amp; Provenance</SectionHeading>
+      <div className="mt-8 space-y-8">
         {stepsWithSources.map((step) => (
           <DataSourceCard key={step.stepId} step={step} />
         ))}
@@ -493,59 +825,82 @@ function DataSourceCard({
   step: StepPresentation & { dataSource: NonNullable<StepPresentation["dataSource"]> };
 }) {
   const source = step.dataSource!;
-  const categoryColors: Record<string, string> = {
-    canonical: "border-blue-200 bg-blue-50/50",
-    generated: "border-emerald-200 bg-emerald-50/50",
-    runtime: "border-amber-200 bg-amber-50/50",
-    derived: "border-purple-200 bg-purple-50/50",
+  const categoryStyle = CATEGORY_STYLES[source.category] ?? {
+    dot: "bg-muted-foreground",
+    text: "text-muted-foreground",
   };
+
   return (
-    <div className={`rounded-xl border p-6 sm:p-8 ${categoryColors[source.category]}`}>
-      <div className="flex items-center justify-between mb-3">
-        <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
+    <article className="border-t border-border pt-6 first:border-t-0 first:pt-0">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="font-mono text-[10px] tracking-[0.1em] text-muted-foreground uppercase">
           Step {step.stepNumber}: {step.title}
         </span>
-        <span className="text-xs px-2 py-0.5 rounded border border-current text-current font-medium capitalize">
+        <span
+          className={`inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.12em] uppercase ${categoryStyle.text}`}
+        >
+          <span className={`size-1.5 ${categoryStyle.dot}`} aria-hidden />
           {source.category}
         </span>
       </div>
-      <h4 className="text-sm font-semibold mb-2">{source.sourceName}</h4>
-      <p className="text-sm text-muted-foreground mb-3">{source.description}</p>
-      {source.lookupKey && (
-        <p className="text-xs text-muted-foreground mb-1">
-          Lookup key: <span className="font-mono">{source.lookupKey}</span>
-        </p>
-      )}
-      {source.fields.length > 0 && (
-        <p className="text-xs text-muted-foreground">
-          Fields: {source.fields.join(", ")}
-        </p>
-      )}
-    </div>
+
+      <h3 className="mt-2 font-display text-xl font-semibold tracking-[-0.01em] sm:text-2xl">
+        {source.sourceName}
+      </h3>
+      <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-muted-foreground">
+        {source.description}
+      </p>
+
+      <dl className="mt-4 grid gap-x-8 gap-y-3 border-t border-border pt-3 text-xs sm:grid-cols-2">
+        {source.sourcePath && (
+          <div>
+            <dt className="editorial-label text-muted-foreground">Source path</dt>
+            <dd className="mt-1 font-mono break-all text-foreground">
+              {source.sourcePath}
+            </dd>
+          </div>
+        )}
+        {source.lookupKey && (
+          <div>
+            <dt className="editorial-label text-muted-foreground">Lookup key</dt>
+            <dd className="mt-1 font-mono break-all text-foreground">
+              {source.lookupKey}
+            </dd>
+          </div>
+        )}
+        {source.fields.length > 0 && (
+          <div className="sm:col-span-2">
+            <dt className="editorial-label text-muted-foreground">Fields</dt>
+            <dd className="mt-1 font-mono leading-relaxed break-words text-muted-foreground">
+              {source.fields.join(", ")}
+            </dd>
+          </div>
+        )}
+      </dl>
+    </article>
   );
 }
 
 function WorkflowSummarySection({ model }: { model: NonNullable<PublishingModel> }) {
   return (
-    <section id="summary" className="mb-16">
-      <h2 className="text-2xl font-semibold tracking-tight mb-4">Summary</h2>
-      <p className="text-muted-foreground leading-relaxed">
+    <section
+      id="summary"
+      className="mt-12 scroll-mt-28 border-t border-border pt-10"
+    >
+      <SectionHeading>Summary</SectionHeading>
+      <p className="mt-4 max-w-[62ch] font-display text-xl leading-relaxed sm:text-2xl">
         {model.workflow.summary}
       </p>
       {model.workflow.relatedWorkflows.length > 0 && (
-        <div className="mt-6">
-          <p className="text-xs font-semibold text-muted-foreground mb-2">
+        <div className="mt-7">
+          <p className="editorial-label text-muted-foreground">
             Related workflows
           </p>
-          <div className="flex flex-wrap gap-2">
+          <div className="mt-3 flex flex-wrap gap-2">
             {model.workflow.relatedWorkflows.map((rel) => (
-              <a
-                key={rel}
-                href={`/learn/${rel}`}
-                className="px-3 py-1 rounded-md border border-border text-sm text-muted-foreground hover:bg-muted transition-colors"
-              >
-                {rel}
-              </a>
+              <Button key={rel} asChild variant="outline" size="sm">
+                <Link href={`/learn/${rel}`}>{rel}</Link>
+              </Button>
             ))}
           </div>
         </div>
@@ -557,13 +912,20 @@ function WorkflowSummarySection({ model }: { model: NonNullable<PublishingModel>
 function WorkflowGlossarySection({ model }: { model: NonNullable<PublishingModel> }) {
   if (model.workflow.glossary.length === 0) return null;
   return (
-    <section id="glossary" className="mb-16">
-      <h2 className="text-2xl font-semibold tracking-tight mb-6">Glossary</h2>
-      <dl className="grid gap-4 sm:grid-cols-2">
+    <section
+      id="glossary"
+      className="mt-12 scroll-mt-28 border-t border-border pt-10"
+    >
+      <SectionHeading>Glossary</SectionHeading>
+      <dl className="mt-4 grid gap-x-10 sm:grid-cols-2">
         {model.workflow.glossary.map((entry) => (
-          <div key={entry.term}>
-            <dt className="font-semibold text-foreground">{entry.term}</dt>
-            <dd className="text-sm text-muted-foreground">{entry.definition}</dd>
+          <div key={entry.term} className="border-t border-border py-4">
+            <dt className="font-display text-lg font-semibold tracking-[-0.01em]">
+              {entry.term}
+            </dt>
+            <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">
+              {entry.definition}
+            </dd>
           </div>
         ))}
       </dl>
@@ -574,13 +936,18 @@ function WorkflowGlossarySection({ model }: { model: NonNullable<PublishingModel
 function WorkflowReferencesSection({ model }: { model: NonNullable<PublishingModel> }) {
   if (model.workflow.references.length === 0) return null;
   return (
-    <section id="references" className="mb-16">
-      <h2 className="text-2xl font-semibold tracking-tight mb-6">References</h2>
-      <ul className="list-disc list-inside space-y-2 text-sm text-muted-foreground">
+    <section
+      id="references"
+      className="mt-12 scroll-mt-28 border-t border-border pt-10"
+    >
+      <SectionHeading>References</SectionHeading>
+      <ol className="mt-4 max-w-[68ch] list-decimal space-y-2 border-t border-border pt-4 pl-5 text-sm leading-relaxed text-muted-foreground marker:font-mono marker:text-accent">
         {model.workflow.references.map((ref) => (
-          <li key={ref}>{ref}</li>
+          <li key={ref} className="pl-1">
+            {ref}
+          </li>
         ))}
-      </ul>
+      </ol>
     </section>
   );
 }
@@ -591,34 +958,58 @@ function RuntimeTraceSection({
   trace: NonNullable<PublishingModel["trace"]>;
 }) {
   return (
-    <section id="runtime-trace" className="mb-16">
-      <h2 className="text-2xl font-semibold tracking-tight mb-8">Actual Execution Trace</h2>
-      <div className="rounded-xl border border-border bg-muted/50 p-6 sm:p-8">
-        <div className="flex items-center justify-between mb-6">
-          <h3 className="text-lg font-semibold">Execution {trace.executionId.slice(0, 8)}</h3>
-          <span className="text-xs px-2 py-0.5 rounded border border-current text-current font-medium">
+    <section
+      id="runtime-trace"
+      className="mt-12 scroll-mt-28 border-t border-border pt-10"
+    >
+      <SectionHeading>Actual Execution Trace</SectionHeading>
+      <div className="mt-6 border border-border bg-card p-5 sm:p-7">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h3 className="font-display text-xl font-semibold">
+            Execution{" "}
+            <span className="font-mono text-base">
+              {trace.executionId.slice(0, 8)}
+            </span>
+          </h3>
+          <Badge
+            variant={trace.status === "complete" ? "secondary" : "outline"}
+          >
             {trace.status}
-          </span>
+          </Badge>
         </div>
-        <p className="text-sm text-muted-foreground mb-6">
-          Trace ID: <span className="font-mono">{trace.traceId.slice(0, 8)}...</span>{" "}
-          {trace.truncated ? "⚠️ Truncated" : "Complete"}
+        <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+          <span>
+            Trace ID:{" "}
+            <span className="font-mono">{trace.traceId.slice(0, 8)}…</span>
+          </span>
+          {trace.truncated ? (
+            <span className="inline-flex items-center gap-1.5 text-accent">
+              <TriangleAlert className="size-3.5" aria-hidden />
+              Truncated
+            </span>
+          ) : (
+            <span>Complete</span>
+          )}
         </p>
-        <div className="space-y-4">
+
+        <div className="mt-5">
           {trace.steps.map((ts) => (
-            <div key={ts.stepId} className="border-b border-border/50 pb-4 last:border-0">
-              <div className="flex items-center justify-between mb-2">
-                <span className="font-mono text-xs text-muted-foreground">{ts.stepId}</span>
-                <span className="text-xs font-medium text-muted-foreground capitalize">
+            <div
+              key={ts.stepId}
+              className="border-b border-border py-4 last:border-b-0"
+            >
+              <div className="flex items-center justify-between gap-3">
+                <span className="font-mono text-xs text-muted-foreground">
+                  {ts.stepId}
+                </span>
+                <span className="font-mono text-[10px] tracking-[0.1em] text-muted-foreground uppercase">
                   {ts.status}
                 </span>
               </div>
               {ts.errors.length > 0 && (
-                <div className="mb-3">
-                  <p className="text-xs font-semibold text-rose-900 mb-1">
-                    Errors
-                  </p>
-                  <ul className="list-disc list-inside space-y-1 text-xs text-rose-800">
+                <div className="mt-3">
+                  <p className="editorial-label text-accent">Errors</p>
+                  <ul className="mt-1.5 list-disc space-y-1 pl-4 text-xs leading-relaxed text-accent">
                     {ts.errors.map((e) => (
                       <li key={e.code}>{e.message}</li>
                     ))}
@@ -635,12 +1026,21 @@ function RuntimeTraceSection({
 
 function WorkflowFooter({ model }: { model: NonNullable<PublishingModel> }) {
   return (
-    <footer className="mt-16 pt-8 border-t border-border">
-      <p className="text-xs text-muted-foreground">
-        Generated from canonical workflow definition ({model.workflow.workflowId}){" "}
-        using the W6 publishing system. Web and PDF outputs share the same
-        educational content source.
-      </p>
+    <footer className="mt-16 border-t border-foreground/20 pt-6">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <p className="max-w-2xl text-xs leading-relaxed text-muted-foreground">
+          Generated from canonical workflow definition (
+          <span className="font-mono">{model.workflow.workflowId}</span>) using
+          the W6 publishing system. Web and PDF outputs share the same
+          educational content source.
+        </p>
+        <Button asChild variant="outline" size="sm" className="shrink-0">
+          <Link href="/learn">
+            <ArrowLeft className="size-4" aria-hidden />
+            Learning hub
+          </Link>
+        </Button>
+      </div>
     </footer>
   );
 }

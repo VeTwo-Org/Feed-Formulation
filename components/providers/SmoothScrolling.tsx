@@ -1,83 +1,126 @@
 "use client";
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useRef,
-  useState,
-  ReactNode,
-} from "react";
+
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import Lenis from "lenis";
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger"; // مهم جداً تربطيهم ببعض
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { TransitionRouter } from "next-transition-router";
 
-type LenisContextType = Lenis | null;
-const LenisContext = createContext<LenisContextType>(null);
+const LenisContext = createContext<Lenis | null>(null);
 
-export const SmoothScrollProvider = ({ children }: { children: ReactNode }) => {
-  const [lenis, setLenis] = useState<Lenis | null>(null);
+export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   const lenisRef = useRef<Lenis | null>(null);
+  const [lenis, setLenis] = useState<Lenis | null>(null);
+  const reduceMotionRef = useRef(false);
 
   useEffect(() => {
-    // 1. تعريف Lenis
-    const instance = new Lenis({
-      duration: 1.5,
-      lerp: 0.04,
-      wheelMultiplier: 1,
-      touchMultiplier: 1.5,
-      smoothWheel: true,
-      syncTouch: true,
-      autoResize: true,
+    gsap.registerPlugin(ScrollTrigger);
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    reduceMotionRef.current = reduceMotion;
+
+    const entranceContext = gsap.context(() => {
+      gsap.fromTo(
+        ".hero-rise, .hero-rise-delay, .hero-rise-late",
+        { autoAlpha: 0, y: 14 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: reduceMotion ? 0 : 0.62,
+          ease: "power3.out",
+          stagger: 0.09,
+          clearProps: "transform,visibility,opacity",
+        },
+      );
+      gsap.fromTo(
+        ".draw-line",
+        { strokeDashoffset: 1 },
+        {
+          strokeDashoffset: 0,
+          duration: reduceMotion ? 0 : 1.4,
+          delay: 0.26,
+          ease: "power3.out",
+          clearProps: "strokeDashoffset",
+        },
+      );
     });
 
-    lenisRef.current = instance;
-    // Initialize the external Lenis instance once; legitimate effect, not a cascading update.
+    const lenis = new Lenis({
+      autoRaf: false,
+      smoothWheel: !reduceMotion,
+      syncTouch: false,
+      duration: reduceMotion ? 0 : 1.1,
+      anchors: { offset: 96 },
+    });
+    lenisRef.current = lenis;
+    // The provider exposes this browser-only instance to descendants.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setLenis(instance);
+    setLenis(lenis);
 
-    // 2. مزامنة GSAP مع Lenis (الحل السحري للتعليق)
-    // بنخلي GSAP هي اللي تدير التوقيت بدلاً من requestAnimationFrame اليدوية
-    const updateLenis = (time: number) => {
-      instance.raf(time * 1000);
-    };
-
-    gsap.ticker.add(updateLenis);
-
-    // منع GSAP من القفز عند حدوث lag بسيط
-    gsap.ticker.lagSmoothing(0);
-
-    // ربط ScrollTrigger بـ Lenis عشان الأنميشن ما يقطعش
-    instance.on("scroll", () => {
-      ScrollTrigger.update();
-    });
-
-    // 3. ميزة تعطيل الـ Hover أثناء السكرول
-    let scrollTimeout: NodeJS.Timeout;
-    const onScroll = () => {
-      if (!document.body.classList.contains("is-scrolling")) {
-        document.body.classList.add("is-scrolling");
-      }
-      clearTimeout(scrollTimeout);
+    const updateScrollTrigger = () => ScrollTrigger.update();
+    const tickLenis = (time: number) => lenis.raf(time * 1000);
+    let scrollTimeout: ReturnType<typeof setTimeout> | undefined;
+    const markScrolling = () => {
+      document.body.classList.add("is-scrolling");
+      if (scrollTimeout) clearTimeout(scrollTimeout);
       scrollTimeout = setTimeout(() => {
         document.body.classList.remove("is-scrolling");
       }, 150);
     };
 
-    instance.on("scroll", onScroll);
+    lenis.on("scroll", updateScrollTrigger);
+    lenis.on("scroll", markScrolling);
+    gsap.ticker.add(tickLenis);
+    gsap.ticker.lagSmoothing(0);
+    ScrollTrigger.refresh();
 
-    // 4. التنظيف (Cleanup)
     return () => {
-      gsap.ticker.remove(updateLenis);
-      instance.off("scroll", onScroll);
-      instance.destroy();
-      clearTimeout(scrollTimeout);
+      gsap.ticker.remove(tickLenis);
+      lenis.off("scroll", updateScrollTrigger);
+      lenis.off("scroll", markScrolling);
+      lenis.destroy();
+      entranceContext.revert();
+      if (scrollTimeout) clearTimeout(scrollTimeout);
+      document.body.classList.remove("is-scrolling");
+      lenisRef.current = null;
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setLenis(null);
     };
   }, []);
 
+  const leavePage = (next: () => void) => {
+    const tween = gsap.to("#main-content", {
+      autoAlpha: 0,
+      y: reduceMotionRef.current ? 0 : -10,
+      duration: reduceMotionRef.current ? 0 : 0.2,
+      ease: "power2.inOut",
+      onComplete: next,
+    });
+    return () => tween.kill();
+  };
+
+  const enterPage = (next: () => void) => {
+    const tween = gsap.fromTo(
+      "#main-content",
+      { autoAlpha: 0, y: reduceMotionRef.current ? 0 : 10 },
+      {
+        autoAlpha: 1,
+        y: 0,
+        duration: reduceMotionRef.current ? 0 : 0.28,
+        ease: "power2.out",
+        clearProps: "transform,visibility,opacity",
+        onComplete: next,
+      },
+    );
+    return () => tween.kill();
+  };
+
   return (
-    <LenisContext.Provider value={lenis}>{children}</LenisContext.Provider>
+    <LenisContext.Provider value={lenis}>
+      <TransitionRouter auto leave={leavePage} enter={enterPage}>
+        {children}
+      </TransitionRouter>
+    </LenisContext.Provider>
   );
-};
+}
 
 export const useLenis = () => useContext(LenisContext);

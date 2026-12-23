@@ -928,6 +928,7 @@ var BusinessValidationError = class extends Error {
     this.errors = errors;
     this.name = "BusinessValidationError";
   }
+  errors;
 };
 
 // calc/validation/BusnissLogic/detectImpossibleCases.ts
@@ -1652,7 +1653,7 @@ function prepareContext(validated) {
 }
 
 // calc/solver/high.ts
-import { createRequire } from "node:module";
+import { createRequire } from "module";
 var require2 = createRequire(import.meta.url);
 var highsFactory = require2("highs");
 var highsSingleton = null;

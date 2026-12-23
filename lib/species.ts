@@ -40,53 +40,60 @@ export interface Species {
   feedTypes: string[];
 }
 
+export const accentColors: Record<Accent, string> = {
+  emerald: "var(--species-accent-1)",
+  amber: "var(--species-accent-2)",
+  orange: "var(--species-accent-3)",
+  sky: "var(--species-accent-4)",
+  violet: "var(--species-accent-5)",
+  rose: "var(--species-accent-6)",
+  lime: "var(--species-accent-7)",
+  teal: "var(--species-accent-8)",
+};
+
 export const accentStyles: Record<
   Accent,
   { chip: string; icon: string; hover: string }
 > = {
   emerald: {
-    chip: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
-    icon: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
-    hover:
-      "hover:border-emerald-500/40 hover:shadow-lg hover:shadow-emerald-500/10",
+    chip: "bg-species-1/10 text-species-1",
+    icon: "bg-species-1/15 text-species-1",
+    hover: "hover:border-species-1/45",
   },
   amber: {
-    chip: "bg-amber-500/10 text-amber-700 dark:text-amber-300",
-    icon: "bg-amber-500/15 text-amber-700 dark:text-amber-300",
-    hover:
-      "hover:border-amber-500/40 hover:shadow-lg hover:shadow-amber-500/10",
+    chip: "bg-species-2/10 text-species-2",
+    icon: "bg-species-2/15 text-species-2",
+    hover: "hover:border-species-2/45",
   },
   orange: {
-    chip: "bg-orange-500/10 text-orange-700 dark:text-orange-300",
-    icon: "bg-orange-500/15 text-orange-700 dark:text-orange-300",
-    hover:
-      "hover:border-orange-500/40 hover:shadow-lg hover:shadow-orange-500/10",
+    chip: "bg-species-3/10 text-species-3",
+    icon: "bg-species-3/15 text-species-3",
+    hover: "hover:border-species-3/45",
   },
   sky: {
-    chip: "bg-sky-500/10 text-sky-700 dark:text-sky-300",
-    icon: "bg-sky-500/15 text-sky-700 dark:text-sky-300",
-    hover: "hover:border-sky-500/40 hover:shadow-lg hover:shadow-sky-500/10",
+    chip: "bg-species-4/10 text-species-4",
+    icon: "bg-species-4/15 text-species-4",
+    hover: "hover:border-species-4/45",
   },
   violet: {
-    chip: "bg-violet-500/10 text-violet-700 dark:text-violet-300",
-    icon: "bg-violet-500/15 text-violet-700 dark:text-violet-300",
-    hover:
-      "hover:border-violet-500/40 hover:shadow-lg hover:shadow-violet-500/10",
+    chip: "bg-species-5/10 text-species-5",
+    icon: "bg-species-5/15 text-species-5",
+    hover: "hover:border-species-5/45",
   },
   rose: {
-    chip: "bg-rose-500/10 text-rose-700 dark:text-rose-300",
-    icon: "bg-rose-500/15 text-rose-700 dark:text-rose-300",
-    hover: "hover:border-rose-500/40 hover:shadow-lg hover:shadow-rose-500/10",
+    chip: "bg-species-6/10 text-species-6",
+    icon: "bg-species-6/15 text-species-6",
+    hover: "hover:border-species-6/45",
   },
   lime: {
-    chip: "bg-lime-500/10 text-lime-700 dark:text-lime-300",
-    icon: "bg-lime-500/15 text-lime-700 dark:text-lime-300",
-    hover: "hover:border-lime-500/40 hover:shadow-lg hover:shadow-lime-500/10",
+    chip: "bg-species-7/10 text-species-7",
+    icon: "bg-species-7/15 text-species-7",
+    hover: "hover:border-species-7/45",
   },
   teal: {
-    chip: "bg-teal-500/10 text-teal-700 dark:text-teal-300",
-    icon: "bg-teal-500/15 text-teal-700 dark:text-teal-300",
-    hover: "hover:border-teal-500/40 hover:shadow-lg hover:shadow-teal-500/10",
+    chip: "bg-species-8/10 text-species-8",
+    icon: "bg-species-8/15 text-species-8",
+    hover: "hover:border-species-8/45",
   },
 };
 

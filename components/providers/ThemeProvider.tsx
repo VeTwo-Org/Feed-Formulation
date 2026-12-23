@@ -1,10 +1,16 @@
 "use client";
 
 import * as React from "react";
-import { ThemeProvider as NextThemesProvider } from "next-themes";
-import { useTheme } from "next-themes";
+import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes";
+import { gsap } from "gsap";
+import { Moon, Sun } from "lucide-react";
 
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 export function ThemeProvider({
   children,
@@ -14,64 +20,80 @@ export function ThemeProvider({
 }
 
 export function ThemeToggle() {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const mounted = React.useSyncExternalStore(
     () => () => {},
     () => true,
     () => false
   );
 
-  // Render nothing during SSR to avoid hydration mismatch
-  // (server renders default theme, client may have stored preference)
+  const isDark = resolvedTheme === "dark";
+  const iconRef = React.useRef<HTMLSpanElement>(null);
+  const previousModeRef = React.useRef<boolean | null>(null);
+
+  React.useEffect(() => {
+    const icon = iconRef.current;
+    if (!icon) return;
+
+    if (previousModeRef.current === null) {
+      gsap.set(icon, { autoAlpha: 1, scale: 1, rotation: 0 });
+    } else if (previousModeRef.current !== isDark) {
+      gsap.fromTo(
+        icon,
+        { autoAlpha: 0.45, scale: 0.72, rotation: isDark ? -45 : 45 },
+        {
+          autoAlpha: 1,
+          scale: 1,
+          rotation: 0,
+          duration: 0.36,
+          ease: "back.out(1.8)",
+          overwrite: true,
+        },
+      );
+    }
+    previousModeRef.current = isDark;
+  }, [isDark]);
+
+  // Render a stable placeholder during SSR to avoid hydration mismatch
+  // (server renders the default light theme, client may have a stored preference).
   if (!mounted) {
-    return null;
+    return (
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        aria-label="Toggle color theme"
+        disabled
+      />
+    );
   }
 
   const toggleTheme = () => {
-    setTheme(theme === "dark" ? "light" : "dark");
+    const nextTheme = isDark ? "light" : "dark";
+    setTheme(nextTheme);
   };
 
   return (
-    <button
-      onClick={toggleTheme}
-      aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-      className={cn(
-        "inline-flex items-center justify-center rounded-full p-2 text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-        theme === "dark" ? "text-primary" : "text-secondary"
-      )}
-    >
-      {theme === "dark" ? (
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Button
+          variant="ghost"
+          size="icon-sm"
+          onClick={toggleTheme}
+          aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
+          className="text-muted-foreground hover:text-foreground"
         >
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 1 21 12.79" />
-        </svg>
-      ) : (
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden
-        >
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 1 21 12.79" />
-          <circle cx="12" cy="12" r="5" />
-        </svg>
-      )}
-    </button>
+          <span ref={iconRef} className="inline-flex">
+            {isDark ? (
+              <Sun className="size-4" aria-hidden />
+            ) : (
+              <Moon className="size-4" aria-hidden />
+            )}
+          </span>
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent side="bottom">
+        {isDark ? "Switch to light mode" : "Switch to dark mode"}
+      </TooltipContent>
+    </Tooltip>
   );
 }

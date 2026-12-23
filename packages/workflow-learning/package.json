@@ -1,0 +1,115 @@
+{
+  "name": "@vetwo/feed-workflow-learning",
+  "version": "1.0.0",
+  "description": "Educational workflow learning system for feed formulation (workflow definitions, educational metadata, runtime traces, publishing, diagrams, SVG, PDF)",
+  "keywords": [
+    "feed-formulation",
+    "educational",
+    "workflow",
+    "diagram",
+    "svg",
+    "pdf",
+    "publishing",
+    "trace",
+    "vet"
+  ],
+  "license": "MIT",
+  "author": "VeTwo-dev",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./svg": {
+      "types": "./dist/svg/index.d.ts",
+      "import": "./dist/svg/index.js",
+      "default": "./dist/svg/index.js"
+    },
+    "./pdf": {
+      "types": "./dist/pdf/index.d.ts",
+      "import": "./dist/pdf/index.js",
+      "default": "./dist/pdf/index.js"
+    },
+    "./educational-docs": {
+      "types": "./dist/educational-docs/index.d.ts",
+      "import": "./dist/educational-docs/index.js",
+      "default": "./dist/educational-docs/index.js"
+    },
+    "./definitions": {
+      "types": "./dist/definitions/index.d.ts",
+      "import": "./dist/definitions/index.js",
+      "default": "./dist/definitions/index.js"
+    },
+    "./validation": {
+      "types": "./dist/validation/index.d.ts",
+      "import": "./dist/validation/index.js",
+      "default": "./dist/validation/index.js"
+    },
+    "./trace": {
+      "types": "./dist/trace/index.d.ts",
+      "import": "./dist/trace/index.js",
+      "default": "./dist/trace/index.js"
+    },
+    "./publishing": {
+      "types": "./dist/publishing/index.d.ts",
+      "import": "./dist/publishing/index.js",
+      "default": "./dist/publishing/index.js"
+    },
+    "./audit": {
+      "types": "./dist/audit/index.d.ts",
+      "import": "./dist/audit/index.js",
+      "default": "./dist/audit/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "dev": "tsup --watch",
+    "build": "tsup && tsc -p tsconfig.build-types.json",
+    "build:types": "tsc -p tsconfig.build-types.json",
+    "clean": "rm -rf dist coverage temp",
+    "check-types": "tsc -p tsconfig.test.json --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint src test",
+    "lint:fix": "eslint src test --fix",
+    "coverage": "vitest run --coverage",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "ci": "pnpm run check-types && pnpm run test && pnpm run build && pnpm run lint",
+    "verify": "pnpm run check-types && pnpm run test && pnpm run build && pnpm run lint",
+    "workflow:audit": "tsx src/audit/workflow-audit.ts",
+    "workflow:audit:update": "tsx src/audit/workflow-audit.ts --update-manifest"
+  },
+  "dependencies": {
+    "@pdf-lib/fontkit": "^1.1.1",
+    "@vetwo/feed-core": "workspace:*",
+    "pdf-lib": "^1.17.1",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@changesets/cli": "catalog:",
+    "@types/node": "catalog:",
+    "@vitest/coverage-v8": "catalog:",
+    "@vitest/ui": "catalog:",
+    "madge": "catalog:",
+    "prettier": "catalog:",
+    "tsup": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:",
+    "typescript-eslint": "catalog:",
+    "vitest": "catalog:"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@12.30.1"
+}

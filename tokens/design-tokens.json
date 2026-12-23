@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "@vetwo/design-tokens",
+  "version": "1.2.0",
+  "description": "Single source of truth for VeTwo website design tokens — black and white monochrome",
+  "color": {
+    "background": "#000000",
+    "surface": "#0C0C0C",
+    "elevated": "#141414",
+    "primaryText": "#FAFAFA",
+    "secondaryText": "#A3A3A3",
+    "secondaryGreen": "#D4D4D4",
+    "accent": "#FAFAFA",
+    "alternateAccent": "#E5E5E5",
+    "success": "#E5E5E5",
+    "warning": "#D4D4D4",
+    "danger": "#A3A3A3",
+    "info": "#D4D4D4",
+    "border": "rgba(255, 255, 255, 0.16)",
+    "input": "rgba(255, 255, 255, 0.28)",
+    "onAccent": "#0A0A0A"
+  },
+  "colorLight": {
+    "background": "#FFFFFF",
+    "surface": "#FFFFFF",
+    "elevated": "#F5F5F5",
+    "primaryText": "#0A0A0A",
+    "secondaryText": "#525252",
+    "secondaryGreen": "#404040",
+    "accent": "#0A0A0A",
+    "alternateAccent": "#404040",
+    "success": "#404040",
+    "warning": "#525252",
+    "danger": "#404040",
+    "info": "#525252",
+    "border": "rgba(10, 10, 10, 0.16)",
+    "input": "rgba(10, 10, 10, 0.32)",
+    "onAccent": "#FFFFFF"
+  },
+  "contrastNotes": {
+    "primaryTextOnBackground": "Measured ~19.1:1 (AAA pass). Verify with tooling after render.",
+    "secondaryTextOnBackground": "Measured ~7.6:1 (AA pass, near AAA boundary). Do not use below 12px.",
+    "accentOnBackground": "Monochrome accent is near-black in light mode and near-white in dark mode; never rely on hue for status.",
+    "policy": "Never communicate status through colour alone; always include icon, label, or tonal pattern."
+  },
+  "font": {
+    "sans": "Instrument Sans",
+    "arabic": "Instrument Sans",
+    "display": "Fraunces",
+    "mono": "IBM Plex Mono",
+    "monoNote": "IBM Plex Mono via next/font/google (weights 400/500/600).",
+    "displayNote": "Headings use Fraunces (font-display role).",
+    "weights": [400, 500, 600, 700],
+    "weightSources": {
+      "Instrument Sans": "next/font/google, variable, latin subset, display swap; self-hosted at runtime",
+      "Fraunces": "next/font/google, variable, latin subset, display swap; self-hosted at runtime",
+      "IBM Plex Mono": "next/font/google, weights 400/500/600, latin subset, display swap; self-hosted at runtime"
+    },
+    "stacks": {
+      "sans": ["var(--font-instrument)", "ui-sans-serif", "system-ui", "sans-serif"],
+      "display": ["var(--font-fraunces)", "Iowan Old Style", "Palatino Linotype", "Georgia", "serif"],
+      "mono": ["var(--font-plex-mono)", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"]
+    },
+    "scalePx": [12, 14, 16, 20, 24, 30, 36, 44, 52],
+    "trackingRule": "Avoid tracking tighter than -0.04em on display text.",
+    "strategy": "Self-hosted via next/font/google; remote font requests at runtime are prohibited."
+  },
+  "layout": {
+    "contentMaxWidth": 1280,
+    "readingMaxWidth": 840,
+    "grid": {
+      "mobile": {
+        "columns": 4,
+        "margin": 16,
+        "gutter": 16
+      },
+      "tablet": {
+        "columns": 8,
+        "margin": 24,
+        "gutter": 24
+      },
+      "desktop": {
+        "columns": 12,
+        "margin": 32,
+        "gutter": 24
+      }
+    },
+    "spacing": [4, 8, 12, 16, 24, 32, 48, 64],
+    "radius": {
+      "control": 6,
+      "card": 6
+    },
+    "radiusNote": "Restrained editorial treatment: compact controls, dedicated paper panels, no decorative rounding.",
+    "border": {
+      "subtle": "rgba(255, 255, 255, 0.16)",
+      "subtleLight": "rgba(10, 10, 10, 0.16)"
+    },
+    "shadow": {
+      "card": "0 1px 2px rgba(0, 0, 0, 0.4)",
+      "elevated": "0 8px 24px rgba(0, 0, 0, 0.45)"
+    },
+    "focus": {
+      "ring": "#0A0A0A",
+      "ringDark": "#FAFAFA",
+      "width": 2,
+      "offset": 2
+    },
+    "transition": {
+      "fast": 150,
+      "base": 250
+    }
+  }
+}

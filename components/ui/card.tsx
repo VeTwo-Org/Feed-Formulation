@@ -4,14 +4,15 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const cardVariants = cva(
-  "rounded-2xl border border-border bg-card text-card-foreground shadow-sm",
+  "flex flex-col rounded-[2px] border border-border bg-card text-card-foreground",
   {
     variants: {
       variant: {
-        default: "border-border",
-        elevated: "shadow-lg",
-        outline: "border-border",
-        ghost: "border-transparent bg-transparent",
+        default: "shadow-[0_1px_2px_color-mix(in_oklch,var(--foreground)_4%,transparent)]",
+        elevated:
+          "shadow-[0_14px_40px_-28px_color-mix(in_oklch,var(--foreground)_35%,transparent)]",
+        outline: "shadow-none",
+        ghost: "border-transparent bg-transparent shadow-none",
       },
     },
     defaultVariants: {
@@ -26,52 +27,50 @@ interface CardProps
 
 function Card({ className, variant, ...props }: CardProps) {
   return (
-    <div className={cn(cardVariants({ variant }), className)} {...props} />
-  );
-}
-
-interface CardHeaderProps extends React.HTMLAttributes<HTMLDivElement> {
-  title?: string;
-  description?: string;
-}
-
-function CardHeader({
-  className,
-  title,
-  description,
-  ...props
-}: CardHeaderProps) {
-  return (
     <div
-      className={cn(
-        "flex flex-col space-y-1.5 p-6 sm:p-8",
-        title && "pb-2",
-        description && "pb-4 border-b border-border",
-        className
-      )}
+      data-slot="card"
+      className={cn(cardVariants({ variant }), className)}
       {...props}
-    >
-      {title && (
-        <h3 className="text-2xl font-semibold tracking-tight">{title}</h3>
-      )}
-      {description && (
-        <p className="text-sm text-muted-foreground">{description}</p>
-      )}
-    </div>
+    />
   );
 }
 
-function CardContent({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return (
-    <div className={cn("p-6 sm:p-8", className)} {...props} />
-  );
-}
-
-function CardFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
+      data-slot="card-header"
+      className={cn("flex flex-col gap-1.5 p-6", className)}
+      {...props}
+    />
+  );
+}
+
+function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="card-title"
+      className={cn("font-display text-xl leading-tight tracking-tight", className)}
+      {...props}
+    />
+  );
+}
+
+function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="card-description"
+      className={cn("text-sm leading-relaxed text-muted-foreground", className)}
+      {...props}
+    />
+  );
+}
+
+function CardAction({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="card-action"
       className={cn(
-        "flex items-center pt-6 sm:pt-8 border-t border-border",
+        "col-start-2 row-span-2 row-start-1 self-start justify-self-end",
         className
       )}
       {...props}
@@ -79,4 +78,33 @@ function CardFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElement
   );
 }
 
-export { Card, CardHeader, CardFooter, CardContent, cardVariants };
+function CardContent({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="card-content"
+      className={cn("flex-1 px-6 pb-6", className)}
+      {...props}
+    />
+  );
+}
+
+function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="card-footer"
+      className={cn("flex items-center gap-3 px-6 pb-6", className)}
+      {...props}
+    />
+  );
+}
+
+export {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardAction,
+  CardContent,
+  CardFooter,
+  cardVariants,
+};

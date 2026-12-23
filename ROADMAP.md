@@ -482,3 +482,52 @@ sourcemap error in untracked `validator.ts`, advisory esbuild peer warning.
   ages < 4 are rejected with `AGE_BELOW_FORMULATION_MINIMUM` and receive no
   status (exact age preserved, no rounding); age 4 is accepted
 - TUI harness (`packages/core/scripts/animal-condition-tui.ts`) migrated to unified `resolveAnimalStatus` API
+
+## Educational Extraction — `@vetwo/feed-workflow-learning`
+
+The educational workflow system is being extracted from `@vetwo/feed-core` into a
+standalone package `@vetwo/feed-workflow-learning` at `packages/workflow-learning/`,
+consumable independently by the Educational Edition while keeping the scientific
+Core completely independent from educational functionality.
+
+**Dependency direction (strict, one-way):**
+
+```text
+Educational Edition
+       |
+       +--------------------------+
+       |                          |
+       v                          v
+   feed-core           feed-workflow-learning
+                              |
+                              v
+                           feed-core
+```
+
+- `@vetwo/feed-core` must NOT depend on `@vetwo/feed-workflow-learning`.
+- `@vetwo/feed-workflow-learning` MAY depend on `@vetwo/feed-core`.
+- Core must not import PDF, SVG, diagram, publishing, trace, educational-document,
+  or educational-rendering implementations.
+
+**Reports:** `docs/migrations/educational-extraction/task-01-architecture-audit-and-extraction-boundary.md`, `task-02-standalone-package-foundation.md`, `task-03-workflow-definitions-and-publishing-extraction.md`, `task-04-runtime-trace-and-core-integration.md`, `task-05-svg-diagrams-and-web-rendering-extraction.md`, `task-06-pdf-and-educational-documents-extraction.md`, `task-07-testing-build-and-package-independence.md`
+
+### Task status
+
+| # | Task | Status |
+|---|------|--------|
+| 1 | Architecture Audit & Extraction Boundary | SUCCESS |
+| 2 | Standalone Package Foundation | SUCCESS |
+| 3 | Workflow Definitions & Publishing Model | SUCCESS |
+| 4 | Runtime Trace & Core Integration | SUCCESS |
+| 5 | SVG, Diagrams & Web Rendering Extraction | SUCCESS |
+| 6 | PDF & Educational Documents Extraction | SUCCESS |
+| 7 | Testing, Build & Package Independence (incl. Workflow Audit CLI) | SUCCESS |
+| 8 | Final Integration | Pending |
+
+**Not done:** Task 08 is pending. Do not mark the extraction complete until all eight tasks are implemented and verified. Task 07 added: `verify` = `check-types && test && build && lint` (all pass: 73 tests across 7 files, 0 lint errors, format-clean), Bazel `build` + `test` //packages/workflow-learning:vitest (size "large", `forceExit: true`), isolated consumer test (all entrypoints resolve; TS typecheck clean; PDF/SVG/educational-doc generation + audit pass at runtime), `workflow:audit`/`workflow:audit:update` scripts wired (audit PASS 0/0/0), Core regression 1038/1038 pass (pre-existing tsup DTS error unchanged).
+
+**Change-safety:** no Core source files modified (except additive type-only trace
+re-exports in `packages/core/calc/workflow/index.ts` to expose neutral trace
+types to the educational package — no behavior change); no educational files
+moved/deleted from Core; no scientific formulas/data changed; no new package
+manager; pnpm remains exclusive for installation and the lockfile.

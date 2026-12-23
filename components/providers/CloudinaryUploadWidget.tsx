@@ -92,7 +92,7 @@ export default function CloudinaryUploadWidget({
             type="button"
             onClick={onRemove}
             variant="destructive"
-            className="h-6 px-2 rounded-full text-[9px] hover:bg-red-600 transition-colors"
+            className="h-6 px-2 rounded-full text-[9px] hover:bg-destructive/80 transition-colors"
           >
             <X size={10} className="mr-1" /> REMOVE
           </Button>

@@ -100,27 +100,51 @@ test.describe("Species navigation", () => {
 });
 
 test.describe("Dark mode toggle", () => {
-  test("toggles dark mode class on html element", async ({ page }) => {
+  test("defaults to light mode and toggles dark mode", async ({ page }) => {
     await page.goto("/");
     await page.waitForLoadState("networkidle");
 
-    // Initially light mode (no dark class)
-    expect(await page.locator("html").getAttribute("class")).not.toContain("dark");
+    // Light mode is the default
+    expect(await page.locator("html").getAttribute("class")).not.toContain(
+      "dark"
+    );
 
-    // Click theme toggle
+    // Click theme toggle to switch to dark mode
     await page.getByLabel(/Switch to dark mode/).click();
-
-    // Should now have dark class
     await expect(page.locator("html")).toHaveClass(/dark/);
 
-    // Toggle back
+    // Toggle back to light mode
     await page.getByLabel(/Switch to light mode/).click();
-    expect(await page.locator("html").getAttribute("class")).not.toContain("dark");
+    await expect(page.locator("html")).not.toHaveClass(/dark/);
   });
 });
 
+test.describe("Species formulation sub-pages", () => {
+  for (const species of SPECIES) {
+    test(`loads formulation sub-page for ${species.name}`, async ({ page }) => {
+      await page.goto(`${species.route}/formulation`);
+      await expect(
+        page.getByRole("heading", { name: `${species.name} formulation` }),
+      ).toBeVisible();
+    });
+
+    test(`links from ${species.name} page to its formulation sub-page`, async ({
+      page,
+    }) => {
+      await page.goto(species.route);
+      await expect(
+        page.getByRole("link", { name: "Formulation table" }),
+      ).toHaveAttribute("href", `${species.route}/formulation`);
+    });
+  }
+});
+
 test.describe("No browser errors across all routes", () => {
-  const ROUTES = ["/", ...SPECIES.map((s) => s.route)];
+  const ROUTES = [
+    "/",
+    ...SPECIES.map((s) => s.route),
+    ...SPECIES.map((s) => `${s.route}/formulation`),
+  ];
 
   for (const route of ROUTES) {
     test(`no console errors on ${route}`, async ({ page }) => {
