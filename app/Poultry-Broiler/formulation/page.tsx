@@ -4,7 +4,7 @@ import { SpeciesFormulationPage } from "@/components/SpeciesFormulationPage";
 import { poultryBroiler } from "@/lib/species";
 
 export const metadata: Metadata = {
-  title: "Poultry — Broiler Formulation | Feed Formulation",
+  title: "Poultry — Broiler Formulation | Nutrix",
   description:
     "Poultry — Broiler formulation table with the species feed parameters.",
 };

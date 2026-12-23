@@ -34,6 +34,10 @@ export interface Species {
   summary: string;
   description: string;
   icon: LucideIcon;
+  image: {
+    src: string;
+    alt: string;
+  };
   accent: Accent;
   facts: SpeciesFact[];
   focus: string[];
@@ -109,6 +113,10 @@ export const speciesList: Species[] = [
     description:
       "Horse ration design starts with fiber and forage quality, then balances concentrates, energy, protein, and minerals to the horse's age and workload. This page focuses on a safe forage:concentrate ratio and stage-specific nutrient needs.",
     icon: LeafyGreen,
+    image: {
+      src: "/images/species/horse.jpg",
+      alt: "White horse grazing in a green field",
+    },
     accent: "emerald",
     facts: [
       { label: "Diet", value: "Forage + concentrates" },
@@ -137,6 +145,10 @@ export const speciesList: Species[] = [
     description:
       "Dairy formulation balances energy, protein, minerals, and buffers across lactational stages while protecting feed intake and ration consistency. This page highlights the trade-offs between milk output, cost, and cow health.",
     icon: Milk,
+    image: {
+      src: "/images/species/dairy.jpg",
+      alt: "Dairy cow grazing in a grassy pasture",
+    },
     accent: "amber",
     facts: [
       { label: "Diet", value: "Forage + lactation supports" },
@@ -165,6 +177,10 @@ export const speciesList: Species[] = [
     description:
       "Beef nutrition is phased to the animal's production stage, moving from forage-based growth diets to energy-dense finishing rations. This page emphasizes feed conversion, amino acid balance, and disciplined phase transitions.",
     icon: Drumstick,
+    image: {
+      src: "/images/species/beef.jpg",
+      alt: "Angus beef cattle grazing together",
+    },
     accent: "orange",
     facts: [
       { label: "Diet", value: "Forage + energy concentrates" },
@@ -193,6 +209,10 @@ export const speciesList: Species[] = [
     description:
       "Sheep rations work best when forage meets the base requirement and concentrates fill the gap for energy, protein, and minerals. This page accounts for flock stage, lambing, lactation, and growth.",
     icon: Footprints,
+    image: {
+      src: "/images/species/sheep.jpg",
+      alt: "Sheep standing in a green field",
+    },
     accent: "sky",
     facts: [
       { label: "Diet", value: "Forage + targeted concentrates" },
@@ -217,6 +237,10 @@ export const speciesList: Species[] = [
     description:
       "Goats are adaptable browsers, so formulation should reflect forage selection, concentrate intake, and stage needs. This page highlights fiber, protein, and minerals, including the importance of balanced copper and other trace minerals.",
     icon: Trees,
+    image: {
+      src: "/images/species/goat.jpg",
+      alt: "Black goat standing outdoors",
+    },
     accent: "violet",
     facts: [
       { label: "Diet", value: "Browse + forage + concentrates" },
@@ -241,6 +265,10 @@ export const speciesList: Species[] = [
     description:
       "Layer diets must deliver steady energy, protein, amino acids, and available calcium while maintaining pellet or mash consistency. This page focuses on the calcium and amino acid priorities that shape egg output and quality.",
     icon: Egg,
+    image: {
+      src: "/images/species/poultry-layer.jpg",
+      alt: "Close-up portrait of a laying hen",
+    },
     accent: "rose",
     facts: [
       { label: "Diet", value: "Grain/seed + protein + calcium" },
@@ -269,6 +297,10 @@ export const speciesList: Species[] = [
     description:
       "Broiler formulation follows starter, grower, and finisher phases to support weight gain and feed conversion. This page emphasizes amino acid balance, nutrient density, and phase-appropriate energy levels.",
     icon: Bird,
+    image: {
+      src: "/images/species/poultry-broiler.jpg",
+      alt: "White broiler chicken standing on a farm",
+    },
     accent: "lime",
     facts: [
       { label: "Diet", value: "Starter, grower, finisher" },
@@ -297,6 +329,10 @@ export const speciesList: Species[] = [
     description:
       "Rabbit nutrition prioritizes fiber and continuous gut function while meeting protein, calcium, and energy needs for growth, reproduction, or maintenance. This page focuses on forage-based fiber and balanced pelleted supplementation.",
     icon: Rabbit,
+    image: {
+      src: "/images/species/rabbit.jpg",
+      alt: "Two European rabbits in grass",
+    },
     accent: "teal",
     facts: [
       { label: "Diet", value: "Forage + pellets" },

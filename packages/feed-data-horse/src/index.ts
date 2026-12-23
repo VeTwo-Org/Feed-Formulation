@@ -9,6 +9,7 @@ export * from "./mineralsLimits.js";
 export * from "./units.js";
 export * from "./consumption.js";
 export * from "./dryMatterBasis.js";
+export * from "./dietProportion.js";
 export * from "./feedUnits.js";
 export * from "./feedCatalog.js";
 export * from "./manifest.js";

@@ -8,6 +8,7 @@ import mineralsLimitsJson from "../mineralsLimits.json";
 import unitsJson from "../units.json";
 import consumptionJson from "../consumption.json";
 import dryMatterBasisJson from "../dryMatterBasis.json";
+import dietProportionJson from "../dietProportion.json";
 import feedUnitsJson from "../feedUnits.json";
 import feedCatalogJson from "../feedCatalog.json";
 import mineralsJson from "../minerals.json";
@@ -36,6 +37,7 @@ describe("@vetwo/feed-data-horse", () => {
   expect((pkg as Record<string, unknown>)["units"]).toBeDefined();
   expect((pkg as Record<string, unknown>)["consumption"]).toBeDefined();
   expect((pkg as Record<string, unknown>)["dryMatterBasis"]).toBeDefined();
+  expect((pkg as Record<string, unknown>)["dietProportion"]).toBeDefined();
   expect((pkg as Record<string, unknown>)["feedUnits"]).toBeDefined();
   expect((pkg as Record<string, unknown>)["feedCatalog"]).toBeDefined();
   });
@@ -49,6 +51,7 @@ describe("@vetwo/feed-data-horse", () => {
   expect(unitsJson).toEqual((pkg as Record<string, unknown>)["units"]);
   expect(consumptionJson).toEqual((pkg as Record<string, unknown>)["consumption"]);
   expect(dryMatterBasisJson).toEqual((pkg as Record<string, unknown>)["dryMatterBasis"]);
+  expect(dietProportionJson).toEqual((pkg as Record<string, unknown>)["dietProportion"]);
   expect(feedUnitsJson).toEqual((pkg as Record<string, unknown>)["feedUnits"]);
   expect(feedCatalogJson).toEqual((pkg as Record<string, unknown>)["feedCatalog"]);
   expect(mineralsJson).toEqual((pkg as Record<string, unknown>)["mineralsLimits"]);

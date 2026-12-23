@@ -29,7 +29,8 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Feed Formulation",
+  title: "Nutrix",
+  applicationName: "Nutrix",
   description:
     "Species-specific feed formulation references and transparent workflow guides for veterinary students.",
 };

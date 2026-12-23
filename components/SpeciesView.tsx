@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowLeft, Info, Wheat } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
@@ -137,12 +138,19 @@ export function SpeciesView({ species }: { species: Species }) {
             </p>
           </div>
 
-          <Link
-            href={`/${species.route}/formulation`}
-            className="link-underline mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-foreground hover:text-accent"
-          >
-            Formulation table
-          </Link>
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <Link
+              href={`/${species.route}/formulation`}
+              className="link-underline inline-flex items-center gap-1.5 text-sm font-medium text-foreground hover:text-accent"
+            >
+              Formulation table
+            </Link>
+            <Button asChild size="sm">
+              <Link href={`/${species.route}/formulation/start`}>
+                Start mock formulation
+              </Link>
+            </Button>
+          </div>
         </aside>
       </section>
 
@@ -180,8 +188,6 @@ function SpeciesPlate({
   accentColor: string;
   index: number;
 }) {
-  const Icon = species.icon;
-
   return (
     <figure className="paper-panel hero-rise-late relative overflow-hidden p-4">
       <div className="flex items-center justify-between border-b border-border pb-3">
@@ -193,93 +199,26 @@ function SpeciesPlate({
         </span>
       </div>
 
-      <div className="relative mt-4 flex aspect-[4/3] items-center justify-center overflow-hidden border border-border bg-card">
-        <div className="pointer-events-none absolute inset-3 border border-border/70" />
-        <div className="pointer-events-none absolute top-3 left-3 size-3.5 border-t border-l border-foreground/35" />
-        <div className="pointer-events-none absolute top-3 right-3 size-3.5 border-t border-r border-foreground/35" />
-        <div className="pointer-events-none absolute bottom-3 left-3 size-3.5 border-b border-l border-foreground/35" />
-        <div className="pointer-events-none absolute right-3 bottom-3 size-3.5 border-r border-b border-foreground/35" />
-
-        <svg
-          viewBox="0 0 400 300"
-          className="absolute inset-0 h-full w-full"
-          aria-hidden
-        >
-          <defs>
-            <pattern
-              id="species-plate-grid"
-              width="26"
-              height="26"
-              patternUnits="userSpaceOnUse"
-            >
-              <path
-                d="M26 0H0V26"
-                fill="none"
-                stroke="var(--foreground)"
-                strokeOpacity="0.07"
-                strokeWidth="1"
-              />
-            </pattern>
-          </defs>
-          <rect width="400" height="300" fill="url(#species-plate-grid)" />
-          <circle
-            cx="200"
-            cy="150"
-            r="116"
-            fill="none"
-            stroke={accentColor}
-            strokeOpacity="0.35"
-            strokeWidth="1"
-          />
-          <circle
-            cx="200"
-            cy="150"
-            r="92"
-            fill="none"
-            stroke="var(--foreground)"
-            strokeOpacity="0.16"
-            strokeWidth="1"
-            strokeDasharray="2 6"
-          />
-          <line
-            x1="200"
-            y1="18"
-            x2="200"
-            y2="282"
-            stroke="var(--foreground)"
-            strokeOpacity="0.14"
-            strokeWidth="1"
-          />
-          <line
-            x1="42"
-            y1="150"
-            x2="358"
-            y2="150"
-            stroke="var(--foreground)"
-            strokeOpacity="0.14"
-            strokeWidth="1"
-          />
-          <circle
-            cx="200"
-            cy="150"
-            r="74"
-            fill={accentColor}
-            fillOpacity="0.07"
-          />
-          <path
-            d="M200 22v12M200 266v12M50 150h12M338 150h12"
-            stroke={accentColor}
-            strokeOpacity="0.5"
-            strokeWidth="1"
-          />
-        </svg>
-
-        <span
-          className="relative flex size-28 items-center justify-center rounded-full border bg-background/80"
-          style={{ borderColor: accentColor, color: accentColor }}
-        >
-          <Icon className="size-12" strokeWidth={1.5} aria-hidden />
-        </span>
+      <div className="relative mt-4 aspect-[4/3] overflow-hidden border border-border bg-card">
+        <Image
+          src={species.image.src}
+          alt={species.image.alt}
+          fill
+          sizes="(max-width: 1024px) 100vw, 40vw"
+          className="object-cover"
+          preload
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
+        <div
+          className="pointer-events-none absolute inset-3 border mix-blend-screen"
+          style={{
+            borderColor: `color-mix(in oklch, ${accentColor} 70%, white)`,
+          }}
+        />
+        <div className="pointer-events-none absolute top-3 left-3 size-3.5 border-t border-l border-white/80" />
+        <div className="pointer-events-none absolute top-3 right-3 size-3.5 border-t border-r border-white/80" />
+        <div className="pointer-events-none absolute bottom-3 left-3 size-3.5 border-b border-l border-white/80" />
+        <div className="pointer-events-none absolute right-3 bottom-3 size-3.5 border-r border-b border-white/80" />
       </div>
 
       <figcaption className="mt-4 flex items-start justify-between gap-4">

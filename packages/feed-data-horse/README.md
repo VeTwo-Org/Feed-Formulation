@@ -19,6 +19,7 @@ optimization — those live in `@vetwo/feed-core` and friends.
 | `units` | 10 |
 | `consumption` | 37 |
 | `dryMatterBasis` | 2 |
+| `dietProportion` | 41 |
 | `feedUnits` | 2 |
 | `feedCatalog` | 41 |
 
@@ -43,6 +44,7 @@ Every dataset is also published as raw JSON with byte-identical content
 - `./units.json`
 - `./consumption.json`
 - `./dryMatterBasis.json`
+- `./dietProportion.json`
 - `./feedUnits.json`
 - `./feedCatalog.json`
 - `./minerals.json`

@@ -14,7 +14,13 @@ export function SiteFooter() {
                 <Leaf className="size-4" aria-hidden />
               </span>
               <span className="font-display text-xl font-semibold tracking-[-0.015em]">
-                Feed Formulation
+                <span className="font-medium text-primary-foreground/65">
+                  VeTwo
+                </span>
+                <span className="mx-2 text-primary-foreground/40" aria-hidden="true">
+                  /
+                </span>
+                Nutrix
               </span>
             </div>
             <p className="mt-5 max-w-md text-sm leading-relaxed text-primary-foreground/75">
@@ -44,7 +50,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-12 flex flex-col gap-3 border-t border-primary-foreground/15 pt-6 text-xs text-primary-foreground/60 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} VetTwo Feed Formulation.</p>
+          <p>© {new Date().getFullYear()} VeTwo / Nutrix.</p>
           <div className="flex flex-wrap gap-x-6 gap-y-2">
             <Link
               href="/learn"

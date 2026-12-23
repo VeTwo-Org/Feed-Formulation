@@ -4,7 +4,7 @@ import { SpeciesFormulationPage } from "@/components/SpeciesFormulationPage";
 import { sheep } from "@/lib/species";
 
 export const metadata: Metadata = {
-  title: "Sheep Formulation | Feed Formulation",
+  title: "Sheep Formulation | Nutrix",
   description: "Sheep formulation table with the species feed parameters.",
 };
 

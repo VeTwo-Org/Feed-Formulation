@@ -12,7 +12,7 @@ import { SpeciesExplorer } from "@/components/SpeciesExplorer";
 import { FieldGuidePlate } from "@/components/FieldGuidePlate";
 
 export const metadata = {
-  title: "Feed Formulation",
+  title: "Nutrix",
   description:
     "Species-specific feed formulation pages for horse, dairy, beef, sheep, goat, poultry, and rabbit.",
 };

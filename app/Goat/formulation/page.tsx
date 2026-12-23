@@ -4,7 +4,7 @@ import { SpeciesFormulationPage } from "@/components/SpeciesFormulationPage";
 import { goat } from "@/lib/species";
 
 export const metadata: Metadata = {
-  title: "Goat Formulation | Feed Formulation",
+  title: "Goat Formulation | Nutrix",
   description: "Goat formulation table with the species feed parameters.",
 };
 

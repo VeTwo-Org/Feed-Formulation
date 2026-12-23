@@ -26,6 +26,10 @@
       "import": "./consumption.json",
       "default": "./consumption.json"
     },
+    "./dietProportion.json": {
+      "import": "./dietProportion.json",
+      "default": "./dietProportion.json"
+    },
     "./dryMatterBasis.json": {
       "import": "./dryMatterBasis.json",
       "default": "./dryMatterBasis.json"

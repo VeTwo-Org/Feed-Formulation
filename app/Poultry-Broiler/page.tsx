@@ -4,7 +4,7 @@ import { SpeciesView } from "@/components/SpeciesView";
 import { poultryBroiler } from "@/lib/species";
 
 export const metadata: Metadata = {
-  title: "Poultry — Broiler | Feed Formulation",
+  title: "Poultry — Broiler | Nutrix",
   description: poultryBroiler.description,
 };
 

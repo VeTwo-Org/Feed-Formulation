@@ -91,7 +91,7 @@ export async function generateMetadata({ params }: { params: Promise<{ workflowI
   const wid = workflowId as WorkflowId;
   const publishable = listPublishableWorkflows().includes(wid);
   if (!publishable) {
-    return { title: "Workflow not found — Feed Formulation" };
+    return { title: "Workflow not found — Nutrix" };
   }
   try {
     const model = buildPublishingModel({ workflowId: wid, level: "overview" });

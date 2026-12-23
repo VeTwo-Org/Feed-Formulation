@@ -38,6 +38,7 @@ export const horse: SpeciesDataDefinition = {
     req("units", "horse-unit.json"),
     req("consumption", "consumption.json"),
     req("dryMatterBasis", "dry-matter-basis.json"),
+    req("dietProportion", "diet-proportion.json"),
     // Derived static export (no source file): the species feed catalog is
     // built at merge time from effective feeds. Always skipped at load,
     // never fabricated.

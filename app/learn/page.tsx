@@ -92,7 +92,7 @@ const GUIDE_STEPS = [
 ];
 
 export const metadata = {
-  title: "Learning — Feed Formulation",
+  title: "Learning — Nutrix",
   description:
     "Educational workflow guides for animal feed formulation: animal status, nutrient requirements, and daily feed intake.",
 };

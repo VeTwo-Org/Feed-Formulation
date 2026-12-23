@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Plus } from "lucide-react";
 
 import { getFormulationData } from "@/lib/formulation";
 import type { Species } from "@/lib/species";
 import { FormulationTable } from "@/components/FormulationTable";
+import { Button } from "@/components/ui/button";
 
 interface SpeciesFormulationPageProps {
   species: Species;
@@ -37,6 +38,12 @@ export function SpeciesFormulationPage({ species }: SpeciesFormulationPageProps)
         <p className="hero-rise-delay mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
           {species.description}
         </p>
+        <Button asChild className="mt-5">
+          <Link href={`/${species.route}/formulation/start`}>
+            <Plus className="size-4" aria-hidden />
+            Start mock formulation
+          </Link>
+        </Button>
       </section>
 
       {hasFeeds && feeds ? (

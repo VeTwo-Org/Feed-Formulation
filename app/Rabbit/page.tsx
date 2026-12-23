@@ -4,7 +4,7 @@ import { SpeciesView } from "@/components/SpeciesView";
 import { rabbit } from "@/lib/species";
 
 export const metadata: Metadata = {
-  title: "Rabbit | Feed Formulation",
+  title: "Rabbit | Nutrix",
   description: rabbit.description,
 };
 

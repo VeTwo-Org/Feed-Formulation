@@ -83,11 +83,15 @@ export function SiteHeader() {
             <Leaf className="size-[18px]" aria-hidden />
           </span>
           <span className="flex flex-col leading-none">
-            <span className="font-display text-[1.0625rem] font-semibold tracking-[-0.015em]">
-              Feed Formulation
+            <span className="flex items-baseline gap-2 font-display text-[1.0625rem] tracking-[-0.015em]">
+              <span className="font-medium text-muted-foreground">VeTwo</span>
+              <span className="text-muted-foreground/60" aria-hidden="true">
+                /
+              </span>
+              <span className="font-semibold text-foreground">Nutrix</span>
             </span>
             <span className="editorial-label mt-1.5 text-[9px] text-muted-foreground">
-              Veterinary field guide
+              Animal nutrition workspace
             </span>
           </span>
         </Link>
@@ -180,7 +184,15 @@ export function SiteHeader() {
                   <span className="flex size-8 items-center justify-center bg-primary text-primary-foreground">
                     <Leaf className="size-4" aria-hidden />
                   </span>
-                  Feed Formulation
+                  <span className="flex items-baseline gap-2">
+                    <span className="font-medium text-muted-foreground">
+                      VeTwo
+                    </span>
+                    <span className="text-muted-foreground/60" aria-hidden="true">
+                      /
+                    </span>
+                    <span>Nutrix</span>
+                  </span>
                 </SheetTitle>
                 <SheetDescription className="text-sm leading-relaxed">
                   Species references and formulation learning guides.

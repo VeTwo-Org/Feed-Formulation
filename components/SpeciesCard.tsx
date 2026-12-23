@@ -34,7 +34,7 @@ export function SpeciesCard({ species }: { species: Species }) {
         </div>
       </div>
 
-      <div className="mt-4 pl-[3.75rem]">
+      <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 pl-[3.75rem]">
         <Link
           href={`/${species.route}`}
           className="link-underline inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-accent"
@@ -44,6 +44,13 @@ export function SpeciesCard({ species }: { species: Species }) {
             className="size-3.5 transition-transform group-hover:translate-x-0.5"
             aria-hidden
           />
+        </Link>
+        <Link
+          href={`/${species.route}/formulation/start`}
+          className="link-underline inline-flex items-center gap-1.5 text-xs font-medium text-foreground hover:text-accent"
+        >
+          Start formulation
+          <ArrowRight className="size-3.5" aria-hidden />
         </Link>
       </div>
     </article>
