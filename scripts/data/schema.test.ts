@@ -47,7 +47,7 @@ describe("FeedDatasetSchema", () => {
   it("accepts a realistic feed table", () => {
     const r = FeedDatasetSchema.safeParse({
       Corn_grain: { type: "energy", dm: 88, cp: 9.1, ca: 0.05, p: 0.27 },
-      Limestone: { type: ["mineral_calcium", "mineral_phosphorus"], ca: 38 },
+      limestone: { type: ["mineral_calcium", "mineral_phosphorus"], ca: 38 },
     });
     assert.equal(r.success, true);
   });
@@ -61,13 +61,13 @@ describe("FeedDatasetSchema", () => {
       FeedDatasetSchema.safeParse({ "Bad Name!": { type: "energy" } }).success,
       false,
     );
-    assert.equal(FeedDatasetSchema.safeParse({ Corn: {} }).success, false);
+    assert.equal(FeedDatasetSchema.safeParse({ corn: {} }).success, false);
     assert.equal(
-      FeedDatasetSchema.safeParse({ Corn: { type: "energy", cp: -1 } }).success,
+      FeedDatasetSchema.safeParse({ corn: { type: "energy", cp: -1 } }).success,
       false,
     );
     assert.equal(
-      FeedDatasetSchema.safeParse({ Corn: { type: "energy", cp: "high" } })
+      FeedDatasetSchema.safeParse({ corn: { type: "energy", cp: "high" } })
         .success,
       false,
     );

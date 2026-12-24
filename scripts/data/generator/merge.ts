@@ -89,13 +89,49 @@ export function effectiveFeedIds(
 
 export interface FeedCatalogFeed {
   readonly id: string;
-  /** Display name; the source carries none, so the canonical id stands. */
+  /** Human-readable display name from the canonical source record. */
   readonly name: string;
+  /** Human-readable display name; falls back to the canonical id when absent. */
+  readonly displayName: string;
 }
 
 export interface FeedCatalog {
   readonly species: string;
   readonly feeds: readonly FeedCatalogFeed[];
+}
+
+/**
+ * Builds a feed-id → displayName lookup from the shared and horse catalog
+ * tables present in the model. Horse-only feeds live in `horse/feeds.json`;
+ * shared feeds live in `shared/feeds.json`. The two catalogs are disjoint
+ * by feed id, so a single flat map is safe.
+ */
+function buildDisplayNameLookup(model: DataModel): Map<string, string> {
+  const lookup = new Map<string, string>();
+  const sharedFeeds = model.shared.files.get("feeds.json");
+  if (sharedFeeds && typeof sharedFeeds === "object" && !Array.isArray(sharedFeeds)) {
+    for (const [id, value] of Object.entries(sharedFeeds as Record<string, unknown>)) {
+      const rec = value as Record<string, unknown>;
+      if (typeof rec.displayName === "string" && rec.displayName.trim().length > 0) {
+        lookup.set(id, rec.displayName);
+      } else {
+        lookup.set(id, id);
+      }
+    }
+  }
+  const horseEntry = model.species.get("horse");
+  const horseFeeds = horseEntry?.datasets.get("feeds")?.data;
+  if (horseFeeds && typeof horseFeeds === "object" && !Array.isArray(horseFeeds)) {
+    for (const [id, value] of Object.entries(horseFeeds as Record<string, unknown>)) {
+      const rec = value as Record<string, unknown>;
+      if (typeof rec.displayName === "string" && rec.displayName.trim().length > 0) {
+        lookup.set(id, rec.displayName);
+      } else {
+        lookup.set(id, id);
+      }
+    }
+  }
+  return lookup;
 }
 
 /**
@@ -106,9 +142,10 @@ export function effectiveFeedCatalog(
   model: DataModel,
   speciesId: string,
 ): FeedCatalog {
+  const displayName = buildDisplayNameLookup(model);
   const feeds = effectiveFeedIds(model, speciesId)
     .sort()
-    .map((id) => ({ id, name: id }));
+    .map((id) => ({ id, name: id, displayName: displayName.get(id) ?? id }));
   return { species: speciesId, feeds };
 }
 

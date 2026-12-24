@@ -75,34 +75,34 @@ async function hashTree(root: string): Promise<string> {
 }
 
 describe("cross-format semantic parity", () => {
-  it("horse Corn_Grain cp 9.1 survives JSON, CSV, PostgreSQL and SQLite", async () => {
+  it("horse corn_grain cp 9.1 survives JSON, CSV, PostgreSQL and SQLite", async () => {
     const json = (await readJson(
       "packages/feed-data-horse/feeds.json",
     )) as Record<string, { cp: number }>;
-    assert.strictEqual(json["Corn_Grain"]?.cp, 9.1);
+    assert.strictEqual(json["corn_grain"]?.cp, 9.1);
     const { csv, pg, dir, dbPath } = await buildAllFormats();
     try {
       const feedsCsv = csv.artifacts.find(
         (a) => a.relPath === "horse/feeds.csv",
       )!;
       assert.strictEqual(
-        csvCell(feedsCsv.content, "feed_id", "Corn_Grain", "cp"),
+        csvCell(feedsCsv.content, "feed_id", "corn_grain", "cp"),
         "9.1",
       );
       const allSql = pg.artifacts.find((a) => a.relPath === "all.sql")!.content;
       const cornLine = allSql
         .split("\n")
-        .find((l) => l.includes("'Corn_Grain'"))!;
+        .find((l) => l.includes("'corn_grain'"))!;
       assert.ok(
         cornLine.includes("9.1"),
-        `PG Corn_Grain carries 9.1: ${cornLine}`,
+        `PG corn_grain carries 9.1: ${cornLine}`,
       );
       const db = new DatabaseSync(dbPath);
       try {
         assert.strictEqual(
           (
             db
-              .prepare("SELECT cp AS v FROM feeds WHERE feed_id = 'Corn_Grain'")
+              .prepare("SELECT cp AS v FROM feeds WHERE feed_id = 'corn_grain'")
               .get() as { v: number }
           ).v,
           9.1,
@@ -215,7 +215,7 @@ describe("cross-format semantic parity", () => {
       assert.strictEqual(at("i_max"), "0.6");
       assert.ok(
         allSql.includes(
-          "('horse', 'Alfalfa_Fresh_Late_Vegetation', 'maxFraction', 0.5)",
+          "('horse', 'alfalfa_fresh_late_vegetation', 'maxFraction', 0.5)",
         ),
       );
       const db = new DatabaseSync(dbPath);

@@ -13,11 +13,7 @@ import { canonicalize } from "./forensics-duplicates";
 import { isUnitKey } from "./units-consolidate";
 
 export type OrgType =
-  | "moved"
-  | "split"
-  | "consolidated"
-  | "preserved"
-  | "removed";
+  "moved" | "split" | "consolidated" | "preserved" | "removed";
 
 export interface OrgTransformation {
   sourceFile: string;
@@ -810,8 +806,8 @@ export function buildNamingReport(forensic: {
     "## Known pairs awaiting governance decisions",
     "",
     "- `pTotal` ↔ `total`, `availableP` ↔ `pAvailable`, `dryMatterIntake` ↔ `dry_matter_intake`,",
-    "  `vitA` ↔ `vita`, `growing_24m_moderate` ↔ `growing_24moderate`, `Limestone` ↔ `limeStone`,",
-    "  `Millet` ↔ `millet`, `Cotton_seeds` ↔ `cottonSeed`, `DMbasis` ↔ `DMbasis90`",
+    "  `vitA` ↔ `vita`, `growing_24m_moderate` ↔ `growing_24moderate`, `limestone` ↔ `limeStone`,",
+    "  `millet` ↔ `millet`, `Cotton_seeds` ↔ `cottonSeed`, `DMbasis` ↔ `DMbasis90`",
     "",
     "Decide canonical spellings in the migration phase. Do not rename silently.",
     "",
@@ -836,8 +832,8 @@ This directory is a **preview-only reorganization** produced by
   preserved, removed).
 - \`naming-report.md\` lists naming inconsistencies for human review.
   Nothing was renamed.
-- Feed identifiers are canonical \`Word_Word\` (Capitalized): every feed id in
-  \`feeds.json\`/\`feed-constraints.json\` matches \`^[A-Z][a-z0-9]*(_[A-Z][a-z0-9]*)*$\`.
+- Feed identifiers are canonical lowercase snake_case: every feed id in
+  \`feeds.json\`/\`feed-constraints.json\` matches \`^[a-z0-9]+(_[a-z0-9]+)*$\`.
   The seven horse records whose names collide with *different* shared
   records carry a \`_Horse\` suffix (distinct equine analyses, never merged).
 - \`report.json\` / \`report.md\` are the earlier forensic findings and

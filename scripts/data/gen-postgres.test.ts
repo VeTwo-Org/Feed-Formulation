@@ -136,24 +136,24 @@ describe("postgres data", () => {
     assert.strictEqual(all.rows, 1577);
     assert.strictEqual(all.tables, 23);
     const lines = all.content.split("\n");
-    const corn = lines.find((l) => l.includes("'Corn_Grain'"))!;
+    const corn = lines.find((l) => l.includes("'corn_grain'"))!;
     assert.ok(
       corn.includes("'horse'") && corn.includes("9.1"),
-      `Corn_Grain carries cp 9.1: ${corn}`,
+      `corn_grain carries cp 9.1: ${corn}`,
     );
-    const yellow = lines.find((l) => l.includes("'Yellow_Corn'"))!;
+    const yellow = lines.find((l) => l.includes("'yellow_corn'"))!;
     assert.ok(
       yellow.includes("'shared'") &&
         yellow.includes("7.7") &&
         yellow.includes("3350"),
-      `Yellow_Corn carries cp 7.7 / poultryMe 3350: ${yellow}`,
+      `yellow_corn carries cp 7.7 / poultryMe 3350: ${yellow}`,
     );
     assert.ok(
       all.content.includes("'heifer'") && all.content.includes("'steer'"),
     );
     assert.ok(
       all.content.includes(
-        "('horse', 'Alfalfa_Fresh_Late_Vegetation', 'maxFraction', 0.5)",
+        "('horse', 'alfalfa_fresh_late_vegetation', 'maxFraction', 0.5)",
       ),
     );
   });
@@ -177,7 +177,7 @@ describe("postgres data", () => {
     const horse = artifacts.find((a) => a.relPath === "horse.sql")!;
     assert.ok(!horse.content.includes("'dairy'"));
     assert.ok(!horse.content.includes("'data_version:dairy'"));
-    assert.ok(horse.content.includes("'Corn_Grain'"));
+    assert.ok(horse.content.includes("'corn_grain'"));
     const poultry = artifacts.find((a) => a.relPath === "poultry.sql")!;
     // Poultry declares no feeds/requirements: schema complete, data absent.
     assert.ok(poultry.content.includes('CREATE TABLE "vetwo"."feeds"'));
@@ -199,7 +199,7 @@ describe("postgres data", () => {
     assert.ok(beef.includes("'heifer'") && beef.includes("'steer'"));
     // No horse-scoped data rows (the word appears only in a comment).
     assert.ok(!beef.includes("('horse',"));
-    assert.ok(!beef.includes("'Corn_Grain'"));
+    assert.ok(!beef.includes("'corn_grain'"));
   });
 
   it("renders deterministically with a stable manifest", async () => {

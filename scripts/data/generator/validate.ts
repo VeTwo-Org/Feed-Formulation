@@ -94,6 +94,23 @@ export function validateSpecies(context: SpeciesContext): ValidationIssue[] {
         }
       }
     }
+    if (dataset.definition.exportName === "feeds") {
+      for (const [key, value] of Object.entries(dataset.data)) {
+        if (!isRecord(value)) continue;
+        const dn = (value as Record<string, unknown>)["displayName"];
+        if (typeof dn !== "string" || dn.trim().length === 0) {
+          fail(
+            dataset.definition.file,
+            `feed entry ${JSON.stringify(key)} must have a non-empty displayName string`,
+          );
+        } else if (dn !== dn.trim()) {
+          fail(
+            dataset.definition.file,
+            `feed entry ${JSON.stringify(key)} displayName has leading or trailing whitespace`,
+          );
+        }
+      }
+    }
   }
   return issues;
 }

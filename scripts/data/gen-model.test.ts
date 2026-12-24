@@ -44,7 +44,7 @@ const MINI_HORSE: SpeciesDataDefinition = {
 const SHARED_FIXTURE = {
   "units.json": { mass: "kg" },
   "feed-units.json": { dm: "%" },
-  "feeds.json": { Corn: { cp: 9 } },
+  "feeds.json": { corn: { cp: 9 } },
 };
 
 const HORSE_META = { id: "horse", name: "Horse", dataVersion: "1.0.0" };
@@ -55,7 +55,7 @@ describe("canonical model", () => {
       shared: SHARED_FIXTURE,
       horse: {
         "meta.json": HORSE_META,
-        "feeds.json": { Corn: { cp: 9 } },
+        "feeds.json": { corn: { cp: 9 } },
         "requirements.json": { adult: { cp: 100 } },
       },
     });
@@ -119,7 +119,7 @@ describe("canonical model", () => {
       shared: SHARED_FIXTURE,
       horse: {
         "meta.json": { id: "WRONG", name: "", dataVersion: "" },
-        "feeds.json": { Corn: { cp: 9 } },
+        "feeds.json": { corn: { cp: 9 } },
       },
     });
     try {
@@ -140,7 +140,7 @@ describe("canonical model", () => {
       shared: SHARED_FIXTURE,
       horse: {
         "meta.json": HORSE_META,
-        "feeds.json": { Corn: { cp: 9 } },
+        "feeds.json": { corn: { cp: 9 } },
         "feed-constraints.json": { Mystery: {} },
       },
     });
@@ -181,7 +181,7 @@ describe("canonical model", () => {
       shared: SHARED_FIXTURE,
       horse: {
         "meta.json": HORSE_META,
-        "feeds.json": { Corn: { cp: 9 } },
+        "feeds.json": { corn: { cp: 9 } },
       },
     });
     try {
@@ -197,7 +197,7 @@ describe("canonical model", () => {
       assert.deepStrictEqual(
         model.species.get("horse")?.datasets.get("feeds")?.data,
         {
-          Corn: { cp: 9 },
+          corn: { cp: 9 },
         },
       );
     } finally {

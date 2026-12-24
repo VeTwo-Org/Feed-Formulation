@@ -149,11 +149,11 @@ describe("output safety and source immutability", () => {
       shared: {
         "units.json": {},
         "feed-units.json": {},
-        "feeds.json": { Corn: { cp: 9 } },
+        "feeds.json": { corn: { cp: 9 } },
       },
       horse: {
         "meta.json": { id: "horse", name: "Horse", dataVersion: "1.0.0" },
-        "feeds.json": { Corn: { cp: 9 } },
+        "feeds.json": { corn: { cp: 9 } },
       },
     });
     const before = await hashDir(source);

@@ -43,7 +43,7 @@ async function makePreview(): Promise<string> {
     },
     "shared/feeds.json": {
       Oats: { cp: 12.0, type: "energy" },
-      Barley: { cp: 11.0, type: "roughage" },
+      barley: { cp: 11.0, type: "roughage" },
     },
     "shared/units.json": { definitions: [] },
   };
@@ -162,7 +162,7 @@ describe("feed catalog + species constraints", () => {
     // Shared identifiers first, then dairy-only keys; no horse ids imported.
     assert.deepEqual(Object.keys(dairy), [
       "Oats",
-      "Barley",
+      "barley",
       "Barley_straw",
       "Corn_grain",
     ]);
@@ -221,7 +221,7 @@ describe("feed catalog + species constraints", () => {
     );
     // …shared identifiers stay empty (no horse values leak in)…
     assert.deepEqual(dairy.Oats, {});
-    assert.deepEqual(dairy.Barley, {});
+    assert.deepEqual(dairy.barley, {});
     // …and feeds dairy never constrained stay empty too.
     assert.deepEqual(dairy.Corn_grain, {});
   });

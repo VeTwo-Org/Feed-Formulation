@@ -137,7 +137,7 @@ describe("validateDataRoot", () => {
       horse: { "feeds.json": "{oops" },
       poultry: {
         "feeds.json":
-          '{"Corn": {"type": "energy"}, "Corn": {"type": "energy"}}',
+          '{"corn": {"type": "energy"}, "corn": {"type": "energy"}}',
       },
     });
     const result = await validateDataRoot(root);
@@ -154,7 +154,7 @@ describe("validateDataRoot", () => {
 
   it("rejects negative nutrient values", async () => {
     const root = await makeFullRoot({
-      horse: { "feeds.json": '{"Corn": {"type": "energy", "cp": -2}}' },
+      horse: { "feeds.json": '{"corn": {"type": "energy", "cp": -2}}' },
     });
     const result = await validateDataRoot(root);
     assert.equal(result.ok, false);
@@ -186,7 +186,7 @@ describe("validateDataRoot", () => {
   it("error entries carry species, file, path and reason", async () => {
     const root = await makeFullRoot({
       horse: {
-        "feeds.json": JSON.stringify({ Corn: { cp: 1 } }),
+        "feeds.json": JSON.stringify({ corn: { cp: 1 } }),
       },
     });
     const result = await validateDataRoot(root);

@@ -87,7 +87,7 @@ describe("loader", () => {
     const root = await makeSource({
       horse: {
         "meta.json": META,
-        "feeds.json": { Corn: { cp: 9 } },
+        "feeds.json": { corn: { cp: 9 } },
       },
     });
     const ctx = await loadSpecies(root, {
@@ -167,7 +167,7 @@ describe("validate", () => {
                 file: "feeds.json",
                 required: true,
               },
-              data: { Corn: { cp: 9 } },
+              data: { corn: { cp: 9 } },
               records: 1,
             },
           ],
@@ -225,7 +225,7 @@ describe("validate", () => {
               file: "feeds.json",
               required: true,
             },
-            data: { Corn: { cp: 9 }, corn: { cp: 8 } },
+            data: { corn: { cp: 9 }, Corn: { cp: 8 } },
             records: 2,
           },
         ],
@@ -235,9 +235,9 @@ describe("validate", () => {
   });
 
   it("checks constraint references against known feeds", () => {
-    const known = new Set(["Corn"]);
+    const known = new Set(["corn"]);
     assert.deepStrictEqual(
-      validateConstraintReferences("s", { Corn: {} }, known),
+      validateConstraintReferences("s", { corn: {} }, known),
       [],
     );
     const bad = validateConstraintReferences("s", { Mystery: {} }, known);
@@ -247,10 +247,10 @@ describe("validate", () => {
 
   it("applies the shared-conflict policy explicitly", () => {
     assert.strictEqual(
-      checkSharedConflict("s", "Corn", { cp: 9 }, { cp: 9 }),
+      checkSharedConflict("s", "corn", { cp: 9 }, { cp: 9 }),
       null,
     );
-    const conflict = checkSharedConflict("s", "Corn", { cp: 9 }, { cp: 10 });
+    const conflict = checkSharedConflict("s", "corn", { cp: 9 }, { cp: 10 });
     assert.notStrictEqual(conflict, null);
     assert.match(conflict?.reason ?? "", /will not choose/);
   });

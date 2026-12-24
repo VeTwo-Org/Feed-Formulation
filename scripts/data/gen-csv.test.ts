@@ -200,7 +200,7 @@ describe("csv values from real sources", () => {
     const parsed = parseCsv(feeds.content);
     assert.ok(parsed[0]!.includes("feed_id"));
     assert.ok(parsed[0]!.includes("cp"));
-    const corn = parsed.find((r) => r[0] === "Corn_Grain")!;
+    const corn = parsed.find((r) => r[0] === "corn_grain")!;
     const cpIndex = parsed[0]!.indexOf("cp");
     assert.strictEqual(corn[cpIndex], "9.1");
     assert.strictEqual(parsed.length - 1, 41);

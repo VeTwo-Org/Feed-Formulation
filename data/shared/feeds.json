@@ -1,5 +1,5 @@
 {
-  "Yellow_Corn": {
+  "yellow_corn": {
     "type": "energy",
     "dm": 88,
     "cp": 7.7,
@@ -15,9 +15,10 @@
     "ca": 0.02,
     "pTotal": 0.26,
     "pAvailable": 0.1,
-    "nel": 1.81
+    "nel": 1.81,
+    "displayName": "Yellow Corn"
   },
-  "White_Corn": {
+  "white_corn": {
     "type": "energy",
     "dm": 88,
     "cp": 8.9,
@@ -33,9 +34,10 @@
     "ca": 0.02,
     "pTotal": 0.23,
     "pAvailable": 0.08,
-    "nel": 1.81
+    "nel": 1.81,
+    "displayName": "White Corn"
   },
-  "Millet": {
+  "millet": {
     "type": "energy",
     "dm": 88,
     "cp": 11.6,
@@ -51,9 +53,10 @@
     "ca": 0.03,
     "pTotal": 0.3,
     "pAvailable": 0.11,
-    "nel": 1.6
+    "nel": 1.6,
+    "displayName": "Millet"
   },
-  "Barley": {
+  "barley": {
     "type": "energy",
     "dm": 89,
     "cp": 9.6,
@@ -69,9 +72,10 @@
     "ca": 0.06,
     "pTotal": 0.35,
     "pAvailable": 0.17,
-    "nel": 1.81
+    "nel": 1.81,
+    "displayName": "Barley"
   },
-  "Corn_Gluten_Meal60": {
+  "corn_gluten_meal60": {
     "type": "protein",
     "dm": 90,
     "cp": 62,
@@ -87,9 +91,10 @@
     "ca": 0.07,
     "pTotal": 0.48,
     "pAvailable": 0.19,
-    "nel": 1.9
+    "nel": 1.9,
+    "displayName": "Corn Gluten Meal 60%"
   },
-  "Corn_Gluten_Meal40": {
+  "corn_gluten_meal40": {
     "type": "protein",
     "dm": 88,
     "cp": 42.7,
@@ -105,9 +110,10 @@
     "ca": 0.15,
     "pTotal": 0.45,
     "pAvailable": 0.12,
-    "nel": 1.9
+    "nel": 1.9,
+    "displayName": "Corn Gluten Meal 40%"
   },
-  "Corn_Gluten_Feed20": {
+  "corn_gluten_feed20": {
     "type": "protein",
     "dm": 88,
     "cp": 20.2,
@@ -123,9 +129,10 @@
     "ca": 0.2,
     "pTotal": 0.75,
     "pAvailable": 0.25,
-    "nel": 1.72
+    "nel": 1.72,
+    "displayName": "Corn Gluten Feed 20%"
   },
-  "Wheat_Bran": {
+  "wheat_bran": {
     "type": "energy",
     "dm": 88,
     "cp": 15,
@@ -141,9 +148,10 @@
     "ca": 0.15,
     "pTotal": 0.92,
     "pAvailable": 0.37,
-    "nel": 1.41
+    "nel": 1.41,
+    "displayName": "Wheat Bran"
   },
-  "Rice_Bran": {
+  "rice_bran": {
     "type": "energy",
     "dm": 91,
     "cp": 12.7,
@@ -159,9 +167,10 @@
     "ca": 0.07,
     "pTotal": 1.54,
     "pAvailable": 0.21,
-    "nel": 1.41
+    "nel": 1.41,
+    "displayName": "Rice Bran"
   },
-  "Cotton_Seed": {
+  "cotton_seed": {
     "type": "protein",
     "dm": 92,
     "cp": 22,
@@ -177,9 +186,10 @@
     "ca": 0.14,
     "pTotal": 0.68,
     "pAvailable": 0.2,
-    "nel": 2.01
+    "nel": 2.01,
+    "displayName": "Cotton Seed"
   },
-  "Soybean_Seed": {
+  "soybean_seed": {
     "type": "protein",
     "dm": 89,
     "cp": 37,
@@ -195,9 +205,10 @@
     "ca": 0.25,
     "pTotal": 0.75,
     "pAvailable": 0.11,
-    "nel": 1.9
+    "nel": 1.9,
+    "displayName": "Soybean Seed"
   },
-  "Linseed_Flaxseed": {
+  "linseed_flaxseed": {
     "type": "protein",
     "dm": 91,
     "cp": 22,
@@ -213,9 +224,10 @@
     "ca": 0.25,
     "pTotal": 0.5,
     "pAvailable": 0.11,
-    "nel": 1.19
+    "nel": 1.19,
+    "displayName": "Linseed / Flaxseed"
   },
-  "Peanut": {
+  "peanut": {
     "type": "protein",
     "dm": 94.2,
     "cp": 25,
@@ -231,9 +243,10 @@
     "ca": 0.15,
     "pTotal": 0.4,
     "pAvailable": 0.1,
-    "nel": 1.51
+    "nel": 1.51,
+    "displayName": "Peanut"
   },
-  "Safflower_Seed": {
+  "safflower_seed": {
     "type": "energy",
     "dm": 94,
     "cp": 16,
@@ -249,9 +262,10 @@
     "ca": 0.24,
     "pTotal": 0.6,
     "pAvailable": 0.15,
-    "nel": 0.89
+    "nel": 0.89,
+    "displayName": "Safflower Seed"
   },
-  "Soybean_Solvent_Extracted44": {
+  "soybean_solvent_extracted44": {
     "type": "protein",
     "dm": 87,
     "cp": 44,
@@ -267,9 +281,10 @@
     "ca": 0.3,
     "pTotal": 0.65,
     "pAvailable": 0.27,
-    "nel": 1.66
+    "nel": 1.66,
+    "displayName": "Soybean Solvent Extracted 44%"
   },
-  "Soybean_Solvent_Extracted48": {
+  "soybean_solvent_extracted48": {
     "type": "protein",
     "dm": 88,
     "cp": 48.6,
@@ -285,9 +300,10 @@
     "ca": 0.27,
     "pTotal": 0.63,
     "pAvailable": 0.24,
-    "nel": 1.75
+    "nel": 1.75,
+    "displayName": "Soybean Solvent Extracted 48%"
   },
-  "Cotton_Seed_Meal_Undecorticated_Mechanical": {
+  "cotton_seed_meal_undecorticated_mechanical": {
     "type": "protein",
     "dm": 92,
     "cp": 24,
@@ -303,9 +319,10 @@
     "ca": 0.3,
     "pTotal": 0.85,
     "pAvailable": 0.25,
-    "nel": 1.61
+    "nel": 1.61,
+    "displayName": "Cotton Seed Meal, Undecorticated, Mechanical Extraction"
   },
-  "Cotton_Seed_Meal_Undecorticated_Solvent": {
+  "cotton_seed_meal_undecorticated_solvent": {
     "type": "protein",
     "dm": 90,
     "cp": 26,
@@ -321,9 +338,10 @@
     "ca": 0.27,
     "pTotal": 0.76,
     "pAvailable": 0.18,
-    "nel": 1.61
+    "nel": 1.61,
+    "displayName": "Cotton Seed Meal, Undecorticated, Solvent Extraction"
   },
-  "Cotton_Seed_Meal_Decorticated_Solvent": {
+  "cotton_seed_meal_decorticated_solvent": {
     "type": "protein",
     "dm": 91,
     "cp": 41,
@@ -339,9 +357,10 @@
     "ca": 0.2,
     "pTotal": 1,
     "pAvailable": 0.29,
-    "nel": 1.67
+    "nel": 1.67,
+    "displayName": "Cotton Seed Meal, Decorticated, Solvent Extraction"
   },
-  "Sunflower_Seed_Meal_Undecorticated_Solvent": {
+  "sunflower_seed_meal_undecorticated_solvent": {
     "type": "protein",
     "dm": 89,
     "cp": 28,
@@ -357,9 +376,10 @@
     "ca": 0.34,
     "pTotal": 1,
     "pAvailable": 0.28,
-    "nel": 1.4
+    "nel": 1.4,
+    "displayName": "Sunflower Seed Meal, Undecorticated, Solvent Extraction"
   },
-  "Linseed_Meal_Undecorticated_Mechanical": {
+  "linseed_meal_undecorticated_mechanical": {
     "type": "protein",
     "dm": 90,
     "cp": 34,
@@ -375,9 +395,10 @@
     "ca": 0.4,
     "pTotal": 0.8,
     "pAvailable": 0.1,
-    "nel": 1.55
+    "nel": 1.55,
+    "displayName": "Linseed Meal, Undecorticated, Mechanical Extraction"
   },
-  "Peanut_Kernel_Meal_Solvent": {
+  "peanut_kernel_meal_solvent": {
     "type": "protein",
     "dm": 91,
     "cp": 54,
@@ -393,9 +414,10 @@
     "ca": 0.14,
     "pTotal": 0.6,
     "pAvailable": 0.3,
-    "nel": 1.63
+    "nel": 1.63,
+    "displayName": "Peanut Kernel Meal, Solvent Extraction"
   },
-  "Blood_Meal_Spray_Dried": {
+  "blood_meal_spray_dried": {
     "type": "protein",
     "dm": 93,
     "cp": 85.6,
@@ -411,9 +433,10 @@
     "ca": 0.3,
     "pTotal": 0.2,
     "pAvailable": 0.18,
-    "nel": 0
+    "nel": 0,
+    "displayName": "Blood Meal, Spray Dried"
   },
-  "Meat_Meal50_Low_Fat": {
+  "meat_meal50_low_fat": {
     "type": "protein",
     "dm": 93,
     "cp": 50,
@@ -429,9 +452,10 @@
     "ca": 10.2,
     "pTotal": 4.85,
     "pAvailable": 4.37,
-    "nel": 1.53
+    "nel": 1.53,
+    "displayName": "Meat Meal 50%, Low Fat"
   },
-  "Meat_Meal55_Low_Fat": {
+  "meat_meal55_low_fat": {
     "type": "protein",
     "dm": 93,
     "cp": 56,
@@ -447,9 +471,10 @@
     "ca": 9,
     "pTotal": 4.3,
     "pAvailable": 3.87,
-    "nel": 1.53
+    "nel": 1.53,
+    "displayName": "Meat Meal 55%, Low Fat"
   },
-  "Meat_Meal60_Low_Fat": {
+  "meat_meal60_low_fat": {
     "type": "protein",
     "dm": 93,
     "cp": 60,
@@ -465,9 +490,10 @@
     "ca": 7,
     "pTotal": 3.4,
     "pAvailable": 3.06,
-    "nel": 1.53
+    "nel": 1.53,
+    "displayName": "Meat Meal 60%, Low Fat"
   },
-  "Meat_And_Bone_Meal45_Low_Fat": {
+  "meat_and_bone_meal45_low_fat": {
     "type": "protein",
     "dm": 93,
     "cp": 42.7,
@@ -483,9 +509,10 @@
     "ca": 12.9,
     "pTotal": 6.1,
     "pAvailable": 5.49,
-    "nel": 1.52
+    "nel": 1.52,
+    "displayName": "Meat and Bone Meal 45%, Low Fat"
   },
-  "Meat_And_Bone_Meal50": {
+  "meat_and_bone_meal50": {
     "type": "protein",
     "dm": 93,
     "cp": 50,
@@ -501,9 +528,10 @@
     "ca": 10.3,
     "pTotal": 5.1,
     "pAvailable": 4.59,
-    "nel": 1.52
+    "nel": 1.52,
+    "displayName": "Meat and Bone Meal 50%"
   },
-  "Meat_And_Bone_Meal55": {
+  "meat_and_bone_meal55": {
     "type": "protein",
     "dm": 93,
     "cp": 55,
@@ -519,9 +547,10 @@
     "ca": 7,
     "pTotal": 3.9,
     "pAvailable": 3.5,
-    "nel": 1.52
+    "nel": 1.52,
+    "displayName": "Meat and Bone Meal 55%"
   },
-  "Fish_Meal45": {
+  "fish_meal45": {
     "type": "protein",
     "dm": 90,
     "cp": 45,
@@ -537,9 +566,10 @@
     "ca": 12.5,
     "pTotal": 5.4,
     "pAvailable": 4.86,
-    "nel": 1.5
+    "nel": 1.5,
+    "displayName": "Fish Meal 45%"
   },
-  "Fish_Meal_Low_Fat65": {
+  "fish_meal_low_fat65": {
     "type": "protein",
     "dm": 92,
     "cp": 65,
@@ -555,9 +585,10 @@
     "ca": 5.5,
     "pTotal": 3,
     "pAvailable": 2.7,
-    "nel": 1.65
+    "nel": 1.65,
+    "displayName": "Fish Meal, Low Fat 65%"
   },
-  "Fish_Meal70": {
+  "fish_meal70": {
     "type": "protein",
     "dm": 92,
     "cp": 70,
@@ -573,9 +604,10 @@
     "ca": 3.5,
     "pTotal": 2.6,
     "pAvailable": 2.34,
-    "nel": 0
+    "nel": 0,
+    "displayName": "Fish Meal 70%"
   },
-  "Fish_Meal_Herring": {
+  "fish_meal_herring": {
     "type": "protein",
     "dm": 92,
     "cp": 72,
@@ -591,9 +623,10 @@
     "ca": 2.5,
     "pTotal": 1.8,
     "pAvailable": 1.62,
-    "nel": 0
+    "nel": 0,
+    "displayName": "Fish Meal, Herring"
   },
-  "Poultry_By_Product_Meal": {
+  "poultry_by_product_meal": {
     "type": "protein",
     "dm": 93,
     "cp": 58,
@@ -609,9 +642,10 @@
     "ca": 3.5,
     "pTotal": 1.8,
     "pAvailable": 1.62,
-    "nel": 1.68
+    "nel": 1.68,
+    "displayName": "Poultry By-Product Meal"
   },
-  "Brewers_Yeast": {
+  "brewers_yeast": {
     "type": "protein",
     "dm": 93,
     "cp": 46,
@@ -627,9 +661,10 @@
     "ca": 0.15,
     "pTotal": 1.4,
     "pAvailable": 0.91,
-    "nel": 1.69
+    "nel": 1.69,
+    "displayName": "Brewers Yeast"
   },
-  "Urea": {
+  "urea": {
     "type": "protein",
     "dm": 98,
     "cp": 287,
@@ -645,9 +680,10 @@
     "ca": 0,
     "pTotal": 0,
     "pAvailable": 0,
-    "nel": 0
+    "nel": 0,
+    "displayName": "Urea"
   },
-  "Berseem_Green": {
+  "berseem_green": {
     "type": "roughage",
     "dm": 16,
     "cp": 2.7,
@@ -663,9 +699,10 @@
     "ca": 0.57,
     "pTotal": 0.05,
     "pAvailable": 0,
-    "nel": 0.22
+    "nel": 0.22,
+    "displayName": "Berseem Green"
   },
-  "Berseem_Hay": {
+  "berseem_hay": {
     "type": "roughage",
     "dm": 90,
     "cp": 13.7,
@@ -681,9 +718,10 @@
     "ca": 2.28,
     "pTotal": 0.26,
     "pAvailable": 0,
-    "nel": 1.19
+    "nel": 1.19,
+    "displayName": "Berseem Hay"
   },
-  "Alfalfa_Hay": {
+  "alfalfa_hay": {
     "type": "roughage",
     "dm": 90,
     "cp": 15.5,
@@ -699,9 +737,10 @@
     "ca": 1.3,
     "pTotal": 0.23,
     "pAvailable": 0,
-    "nel": 1.07
+    "nel": 1.07,
+    "displayName": "Alfalfa Hay"
   },
-  "Wheat_Straw": {
+  "wheat_straw": {
     "type": "roughage",
     "dm": 90,
     "cp": 3.2,
@@ -717,9 +756,10 @@
     "ca": 0.16,
     "pTotal": 0.05,
     "pAvailable": 0,
-    "nel": 0.86
+    "nel": 0.86,
+    "displayName": "Wheat Straw"
   },
-  "Barley_Straw": {
+  "barley_straw": {
     "type": "roughage",
     "dm": 90,
     "cp": 4,
@@ -735,9 +775,10 @@
     "ca": 0.33,
     "pTotal": 0.08,
     "pAvailable": 0,
-    "nel": 0.91
+    "nel": 0.91,
+    "displayName": "Barley Straw"
   },
-  "Broad_Bean_Straw": {
+  "broad_bean_straw": {
     "type": "roughage",
     "dm": 90,
     "cp": 5.5,
@@ -753,9 +794,10 @@
     "ca": 1.37,
     "pTotal": 0.12,
     "pAvailable": 0,
-    "nel": 0.93
+    "nel": 0.93,
+    "displayName": "Broad Bean Straw"
   },
-  "Berseem_Straw": {
+  "berseem_straw": {
     "type": "roughage",
     "dm": 90,
     "cp": 6,
@@ -771,9 +813,10 @@
     "ca": 0,
     "pTotal": 0,
     "pAvailable": 0,
-    "nel": 0.94
+    "nel": 0.94,
+    "displayName": "Berseem Straw"
   },
-  "Rice_Straw": {
+  "rice_straw": {
     "type": "roughage",
     "dm": 90,
     "cp": 4,
@@ -789,9 +832,10 @@
     "ca": 0,
     "pTotal": 0,
     "pAvailable": 0,
-    "nel": 0.91
+    "nel": 0.91,
+    "displayName": "Rice Straw"
   },
-  "Sugar_Cane_Molasses": {
+  "sugar_cane_molasses": {
     "type": "energy",
     "dm": 75,
     "cp": 4.4,
@@ -807,9 +851,10 @@
     "ca": 0.75,
     "pTotal": 0.08,
     "pAvailable": 0.04,
-    "nel": 1.51
+    "nel": 1.51,
+    "displayName": "Sugar Cane Molasses"
   },
-  "Corn_Ears": {
+  "corn_ears": {
     "type": "energy",
     "dm": 87,
     "cp": 8.3,
@@ -825,9 +870,10 @@
     "ca": 0.08,
     "pTotal": 0.27,
     "pAvailable": 0.08,
-    "nel": 1.68
+    "nel": 1.68,
+    "displayName": "Corn Ears"
   },
-  "Broad_Bean_Hulls": {
+  "broad_bean_hulls": {
     "type": "roughage",
     "dm": 90,
     "cp": 6,
@@ -843,9 +889,10 @@
     "ca": 0.58,
     "pTotal": 0.14,
     "pAvailable": 0,
-    "nel": 0
+    "nel": 0,
+    "displayName": "Broad Bean Hulls"
   },
-  "Rice_Husks": {
+  "rice_husks": {
     "type": "roughage",
     "dm": 92,
     "cp": 3,
@@ -861,9 +908,10 @@
     "ca": 0.1,
     "pTotal": 0.08,
     "pAvailable": 0,
-    "nel": 0
+    "nel": 0,
+    "displayName": "Rice Husks"
   },
-  "Dl_Methionine99": {
+  "dl_methionine99": {
     "type": "amino_acid",
     "dm": 0,
     "cp": 57.5,
@@ -879,9 +927,10 @@
     "ca": 0,
     "pTotal": 0,
     "pAvailable": 0,
-    "nel": 0
+    "nel": 0,
+    "displayName": "DL-Methionine 99%"
   },
-  "Corn_Silage": {
+  "corn_silage": {
     "type": "roughage",
     "dm": 30,
     "cp": 2.2,
@@ -897,9 +946,10 @@
     "ca": 0,
     "pTotal": 0,
     "pAvailable": 0,
-    "nel": 0.37
+    "nel": 0.37,
+    "displayName": "Corn Silage"
   },
-  "Dl_Methionine_Analog86_Ca": {
+  "dl_methionine_analog86_ca": {
     "type": "amino_acid",
     "dm": 0,
     "cp": 0,
@@ -915,9 +965,10 @@
     "ca": 0,
     "pTotal": 0,
     "pAvailable": 0,
-    "nel": 0
+    "nel": 0,
+    "displayName": "DL-Methionine Analog 86% Ca"
   },
-  "L_Lysine_Hcl98": {
+  "l_lysine_hcl98": {
     "type": "amino_acid",
     "dm": 0,
     "cp": 94.2,
@@ -933,9 +984,10 @@
     "ca": 0,
     "pTotal": 0,
     "pAvailable": 0,
-    "nel": 0
+    "nel": 0,
+    "displayName": "L-Lysine HCl 98%"
   },
-  "Lime_Stone": {
+  "lime_stone": {
     "type": "mineral_calcium",
     "dm": 94,
     "cp": 0,
@@ -951,9 +1003,10 @@
     "ca": 37,
     "pTotal": 0,
     "pAvailable": 0,
-    "nel": 0
+    "nel": 0,
+    "displayName": "Lime Stone"
   },
-  "Oyster_Shell_Ground": {
+  "oyster_shell_ground": {
     "type": "mineral_calcium",
     "dm": 96,
     "cp": 0,
@@ -969,9 +1022,10 @@
     "ca": 38,
     "pTotal": 0,
     "pAvailable": 0,
-    "nel": 0
+    "nel": 0,
+    "displayName": "Oyster Shell, Ground"
   },
-  "Calcium_Phosphate_Dibasic": {
+  "calcium_phosphate_dibasic": {
     "type": "mineral_phosphorus",
     "dm": 97,
     "cp": 0,
@@ -987,9 +1041,10 @@
     "ca": 22,
     "pTotal": 18.7,
     "pAvailable": 18.7,
-    "nel": 0
+    "nel": 0,
+    "displayName": "Calcium Phosphate, Dibasic"
   },
-  "Calcium_Phosphate_Dibasic_Local": {
+  "calcium_phosphate_dibasic_local": {
     "type": "mineral_phosphorus",
     "dm": 97,
     "cp": 0,
@@ -1005,9 +1060,10 @@
     "ca": 24,
     "pTotal": 18,
     "pAvailable": 18,
-    "nel": 0
+    "nel": 0,
+    "displayName": "Calcium Phosphate, Dibasic, Local"
   },
-  "Sodium_Phosphate_Dibasic": {
+  "sodium_phosphate_dibasic": {
     "type": "mineral_phosphorus",
     "dm": 97,
     "cp": 0,
@@ -1023,9 +1079,10 @@
     "ca": 0,
     "pTotal": 20,
     "pAvailable": 20,
-    "nel": 0
+    "nel": 0,
+    "displayName": "Sodium Phosphate, Dibasic"
   },
-  "Bone_Meal": {
+  "bone_meal": {
     "type": "mineral_phosphorus",
     "dm": 93,
     "cp": 7,
@@ -1041,9 +1098,10 @@
     "ca": 27.5,
     "pTotal": 13,
     "pAvailable": 12,
-    "nel": 0
+    "nel": 0,
+    "displayName": "Bone Meal"
   },
-  "Skimmed_Milk_Powder": {
+  "skimmed_milk_powder": {
     "type": "protein",
     "dm": 94,
     "cp": 34,
@@ -1059,9 +1117,10 @@
     "ca": 1.3,
     "pTotal": 1,
     "pAvailable": 1,
-    "nel": 0
+    "nel": 0,
+    "displayName": "Skimmed Milk Powder"
   },
-  "Whey_Powder": {
+  "whey_powder": {
     "type": "energy",
     "dm": 94,
     "cp": 13,
@@ -1077,9 +1136,10 @@
     "ca": 0.9,
     "pTotal": 0.8,
     "pAvailable": 0.8,
-    "nel": 0
+    "nel": 0,
+    "displayName": "Whey Powder"
   },
-  "Corn_Oil_Refined": {
+  "corn_oil_refined": {
     "type": "energy",
     "dm": 0,
     "cp": 0,
@@ -1095,9 +1155,10 @@
     "ca": 0,
     "pTotal": 0,
     "pAvailable": 0,
-    "nel": 0
+    "nel": 0,
+    "displayName": "Corn Oil, Refined"
   },
-  "Cotton_Seed_Oil": {
+  "cotton_seed_oil": {
     "type": "energy",
     "dm": 0,
     "cp": 0,
@@ -1113,9 +1174,10 @@
     "ca": 0,
     "pTotal": 0,
     "pAvailable": 0,
-    "nel": 0
+    "nel": 0,
+    "displayName": "Cotton Seed Oil"
   },
-  "Soybean_Oil_Refined": {
+  "soybean_oil_refined": {
     "type": "energy",
     "dm": 0,
     "cp": 0,
@@ -1131,9 +1193,10 @@
     "ca": 0,
     "pTotal": 0,
     "pAvailable": 0,
-    "nel": 0
+    "nel": 0,
+    "displayName": "Soybean Oil, Refined"
   },
-  "Sunflower_Oil_Refined": {
+  "sunflower_oil_refined": {
     "type": "energy",
     "dm": 0,
     "cp": 0,
@@ -1149,9 +1212,10 @@
     "ca": 0,
     "pTotal": 0,
     "pAvailable": 0,
-    "nel": 0
+    "nel": 0,
+    "displayName": "Sunflower Oil, Refined"
   },
-  "Poultry_Fat": {
+  "poultry_fat": {
     "type": "energy",
     "dm": 0,
     "cp": 0,
@@ -1167,9 +1231,10 @@
     "ca": 0,
     "pTotal": 0,
     "pAvailable": 0,
-    "nel": 0
+    "nel": 0,
+    "displayName": "Poultry Fat"
   },
-  "Animal_Tallow_Commercial": {
+  "animal_tallow_commercial": {
     "type": "energy",
     "dm": 0,
     "cp": 0,
@@ -1185,6 +1250,7 @@
     "ca": 0,
     "pTotal": 0,
     "pAvailable": 0,
-    "nel": 0
+    "nel": 0,
+    "displayName": "Animal Tallow, Commercial"
   }
 }

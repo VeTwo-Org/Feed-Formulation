@@ -28,8 +28,8 @@ describe("generated species packages (integration)", () => {
     const { default: feeds } =
       await import("../../packages/feed-data-horse/feeds.json");
     assert.ok(feeds && typeof feeds === "object");
-    assert.ok("Barley_Straw_Horse" in (feeds as Record<string, unknown>));
-    assert.ok("Corn_Grain" in (feeds as Record<string, unknown>));
+    assert.ok("barley_straw_horse" in (feeds as Record<string, unknown>));
+    assert.ok("corn_grain" in (feeds as Record<string, unknown>));
   });
 
   it("a second species package (sheep requirements) is consumable and schema-valid", async () => {
@@ -56,10 +56,10 @@ describe("generated species packages (integration)", () => {
         species: "horse",
         feedDatabase: feeds as never,
         roughages: [
-          { name: "Barley_Straw_Horse" },
-          { name: "Alfalfa_Fresh_Late_Vegetation" },
+          { name: "barley_straw_horse" },
+          { name: "alfalfa_fresh_late_vegetation" },
         ],
-        concentrates: [{ name: "Corn_Grain" }, { name: "Cotton_Seeds" }],
+        concentrates: [{ name: "corn_grain" }, { name: "cotton_seeds" }],
         animal: {
           totalIntakeKg: 12,
           reqCP_kg: 1.0,

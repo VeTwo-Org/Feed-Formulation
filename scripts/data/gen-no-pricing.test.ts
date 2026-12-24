@@ -202,8 +202,8 @@ describe("pricing removal: catalogs and scientific data", () => {
     const model = await realModel();
     const horseFeeds = model.species.get("horse")!.datasets.get("feeds")!
       .data as Record<string, Record<string, number>>;
-    assert.strictEqual(horseFeeds["Corn_Grain"]?.cp, 9.1);
-    assert.strictEqual(horseFeeds["Alfalfa_Fresh_Late_Vegetation"]?.cp, 5.1);
+    assert.strictEqual(horseFeeds["corn_grain"]?.cp, 9.1);
+    assert.strictEqual(horseFeeds["alfalfa_fresh_late_vegetation"]?.cp, 5.1);
     const minerals = model.species
       .get("horse")!
       .datasets.get("mineralRequirements")!.data as Record<

@@ -186,7 +186,7 @@ describe("sqlite data", () => {
         assert.strictEqual(
           (
             db
-              .prepare("SELECT cp AS v FROM feeds WHERE feed_id = 'Corn_Grain'")
+              .prepare("SELECT cp AS v FROM feeds WHERE feed_id = 'corn_grain'")
               .get() as { v: number }
           ).v,
           9.1,
@@ -210,7 +210,7 @@ describe("sqlite data", () => {
           (
             db
               .prepare(
-                "SELECT limit_value AS v FROM feed_constraint_limits WHERE feed_id = 'Alfalfa_Fresh_Late_Vegetation' AND limit_name = 'maxFraction'",
+                "SELECT limit_value AS v FROM feed_constraint_limits WHERE feed_id = 'alfalfa_fresh_late_vegetation' AND limit_name = 'maxFraction'",
               )
               .get() as { v: number }
           ).v,

@@ -40,7 +40,7 @@ describe("forensics-scan (discovery + JSON analysis)", () => {
     const root = await makeTree({
       horse: {
         "meta.json": meta("horse"),
-        "feeds.json": JSON.stringify({ Corn: { type: "energy", cp: 9 } }),
+        "feeds.json": JSON.stringify({ corn: { type: "energy", cp: 9 } }),
       },
       "horse/nested": { "extra.json": "[1,2]" },
       _shared: { "units.json": JSON.stringify({ dm: "%" }) },
@@ -113,7 +113,7 @@ describe("forensics-duplicates", () => {
       [
         "f1.json",
         {
-          Corn: { type: "energy", cp: 9 },
+          corn: { type: "energy", cp: 9 },
           Oats: { type: "energy", cp: 12 },
         },
       ],
@@ -122,17 +122,17 @@ describe("forensics-duplicates", () => {
         {
           corn: { type: "energy", cp: 9 },
           Oats: { type: "energy", cp: 13 },
-          Barley: { type: "roughage", cp: 11 },
+          barley: { type: "roughage", cp: 11 },
         },
       ],
     ]);
     const overlaps = findRecordOverlaps(maps);
     const byKey = (k: string) => overlaps.find((o) => o.keyA === k)!;
-    assert.equal(byKey("Corn").verdict, "exact duplicate");
+    assert.equal(byKey("corn").verdict, "exact duplicate");
     assert.equal(byKey("Oats").verdict, "probable duplicate");
     assert.deepEqual(byKey("Oats").differingFields, ["cp"]);
     assert.equal(
-      overlaps.some((o) => o.keyA === "Barley"),
+      overlaps.some((o) => o.keyA === "barley"),
       false,
     );
   });
@@ -158,11 +158,11 @@ describe("forensics-duplicates", () => {
   });
 
   it("isFeedMap and normalizeId behave", () => {
-    assert.equal(isFeedMap({ Corn: { type: "energy" } }), true);
-    assert.equal(isFeedMap({ Corn: { type: ["a", "b"] } }), true);
-    assert.equal(isFeedMap({ Corn: { cp: 9 } }), false);
+    assert.equal(isFeedMap({ corn: { type: "energy" } }), true);
+    assert.equal(isFeedMap({ corn: { type: ["a", "b"] } }), true);
+    assert.equal(isFeedMap({ corn: { cp: 9 } }), false);
     assert.equal(isFeedMap({}), false);
-    assert.equal(normalizeId("Barley_Straw"), "barleystraw");
+    assert.equal(normalizeId("barley_straw"), "barleystraw");
   });
 });
 
@@ -171,7 +171,7 @@ describe("forensics-classify", () => {
     const root = await makeTree({
       horse: {
         "meta.json": meta("horse"),
-        "feeds.json": JSON.stringify({ Corn: { type: "energy" } }),
+        "feeds.json": JSON.stringify({ corn: { type: "energy" } }),
       },
       _shared: { "units.json": JSON.stringify({ dm: "%" }) },
       _source: { "old.json": JSON.stringify({ a: 1 }) },
@@ -322,7 +322,7 @@ describe("forensics-analyze (safety + determinism)", () => {
     await writeFile(join(input, "horse", "meta.json"), meta("horse"));
     await writeFile(
       join(input, "horse", "feeds.json"),
-      JSON.stringify({ Corn: { type: "energy", cp: 9 } }),
+      JSON.stringify({ corn: { type: "energy", cp: 9 } }),
     );
     return { input, output: join(base, "output") };
   }
@@ -384,7 +384,7 @@ describe("uniform species categories (preview-only fills)", () => {
     const root = await makeTree({
       horse: {
         "meta.json": meta("horse"),
-        "feeds.json": JSON.stringify({ Corn: { type: "energy" } }),
+        "feeds.json": JSON.stringify({ corn: { type: "energy" } }),
         "requirements.json": JSON.stringify({ req: 1 }),
         "minerals.json": JSON.stringify({ calcium: { min: 1 } }),
       },
@@ -394,7 +394,7 @@ describe("uniform species categories (preview-only fills)", () => {
       },
       _shared: {
         "general-feeds.json": JSON.stringify({
-          feedStuff: { Oats: { type: "energy" }, Barley: { type: "energy" } },
+          feedStuff: { Oats: { type: "energy" }, barley: { type: "energy" } },
           units: { cp: "%" },
         }),
       },
@@ -439,7 +439,7 @@ describe("uniform species categories (preview-only fills)", () => {
     const content = materializeUniformEntry(copies[0]!, parsed);
     assert.equal(
       content,
-      `${JSON.stringify({ Oats: { type: "energy" }, Barley: { type: "energy" } }, null, 2)}\n`,
+      `${JSON.stringify({ Oats: { type: "energy" }, barley: { type: "energy" } }, null, 2)}\n`,
     );
     assert.equal(materializeUniformEntry(placeholders[0]!, parsed), "{}\n");
   });

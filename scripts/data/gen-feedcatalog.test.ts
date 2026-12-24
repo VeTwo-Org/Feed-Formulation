@@ -15,7 +15,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = join(HERE, "..", "..");
 const SOURCE_ROOT = join(REPO_ROOT, "data");
 
-const FEED_ID = /^[A-Z][a-z0-9]*(?:_[A-Z][a-z0-9]*)*$/;
+const FEED_ID = /^[a-z0-9]+(?:_[a-z0-9]+)*$/;
 
 async function realModel() {
   return buildDataModel(SOURCE_ROOT, ALL_SPECIES, {
@@ -61,14 +61,16 @@ describe("species feed catalogs", () => {
     // Isolation: horse catalog is its own 41; dairy is the shared 66.
     assert.strictEqual(horseIds.size, 41);
     assert.strictEqual(dairyIds.size, 66);
-    // Horse's analyses are distinct records (e.g. Millet_Horse, not Millet).
-    assert.ok(horseIds.has("Millet_Horse"));
-    assert.ok(!horseIds.has("Millet"));
-    assert.ok(dairyIds.has("Millet"));
-    assert.ok(!dairyIds.has("Millet_Horse"));
+    // Horse's analyses are distinct records (e.g. millet_horse, not millet).
+    assert.ok(horseIds.has("millet_horse"));
+    assert.ok(!horseIds.has("millet"));
+    assert.ok(dairyIds.has("millet"));
+    assert.ok(!dairyIds.has("millet_horse"));
     for (const feed of horse.feeds) {
       assert.match(feed.id, FEED_ID);
       assert.strictEqual(feed.name, feed.id);
+      assert.match(feed.displayName, /^[^\s].*[^\s]$|^[^\s]$/, `${feed.id} displayName no leading/trailing whitespace`);
+      assert.notStrictEqual(feed.displayName, "", `${feed.id} displayName non-empty`);
     }
     // Poultry: present-but-empty catalog, not fabricated.
     assert.deepStrictEqual(effectiveFeedCatalog(model, "poultry"), {
@@ -90,7 +92,7 @@ describe("species feed catalogs", () => {
     ]) {
       const catalog = effectiveFeedCatalog(model, id);
       for (const feed of catalog.feeds) {
-        assert.deepStrictEqual(Object.keys(feed).sort(), ["id", "name"]);
+        assert.deepStrictEqual(Object.keys(feed).sort(), ["displayName", "id", "name"]);
       }
     }
   });

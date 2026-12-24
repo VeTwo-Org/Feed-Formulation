@@ -164,7 +164,7 @@ describe("relational data", () => {
     assert.ok(rowsFor(rel, "feed_constraint_limits").length > 40);
     const maxFraction = rowsFor(rel, "feed_constraint_limits").find(
       (r) =>
-        r.values["feed_id"] === "Alfalfa_Fresh_Late_Vegetation" &&
+        r.values["feed_id"] === "alfalfa_fresh_late_vegetation" &&
         r.values["limit_name"] === "maxFraction",
     )!;
     assert.strictEqual(maxFraction.values["limit_value"], 0.5);
