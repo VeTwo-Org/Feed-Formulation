@@ -111,22 +111,75 @@ must not do, next consumer, and planned test coverage.
   ambiguous/incompatible/no-zero semantics, DFI bounds/validation/rounding,
   pure helpers, 27-case real-data matrix, public/type-level API).
 
-## Step 4 — Formulation request assembly
+## Step 4 — Formulation request assembly (Phase 04)
 
-- **Responsibility:** Assemble the raw formulation input from horse context,
-  selected feeds, and analyses.
-- **Input contract:** Horse reference, selected feeds, analyses, optional
-  settings, source ids.
-- **Output contract:** `RawFormulationRequest` (unvalidated, unnormalized).
-- **Preconditions:** Steps 1–3 outputs available.
-- **Postconditions:** Stable feed identifiers preserved; source ids recorded
-  for traceability.
-- **Errors:** `EMPTY_FEED_LIST`, `UNKNOWN_FEED_ID`, `DUPLICATE_FEED_ID`.
-- **Dependencies:** Outputs of steps 1–3.
-- **Must not do:** Validate or normalize; perform calculations.
-- **Next consumer:** Input validation.
-- **Planned test coverage:** `contract-types.test.ts` (valid horse request
-  shape, required CP/DE fields, raw vs normalized distinction).
+- **Responsibility:** Assemble the canonical, immutable formulation request from
+  the Phase 03 horse adapter result and explicitly selected Phase 02 classified
+  feeds, plus caller-supplied identity and explicit settings. Performs only
+  minimal structural checks; it is an assembly/snapshot-integrity boundary, not
+  validation, normalization, optimization, or solving.
+- **Input contract:** `FormulationRequestAssemblyInput`:
+  - `identity`: `FormulationRequestIdentity` (`id`, `schemaVersion: "1.0"`,
+    optional `correlationId`) — caller-supplied, never generated.
+  - `horse`: `HorseRequirementsAdapterResult` from Phase 03 (complete/partial/
+    failed; snapshot may contain `Missing` values).
+  - `selectedFeeds`: ordered `FormulationSelectedFeed[]` (explicit unique
+    `itemId` plus full `ClassifiedFeedRecord`).
+  - `settings?`: explicit `FormulationSettings` (`quantityBasis`,
+    `objectivePolicy`); omission means omission, never a default.
+- **Output contract:**
+  - `{ ok: true, request }` where `FormulationRequest` carries the cloned horse
+    result, selected feeds in caller order, explicit settings, `completeness`
+    (`"complete"`/`"partial"`), and assembler diagnostics. The request is
+    deeply frozen and does not alias caller-owned data.
+  - `{ ok: false, diagnostics }` for fatal structural/assembly failures, with all
+    collected diagnostics and no partial request.
+- **Preconditions:** Steps 1–3 outputs available; request identity is present;
+  selected feeds are non-empty; selected items have unique non-empty `itemId`s;
+  selected feed identities/source references are valid; settings (if supplied)
+  use explicit known values.
+- **Postconditions:** Source feed ids are preserved and never slugified/indexed;
+  scoped source identity is `sourceDataset\u0000speciesScope\u0000feedId`;
+  repeated source selection with distinct item ids is preserved with a warning;
+  conflicting scoped identities/duplicate item ids/missing identities are fatal;
+  `Missing`/missing/ambiguous/unresolved data is preserved (never zero-filled);
+  `complete` requires a complete horse snapshot and resolved feed
+  classifications/nutrients; otherwise `partial`; request is frozen and
+  deterministic; inputs are not mutated or frozen.
+- **Errors:** `MISSING_REQUEST_ID`, `INVALID_REQUEST_ID`,
+  `UNSUPPORTED_REQUEST_SCHEMA_VERSION`, `INVALID_SELECTED_ITEM_ID`,
+  `DUPLICATE_SELECTED_ITEM_ID`, `INVALID_SOURCE_FEED_IDENTITY`,
+  `MISSING_FEED_SOURCE_REFERENCE`, `UNRESOLVED_FEED_CLASSIFICATION`,
+  `MISSING_FEED_CP_ANALYSIS`, `MISSING_FEED_DE_ANALYSIS`,
+  `MISSING_FEED_DM_ANALYSIS`, `INVALID_FEED_NUTRIENT_ANALYSIS`,
+  `AMBIGUOUS_FEED_NUTRIENT_ANALYSIS`, `UNKNOWN_FEED_NUTRIENT_UNIT`,
+  `UNSUPPORTED_FEED_MEASUREMENT_BASIS`, `DUPLICATE_SOURCE_FEED_IDENTITY`
+  (warning), `CONFLICTING_SOURCE_FEED_IDENTITY`,
+  `FEED_ID_SHARED_ACROSS_NAMESPACES` (warning), `EMPTY_FEED_LIST`,
+  `MISSING_HORSE_SNAPSHOT`, `UNSUPPORTED_SPECIES`, `INCOMPLETE_HORSE_SNAPSHOT`
+  (warning), `UNRESOLVED_CP_REQUIREMENT`, `UNRESOLVED_DE_REQUIREMENT`,
+  `UNRESOLVED_DFI_LOWER`, `UNRESOLVED_DFI_UPPER` (warnings), and
+  `UNSUPPORTED_FORMULATION_SETTING`. Fatal codes yield `ok: false`; unresolved
+  codes yield warning-only `ok: true` with `completeness: "partial"`.
+- **Dependencies:** Phase 02 classification
+  (`ClassifiedFeedRecord`, `NutrientSourceDescriptor`, `FeedClassificationResult`),
+  Phase 03 adapter (`HorseRequirementsAdapterResult`,
+  `HorseRequirementSnapshot`, observations), formulation errors/types, and
+  `requestAssembly.ts`.
+- **Must not do:** Reclassify/filter/substitute/reorder feeds; slugify or replace
+  source feed ids; generate ids/timestamps/randomness; add settings defaults;
+  normalize units/bases or DM-convert DFI; calculate requirements/DFI; interpret
+  `objectivePolicy`; build an LP model; call a solver; zero-fill or discard
+  missing data; treat `partial` as feasible/usable.
+- **Next consumer:** Phase 05 validation (cross-field consistency, feasibility/
+  readiness, diagnostic/blocking rules), then Phase 06 normalization and later
+  model handoff. All must preserve `partial`/diagnostics and not treat them as
+  complete.
+- **Planned test coverage:** `request-assembly/` — `request-assembly.test.ts`,
+  `request-identity.test.ts`, `request-immutability.test.ts`,
+  `request-semantics.test.ts`, `request-diagnostics.test.ts`,
+  `request-integration.test.ts`, `request-public-api.test.ts` (98 tests, including
+  a real 9 statuses x 3 weights matrix and partial/conflicting real cases).
 
 ## Step 5 — Validation
 

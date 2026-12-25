@@ -162,8 +162,8 @@ Bazel `//...` node_modules symlink parse error, and the tsup `--dts`
 
 ## Next phase
 
-Phase 04 — formulation request assembly / constraint handoff:
-consume Phase 02 classified feeds + Phase 03 snapshot, declare the quantity
-basis and how minimum/target/range/maximum are encoded, carry diagnostics,
-treat partial/failed as not usable, and do not build the LP or call a solver in
-Phase 03. Q7 remains required before constraint construction.
+Phase 04 — formulation request assembly is COMPLETE (consumed Phase 02
+classified feeds + Phase 03 snapshot, carried diagnostics, preserved partial/
+failed states, and did not build the LP or call a solver). Q7 remains required
+before objective/constraint construction (Phase 07+). Next: Phase 05 validation,
+then Phase 06 normalization.

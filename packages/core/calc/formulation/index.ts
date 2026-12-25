@@ -152,3 +152,22 @@ export {
   classifyRequirement,
   validateDfiBounds,
 } from "./horseRequirements";
+
+// -----------------------------------------------------------------------------
+// Phase 04 — Formulation request assembly
+// -----------------------------------------------------------------------------
+
+export type {
+  FormulationRequestIdentity,
+  FormulationSelectedFeed,
+  FormulationRequest,
+  FormulationRequestCompleteness,
+  FormulationRequestAssemblyInput,
+  FormulationRequestAssemblyResult,
+} from "./requestAssembly";
+
+export {
+  FORMULATION_REQUEST_SCHEMA_VERSION,
+  assembleFormulationRequest,
+  getScopedFeedIdentity,
+} from "./requestAssembly";

@@ -9,8 +9,8 @@ solver-independent optimization model.
 
 ## Current implementation status
 
-Phases 01–03 — Contracts, Boundaries, Units, Feed Classification, and Horse
-Requirements/DFI Integration.
+Phases 01–04 — Contracts, Boundaries, Units, Feed Classification, Horse
+Requirements/DFI Integration, and Formulation Request Assembly.
 
 - Phase 01: architectural layers and dependency boundaries; pipeline contracts
   for every step; unit/basis specification (Q1–Q6 resolved; Q7 pending product
@@ -28,6 +28,12 @@ Requirements/DFI Integration.
   complete/partial/failed result states. Missing data is explicit (never zero);
   real CP/DE are minimum daily totals (Q2); normalized CP (`kg`) and DE
   (`Mcal/kg`) values are preserved separately from their original daily totals.
+- Phase 04: deterministic, immutable formulation request assembly over explicit
+  Phase 02 classified feed selections and Phase 03 adapter results, with
+  caller-supplied identity, explicit-only settings, stable scoped source
+  identities, duplicate/conflict policies, `complete`/`partial` completeness, and
+  fully diagnostic `ok: false` results. No upstream calls, reclassification,
+  normalization, calculations, LP model, or solver.
 
 ## Initial scope
 
@@ -74,28 +80,29 @@ See `architecture.md` for the dependency-direction Mermaid diagram and
 - `architecture.md` — layers, boundaries, Mermaid diagram, dependency rules.
 - `pipeline.md` — per-step responsibility, input/output, pre/postconditions,
   errors, dependencies, must-not-do, next consumer, test coverage.
-- `contracts.md` — each pipeline contract (6.1–6.10) with fields and rationale.
+- `contracts.md` — each pipeline contract (6.1–6.26) with fields and rationale.
 - `units-and-bases.md` — unit compatibility matrix, dimensional rules,
   prohibited assumptions, unresolved questions (Q1–Q7).
 - `horse-capabilities.md` — capability profile, deferred features, objective
   policy decision.
-- `validation-and-errors.md` — error taxonomy, validation strategy, and Phase 03 adapter diagnostics.
+- `validation-and-errors.md` — error taxonomy, validation strategy, Phase 03 adapter diagnostics, and Phase 04 assembly diagnostics.
 - `testing-strategy.md` — test inventory, fixture categories, future examples.
-- `decisions/` — recorded phase decisions (D1–D12).
+- `decisions/` — recorded phase decisions (D1–D18).
 - `phases/` — phase reports and reusable phase-report template.
 
 ## Current phase and next phase
 
-- Current: Phase 03 — Horse requirements and daily feed intake (COMPLETE).
-- Next: Phase 04 — Formulation request assembly / constraint handoff
-  (dependent on Q7 resolution for objective policy and explicit quantity-basis
-  decisions).
+- Current: Phase 04 — Formulation request assembly (COMPLETE).
+- Next: Phase 05 — validation of the assembled request (cross-field consistency,
+  feasibility/readiness, diagnostic/blocking rules), then Phase 06 — unit/basis
+  normalization.
 
 ## Known blockers
 
 Q7 (`docs/engine/units-and-bases.md`) — product decision on objective policy
-(feasibility vs cost) — blocks Phase 04 constraint construction. Q1–Q6 are
-resolved against source data. Phase 03 has no new blockers.
+(feasibility vs cost) — remains pending and blocks objective/constraint
+construction (Phase 07+); Phase 04 assembly does not require it. Q1–Q6 are
+resolved against source data. Phase 03/04 have no new blockers.
 
 ## License
 

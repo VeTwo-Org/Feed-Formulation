@@ -115,3 +115,78 @@ consuming Phase 02 classified feeds and Phase 03 snapshot, declaring quantity
 basis and minimum/target/range/maximum encoding, carrying diagnostics, and
 treating partial/failed as not usable. Q7 remains required before constraint
 construction.
+
+## Phase 04 — Formulation request assembly
+
+**Status:** COMPLETE (implementation + tests + documentation).
+
+Adds a deterministic, immutable formulation request assembly layer inside the
+existing `packages/core/calc/formulation/` domain (no new package, no solver).
+It consumes the Phase 02 classified feeds and Phase 03 horse adapter result,
+performs only structural request identity/selection/source-identity/settings
+checks, and produces a frozen `FormulationRequest` or a fully diagnostic
+`ok: false` result. It never calls upstream APIs, reclassifies/filters feeds,
+normalizes units, calculates requirements/DFI, builds an LP model, or solves.
+
+**Implemented:**
+
+- New `requestAssembly.ts` (`assembleFormulationRequest()`,
+  `getScopedFeedIdentity()`, and the `FormulationRequest`/selected-feed/settings/
+  completeness/result types). Scoped source identity = dataset + species scope +
+  feed id (NUL separator); the original feed id is never slugified or indexed.
+  Unique selected item ids; repeated source selection with distinct item ids is
+  an explicit warning, same-id duplicates and conflicting scoped identities are
+  fatal.
+- Caller-supplied request identity (`id`, `schemaVersion: "1.0"`, optional
+  `correlationId`) with no generated ids/timestamps/randomness; explicit-only
+  settings (`quantityBasis`, `objectivePolicy`; no defaults, unknown keys dropped,
+  invalid known values fatal, objective metadata never interpreted/executable);
+  immutable clone/freeze with cycle safety and no input mutation/freeze; preserved
+  order/items/feeds/classification/descriptors/provenance/horse
+  observations/diagnostics; unresolved upstream data stays unresolved with
+  warning diagnostics and `completeness: "partial"`; fatal failures return all
+  collected diagnostics.
+- Added Phase 04 error codes for identity/schema, selected and source ids,
+  duplicates/conflicts/shared ids, unresolved feed classification/nutrients/
+  units/bases, horse snapshot missing/incomplete/unresolved requirements/DFI,
+  and unsupported settings. Barrel export through
+  `calc/formulation/index.ts` and the existing `"./formulation"` subpath.
+- 98 new tests across 7 files in
+  `packages/core/test/formulation/request-assembly/` (including a real 9 statuses
+  x 3 weights integration matrix and partial/conflicting real cases); full
+  formulation suite 392/392 (22 files); full core suite 1620/1620 (53 files);
+  source/test typecheck clean.
+
+**Documentation:** `request-contract.md`, `request-assembly.md`,
+`request-assembly-source-mapping.md`,
+`docs/engine/phases/phase-04-request-assembly.md`; updated
+`docs/engine/README.md`, `architecture.md`, `pipeline.md`, `contracts.md`,
+`units-and-bases.md`, `validation-and-errors.md`, `testing-strategy.md`,
+`decisions/decisions.md` (D13–D18), `phases/phase-reports.md`, root `AGENTS.md`,
+and `ROADMAP.md`.
+
+**Real-data verification:** 500 kg `adult_average` with alfalfa + oats assembles
+complete with CP 630 g/day (reported 0.63 kg, source 630 g), DE 16.7 Mcal/day
+(reported 0.0334 Mcal/kg, source 16.7 Mcal/day), DFI 7.5–10 kg/day (1.5–2 %,
+as-fed, no DM conversion), 9 statuses x 3 weights all matching Phase 03 upstream
+outputs, and `inputUnmutated: true`.
+
+**Verification:** core `check-types` PASS, `test:types` PASS, core `test`
+1620/1620 pass, formulation suite 392/392, workflow:audit PASS (0/0/0),
+data:check/data:validate PASS, targeted formulation DTS build succeeds
+(63.61 KB declarations), `git diff --check` clean, Prettier clean on
+changed/new files. Repo-wide build still exits 1 at the pre-existing
+`calc/workflow/validator.ts:59` DTS error (unrelated). Pre-existing out-of-scope:
+12 root tsc zod errors, 33 pre-existing core format:check files, Bazel `//...`
+node_modules symlink parse error.
+
+**Blockers carried forward:** Q7 (objective policy: feasibility vs cost) remains
+a product decision required before objective/constraint construction (Phase 07+);
+Phase 04 assembly does not require it. No Phase 04 blockers. Pre-existing
+out-of-scope: repo-wide build DTS error, 12 root tsc zod errors, 33 pre-existing
+core `format:check` files, Bazel `//...` node_modules symlink parse error.
+
+**Next phase:** Phase 05 — validation of the assembled request (cross-field
+consistency, feasibility/readiness, diagnostic/blocking rules), then Phase 06 —
+unit/basis normalization. Q7 remains required before objective/constraint
+construction (Phase 07+).

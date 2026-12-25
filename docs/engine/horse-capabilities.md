@@ -2,7 +2,7 @@
 
 ## Species scope
 
-Horse only for Phase 01–03. Future species (dairy, beef, goat, sheep, rabbit,
+Horse only for Phase 01–04. Future species (dairy, beef, goat, sheep, rabbit,
 poultry) require explicit per-species resolver support and must not share horse
 assumptions.
 
@@ -38,6 +38,10 @@ calculator but is not physiologically validated without evidence.
   never inferred for real data.
 - No duplicate status resolution in the default path; the raw wrapper resolves
   once and delegates.
+- Phase 04 request assembly consumes the snapshot and Phase 02 classified feeds
+  as immutable input; it adds only caller identity/explicit settings and
+  structural completeness checks, with no objective interpretation or unit
+  conversion.
 
 ## Capability profile
 
@@ -46,7 +50,8 @@ calculator but is not physiologically validated without evidence.
 - ME/NE: not supported in Phase 01; future species may select their energy
   system explicitly.
 - Minerals, vitamins, amino acids: not supported in Phase 01.
-- Cost objective: undecided (Phase 04 decision).
+- Cost objective: undecided (Phase 07+); Phase 04 preserves it only as
+  non-executable settings metadata.
 - Multi-objective / blending constraints: not supported in Phase 01.
 
 ## Objective policy decision
@@ -56,8 +61,9 @@ Policy is **undecided** (not implemented). Options:
 - `feasibility`: find any mix meeting requirements within DFI bounds.
 - `cost`: minimize cost subject to requirements/DFI.
 
-No silent zero-cost objective. The decision must be explicit before Phase 04
-constraint construction.
+No silent zero-cost objective. The decision must be explicit before
+objective/constraint construction (Phase 07+). Phase 04 preserves `objectivePolicy`
+as metadata only and never interprets or executes it.
 
 ## Deferred features
 
@@ -67,7 +73,7 @@ constraint construction.
 - Cost-based objective.
 - Multi-objective blending.
 - UI rendering, PDF/SVG, educational documents.
-- Solver invocation (HiGHS/GLPK referenced, not invoked in Phase 01–03).
+- Solver invocation (HiGHS/GLPK referenced, not invoked in Phase 01–06).
 
 ## Legacy exclusion
 

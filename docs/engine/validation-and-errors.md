@@ -65,6 +65,22 @@ conversion but not all paths require DM conversion.
    is a non-blocking note; multiple matches are ambiguous; unknown semantics are
    unresolved and rejected. Real CP/DE are minimum only (Q2); target/range/maximum
    require an explicit synthetic override.
+8. **Phase 04 assembly vs partial upstream state:** structural/assembly failures
+   are fatal and produce `ok: false` with all collected diagnostics. Unresolved
+   upstream data (incomplete horse snapshot, unresolved feed classification or
+   CP/DE/DM analysis, unknown unit/basis) produces `ok: true` with
+   `completeness: "partial"` and warning-only diagnostics. It is never
+   zero-filled, discarded, or promoted to complete.
+9. **Assembly completeness:** duplicate/structural warnings do not reduce
+   completeness; incomplete upstream data does. `complete` requires a complete
+   horse snapshot and resolved feed classifications/nutrients.
+10. **Settings are explicit-only:** unknown keys are dropped, invalid known values
+    are fatal (`UNSUPPORTED_FORMULATION_SETTING`), and there are no defaults.
+    `objectivePolicy` is metadata only; it is never interpreted or executed.
+11. **No hidden enrichment:** request assembly never reclassifies/filters feeds,
+    generates ids/timestamps/randomness, normalizes units/bases, or builds an LP
+    model or solver. Validation (Phase 05) owns cross-field/feasibility checks;
+    normalization (Phase 06) owns unit/basis conversion.
 
 ## Guard contract
 
@@ -78,12 +94,58 @@ conversion but not all paths require DM conversion.
 | `assertBasisSupported`         | basis is `asFed` or `DM`                 | `UNSUPPORTED_MEASUREMENT_BASIS` |
 | `assertDfiBounds`              | lower <= upper, both finite/non-negative | `DFI_LOWER_GT_UPPER`            |
 
+## Phase 04 request assembly diagnostics
+
+Phase 04 assembly separates structural/assembly failures from unresolved upstream
+data. Fatal entries produce `{ ok: false, diagnostics }` with all collected
+diagnostics; warning-only entries produce `{ ok: true, request }` with
+`completeness: "partial"` when upstream data is unresolved.
+
+| Code                                 | Severity | Meaning / condition                                                                                                           |
+| ------------------------------------ | -------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `MISSING_REQUEST_ID`                 | fatal    | `identity` is missing/null, or `identity.id` is missing/null.                                                                 |
+| `INVALID_REQUEST_ID`                 | fatal    | `id` is not a string, is blank, contains control characters, or a supplied `correlationId` is not a non-empty string.         |
+| `UNSUPPORTED_REQUEST_SCHEMA_VERSION` | fatal    | `identity.schemaVersion` differs from `"1.0"`.                                                                                |
+| `INVALID_SELECTED_ITEM_ID`           | fatal    | Selection item id is missing, non-string, or blank.                                                                           |
+| `DUPLICATE_SELECTED_ITEM_ID`         | fatal    | Same `itemId` occurs more than once.                                                                                          |
+| `INVALID_SOURCE_FEED_IDENTITY`       | fatal    | Selected feed is not an object, or `feedId`/`sourceDataset`/`speciesScope` is missing/blank.                                  |
+| `MISSING_FEED_SOURCE_REFERENCE`      | fatal    | `feed.identity.sourceRef` is missing/blank.                                                                                   |
+| `UNRESOLVED_FEED_CLASSIFICATION`     | warning  | Classification is missing or its status is not `known`.                                                                       |
+| `MISSING_FEED_CP_ANALYSIS`           | warning  | CP descriptor is missing or status is not `present`.                                                                          |
+| `MISSING_FEED_DE_ANALYSIS`           | warning  | DE descriptor is missing or status is not `present`.                                                                          |
+| `MISSING_FEED_DM_ANALYSIS`           | warning  | DM descriptor is missing or status is not `present`.                                                                          |
+| `INVALID_FEED_NUTRIENT_ANALYSIS`     | warning  | Descriptor is invalid/non-numeric/ambiguous/unsupported unit or basis.                                                        |
+| `AMBIGUOUS_FEED_NUTRIENT_ANALYSIS`   | warning  | CP/DE/DM descriptor status is `ambiguous`.                                                                                    |
+| `UNKNOWN_FEED_NUTRIENT_UNIT`         | warning  | Descriptor unit is not supported.                                                                                             |
+| `UNSUPPORTED_FEED_MEASUREMENT_BASIS` | warning  | Descriptor basis is missing/unsupported.                                                                                      |
+| `DUPLICATE_SOURCE_FEED_IDENTITY`     | warning  | Same scoped source identity selected more than once with distinct item ids; selections are preserved.                         |
+| `CONFLICTING_SOURCE_FEED_IDENTITY`   | fatal    | Same scoped source identity has distinct content; no merge.                                                                   |
+| `FEED_ID_SHARED_ACROSS_NAMESPACES`   | warning  | Same feed id appears in multiple source namespaces; scoped identities remain distinct.                                        |
+| `EMPTY_FEED_LIST`                    | fatal    | `selectedFeeds` is empty.                                                                                                     |
+| `MISSING_HORSE_SNAPSHOT`             | fatal    | Horse result is missing/null, or has no snapshot.                                                                             |
+| `UNSUPPORTED_SPECIES`                | fatal    | Horse/snapshot species is not `horse`.                                                                                        |
+| `INCOMPLETE_HORSE_SNAPSHOT`          | warning  | Adapter state is not `complete`; snapshot preserved and marked unresolved.                                                    |
+| `UNRESOLVED_CP_REQUIREMENT`          | warning  | Snapshot CP is missing.                                                                                                       |
+| `UNRESOLVED_DE_REQUIREMENT`          | warning  | Snapshot DE is missing.                                                                                                       |
+| `UNRESOLVED_DFI_LOWER`               | warning  | Snapshot DFI lower is missing.                                                                                                |
+| `UNRESOLVED_DFI_UPPER`               | warning  | Snapshot DFI upper is missing.                                                                                                |
+| `UNSUPPORTED_FORMULATION_SETTING`    | fatal    | Settings is not an object, `quantityBasis`/known value is invalid, or `objectivePolicy` is not `feasibility`/`cost`/supplied. |
+
+Assembly never converts a missing/unresolved upstream value into zero, a default,
+or a complete request. `DUPLICATE_SOURCE_FEED_IDENTITY` and
+`FEED_ID_SHARED_ACROSS_NAMESPACES` are informational warnings and do not reduce
+completeness; incomplete horse snapshots or unresolved feed classifications/analyses
+do. `objectivePolicy` is metadata only and is never interpreted or executed.
+
 ## Implementation location
 
 - Error taxonomy: `packages/core/calc/formulation/errors.ts`.
 - Guards: `packages/core/calc/formulation/guards.ts`.
 - Horse requirements/DFI adapter and diagnostics mapping:
   `packages/core/calc/formulation/horseRequirements.ts`.
+- Phase 04 request assembly and its diagnostics:
+  `packages/core/calc/formulation/requestAssembly.ts`.
 - Barrel: `packages/core/calc/formulation/index.ts`.
-- Tests: `packages/core/test/formulation/errors-guards.test.ts` and
-  `packages/core/test/formulation/horse-requirements/`.
+- Tests: `packages/core/test/formulation/errors-guards.test.ts`,
+  `packages/core/test/formulation/horse-requirements/`, and
+  `packages/core/test/formulation/request-assembly/`.

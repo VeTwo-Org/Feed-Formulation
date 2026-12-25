@@ -223,4 +223,12 @@ Phase 04 can assemble a formulation request by consuming:
   values are used; do not infer these in Phase 03.
 - Carry all diagnostics; treat `partial`/`failed` as not usable; do not replace
   missing values with zero; do not convert DFI to DM or CP/DE to concentrations;
-  do not build the LP or call a solver in Phase 03.
+  do not build the LP or call a solver.
+
+Phase 04 is now COMPLETE: `assembleFormulationRequest()` consumes these exact
+supplies, adds a caller-supplied identity and explicit-only settings, validates
+only structural identity/selection/source-identity/duplicate/completeness rules,
+clones/freeze the result without zero-filling or converting units/bases, and
+returns either a frozen `FormulationRequest` or `ok: false` with all diagnostics.
+It does not interpret `objectivePolicy`, normalize units/bases, or solve. Phase 05
+owns cross-field/feasibility validation; Phase 06 owns unit/basis normalization.

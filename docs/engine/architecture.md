@@ -2,14 +2,14 @@
 
 ## Logical layers
 
-| Layer                                         | Owns                                                                                                                                                                                                                                                                                                                                                                  | Must NOT depend on                                                      | Lives in                                                                                                         |
-| --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| **Source domain**                             | Animal status, scientific nutrient requirements, daily feed intake, feed catalog data, feed analysis/classifications, existing unit definitions                                                                                                                                                                                                                       | Duplicate/reimplement scientific calculations                           | `calc/animal-status`, `calc/requirements`, `calc/consumption`, `data/`, `@vetwo/units`, `@vetwo/nutrition-units` |
-| **Source domain**                             | Animal status, scientific nutrient requirements, daily feed intake, feed catalog data, feed analysis/classifications, existing unit definitions                                                                                                                                                                                                                       | Duplicate/reimplement scientific calculations                           | `calc/animal-status`, `calc/requirements`, `calc/consumption`, `data/`, `@vetwo/units`, `@vetwo/nutrition-units` |
-| **Formulation domain (NEW — Phase 01+02+03)** | Request assembly, input validation, normalization to consistent basis, feed decision variables, intake constraints, nutrient constraints, objective selection & model assembly, solver-result mapping, verification; feed catalog classification & nutrient source mapping (Phase 02); horse requirements/DFI adapter producing `HorseRequirementSnapshot` (Phase 03) | A particular solver, UI framework, or legacy formulation code           | `calc/formulation/` (Phase 01 contracts; Phase 02 classification; Phase 03 requirements/DFI adapter)             |
-| **Optimization model**                        | Solver-independent math representation (variables, bounds, linear constraints, objective, stable IDs, provenance)                                                                                                                                                                                                                                                     | Horse physiology, feed names, React components, presentation formatting | `calc/types/Solver.types.ts` (reused)                                                                            |
-| **Solver adapter**                            | Translate model → solver input; call solver; translate status/values → typed result; report diagnostics                                                                                                                                                                                                                                                               | Calculate animal requirements, classify feeds, invent constraints       | `calc/solver/` + `highs` (referenced, not invoked in Phase 01)                                                   |
-| **Presentation model**                        | Table rows, labels, display units, formatted quantities, totals, constraint status, warnings                                                                                                                                                                                                                                                                          | Independently recompute nutrients or silently change the solution       | Future phase                                                                                                     |
+| Layer                                            | Owns                                                                                                                                                                                                                                                                                                                                                                             | Must NOT depend on                                                      | Lives in                                                                                                                        |
+| ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| **Source domain**                                | Animal status, scientific nutrient requirements, daily feed intake, feed catalog data, feed analysis/classifications, existing unit definitions                                                                                                                                                                                                                                  | Duplicate/reimplement scientific calculations                           | `calc/animal-status`, `calc/requirements`, `calc/consumption`, `data/`, `@vetwo/units`, `@vetwo/nutrition-units`                |
+| **Source domain**                                | Animal status, scientific nutrient requirements, daily feed intake, feed catalog data, feed analysis/classifications, existing unit definitions                                                                                                                                                                                                                                  | Duplicate/reimplement scientific calculations                           | `calc/animal-status`, `calc/requirements`, `calc/consumption`, `data/`, `@vetwo/units`, `@vetwo/nutrition-units`                |
+| **Formulation domain (NEW — Phase 01+02+03+04)** | Request assembly (Phase 04), input validation, normalization to consistent basis, feed decision variables, intake constraints, nutrient constraints, objective selection & model assembly, solver-result mapping, verification; feed catalog classification & nutrient source mapping (Phase 02); horse requirements/DFI adapter producing `HorseRequirementSnapshot` (Phase 03) | A particular solver, UI framework, or legacy formulation code           | `calc/formulation/` (Phase 01 contracts; Phase 02 classification; Phase 03 requirements/DFI adapter; Phase 04 request assembly) |
+| **Optimization model**                           | Solver-independent math representation (variables, bounds, linear constraints, objective, stable IDs, provenance)                                                                                                                                                                                                                                                                | Horse physiology, feed names, React components, presentation formatting | `calc/types/Solver.types.ts` (reused)                                                                                           |
+| **Solver adapter**                               | Translate model → solver input; call solver; translate status/values → typed result; report diagnostics                                                                                                                                                                                                                                                                          | Calculate animal requirements, classify feeds, invent constraints       | `calc/solver/` + `highs` (referenced, not invoked in Phase 01)                                                                  |
+| **Presentation model**                           | Table rows, labels, display units, formatted quantities, totals, constraint status, warnings                                                                                                                                                                                                                                                                                     | Independently recompute nutrients or silently change the solution       | Future phase                                                                                                                    |
 
 ## Dependency direction (Mermaid)
 
@@ -23,8 +23,8 @@ flowchart LR
       UN[Unit definitions<br/>@vetwo/units, @vetwo/nutrition-units]
     end
 
-    subgraph FD ["Formulation domain (NEW — Phase 01+02+03)"]
-      RA[Request assembly<br/>RawFormulationRequest]
+    subgraph FD ["Formulation domain (NEW — Phase 01+02+03+04)"]
+      RA[Request assembly<br/>Phase 04 FormulationRequest]
       VA[Validation<br/>guards + error taxonomy]
       NO[Normalization<br/>NormalizedFormulationInput]
       VC[Variables & constraints<br/>contract handoffs]
@@ -65,6 +65,9 @@ flowchart LR
   or invent nutritional constraints.
 - Feed classification reads structured `type` fields only — never infers
   classification from feed names.
+- Phase 04 request assembly consumes Phase 02 classified feeds and the Phase 03
+  adapter result; it never calls upstream APIs, reclassifies feeds, normalizes
+  units/bases, or builds/solves a model.
 - Presentation must consume verified formulation results. It must not
   independently reimplement nutrient calculations.
 
@@ -74,10 +77,12 @@ flowchart LR
 - No solver-specific imports in domain contracts.
 - No UI, CLI, PDF, SVG, or educational workflow imports in the domain.
 - No circular dependencies.
+- Phase 04 request assembly must not call upstream APIs, generate ids/timestamps/randomness,
+  or add hidden defaults; settings are explicit-only and objective metadata is non-executable.
 - Orchestration to call a solver is kept separate from pure domain
   transformations.
 
-## Phase 01 contract surface
+## Phase 01–04 contract surface
 
 `packages/core/calc/formulation/` exposes:
 
@@ -95,6 +100,11 @@ flowchart LR
   `FeedClassificationResult`, `classifyFeedRecord()`,
   `classifyFeedCatalog()`, `loadFeeds()`, `loadFeedUnits()`,
   `getFeedCatalog()`, `getFeedById()`, `FEED_UNITS`.
+- Phase 04 — Request assembly: `FormulationRequestIdentity`,
+  `FormulationSelectedFeed`, `FormulationRequest`,
+  `FormulationRequestCompleteness`, `FormulationRequestAssemblyInput`,
+  `FormulationRequestAssemblyResult`, `FORMULATION_REQUEST_SCHEMA_VERSION`,
+  `assembleFormulationRequest()`, `getScopedFeedIdentity()`.
 - Phase 03 — Horse requirements/DFI adapter: `HorseRequirementSnapshot`
   (with optional `state`/`diagnostics`/`observations`), `RequirementObservation`,
   `DfiObservation`, `HorseRequirementsObservations`,

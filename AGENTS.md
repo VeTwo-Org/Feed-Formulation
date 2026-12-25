@@ -968,8 +968,9 @@ source data (DFI: % body weight → kg/day as-fed; CP/DE: daily totals g/day &
 Mcal/day, minimum semantics; feed CP/DE: as-fed basis; DM: % of as-fed weight;
 unit conversion: supported by `@vetwo/units` and `@vetwo/nutrition-units`).
 
-**Next phase:** Phase 02 — Feed catalog identification and classification
-(dependent on Q7 resolution for objective policy).
+**Next phase:** Phase 02 — Feed catalog identification and classification.
+(Q7 does not block classification; it remains pending for later objective/
+constraint construction.)
 
 **Verification:** core `check-types` PASS, core `test` 1335/1335 pass,
 Prettier clean on new files.
@@ -1006,8 +1007,8 @@ source data.
 
 **Next phase:** Phase 03 — Horse requirements and daily feed intake:
 `nutrientRequirement()` and `dailyFeedIntake()` APIs producing
-`HorseRequirementSnapshot`. (Phase 03 is now COMPLETE; see the Phase 03 section
-below; next is Phase 04.)
+`HorseRequirementSnapshot`. Phase 03 is COMPLETE, Phase 04 request assembly is
+COMPLETE; the next phase is Phase 05 validation, then Phase 06 normalization.
 
 **Verification:** core `check-types` PASS, core `test` 1407/1407 pass
 (1335 Phase 01 + 72 Phase 02), Prettier clean on new files.
@@ -1071,11 +1072,11 @@ documented in AGENTS.md and reproduced on the baseline). Pre-existing
 out-of-scope: 12 root tsc zod errors, 33 pre-existing core format:check files,
 Bazel `//...` node_modules symlink parse error, tsup DTS validator error.
 
-**Next phase:** Phase 04 — formulation request assembly / constraint handoff,
-consuming Phase 02 classified feeds and Phase 03 snapshot, declaring quantity
-basis and minimum/target/range/maximum encoding, carrying diagnostics, and
-treating partial/failed as not usable. Q7 (objective policy) remains required
-before constraint construction.
+**Next phase:** Phase 05 — validation of the assembled request (cross-field
+consistency, feasibility/readiness, diagnostic/blocking rules), then Phase 06 —
+unit/basis normalization. Q7 (objective policy) remains a product decision for
+objective/constraint construction (Phase 07+); Phase 04 request assembly is
+COMPLETE and does not require it.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
@@ -1142,3 +1143,77 @@ no production/scientific/data/API/dependency changes).
     all species using each species' own parameters, canonical data, monochrome
     token system, and explicit empty/unavailable states (e.g., Poultry). Do not
     invent values/limits/conversions/traces.
+
+## Formulation Engine — Phase 04 (2026-12-25)
+
+**Status:** COMPLETE (implementation + tests + documentation).
+
+Adds a deterministic, immutable formulation request assembly layer inside the
+existing `packages/core/calc/formulation/` domain (no new package, no solver).
+It consumes Phase 02 classified feeds and the Phase 03 horse adapter result,
+performs only structural request identity/selection/source-identity/settings
+checks, and produces a frozen `FormulationRequest` or a fully diagnostic
+`ok: false` result. It never calls upstream APIs, reclassifies/filters feeds,
+normalizes units, calculates requirements/DFI, builds an LP model, or solves.
+
+**Implemented:** new `requestAssembly.ts` (`assembleFormulationRequest()`,
+`getScopedFeedIdentity()`, and the `FormulationRequest`/selected-feed/settings/
+completeness/result types); scoped source identity = dataset + species scope +
+feed id (NUL separator), original feed id never slugified/indexed; unique
+selected item ids; repeated source selection with distinct item ids is an explicit
+warning, same-id duplicates and conflicting scoped identities are fatal;
+caller-supplied request identity (`id`, `schemaVersion: "1.0"`, optional
+`correlationId`) with no generated ids/timestamps/randomness; explicit-only
+settings (`quantityBasis`, `objectivePolicy`; no defaults, unknown keys dropped,
+invalid known values fatal, objective metadata never interpreted/executable);
+immutable clone/freeze with cycle safety and no input mutation/freeze;
+preserved order/items/feeds/classification/descriptors/provenance/horse
+observations/diagnostics; unresolved upstream data stays unresolved with
+warning diagnostics and `completeness: "partial"`; fatal failures return all
+collected diagnostics. Added Phase 04 error codes for identity/schema, selected
+and source ids, duplicates/conflicts/shared ids, unresolved feed classification/
+nutrients/units/bases, horse snapshot missing/incomplete/unresolved requirements/
+DFI, and unsupported settings. Barrel export through `calc/formulation/index.ts`
+and the existing `"./formulation"` subpath. 98 new tests across 7 files in
+`packages/core/test/formulation/request-assembly/` (including a real 9 statuses x
+3 weights integration matrix and partial/conflicting real cases); full formulation
+suite 392/392 (22 files); full core suite 1620/1620 (53 files).
+
+**Documentation:** `docs/engine/request-contract.md`,
+`docs/engine/request-assembly.md`,
+`docs/engine/request-assembly-source-mapping.md`,
+`docs/engine/phases/phase-04-request-assembly.md`; updated
+`docs/engine/README.md`, `architecture.md`, `pipeline.md`, `contracts.md`,
+`units-and-bases.md`, `validation-and-errors.md`, `testing-strategy.md`,
+`decisions/decisions.md` (D13–D18), `phases/phase-reports.md`, root `AGENTS.md`,
+and `ROADMAP.md`.
+
+**Behavior contracts:** the assembler is pure/deterministic and never mutates
+inputs; repeated source selection with distinct item ids is preserved and warned;
+same `itemId` twice, missing/invalid source identity/source reference, empty feed
+lists, conflicting scoped identities, same feed id across namespaces (warning),
+non-horse species, and invalid settings are assembly failures; incomplete
+horse snapshots or unresolved feed data assemble with `completeness: "partial"`
+and warnings (never zero-fill/complete); objective policy is metadata only and
+Q7 remains undecided for objective/constraint construction.
+
+**Real-data verification:** 500 kg `adult_average` with alfalfa + oats assembles
+complete with CP 630 g/day (reported 0.63 kg, source 630 g), DE 16.7 Mcal/day
+(reported 0.0334 Mcal/kg, source 16.7 Mcal/day), DFI 7.5–10 kg/day (1.5–2 %,
+as-fed, no DM conversion), 9 statuses x 3 weights all matching Phase 03 upstream
+outputs, and `inputUnmutated: true`.
+
+**Verification:** core `check-types` PASS, `test:types` PASS, core `test`
+1620/1620 pass, formulation suite 392/392, workflow:audit PASS (0/0/0),
+data:check/data:validate PASS, targeted formulation DTS build succeeds
+(63.61 KB declarations), `git diff --check` clean, Prettier clean on
+changed/new files. Repo-wide build still exits 1 at the pre-existing
+`calc/workflow/validator.ts:59` DTS error (unrelated). Pre-existing out-of-scope:
+12 root tsc zod errors, 33 pre-existing core format:check files, Bazel `//...`
+node_modules symlink parse error.
+
+**Next phase:** Phase 05 — validation of the assembled request (cross-field
+consistency, feasibility/readiness, diagnostic/blocking rules), then Phase 06 —
+unit/basis normalization. Q7 (objective policy) remains a product decision for
+objective/constraint construction (Phase 07+); Phase 04 assembly does not require
+it. No Phase 04 blockers.

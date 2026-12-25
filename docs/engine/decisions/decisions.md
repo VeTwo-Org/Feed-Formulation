@@ -140,3 +140,95 @@ upper bounds.
 
 **Rationale:** Makes usability explicit, prevents partial data from being
 treated as complete, and keeps failure provenance actionable for Phase 04.
+
+## D13 — Phase 04 assembly boundary and result states
+
+**Decision:** Phase 04 lives in
+`packages/core/calc/formulation/requestAssembly.ts` and exposes
+`assembleFormulationRequest()`. It consumes the Phase 02 `ClassifiedFeedRecord`
+and Phase 03 `HorseRequirementsAdapterResult` public contracts. It performs only
+minimal structural checks (identity/schema/item/source identity/source reference/
+empty selection/duplicate/conflict/settings values) and clones inputs into an
+immutable request. It never calls upstream domain APIs, classifies/filters feeds,
+normalizes units, calculates requirements/DFI, builds an LP model, or solves.
+
+Result: `{ ok: true, request }` or `{ ok: false, diagnostics }`. Structural
+failures are fatal and return all collected diagnostics; unresolved upstream data
+is assembled with `completeness: "partial"` and warning-only diagnostics. A
+`failed` Phase 03 result without a snapshot is an assembly failure; a partial/failed
+result with a snapshot is assembled as partial.
+
+**Rationale:** Keeps Phase 04 an assembly/snapshot boundary, prevents late-phase
+validation from being duplicated, and makes incomplete upstream data explicit
+instead of silently complete.
+
+## D14 — Stable and selected feed identity, duplicate policy
+
+**Decision:** Source feed identity is scoped by `sourceDataset` + `speciesScope` +
+`feedId`, exposed via `getScopedFeedIdentity()` with a NUL-separated composite.
+The original feed id is never changed, slugified, or replaced by an index.
+Selected-item identity (`itemId`) is separate and unique within the request.
+
+- Same source feed selected twice with distinct item ids: valid explicit repeated
+  selection, warning `DUPLICATE_SOURCE_FEED_IDENTITY`, both items preserved.
+- Same `itemId` twice: fatal `DUPLICATE_SELECTED_ITEM_ID`.
+- Same feed id in different source namespaces: distinct scoped identities, warning
+  `FEED_ID_SHARED_ACROSS_NAMESPACES`.
+- Same display name with different ids: distinct feeds, no diagnostic.
+- Same scoped identity with different content: fatal
+  `CONFLICTING_SOURCE_FEED_IDENTITY`; no merging.
+- Missing/empty feed id, species scope, or dataset: fatal
+  `INVALID_SOURCE_FEED_IDENTITY`; missing source reference: fatal
+  `MISSING_FEED_SOURCE_REFERENCE`.
+
+**Rationale:** Preserves authoritative source identity, distinguishes selection
+from source record, and makes explicit repeated selection distinguishable from
+accidental duplicates or conflicting catalog records.
+
+## D15 — Immutability and clone strategy
+
+**Decision:** The assembler recursively clones plain objects/arrays (targeted
+structural clone, no JSON serialization) and deep-freezes the cloned request tree.
+It does not mutate or freeze caller-owned inputs. Public request types are readonly
+and collections are `ReadonlyArray`.
+
+**Rationale:** The Phase 02/03 contracts are plain data; a targeted clone avoids
+JSON type loss and a generic deep-clone framework while giving later phases an
+independent snapshot. Non-plain values would be referenced, but none occur in the
+used contracts. Reassembly is deterministic and does not mutate prior outputs.
+
+## D16 — Explicit settings and non-executable objective metadata
+
+**Decision:** Only explicit `FormulationSettings` are accepted: optional
+`quantityBasis` and optional `objectivePolicy`. There are no defaults; unknown keys
+are dropped; invalid known values are fatal
+`UNSUPPORTED_FORMULATION_SETTING`. `quantityBasis` is declared basis metadata, not
+normalized. `objectivePolicy` is caller metadata only: the assembler never adds it,
+never interprets it, and it is not an executable objective. Q7 remains undecided;
+Phase 11 must approve any executable objective.
+
+**Rationale:** Prevents implicit formulation modes or cost minimization and keeps
+the request from becoming an options bag.
+
+## D17 — Assembly failure vs partial upstream state
+
+**Decision:** Fatal diagnostics indicate structural/assembly failures and produce
+`ok: false` with all collected diagnostics (including warnings). Warnings and
+unresolved upstream data produce `ok: true` with `completeness: "partial"` and
+warning-only request diagnostics. Missing/invalid feed nutrient descriptors,
+unresolved classifications, unknown units/bases, and incomplete horse snapshots are
+not silently zeroed, discarded, or promoted to complete. Full scientific validation
+is Phase 05.
+
+**Rationale:** Preserves diagnostic visibility and distinguishes an unusable request
+from an assembled but incomplete input snapshot.
+
+## D18 — Caller-supplied identity, determinism, and purity
+
+**Decision:** The assembler requires a caller-provided `id` and never generates ids,
+timestamps, or random values. It is pure and deterministic: same inputs produce
+equivalent output, input order is preserved, no hidden enrichment/lookups/time
+access/network/filesystem/randomness, and no scientific calculations.
+
+**Rationale:** Keeps tests and downstream traces reproducible and avoids hidden
+identity or timing behavior.

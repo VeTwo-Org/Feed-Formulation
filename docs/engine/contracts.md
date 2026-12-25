@@ -297,3 +297,101 @@ Descriptor of a single nutrient source value read from a feed record.
 | `diagnostic` | `{ code, message, severity }?` (present when status is not `present`) |
 
 Zero values are `present`, not missing or invalid.
+
+## 6.22 — FormulationRequestIdentity (Phase 04)
+
+Caller-supplied identity; the assembler never generates ids, timestamps, or
+random values.
+
+| Field           | Type        | Rationale                                                                 |
+| --------------- | ---------- | ------------------------------------------------------------------------- |
+| `id`            | `string`    | Stable caller-supplied request id; non-empty, no control characters.       |
+| `schemaVersion` | `string`    | Contract schema version; must equal `"1.0"`.                               |
+| `correlationId` | `string?`   | Optional caller correlation/reference metadata, copied verbatim.           |
+
+`FORMULATION_REQUEST_SCHEMA_VERSION` is `"1.0"`. A missing/invalid id, unsupported
+schema version, or control characters in `id` are fatal assembly errors. Identity
+is preserved in the request; no generated or index-based ids are introduced.
+
+## 6.23 — FormulationSelectedFeed (Phase 04)
+
+One explicit selected feed: a caller-chosen item id plus the authoritative
+Phase 02 classified source record.
+
+| Field    | Type                          | Rationale                                                        |
+| -------- | ----------------------------- | ---------------------------------------------------------------- |
+| `itemId` | `string`                      | Stable selection id within the request; unique and non-empty.     |
+| `feed`   | `ClassifiedFeedRecord`        | Full Phase 02 record (identity, classification, CP/DE/DM descriptors, provenance). |
+
+The `itemId` is distinct from the source feed id; the same source feed may be
+selected repeatedly under different `itemId`s with a warning. Same `itemId`
+twice is fatal. The source feed id is never slugified, indexed, or replaced.
+
+## 6.24 — FormulationRequest (Phase 04)
+
+Canonical assembled request.
+
+| Field             | Type                            | Rationale                                                                |
+| ---------------- | ------------------------------- | ------------------------------------------------------------------------ |
+| `id`              | `string`                        | Caller-supplied request id.                                             |
+| `schemaVersion`   | `"1.0"`                         | Contract schema version.                                                |
+| `correlationId`   | `string?`                       | Optional caller metadata.                                               |
+| `horse`           | `HorseRequirementsAdapterResult` | Canonical Phase 03 result, content-identical clone (state, horse, snapshot, observations, diagnostics). |
+| `selectedFeeds`   | `ReadonlyArray<FormulationSelectedFeed>` | Caller order preserved; each item has an explicit unique item id. |
+| `settings`        | `Readonly<FormulationSettings>?` | Explicit settings only; omitted when not supplied.                        |
+| `completeness`    | `"complete" \| "partial"`       | Readiness of the assembled inputs; not formulation feasibility.         |
+| `diagnostics`     | `ReadonlyArray<FormulationErrorEntry>` | Assembler diagnostics (warnings and unresolved-upstream notes).     |
+
+`complete` means the horse snapshot is complete and all selected feed
+classifications/nutrients are resolved; unresolved upstream data yields `partial`
+with warning-only diagnostics and never zero-fill. The request is deeply frozen
+and does not alias caller-owned data. It is not a validated formulation input and
+is not normalized or solved.
+
+## 6.25 — Assembly input/result and scoped identity (Phase 04)
+
+Input:
+
+| Field          | Type                            | Rationale                                        |
+| -------------- | ------------------------------- | ------------------------------------------------ |
+| `identity`     | `FormulationRequestIdentity`    | Caller-supplied identity.                        |
+| `horse`        | `HorseRequirementsAdapterResult` | Phase 03 adapter result (complete/partial/failed). |
+| `selectedFeeds` | `ReadonlyArray<FormulationSelectedFeed>` | Phase 02 selections in preserved order.    |
+| `settings`     | `FormulationSettings?`          | Explicit settings; omission means omission.       |
+
+`FormulationRequestAssemblyResult` is `{ ok: true; request }` or
+`{ ok: false; diagnostics }`; a failed result has no partial request. Fatal
+structural failures return all collected diagnostics; unresolved upstream data
+is assembled with `completeness: "partial"` and warnings.
+
+`getScopedFeedIdentity(feed)` returns
+`sourceDataset\u0000speciesScope\u0000feedId` (NUL-separated). It is stable across
+repetition and never changes the original feed id; different source namespaces
+with the same feed id remain distinct. Same scoped identity with differing
+content is fatal (`CONFLICTING_SOURCE_FEED_IDENTITY`).
+
+Must not call upstream APIs, reclassify feeds, normalize units, calculate
+requirements/DFI, build an LP model, solve, or generate ids.
+
+## 6.26 — Phase 04 settings, completeness, and diagnostics (Phase 04)
+
+- `FormulationSettings` is explicit-only: optional `quantityBasis`
+  (`"kgDMPerDay" | "kgAsFedPerDay"`) and optional `objectivePolicy`
+  (`"feasibility" | "cost" | "undecided"`). No defaults; unknown keys are
+  dropped; invalid known values are fatal (`UNSUPPORTED_FORMULATION_SETTING`).
+  `quantityBasis` is declared basis metadata, not normalized. `objectivePolicy`
+  is preserved as metadata only and is not an executable objective; Q7 remains
+  undecided.
+- `completeness` is `"complete"` only when the horse snapshot is complete and
+  all selected classifications/nutrients are resolved; otherwise `"partial"`.
+  Duplicate/structural warnings do not reduce completeness; unresolved upstream
+  data does.
+- Request diagnostics aggregate assembler diagnostics and upstream horse
+  diagnostics; blocking entries produce `ok: false`, warnings and unresolved-upstream
+  notes produce `ok: true` with `completeness: "partial"`.
+- Immutability: request tree is cloned and deeply frozen; caller inputs are not
+  mutated or frozen; `Missing`/missing/ambiguous/unresolved data is preserved,
+  never zero-filled or discarded.
+
+Must not add defaults, hidden enrichment, generated ids, timestamps, or
+randomness; must not validate feasibility or normalize units/bases (Phase 05/06).
