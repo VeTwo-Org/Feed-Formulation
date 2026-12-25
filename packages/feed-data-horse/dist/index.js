@@ -1,208 +1,227 @@
 // src/feeds.ts
 var feeds = {
-  "Alfalfa_Fresh_Full_Bloom": {
+  "alfalfa_fresh_full_bloom": {
     "ca": 0.488,
     "cf": 7.2,
     "cp": 4.6,
     "de": 0.55,
+    "displayName": "Alfalfa Fresh, Full Bloom",
     "dm": 23.8,
     "ee": 0.6,
     "lys": 0,
     "p": 0.038,
     "type": "roughage"
   },
-  "Alfalfa_Fresh_Late_Vegetation": {
+  "alfalfa_fresh_late_vegetation": {
     "ca": 0.4,
     "cf": 5,
     "cp": 5.1,
     "de": 0.68,
+    "displayName": "Alfalfa Fresh, Late Vegetation",
     "dm": 23.2,
     "ee": 0.7,
     "lys": 0.29,
     "p": 0.07,
     "type": "roughage"
   },
-  "Alfalfa_Hay_Early_Bloom": {
+  "alfalfa_hay_early_bloom": {
     "ca": 1.28,
     "cf": 20.8,
     "cp": 18,
     "de": 2.24,
+    "displayName": "Alfalfa Hay, Early Bloom",
     "dm": 90.5,
     "ee": 2.6,
     "lys": 0.81,
     "p": 0.19,
     "type": "roughage"
   },
-  "Alfalfa_Hay_Full_Bloom": {
+  "alfalfa_hay_full_bloom": {
     "ca": 1.08,
     "cf": 27.3,
     "cp": 15.5,
     "de": 1.97,
+    "displayName": "Alfalfa Hay, Full Bloom",
     "dm": 90.9,
     "ee": 1.8,
     "lys": 0.79,
     "p": 0.22,
     "type": "roughage"
   },
-  "Alfalfa_Hay_Midbloom": {
+  "alfalfa_hay_midbloom": {
     "ca": 1.24,
     "cf": 25.5,
     "cp": 17,
     "de": 2.07,
+    "displayName": "Alfalfa Hay, Midbloom",
     "dm": 91,
     "ee": 2.4,
     "lys": 0,
     "p": 0.22,
     "type": "roughage"
   },
-  "Barley_Grain": {
+  "barley_grain": {
     "ca": 0.05,
     "cf": 4.9,
     "cp": 11.7,
     "de": 3.26,
+    "displayName": "Barley Grain",
     "dm": 88.6,
     "ee": 1.8,
     "lys": 0.4,
     "p": 0.34,
     "type": "energy"
   },
-  "Barley_Hay": {
+  "barley_hay": {
     "ca": 0.21,
     "cf": 23.6,
     "cp": 7.8,
     "de": 1.78,
+    "displayName": "Barley Hay",
     "dm": 88.4,
     "ee": 1.9,
     "lys": 0,
     "p": 0.25,
     "type": "roughage"
   },
-  "Barley_Straw_Horse": {
+  "barley_straw_horse": {
     "ca": 0.27,
     "cf": 37.8,
     "cp": 4,
     "de": 1.47,
+    "displayName": "Barley Straw, Horse",
     "dm": 91.2,
     "ee": 1.7,
     "lys": 0,
     "p": 0.06,
     "type": "roughage"
   },
-  "Barseem_Green": {
+  "barseem_green": {
     "ca": 0.25,
     "cf": 3.8,
     "cp": 2.5,
     "de": 0.42,
+    "displayName": "Barseem Green",
     "dm": 18.4,
     "ee": 0.6,
     "lys": 0,
     "p": 0.07,
     "type": "roughage"
   },
-  "Barseem_Hay": {
+  "barseem_hay": {
     "ca": 1.27,
     "cf": 21,
     "cp": 13.4,
     "de": 2,
+    "displayName": "Barseem Hay",
     "dm": 91.7,
     "ee": 2.7,
     "lys": 0,
     "p": 0.28,
     "type": "roughage"
   },
-  "Beet": {
+  "beet": {
     "ca": 0.62,
     "cf": 18.2,
     "cp": 8.9,
     "de": 2.33,
+    "displayName": "Beet",
     "dm": 91,
     "ee": 0.5,
     "lys": 0.54,
     "p": 0.09,
     "type": "energy"
   },
-  "Bone_Meal_Horse": {
+  "bone_meal_horse": {
     "ca": 30.71,
     "cf": 0,
     "cp": 0,
     "de": 0,
+    "displayName": "Bone Meal, Horse",
     "dm": 0,
     "ee": 0,
     "lys": 0,
     "p": 12.86,
     "type": "mineral_phosphorus"
   },
-  "Calcium_Arbonate": {
+  "calcium_arbonate": {
     "ca": 39.39,
     "cf": 0,
     "cp": 0,
     "de": 0,
+    "displayName": "Calcium Arbonate",
     "dm": 0,
     "ee": 0,
     "lys": 0,
     "p": 0,
     "type": "mineral_calcium"
   },
-  "Corn": {
+  "corn": {
     "ca": 0.41,
     "cf": 20.4,
     "cp": 7.2,
     "de": 1.67,
+    "displayName": "Corn",
     "dm": 81,
     "ee": 1.9,
     "lys": 0,
     "p": 0.2,
     "type": "roughage"
   },
-  "Corn_Grain": {
+  "corn_grain": {
     "ca": 0.05,
     "cf": 2.2,
     "cp": 9.1,
     "de": 3.38,
+    "displayName": "Corn Grain",
     "dm": 88,
     "ee": 3.6,
     "lys": 0.25,
     "p": 0.27,
     "type": "energy"
   },
-  "Corn_Silage_Horse": {
+  "corn_silage_horse": {
     "ca": 0.09,
     "cf": 7.2,
     "cp": 2.4,
     "de": 0.82,
+    "displayName": "Corn Silage, Horse",
     "dm": 30.4,
     "ee": 1,
     "lys": 0.13,
     "p": 0.07,
     "type": "roughage"
   },
-  "Corn_Stove": {
+  "corn_stove": {
     "ca": 0.07,
     "cf": 6,
     "cp": 1.3,
     "de": 0.46,
+    "displayName": "Corn Stove",
     "dm": 22.7,
     "ee": 0.4,
     "lys": 0,
     "p": 0.01,
     "type": "roughage"
   },
-  "Cotton_Seeds": {
+  "cotton_seeds": {
     "ca": 0.17,
     "cf": 12.2,
     "cp": 41.3,
     "de": 2.74,
+    "displayName": "Cotton Seeds",
     "dm": 91,
     "ee": 1.5,
     "lys": 1.68,
     "p": 1.11,
     "type": "protein"
   },
-  "Dicalcium_Phosphate": {
+  "dicalcium_phosphate": {
     "ca": 22,
     "cf": 0,
     "cp": 0,
     "de": 0,
+    "displayName": "Dicalcium Phosphate",
     "dm": 0,
     "ee": 0,
     "lys": 0,
@@ -212,242 +231,264 @@ var feeds = {
       "mineral_calcium"
     ]
   },
-  "Fats_Animal": {
+  "fats_animal": {
     "ca": 0,
     "cf": 0,
     "cp": 0,
     "de": 7.94,
+    "displayName": "Fats, Animal",
     "dm": 99.2,
     "ee": 98.4,
     "lys": 0,
     "p": 0,
     "type": "energy"
   },
-  "Fats_Oil_Vegetable": {
+  "fats_oil_vegetable": {
     "ca": 0,
     "cf": 0,
     "cp": 0,
     "de": 8.98,
+    "displayName": "Fats, Oil Vegetable",
     "dm": 99.8,
     "ee": 99.7,
     "lys": 0,
     "p": 0,
     "type": "energy"
   },
-  "Fish_Menhaden": {
+  "fish_menhaden": {
     "ca": 5.01,
     "cf": 0.7,
     "cp": 62.2,
     "de": 2.93,
+    "displayName": "Fish Meal, Menhaden",
     "dm": 91.7,
     "ee": 9.8,
     "lys": 4.74,
     "p": 2.87,
     "type": "protein"
   },
-  "Horse_Beans": {
+  "horse_beans": {
     "ca": 0.13,
     "cf": 8.2,
     "cp": 25.7,
     "de": 3.23,
+    "displayName": "Horse Beans",
     "dm": 87.5,
     "ee": 1.4,
     "lys": 0,
     "p": 0.54,
     "type": "protein"
   },
-  "Limestone": {
+  "limestone": {
     "ca": 34,
     "cf": 0,
     "cp": 0,
     "de": 0,
+    "displayName": "Limestone",
     "dm": 0,
     "ee": 0,
     "lys": 0,
     "p": 0,
     "type": "mineral_calcium"
   },
-  "Linseed_Meal": {
+  "linseed_meal": {
     "ca": 0.39,
     "cf": 9.1,
     "cp": 34.6,
     "de": 2.74,
+    "displayName": "Linseed Meal",
     "dm": 90.2,
     "ee": 1.4,
     "lys": 1.16,
     "p": 0.8,
     "type": "protein"
   },
-  "Millet_Horse": {
+  "millet_horse": {
     "ca": 0,
     "cf": 6.5,
     "cp": 2.1,
     "de": 0.35,
+    "displayName": "Millet, Horse",
     "dm": 20.7,
     "ee": 0.6,
     "lys": 0,
     "p": 0,
     "type": "roughage"
   },
-  "Molasses": {
+  "molasses": {
     "ca": 0.74,
     "cf": 0.4,
     "cp": 4.3,
     "de": 2.6,
+    "displayName": "Molasses",
     "dm": 74.3,
     "ee": 0.2,
     "lys": 0,
     "p": 0.08,
     "type": "energy"
   },
-  "Oats_Grain": {
+  "oats_grain": {
     "ca": 0.08,
     "cf": 10.7,
     "cp": 11.8,
     "de": 2.85,
+    "displayName": "Oats Grain",
     "dm": 89.2,
     "ee": 4.6,
     "lys": 0.39,
     "p": 0.34,
     "type": "energy"
   },
-  "Oats_Hay": {
+  "oats_hay": {
     "ca": 0.29,
     "cf": 27.3,
     "cp": 8.6,
     "de": 1.75,
+    "displayName": "Oats Hay",
     "dm": 90.7,
     "ee": 2.3,
     "lys": 0,
     "p": 0.23,
     "type": "roughage"
   },
-  "Oats_Straw": {
+  "oats_straw": {
     "ca": 0.22,
     "cf": 37.2,
     "cp": 4.1,
     "de": 1.49,
+    "displayName": "Oats Straw",
     "dm": 92.2,
     "ee": 2,
     "lys": 0,
     "p": 0.08,
     "type": "roughage"
   },
-  "Oystershell": {
+  "oystershell": {
     "ca": 38,
     "cf": 0,
     "cp": 0,
     "de": 0,
+    "displayName": "Oystershell",
     "dm": 0,
     "ee": 0,
     "lys": 0,
     "p": 0,
     "type": "mineral_calcium"
   },
-  "Peanut_Oil_Meal": {
+  "peanut_oil_meal": {
     "ca": 0.29,
     "cf": 7.7,
     "cp": 48.9,
     "de": 3,
+    "displayName": "Peanut Oil Meal",
     "dm": 92.4,
     "ee": 2.1,
     "lys": 1.45,
     "p": 0.61,
     "type": "protein"
   },
-  "Rice_Bran_Horse": {
+  "rice_bran_horse": {
     "ca": 0.09,
     "cf": 11.7,
     "cp": 13,
     "de": 2.62,
+    "displayName": "Rice Bran, Horse",
     "dm": 90.5,
     "ee": 13.6,
     "lys": 0.57,
     "p": 1.57,
     "type": "energy"
   },
-  "Rice_Grain": {
+  "rice_grain": {
     "ca": 0.07,
     "cf": 8.6,
     "cp": 7.5,
     "de": 3.38,
+    "displayName": "Rice Grain",
     "dm": 89,
     "ee": 1.6,
     "lys": 0.24,
     "p": 0.32,
     "type": "energy"
   },
-  "Sodium_Phosphate": {
+  "sodium_phosphate": {
     "ca": 0,
     "cf": 0,
     "cp": 0,
     "de": 0,
+    "displayName": "Sodium Phosphate",
     "dm": 0,
     "ee": 0,
     "lys": 0,
     "p": 22.5,
     "type": "mineral_phosphorus"
   },
-  "Sorghum_Grain": {
+  "sorghum_grain": {
     "ca": 0.04,
     "cf": 2.6,
     "cp": 11.5,
     "de": 3.21,
+    "displayName": "Sorghum Grain",
     "dm": 90.1,
     "ee": 2.7,
     "lys": 0.26,
     "p": 0.32,
     "type": "energy"
   },
-  "Soybean_Oil_Meal": {
+  "soybean_oil_meal": {
     "ca": 0.26,
     "cf": 3.5,
     "cp": 49.5,
     "de": 3.36,
+    "displayName": "Soybean Oil Meal",
     "dm": 89.9,
     "ee": 1,
     "lys": 3.09,
     "p": 0.64,
     "type": "protein"
   },
-  "Sunflower_Oil_Meal": {
+  "sunflower_oil_meal": {
     "ca": 0.42,
     "cf": 11.7,
     "cp": 45.2,
     "de": 2.5,
+    "displayName": "Sunflower Oil Meal",
     "dm": 92.5,
     "ee": 2.7,
     "lys": 1.68,
     "p": 0.94,
     "type": "protein"
   },
-  "Wheat_Bran_Horse": {
+  "wheat_bran_horse": {
     "ca": 0.13,
     "cf": 10,
     "cp": 15.4,
     "de": 2.94,
+    "displayName": "Wheat Bran, Horse",
     "dm": 89,
     "ee": 3.8,
     "lys": 0.5,
     "p": 1.13,
     "type": "energy"
   },
-  "Wheat_Grain": {
+  "wheat_grain": {
     "ca": 0.04,
     "cf": 2.5,
     "cp": 13,
     "de": 3.43,
+    "displayName": "Wheat Grain",
     "dm": 88.9,
     "ee": 1.6,
     "lys": 0.4,
     "p": 0.38,
     "type": "energy"
   },
-  "Wheat_Straw_Horse": {
+  "wheat_straw_horse": {
     "ca": 0.16,
     "cf": 38,
     "cp": 3.2,
     "de": 1.48,
+    "displayName": "Wheat Straw, Horse",
     "dm": 91.3,
     "ee": 1.8,
     "lys": 0,
@@ -455,9 +496,10 @@ var feeds = {
     "type": "roughage"
   }
 };
+
 // src/feedConstraints.ts
 var feedConstraints = {
-  "Alfalfa_Fresh_Full_Bloom": {
+  "alfalfa_fresh_full_bloom": {
     "limits": {
       "maxFraction": {
         "value": 0.5
@@ -470,7 +512,7 @@ var feedConstraints = {
     "solver": "warning",
     "warningMessage": "High inclusion of mature fresh alfalfa may oversupply calcium and reduce dietary balance."
   },
-  "Alfalfa_Fresh_Late_Vegetation": {
+  "alfalfa_fresh_late_vegetation": {
     "limits": {
       "maxFraction": {
         "value": 0.5
@@ -483,7 +525,7 @@ var feedConstraints = {
     "solver": "warning",
     "warningMessage": "Large amounts of fresh alfalfa may increase the risk of digestive disturbances and produce excessive dietary calcium."
   },
-  "Alfalfa_Hay_Early_Bloom": {
+  "alfalfa_hay_early_bloom": {
     "limits": {
       "maxFraction": {
         "value": 0.5
@@ -496,7 +538,7 @@ var feedConstraints = {
     "solver": "warning",
     "warningMessage": "Large amounts of alfalfa hay can provide excessive calcium and protein beyond the animal's requirement."
   },
-  "Alfalfa_Hay_Full_Bloom": {
+  "alfalfa_hay_full_bloom": {
     "limits": {
       "maxFraction": {
         "value": 0.5
@@ -509,7 +551,7 @@ var feedConstraints = {
     "solver": "warning",
     "warningMessage": "Feeding excessive alfalfa hay may increase dietary calcium beyond the desired level."
   },
-  "Alfalfa_Hay_Midbloom": {
+  "alfalfa_hay_midbloom": {
     "limits": {
       "maxFraction": {
         "value": 0.5
@@ -522,7 +564,7 @@ var feedConstraints = {
     "solver": "warning",
     "warningMessage": "High inclusion may lead to excess calcium and unnecessary protein intake."
   },
-  "Barley_Grain": {
+  "barley_grain": {
     "limits": {
       "maxFraction": {
         "value": 0.35
@@ -541,12 +583,12 @@ var feedConstraints = {
     "solver": "hard",
     "warningMessage": "Large quantities of barley grain increase the risk of starch overload, hindgut acidosis and colic."
   },
-  "Barley_Hay": {
+  "barley_hay": {
     "recommendation": "",
     "solver": "none",
     "warningMessage": ""
   },
-  "Barley_Straw_Horse": {
+  "barley_straw_horse": {
     "limits": {
       "maxFraction": {
         "value": 0.3
@@ -559,7 +601,7 @@ var feedConstraints = {
     "solver": "warning",
     "warningMessage": "Excessive barley straw reduces digestibility and may increase the risk of impaction colic."
   },
-  "Barseem_Green": {
+  "barseem_green": {
     "limits": {
       "maxFraction": {
         "value": 0.6
@@ -572,7 +614,7 @@ var feedConstraints = {
     "solver": "warning",
     "warningMessage": "Large quantities of fresh berseem may increase the risk of digestive upset due to its high moisture content."
   },
-  "Barseem_Hay": {
+  "barseem_hay": {
     "limits": {
       "maxFraction": {
         "value": 0.5
@@ -585,7 +627,7 @@ var feedConstraints = {
     "solver": "warning",
     "warningMessage": "High inclusion may oversupply calcium and protein depending on the animal's requirements."
   },
-  "Beet": {
+  "beet": {
     "limits": {
       "maxFraction": {
         "value": 0.3
@@ -604,7 +646,7 @@ var feedConstraints = {
     "solver": "warning",
     "warningMessage": "Very high levels of beet pulp may reduce dietary balance and should be introduced gradually."
   },
-  "Bone_Meal_Horse": {
+  "bone_meal_horse": {
     "limits": {
       "maxFraction": {
         "value": 0.02
@@ -617,7 +659,7 @@ var feedConstraints = {
     "solver": "warning",
     "warningMessage": "Excessive bone meal may oversupply calcium and phosphorus and disturb mineral balance."
   },
-  "Calcium_Arbonate": {
+  "calcium_arbonate": {
     "limits": {
       "maxFraction": {
         "value": 0.015
@@ -630,7 +672,7 @@ var feedConstraints = {
     "solver": "warning",
     "warningMessage": "Excess calcium carbonate may produce an excessively high calcium-to-phosphorus ratio."
   },
-  "Corn": {
+  "corn": {
     "limits": {
       "maxFraction": {
         "value": 0.5
@@ -643,7 +685,7 @@ var feedConstraints = {
     "solver": "warning",
     "warningMessage": "Large amounts of fresh corn forage may dilute dietary dry matter intake and increase the risk of digestive disturbances."
   },
-  "Corn_Grain": {
+  "corn_grain": {
     "limits": {
       "maxFraction": {
         "value": 0.3
@@ -662,7 +704,7 @@ var feedConstraints = {
     "solver": "hard",
     "warningMessage": "High levels of corn grain increase starch intake and may cause hindgut acidosis, colic and laminitis."
   },
-  "Corn_Silage_Horse": {
+  "corn_silage_horse": {
     "limits": {
       "maxFraction": {
         "value": 0.4
@@ -681,7 +723,7 @@ var feedConstraints = {
     "solver": "warning",
     "warningMessage": "Poor-quality corn silage or excessive inclusion may increase the risk of digestive disorders and spoilage-related problems."
   },
-  "Corn_Stove": {
+  "corn_stove": {
     "limits": {
       "maxFraction": {
         "value": 0.3
@@ -694,7 +736,7 @@ var feedConstraints = {
     "solver": "warning",
     "warningMessage": "Corn stover is poorly digestible and excessive amounts may increase the risk of impaction colic."
   },
-  "Cotton_Seeds": {
+  "cotton_seeds": {
     "limits": {
       "maxFraction": {
         "value": 0.15
@@ -713,7 +755,7 @@ var feedConstraints = {
     "solver": "hard",
     "warningMessage": "Excessive cottonseed may increase gossypol intake and reduce diet safety."
   },
-  "Dicalcium_Phosphate": {
+  "dicalcium_phosphate": {
     "limits": {
       "maxFraction": {
         "value": 0.02
@@ -726,7 +768,7 @@ var feedConstraints = {
     "solver": "warning",
     "warningMessage": "Excess dicalcium phosphate may oversupply both calcium and phosphorus."
   },
-  "Fats_Animal": {
+  "fats_animal": {
     "limits": {
       "maxFraction": {
         "value": 0.05
@@ -745,7 +787,7 @@ var feedConstraints = {
     "solver": "hard",
     "warningMessage": "Animal fat is generally not recommended as a primary fat source for horses."
   },
-  "Fats_Oil_Vegetable": {
+  "fats_oil_vegetable": {
     "limits": {
       "maxFraction": {
         "value": 0.1
@@ -764,7 +806,7 @@ var feedConstraints = {
     "solver": "warning",
     "warningMessage": "Rapid introduction or excessive vegetable oil may reduce fiber digestion and feed intake."
   },
-  "Fish_Menhaden": {
+  "fish_menhaden": {
     "limits": {
       "maxFraction": {
         "value": 0.05
@@ -783,7 +825,7 @@ var feedConstraints = {
     "solver": "hard",
     "warningMessage": "Fish meal is highly concentrated and excessive use may reduce palatability and oversupply minerals."
   },
-  "Horse_Beans": {
+  "horse_beans": {
     "limits": {
       "maxFraction": {
         "value": 0.2
@@ -802,7 +844,7 @@ var feedConstraints = {
     "solver": "warning",
     "warningMessage": "High inclusion of horse beans may reduce digestibility and increase digestive disturbances."
   },
-  "Limestone": {
+  "limestone": {
     "limits": {
       "maxFraction": {
         "value": 0.015
@@ -815,7 +857,7 @@ var feedConstraints = {
     "solver": "warning",
     "warningMessage": "Excess limestone may produce an excessively high calcium intake and an imbalanced calcium-to-phosphorus ratio."
   },
-  "Linseed_Meal": {
+  "linseed_meal": {
     "limits": {
       "maxFraction": {
         "value": 0.2
@@ -834,7 +876,7 @@ var feedConstraints = {
     "solver": "warning",
     "warningMessage": "Excessive linseed meal may increase dietary fat and reduce ration balance."
   },
-  "Millet_Horse": {
+  "millet_horse": {
     "limits": {
       "maxFraction": {
         "value": 0.4
@@ -847,7 +889,7 @@ var feedConstraints = {
     "solver": "warning",
     "warningMessage": "High levels of millet forage may reduce overall nutrient density of the ration."
   },
-  "Molasses": {
+  "molasses": {
     "limits": {
       "maxFraction": {
         "value": 0.1
@@ -866,7 +908,7 @@ var feedConstraints = {
     "solver": "hard",
     "warningMessage": "Excessive molasses increases sugar intake and may contribute to obesity, insulin dysregulation and laminitis."
   },
-  "Oats_Grain": {
+  "oats_grain": {
     "limits": {
       "maxFraction": {
         "value": 0.4
@@ -885,7 +927,7 @@ var feedConstraints = {
     "solver": "warning",
     "warningMessage": "Although safer than corn, excessive oats still increase starch intake."
   },
-  "Oats_Hay": {
+  "oats_hay": {
     "limits": {
       "maxFraction": {
         "value": 0.7
@@ -898,7 +940,7 @@ var feedConstraints = {
     "solver": "none",
     "warningMessage": ""
   },
-  "Oats_Straw": {
+  "oats_straw": {
     "limits": {
       "maxFraction": {
         "value": 0.3
@@ -911,7 +953,7 @@ var feedConstraints = {
     "solver": "warning",
     "warningMessage": "High levels of oat straw may reduce digestibility and increase the risk of impaction colic."
   },
-  "Oystershell": {
+  "oystershell": {
     "limits": {
       "maxFraction": {
         "value": 0.015
@@ -924,7 +966,7 @@ var feedConstraints = {
     "solver": "warning",
     "warningMessage": "Large amounts of oyster shell may provide unnecessary calcium and reduce mineral balance."
   },
-  "Peanut_Oil_Meal": {
+  "peanut_oil_meal": {
     "limits": {
       "maxFraction": {
         "value": 0.2
@@ -937,7 +979,7 @@ var feedConstraints = {
     "solver": "warning",
     "warningMessage": "High inclusion of peanut meal may reduce amino acid balance and increase the risk of aflatoxin exposure if feed quality is poor."
   },
-  "Rice_Bran_Horse": {
+  "rice_bran_horse": {
     "limits": {
       "maxFraction": {
         "value": 0.25
@@ -950,7 +992,7 @@ var feedConstraints = {
     "solver": "warning",
     "warningMessage": "Large amounts of rice bran may create an inverted calcium-to-phosphorus ratio and increase phosphorus intake."
   },
-  "Rice_Grain": {
+  "rice_grain": {
     "limits": {
       "maxFraction": {
         "value": 0.25
@@ -963,7 +1005,7 @@ var feedConstraints = {
     "solver": "warning",
     "warningMessage": "High levels of rice grain increase starch intake and may predispose horses to hindgut acidosis and digestive upset."
   },
-  "Sodium_Phosphate": {
+  "sodium_phosphate": {
     "limits": {
       "maxFraction": {
         "value": 0.015
@@ -976,7 +1018,7 @@ var feedConstraints = {
     "solver": "warning",
     "warningMessage": "Excess sodium phosphate may oversupply phosphorus and disturb the calcium-to-phosphorus ratio."
   },
-  "Sorghum_Grain": {
+  "sorghum_grain": {
     "limits": {
       "maxFraction": {
         "value": 0.3
@@ -989,7 +1031,7 @@ var feedConstraints = {
     "solver": "warning",
     "warningMessage": "Excessive sorghum grain may reduce starch digestibility and increase digestive disturbances."
   },
-  "Soybean_Oil_Meal": {
+  "soybean_oil_meal": {
     "limits": {
       "maxFraction": {
         "value": 0.25
@@ -1002,7 +1044,7 @@ var feedConstraints = {
     "solver": "warning",
     "warningMessage": "Large amounts of soybean meal may oversupply crude protein beyond the horse's requirement."
   },
-  "Sunflower_Oil_Meal": {
+  "sunflower_oil_meal": {
     "limits": {
       "maxFraction": {
         "value": 0.2
@@ -1015,7 +1057,7 @@ var feedConstraints = {
     "solver": "warning",
     "warningMessage": "High inclusion of sunflower meal increases dietary fiber and may reduce energy density."
   },
-  "Wheat_Bran_Horse": {
+  "wheat_bran_horse": {
     "limits": {
       "maxFraction": {
         "value": 0.2
@@ -1028,7 +1070,7 @@ var feedConstraints = {
     "solver": "warning",
     "warningMessage": "Large amounts of wheat bran provide excessive phosphorus and may disrupt the calcium-to-phosphorus ratio."
   },
-  "Wheat_Grain": {
+  "wheat_grain": {
     "limits": {
       "maxFraction": {
         "value": 0.25
@@ -1041,7 +1083,7 @@ var feedConstraints = {
     "solver": "warning",
     "warningMessage": "High wheat grain intake may increase the risk of starch overload, colic and hindgut acidosis."
   },
-  "Wheat_Straw_Horse": {
+  "wheat_straw_horse": {
     "limits": {
       "maxFraction": {
         "value": 0.3
@@ -1055,6 +1097,7 @@ var feedConstraints = {
     "warningMessage": "High levels of wheat straw reduce digestibility and may increase the risk of impaction colic."
   }
 };
+
 // src/requirements.ts
 var requirements = {
   "200": {
@@ -4048,6 +4091,48 @@ var requirements = {
     }
   }
 };
+
+// src/displayNames.ts
+var displayNames = {
+  "adult_average": "Adult (Average Maintenance)",
+  "adult_high": "Adult (High Maintenance)",
+  "adult_minimum": "Adult (Minimum Maintenance)",
+  "growing_12m": "Growing (12 Months)",
+  "growing_18m": "Growing (18 Months)",
+  "growing_18m_light": "Growing (18 Months, Light Work)",
+  "growing_18m_moderate": "Growing (18 Months, Moderate Work)",
+  "growing_24m": "Growing (24 Months)",
+  "growing_24m_heavy": "Growing (24 Months, Heavy Work)",
+  "growing_24m_light": "Growing (24 Months, Light Work)",
+  "growing_24m_moderate": "Growing (24 Months, Moderate Work)",
+  "growing_24m_very_heavy": "Growing (24 Months, Very Heavy Work)",
+  "growing_4m": "Growing (4 Months)",
+  "growing_6m": "Growing (6 Months)",
+  "lactating_1m": "Lactating (1 Month)",
+  "lactating_2m": "Lactating (2 Months)",
+  "lactating_3m": "Lactating (3 Months)",
+  "lactating_4m": "Lactating (4 Months)",
+  "lactating_5m": "Lactating (5 Months)",
+  "lactating_6m": "Lactating (6 Months)",
+  "pregnant_10m": "Pregnant (10 Months)",
+  "pregnant_11m": "Pregnant (11 Months)",
+  "pregnant_1m": "Pregnant (1 Month)",
+  "pregnant_2m": "Pregnant (2 Months)",
+  "pregnant_3m": "Pregnant (3 Months)",
+  "pregnant_4m": "Pregnant (4 Months)",
+  "pregnant_5m": "Pregnant (5 Months)",
+  "pregnant_6m": "Pregnant (6 Months)",
+  "pregnant_7m": "Pregnant (7 Months)",
+  "pregnant_8m": "Pregnant (8 Months)",
+  "pregnant_9m": "Pregnant (9 Months)",
+  "stallions_breeding": "Stallion (Breeding)",
+  "stallions_nonbreeding": "Stallion (Non-Breeding)",
+  "working_heavy": "Working (Heavy)",
+  "working_light": "Working (Light)",
+  "working_moderate": "Working (Moderate)",
+  "working_very_heavy": "Working (Very Heavy)"
+};
+
 // src/mineralRequirements.ts
 var mineralRequirements = {
   "adult_average": {
@@ -4569,6 +4654,7 @@ var mineralRequirements = {
     "zn": 40
   }
 };
+
 // src/mineralsLimits.ts
 var mineralsLimits = {
   "calcium": {
@@ -4584,6 +4670,7 @@ var mineralsLimits = {
     "unit": "g/day"
   }
 };
+
 // src/units.ts
 var units = {
   "animal": {
@@ -4764,6 +4851,7 @@ var units = {
     "traceMinerals": "mg/day"
   }
 };
+
 // src/consumption.ts
 var consumption = {
   "adult_average": {
@@ -5285,15 +5373,14 @@ var consumption = {
     ]
   }
 };
+
 // src/dryMatterBasis.ts
 var dryMatterBasis = {
   "DMbasis100": {
     "adult_average": {
       "ca": 0.24,
-      "conc": 0,
       "cp": 8,
       "de": 2,
-      "hay": 100,
       "k": 0.3,
       "lys": 0.28,
       "mg": 0.09,
@@ -5302,10 +5389,8 @@ var dryMatterBasis = {
     },
     "adult_high": {
       "ca": 0.27,
-      "conc": 10,
       "cp": 8.9,
       "de": 2.22,
-      "hay": 90,
       "k": 0.33,
       "lys": 0.31,
       "mg": 0.1,
@@ -5314,10 +5399,8 @@ var dryMatterBasis = {
     },
     "adult_minimum": {
       "ca": 0.22,
-      "conc": 0,
       "cp": 7.7,
       "de": 1.67,
-      "hay": 100,
       "k": 0.28,
       "lys": 0.22,
       "mg": 0.08,
@@ -5326,10 +5409,8 @@ var dryMatterBasis = {
     },
     "growing_12m": {
       "ca": 0.43,
-      "conc": 60,
       "cp": 12.6,
       "de": 2.8,
-      "hay": 40,
       "k": 0.3,
       "lys": 0.53,
       "mg": 0.08,
@@ -5338,10 +5419,8 @@ var dryMatterBasis = {
     },
     "growing_18m_light": {
       "ca": 0.38,
-      "conc": 50,
       "cp": 12,
       "de": 2.67,
-      "hay": 50,
       "k": 0.3,
       "lys": 0.5,
       "mg": 0.09,
@@ -5350,10 +5429,8 @@ var dryMatterBasis = {
     },
     "growing_18m_moderate": {
       "ca": 0.4,
-      "conc": 55,
       "cp": 12.4,
       "de": 2.78,
-      "hay": 45,
       "k": 0.32,
       "lys": 0.52,
       "mg": 0.09,
@@ -5362,10 +5439,8 @@ var dryMatterBasis = {
     },
     "growing_18m_not_training": {
       "ca": 0.34,
-      "conc": 45,
       "cp": 11.3,
       "de": 2.5,
-      "hay": 55,
       "k": 0.3,
       "lys": 0.48,
       "mg": 0.08,
@@ -5374,10 +5449,8 @@ var dryMatterBasis = {
     },
     "growing_18m_training": {
       "ca": 0.36,
-      "conc": 50,
       "cp": 12,
       "de": 2.65,
-      "hay": 50,
       "k": 0.3,
       "lys": 0.5,
       "mg": 0.09,
@@ -5386,10 +5459,8 @@ var dryMatterBasis = {
     },
     "growing_24m_heavy": {
       "ca": 0.42,
-      "conc": 65,
       "cp": 12.4,
       "de": 2.89,
-      "hay": 35,
       "k": 0.34,
       "lys": 0.5,
       "mg": 0.11,
@@ -5398,10 +5469,8 @@ var dryMatterBasis = {
     },
     "growing_24m_light": {
       "ca": 0.34,
-      "conc": 45,
       "cp": 11.1,
       "de": 2.56,
-      "hay": 55,
       "k": 0.31,
       "lys": 0.44,
       "mg": 0.1,
@@ -5410,22 +5479,18 @@ var dryMatterBasis = {
     },
     "growing_24m_moderate": {
       "ca": 0.38,
-      "conc": 55,
       "cp": 11.7,
       "de": 2.72,
-      "hay": 45,
       "k": 0.32,
       "lys": 0.47,
       "mg": 0.1,
       "p": 0.24,
-      "vita": 2000
+      "vita": 2e3
     },
     "growing_24m_not_training": {
       "ca": 0.31,
-      "conc": 35,
       "cp": 10.4,
       "de": 2.45,
-      "hay": 65,
       "k": 0.3,
       "lys": 0.42,
       "mg": 0.09,
@@ -5434,10 +5499,8 @@ var dryMatterBasis = {
     },
     "growing_24m_training": {
       "ca": 0.34,
-      "conc": 50,
       "cp": 11.3,
       "de": 2.65,
-      "hay": 50,
       "k": 0.32,
       "lys": 0.45,
       "mg": 0.1,
@@ -5446,10 +5509,8 @@ var dryMatterBasis = {
     },
     "growing_24m_very_heavy": {
       "ca": 0.47,
-      "conc": 70,
       "cp": 13.3,
       "de": 3,
-      "hay": 30,
       "k": 0.36,
       "lys": 0.53,
       "mg": 0.12,
@@ -5458,10 +5519,8 @@ var dryMatterBasis = {
     },
     "growing_4m": {
       "ca": 0.68,
-      "conc": 70,
       "cp": 14.5,
       "de": 2.9,
-      "hay": 30,
       "k": 0.3,
       "lys": 0.6,
       "mg": 0.08,
@@ -5470,10 +5529,8 @@ var dryMatterBasis = {
     },
     "growing_6m": {
       "ca": 0.56,
-      "conc": 70,
       "cp": 14.5,
       "de": 2.9,
-      "hay": 30,
       "k": 0.3,
       "lys": 0.61,
       "mg": 0.08,
@@ -5482,10 +5539,8 @@ var dryMatterBasis = {
     },
     "lactating_1m": {
       "ca": 0.56,
-      "conc": 50,
       "cp": 13.9,
       "de": 2.67,
-      "hay": 50,
       "k": 0.45,
       "lys": 0.48,
       "mg": 0.11,
@@ -5494,10 +5549,8 @@ var dryMatterBasis = {
     },
     "lactating_2m": {
       "ca": 0.52,
-      "conc": 50,
       "cp": 13.2,
       "de": 2.6,
-      "hay": 50,
       "k": 0.42,
       "lys": 0.46,
       "mg": 0.1,
@@ -5506,10 +5559,8 @@ var dryMatterBasis = {
     },
     "lactating_3m": {
       "ca": 0.36,
-      "conc": 35,
       "cp": 11,
       "de": 2.45,
-      "hay": 65,
       "k": 0.33,
       "lys": 0.37,
       "mg": 0.09,
@@ -5518,10 +5569,8 @@ var dryMatterBasis = {
     },
     "lactating_4m": {
       "ca": 0.32,
-      "conc": 25,
       "cp": 10.2,
       "de": 2.33,
-      "hay": 75,
       "k": 0.32,
       "lys": 0.34,
       "mg": 0.09,
@@ -5530,10 +5579,8 @@ var dryMatterBasis = {
     },
     "lactating_5m": {
       "ca": 0.29,
-      "conc": 15,
       "cp": 9.4,
       "de": 2.22,
-      "hay": 85,
       "k": 0.31,
       "lys": 0.31,
       "mg": 0.09,
@@ -5542,22 +5589,18 @@ var dryMatterBasis = {
     },
     "lactating_6m": {
       "ca": 0.27,
-      "conc": 10,
       "cp": 8.7,
       "de": 2.11,
-      "hay": 90,
       "k": 0.3,
       "lys": 0.29,
       "mg": 0.09,
       "p": 0.18,
-      "vita": 2000
+      "vita": 2e3
     },
     "pregnant_10m": {
       "ca": 0.43,
-      "conc": 20,
       "cp": 10,
       "de": 2.25,
-      "hay": 80,
       "k": 0.36,
       "lys": 0.35,
       "mg": 0.1,
@@ -5566,10 +5609,8 @@ var dryMatterBasis = {
     },
     "pregnant_11m": {
       "ca": 0.45,
-      "conc": 30,
       "cp": 10.6,
       "de": 2.4,
-      "hay": 70,
       "k": 0.38,
       "lys": 0.37,
       "mg": 0.11,
@@ -5578,70 +5619,58 @@ var dryMatterBasis = {
     },
     "pregnant_1m": {
       "ca": 0.24,
-      "conc": 0,
       "cp": 8.1,
       "de": 2,
-      "hay": 100,
       "k": 0.31,
       "lys": 0.28,
       "mg": 0.09,
       "p": 0.17,
-      "vita": 3000
+      "vita": 3e3
     },
     "pregnant_2m": {
       "ca": 0.24,
-      "conc": 0,
       "cp": 8.1,
       "de": 2,
-      "hay": 100,
       "k": 0.31,
       "lys": 0.28,
       "mg": 0.09,
       "p": 0.17,
-      "vita": 3000
+      "vita": 3e3
     },
     "pregnant_3m": {
       "ca": 0.24,
-      "conc": 0,
       "cp": 8.2,
       "de": 2,
-      "hay": 100,
       "k": 0.31,
       "lys": 0.29,
       "mg": 0.09,
       "p": 0.18,
-      "vita": 3000
+      "vita": 3e3
     },
     "pregnant_4m": {
       "ca": 0.24,
-      "conc": 5,
       "cp": 8.2,
       "de": 2,
-      "hay": 95,
       "k": 0.31,
       "lys": 0.29,
       "mg": 0.09,
       "p": 0.18,
-      "vita": 3000
+      "vita": 3e3
     },
     "pregnant_5m": {
       "ca": 0.26,
-      "conc": 5,
       "cp": 8.3,
       "de": 2.06,
-      "hay": 95,
       "k": 0.32,
       "lys": 0.29,
       "mg": 0.09,
       "p": 0.19,
-      "vita": 3000
+      "vita": 3e3
     },
     "pregnant_6m": {
       "ca": 0.27,
-      "conc": 5,
       "cp": 8.4,
       "de": 2.06,
-      "hay": 95,
       "k": 0.32,
       "lys": 0.3,
       "mg": 0.09,
@@ -5650,10 +5679,8 @@ var dryMatterBasis = {
     },
     "pregnant_7m": {
       "ca": 0.29,
-      "conc": 10,
       "cp": 8.7,
       "de": 2.11,
-      "hay": 90,
       "k": 0.33,
       "lys": 0.31,
       "mg": 0.1,
@@ -5662,10 +5689,8 @@ var dryMatterBasis = {
     },
     "pregnant_8m": {
       "ca": 0.36,
-      "conc": 15,
       "cp": 9.1,
       "de": 2.17,
-      "hay": 85,
       "k": 0.34,
       "lys": 0.32,
       "mg": 0.1,
@@ -5674,10 +5699,8 @@ var dryMatterBasis = {
     },
     "pregnant_9m": {
       "ca": 0.43,
-      "conc": 20,
       "cp": 10,
       "de": 2.25,
-      "hay": 80,
       "k": 0.35,
       "lys": 0.35,
       "mg": 0.1,
@@ -5686,10 +5709,8 @@ var dryMatterBasis = {
     },
     "stallion_breeding": {
       "ca": 0.29,
-      "conc": 30,
       "cp": 9.6,
       "de": 2.4,
-      "hay": 70,
       "k": 0.36,
       "lys": 0.34,
       "mg": 0.11,
@@ -5698,22 +5719,18 @@ var dryMatterBasis = {
     },
     "stallion_nonbreeding": {
       "ca": 0.22,
-      "conc": 15,
       "cp": 7.7,
       "de": 1.92,
-      "hay": 85,
       "k": 0.31,
       "lys": 0.27,
       "mg": 0.09,
       "p": 0.16,
-      "vita": 2000
+      "vita": 2e3
     },
     "working_heavy": {
       "ca": 0.35,
-      "conc": 65,
       "cp": 11.4,
       "de": 2.85,
-      "hay": 35,
       "k": 0.43,
       "lys": 0.4,
       "mg": 0.13,
@@ -5722,10 +5739,8 @@ var dryMatterBasis = {
     },
     "working_light": {
       "ca": 0.3,
-      "conc": 35,
       "cp": 9.8,
       "de": 2.45,
-      "hay": 65,
       "k": 0.37,
       "lys": 0.35,
       "mg": 0.11,
@@ -5734,10 +5749,8 @@ var dryMatterBasis = {
     },
     "working_moderate": {
       "ca": 0.31,
-      "conc": 50,
       "cp": 10.4,
       "de": 2.65,
-      "hay": 50,
       "k": 0.39,
       "lys": 0.37,
       "mg": 0.12,
@@ -5746,10 +5759,8 @@ var dryMatterBasis = {
     },
     "working_very_heavy": {
       "ca": 0.39,
-      "conc": 70,
       "cp": 12.4,
       "de": 3,
-      "hay": 30,
       "k": 0.47,
       "lys": 0.44,
       "mg": 0.14,
@@ -5760,10 +5771,8 @@ var dryMatterBasis = {
   "DMbasis90": {
     "adult_average": {
       "ca": 0.21,
-      "conc": 0,
       "cp": 7.2,
       "de": 1.8,
-      "hay": 100,
       "k": 0.27,
       "lys": 0.25,
       "mg": 0.08,
@@ -5772,10 +5781,8 @@ var dryMatterBasis = {
     },
     "adult_high": {
       "ca": 0.24,
-      "conc": 10,
       "cp": 8,
       "de": 2,
-      "hay": 90,
       "k": 0.3,
       "lys": 0.28,
       "mg": 0.09,
@@ -5784,10 +5791,8 @@ var dryMatterBasis = {
     },
     "adult_minimum": {
       "ca": 0.2,
-      "conc": 0,
       "cp": 6.9,
       "de": 1.5,
-      "hay": 100,
       "k": 0.25,
       "lys": 0.2,
       "mg": 0.07,
@@ -5796,10 +5801,8 @@ var dryMatterBasis = {
     },
     "growing_12m": {
       "ca": 0.39,
-      "conc": 60,
       "cp": 11.3,
       "de": 2.5,
-      "hay": 40,
       "k": 0.27,
       "lys": 0.48,
       "mg": 0.07,
@@ -5808,10 +5811,8 @@ var dryMatterBasis = {
     },
     "growing_18m": {
       "ca": 0.31,
-      "conc": 45,
       "cp": 10.1,
       "de": 2.3,
-      "hay": 55,
       "k": 0.27,
       "lys": 0.43,
       "mg": 0.07,
@@ -5820,10 +5821,8 @@ var dryMatterBasis = {
     },
     "growing_18m_light": {
       "ca": 0.32,
-      "conc": 50,
       "cp": 10.8,
       "de": 2.4,
-      "hay": 50,
       "k": 0.27,
       "lys": 0.45,
       "mg": 0.08,
@@ -5832,10 +5831,8 @@ var dryMatterBasis = {
     },
     "growing_18m_moderate": {
       "ca": 0.36,
-      "conc": 55,
       "cp": 11.2,
       "de": 2.5,
-      "hay": 45,
       "k": 0.29,
       "lys": 0.47,
       "mg": 0.08,
@@ -5844,10 +5841,8 @@ var dryMatterBasis = {
     },
     "growing_24m": {
       "ca": 0.28,
-      "conc": 35,
       "cp": 9.4,
       "de": 2.2,
-      "hay": 65,
       "k": 0.27,
       "lys": 0.38,
       "mg": 0.08,
@@ -5856,10 +5851,8 @@ var dryMatterBasis = {
     },
     "growing_24m_heavy": {
       "ca": 0.38,
-      "conc": 65,
       "cp": 11.2,
       "de": 2.6,
-      "hay": 35,
       "k": 0.31,
       "lys": 0.45,
       "mg": 0.1,
@@ -5868,10 +5861,8 @@ var dryMatterBasis = {
     },
     "growing_24m_light": {
       "ca": 0.31,
-      "conc": 45,
       "cp": 10,
       "de": 2.3,
-      "hay": 55,
       "k": 0.28,
       "lys": 0.4,
       "mg": 0.09,
@@ -5880,10 +5871,8 @@ var dryMatterBasis = {
     },
     "growing_24m_moderate": {
       "ca": 0.31,
-      "conc": 50,
       "cp": 10.1,
       "de": 2.4,
-      "hay": 50,
       "k": 0.29,
       "lys": 0.41,
       "mg": 0.09,
@@ -5892,10 +5881,8 @@ var dryMatterBasis = {
     },
     "growing_24m_very_heavy": {
       "ca": 0.42,
-      "conc": 70,
       "cp": 12,
       "de": 2.7,
-      "hay": 30,
       "k": 0.32,
       "lys": 0.48,
       "mg": 0.11,
@@ -5904,10 +5891,8 @@ var dryMatterBasis = {
     },
     "growing_6m": {
       "ca": 0.5,
-      "conc": 70,
       "cp": 13,
       "de": 2.6,
-      "hay": 30,
       "k": 0.27,
       "lys": 0.55,
       "mg": 0.07,
@@ -5916,10 +5901,8 @@ var dryMatterBasis = {
     },
     "lactating_1m": {
       "ca": 0.5,
-      "conc": 50,
       "cp": 12.5,
       "de": 2.4,
-      "hay": 50,
       "k": 0.4,
       "lys": 0.43,
       "mg": 0.1,
@@ -5928,10 +5911,8 @@ var dryMatterBasis = {
     },
     "lactating_2m": {
       "ca": 0.47,
-      "conc": 50,
       "cp": 12,
       "de": 2.35,
-      "hay": 50,
       "k": 0.38,
       "lys": 0.41,
       "mg": 0.09,
@@ -5940,10 +5921,8 @@ var dryMatterBasis = {
     },
     "lactating_3m": {
       "ca": 0.33,
-      "conc": 35,
       "cp": 10,
       "de": 2.2,
-      "hay": 65,
       "k": 0.3,
       "lys": 0.34,
       "mg": 0.08,
@@ -5952,10 +5931,8 @@ var dryMatterBasis = {
     },
     "lactating_4m": {
       "ca": 0.29,
-      "conc": 25,
       "cp": 9.2,
       "de": 2.1,
-      "hay": 75,
       "k": 0.29,
       "lys": 0.31,
       "mg": 0.08,
@@ -5964,10 +5941,8 @@ var dryMatterBasis = {
     },
     "lactating_5m": {
       "ca": 0.26,
-      "conc": 15,
       "cp": 8.5,
       "de": 2,
-      "hay": 85,
       "k": 0.28,
       "lys": 0.28,
       "mg": 0.08,
@@ -5976,10 +5951,8 @@ var dryMatterBasis = {
     },
     "lactating_6m": {
       "ca": 0.24,
-      "conc": 10,
       "cp": 7.8,
       "de": 1.9,
-      "hay": 90,
       "k": 0.27,
       "lys": 0.26,
       "mg": 0.08,
@@ -5988,10 +5961,8 @@ var dryMatterBasis = {
     },
     "pregnant_10m": {
       "ca": 0.39,
-      "conc": 20,
       "cp": 9,
       "de": 2,
-      "hay": 80,
       "k": 0.33,
       "lys": 0.32,
       "mg": 0.1,
@@ -6000,10 +5971,8 @@ var dryMatterBasis = {
     },
     "pregnant_11m": {
       "ca": 0.41,
-      "conc": 30,
       "cp": 9.5,
       "de": 2.15,
-      "hay": 70,
       "k": 0.35,
       "lys": 0.33,
       "mg": 0.1,
@@ -6012,10 +5981,8 @@ var dryMatterBasis = {
     },
     "pregnant_1m": {
       "ca": 0.22,
-      "conc": 0,
       "cp": 7.3,
       "de": 1.8,
-      "hay": 100,
       "k": 0.28,
       "lys": 0.25,
       "mg": 0.08,
@@ -6024,10 +5991,8 @@ var dryMatterBasis = {
     },
     "pregnant_2m": {
       "ca": 0.22,
-      "conc": 0,
       "cp": 7.3,
       "de": 1.8,
-      "hay": 100,
       "k": 0.28,
       "lys": 0.25,
       "mg": 0.08,
@@ -6036,10 +6001,8 @@ var dryMatterBasis = {
     },
     "pregnant_3m": {
       "ca": 0.22,
-      "conc": 0,
       "cp": 7.4,
       "de": 1.8,
-      "hay": 100,
       "k": 0.28,
       "lys": 0.26,
       "mg": 0.08,
@@ -6048,10 +6011,8 @@ var dryMatterBasis = {
     },
     "pregnant_4m": {
       "ca": 0.22,
-      "conc": 5,
       "cp": 7.4,
       "de": 1.8,
-      "hay": 95,
       "k": 0.28,
       "lys": 0.26,
       "mg": 0.08,
@@ -6060,10 +6021,8 @@ var dryMatterBasis = {
     },
     "pregnant_5m": {
       "ca": 0.23,
-      "conc": 5,
       "cp": 7.5,
       "de": 1.85,
-      "hay": 95,
       "k": 0.29,
       "lys": 0.26,
       "mg": 0.08,
@@ -6072,10 +6031,8 @@ var dryMatterBasis = {
     },
     "pregnant_6m": {
       "ca": 0.24,
-      "conc": 5,
       "cp": 7.6,
       "de": 1.85,
-      "hay": 95,
       "k": 0.29,
       "lys": 0.27,
       "mg": 0.08,
@@ -6084,10 +6041,8 @@ var dryMatterBasis = {
     },
     "pregnant_7m": {
       "ca": 0.26,
-      "conc": 10,
       "cp": 7.8,
       "de": 1.9,
-      "hay": 90,
       "k": 0.3,
       "lys": 0.28,
       "mg": 0.09,
@@ -6096,10 +6051,8 @@ var dryMatterBasis = {
     },
     "pregnant_8m": {
       "ca": 0.32,
-      "conc": 15,
       "cp": 8.2,
       "de": 1.95,
-      "hay": 85,
       "k": 0.31,
       "lys": 0.29,
       "mg": 0.09,
@@ -6108,10 +6061,8 @@ var dryMatterBasis = {
     },
     "pregnant_9m": {
       "ca": 0.39,
-      "conc": 20,
       "cp": 8.9,
       "de": 2,
-      "hay": 80,
       "k": 0.32,
       "lys": 0.31,
       "mg": 0.1,
@@ -6120,10 +6071,8 @@ var dryMatterBasis = {
     },
     "stallion_breeding": {
       "ca": 0.26,
-      "conc": 30,
       "cp": 8.6,
       "de": 2.15,
-      "hay": 70,
       "k": 0.33,
       "lys": 0.3,
       "mg": 0.1,
@@ -6132,10 +6081,8 @@ var dryMatterBasis = {
     },
     "stallion_nonbreeding": {
       "ca": 0.2,
-      "conc": 15,
       "cp": 6.9,
       "de": 1.72,
-      "hay": 85,
       "k": 0.28,
       "lys": 0.24,
       "mg": 0.08,
@@ -6144,10 +6091,8 @@ var dryMatterBasis = {
     },
     "working_heavy": {
       "ca": 0.31,
-      "conc": 65,
       "cp": 10.3,
       "de": 2.55,
-      "hay": 35,
       "k": 0.39,
       "lys": 0.36,
       "mg": 0.12,
@@ -6156,10 +6101,8 @@ var dryMatterBasis = {
     },
     "working_light": {
       "ca": 0.27,
-      "conc": 35,
       "cp": 8.8,
       "de": 2.2,
-      "hay": 65,
       "k": 0.34,
       "lys": 0.32,
       "mg": 0.1,
@@ -6168,10 +6111,8 @@ var dryMatterBasis = {
     },
     "working_moderate": {
       "ca": 0.28,
-      "conc": 50,
       "cp": 9.4,
       "de": 2.4,
-      "hay": 50,
       "k": 0.35,
       "lys": 0.35,
       "mg": 0.11,
@@ -6180,10 +6121,8 @@ var dryMatterBasis = {
     },
     "working_very_heavy": {
       "ca": 0.35,
-      "conc": 70,
       "cp": 11.2,
       "de": 2.7,
-      "hay": 30,
       "k": 0.42,
       "lys": 0.4,
       "mg": 0.13,
@@ -6192,6 +6131,175 @@ var dryMatterBasis = {
     }
   }
 };
+
+// src/dietProportion.ts
+var dietProportion = {
+  "adult_average": {
+    "conc": 0,
+    "hay": 100
+  },
+  "adult_high": {
+    "conc": 10,
+    "hay": 90
+  },
+  "adult_minimum": {
+    "conc": 0,
+    "hay": 100
+  },
+  "growing_12m": {
+    "conc": 60,
+    "hay": 40
+  },
+  "growing_18m": {
+    "conc": 45,
+    "hay": 55
+  },
+  "growing_18m_light": {
+    "conc": 50,
+    "hay": 50
+  },
+  "growing_18m_moderate": {
+    "conc": 55,
+    "hay": 45
+  },
+  "growing_18m_not_training": {
+    "conc": 45,
+    "hay": 55
+  },
+  "growing_18m_training": {
+    "conc": 50,
+    "hay": 50
+  },
+  "growing_24m": {
+    "conc": 35,
+    "hay": 65
+  },
+  "growing_24m_heavy": {
+    "conc": 65,
+    "hay": 35
+  },
+  "growing_24m_light": {
+    "conc": 45,
+    "hay": 55
+  },
+  "growing_24m_moderate": {
+    "conc": 55,
+    "hay": 45
+  },
+  "growing_24m_not_training": {
+    "conc": 35,
+    "hay": 65
+  },
+  "growing_24m_training": {
+    "conc": 50,
+    "hay": 50
+  },
+  "growing_24m_very_heavy": {
+    "conc": 70,
+    "hay": 30
+  },
+  "growing_4m": {
+    "conc": 70,
+    "hay": 30
+  },
+  "growing_6m": {
+    "conc": 70,
+    "hay": 30
+  },
+  "lactating_1m": {
+    "conc": 50,
+    "hay": 50
+  },
+  "lactating_2m": {
+    "conc": 50,
+    "hay": 50
+  },
+  "lactating_3m": {
+    "conc": 35,
+    "hay": 65
+  },
+  "lactating_4m": {
+    "conc": 25,
+    "hay": 75
+  },
+  "lactating_5m": {
+    "conc": 15,
+    "hay": 85
+  },
+  "lactating_6m": {
+    "conc": 10,
+    "hay": 90
+  },
+  "pregnant_10m": {
+    "conc": 20,
+    "hay": 80
+  },
+  "pregnant_11m": {
+    "conc": 30,
+    "hay": 70
+  },
+  "pregnant_1m": {
+    "conc": 0,
+    "hay": 100
+  },
+  "pregnant_2m": {
+    "conc": 0,
+    "hay": 100
+  },
+  "pregnant_3m": {
+    "conc": 0,
+    "hay": 100
+  },
+  "pregnant_4m": {
+    "conc": 5,
+    "hay": 95
+  },
+  "pregnant_5m": {
+    "conc": 5,
+    "hay": 95
+  },
+  "pregnant_6m": {
+    "conc": 5,
+    "hay": 95
+  },
+  "pregnant_7m": {
+    "conc": 10,
+    "hay": 90
+  },
+  "pregnant_8m": {
+    "conc": 15,
+    "hay": 85
+  },
+  "pregnant_9m": {
+    "conc": 20,
+    "hay": 80
+  },
+  "stallion_breeding": {
+    "conc": 30,
+    "hay": 70
+  },
+  "stallion_nonbreeding": {
+    "conc": 15,
+    "hay": 85
+  },
+  "working_heavy": {
+    "conc": 65,
+    "hay": 35
+  },
+  "working_light": {
+    "conc": 35,
+    "hay": 65
+  },
+  "working_moderate": {
+    "conc": 50,
+    "hay": 50
+  },
+  "working_very_heavy": {
+    "conc": 70,
+    "hay": 30
+  }
+};
+
 // src/feedUnits.ts
 var feedUnits = {
   "feedUnits": {
@@ -6222,176 +6330,219 @@ var feedUnits = {
     "ruminantTdn": "%"
   }
 };
+
 // src/feedCatalog.ts
 var feedCatalog = {
   "feeds": [
     {
-      "id": "Alfalfa_Fresh_Full_Bloom",
-      "name": "Alfalfa_Fresh_Full_Bloom"
+      "displayName": "Alfalfa Fresh, Full Bloom",
+      "id": "alfalfa_fresh_full_bloom",
+      "name": "alfalfa_fresh_full_bloom"
     },
     {
-      "id": "Alfalfa_Fresh_Late_Vegetation",
-      "name": "Alfalfa_Fresh_Late_Vegetation"
+      "displayName": "Alfalfa Fresh, Late Vegetation",
+      "id": "alfalfa_fresh_late_vegetation",
+      "name": "alfalfa_fresh_late_vegetation"
     },
     {
-      "id": "Alfalfa_Hay_Early_Bloom",
-      "name": "Alfalfa_Hay_Early_Bloom"
+      "displayName": "Alfalfa Hay, Early Bloom",
+      "id": "alfalfa_hay_early_bloom",
+      "name": "alfalfa_hay_early_bloom"
     },
     {
-      "id": "Alfalfa_Hay_Full_Bloom",
-      "name": "Alfalfa_Hay_Full_Bloom"
+      "displayName": "Alfalfa Hay, Full Bloom",
+      "id": "alfalfa_hay_full_bloom",
+      "name": "alfalfa_hay_full_bloom"
     },
     {
-      "id": "Alfalfa_Hay_Midbloom",
-      "name": "Alfalfa_Hay_Midbloom"
+      "displayName": "Alfalfa Hay, Midbloom",
+      "id": "alfalfa_hay_midbloom",
+      "name": "alfalfa_hay_midbloom"
     },
     {
-      "id": "Barley_Grain",
-      "name": "Barley_Grain"
+      "displayName": "Barley Grain",
+      "id": "barley_grain",
+      "name": "barley_grain"
     },
     {
-      "id": "Barley_Hay",
-      "name": "Barley_Hay"
+      "displayName": "Barley Hay",
+      "id": "barley_hay",
+      "name": "barley_hay"
     },
     {
-      "id": "Barley_Straw_Horse",
-      "name": "Barley_Straw_Horse"
+      "displayName": "Barley Straw, Horse",
+      "id": "barley_straw_horse",
+      "name": "barley_straw_horse"
     },
     {
-      "id": "Barseem_Green",
-      "name": "Barseem_Green"
+      "displayName": "Barseem Green",
+      "id": "barseem_green",
+      "name": "barseem_green"
     },
     {
-      "id": "Barseem_Hay",
-      "name": "Barseem_Hay"
+      "displayName": "Barseem Hay",
+      "id": "barseem_hay",
+      "name": "barseem_hay"
     },
     {
-      "id": "Beet",
-      "name": "Beet"
+      "displayName": "Beet",
+      "id": "beet",
+      "name": "beet"
     },
     {
-      "id": "Bone_Meal_Horse",
-      "name": "Bone_Meal_Horse"
+      "displayName": "Bone Meal, Horse",
+      "id": "bone_meal_horse",
+      "name": "bone_meal_horse"
     },
     {
-      "id": "Calcium_Arbonate",
-      "name": "Calcium_Arbonate"
+      "displayName": "Calcium Arbonate",
+      "id": "calcium_arbonate",
+      "name": "calcium_arbonate"
     },
     {
-      "id": "Corn",
-      "name": "Corn"
+      "displayName": "Corn",
+      "id": "corn",
+      "name": "corn"
     },
     {
-      "id": "Corn_Grain",
-      "name": "Corn_Grain"
+      "displayName": "Corn Grain",
+      "id": "corn_grain",
+      "name": "corn_grain"
     },
     {
-      "id": "Corn_Silage_Horse",
-      "name": "Corn_Silage_Horse"
+      "displayName": "Corn Silage, Horse",
+      "id": "corn_silage_horse",
+      "name": "corn_silage_horse"
     },
     {
-      "id": "Corn_Stove",
-      "name": "Corn_Stove"
+      "displayName": "Corn Stove",
+      "id": "corn_stove",
+      "name": "corn_stove"
     },
     {
-      "id": "Cotton_Seeds",
-      "name": "Cotton_Seeds"
+      "displayName": "Cotton Seeds",
+      "id": "cotton_seeds",
+      "name": "cotton_seeds"
     },
     {
-      "id": "Dicalcium_Phosphate",
-      "name": "Dicalcium_Phosphate"
+      "displayName": "Dicalcium Phosphate",
+      "id": "dicalcium_phosphate",
+      "name": "dicalcium_phosphate"
     },
     {
-      "id": "Fats_Animal",
-      "name": "Fats_Animal"
+      "displayName": "Fats, Animal",
+      "id": "fats_animal",
+      "name": "fats_animal"
     },
     {
-      "id": "Fats_Oil_Vegetable",
-      "name": "Fats_Oil_Vegetable"
+      "displayName": "Fats, Oil Vegetable",
+      "id": "fats_oil_vegetable",
+      "name": "fats_oil_vegetable"
     },
     {
-      "id": "Fish_Menhaden",
-      "name": "Fish_Menhaden"
+      "displayName": "Fish Meal, Menhaden",
+      "id": "fish_menhaden",
+      "name": "fish_menhaden"
     },
     {
-      "id": "Horse_Beans",
-      "name": "Horse_Beans"
+      "displayName": "Horse Beans",
+      "id": "horse_beans",
+      "name": "horse_beans"
     },
     {
-      "id": "Limestone",
-      "name": "Limestone"
+      "displayName": "Limestone",
+      "id": "limestone",
+      "name": "limestone"
     },
     {
-      "id": "Linseed_Meal",
-      "name": "Linseed_Meal"
+      "displayName": "Linseed Meal",
+      "id": "linseed_meal",
+      "name": "linseed_meal"
     },
     {
-      "id": "Millet_Horse",
-      "name": "Millet_Horse"
+      "displayName": "Millet, Horse",
+      "id": "millet_horse",
+      "name": "millet_horse"
     },
     {
-      "id": "Molasses",
-      "name": "Molasses"
+      "displayName": "Molasses",
+      "id": "molasses",
+      "name": "molasses"
     },
     {
-      "id": "Oats_Grain",
-      "name": "Oats_Grain"
+      "displayName": "Oats Grain",
+      "id": "oats_grain",
+      "name": "oats_grain"
     },
     {
-      "id": "Oats_Hay",
-      "name": "Oats_Hay"
+      "displayName": "Oats Hay",
+      "id": "oats_hay",
+      "name": "oats_hay"
     },
     {
-      "id": "Oats_Straw",
-      "name": "Oats_Straw"
+      "displayName": "Oats Straw",
+      "id": "oats_straw",
+      "name": "oats_straw"
     },
     {
-      "id": "Oystershell",
-      "name": "Oystershell"
+      "displayName": "Oystershell",
+      "id": "oystershell",
+      "name": "oystershell"
     },
     {
-      "id": "Peanut_Oil_Meal",
-      "name": "Peanut_Oil_Meal"
+      "displayName": "Peanut Oil Meal",
+      "id": "peanut_oil_meal",
+      "name": "peanut_oil_meal"
     },
     {
-      "id": "Rice_Bran_Horse",
-      "name": "Rice_Bran_Horse"
+      "displayName": "Rice Bran, Horse",
+      "id": "rice_bran_horse",
+      "name": "rice_bran_horse"
     },
     {
-      "id": "Rice_Grain",
-      "name": "Rice_Grain"
+      "displayName": "Rice Grain",
+      "id": "rice_grain",
+      "name": "rice_grain"
     },
     {
-      "id": "Sodium_Phosphate",
-      "name": "Sodium_Phosphate"
+      "displayName": "Sodium Phosphate",
+      "id": "sodium_phosphate",
+      "name": "sodium_phosphate"
     },
     {
-      "id": "Sorghum_Grain",
-      "name": "Sorghum_Grain"
+      "displayName": "Sorghum Grain",
+      "id": "sorghum_grain",
+      "name": "sorghum_grain"
     },
     {
-      "id": "Soybean_Oil_Meal",
-      "name": "Soybean_Oil_Meal"
+      "displayName": "Soybean Oil Meal",
+      "id": "soybean_oil_meal",
+      "name": "soybean_oil_meal"
     },
     {
-      "id": "Sunflower_Oil_Meal",
-      "name": "Sunflower_Oil_Meal"
+      "displayName": "Sunflower Oil Meal",
+      "id": "sunflower_oil_meal",
+      "name": "sunflower_oil_meal"
     },
     {
-      "id": "Wheat_Bran_Horse",
-      "name": "Wheat_Bran_Horse"
+      "displayName": "Wheat Bran, Horse",
+      "id": "wheat_bran_horse",
+      "name": "wheat_bran_horse"
     },
     {
-      "id": "Wheat_Grain",
-      "name": "Wheat_Grain"
+      "displayName": "Wheat Grain",
+      "id": "wheat_grain",
+      "name": "wheat_grain"
     },
     {
-      "id": "Wheat_Straw_Horse",
-      "name": "Wheat_Straw_Horse"
+      "displayName": "Wheat Straw, Horse",
+      "id": "wheat_straw_horse",
+      "name": "wheat_straw_horse"
     }
   ],
   "species": "horse"
 };
+
 // src/manifest.ts
 var manifest = {
   "dataVersion": "1.0.0",
@@ -6399,6 +6550,16 @@ var manifest = {
     {
       "file": "consumption.json",
       "name": "consumption",
+      "records": 37
+    },
+    {
+      "file": "diet-proportion.json",
+      "name": "dietProportion",
+      "records": 41
+    },
+    {
+      "file": "display-names.json",
+      "name": "displayNames",
       "records": 37
     },
     {
@@ -6463,6 +6624,8 @@ var manifest = {
 var species = "horse";
 export {
   consumption,
+  dietProportion,
+  displayNames,
   dryMatterBasis,
   feedCatalog,
   feedConstraints,
@@ -6475,5 +6638,4 @@ export {
   species,
   units
 };
-
-//# debugId=1915A10D4019E12A64756E2164756E21
+//# sourceMappingURL=index.js.map

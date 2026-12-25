@@ -35,7 +35,8 @@ export interface AnimalStatusResultError {
 }
 
 export type AnimalStatusResult =
-  AnimalStatusResultSuccess | AnimalStatusResultError;
+  | AnimalStatusResultSuccess
+  | AnimalStatusResultError;
 
 // -----------------------------------------------------------------------------
 // Shared formulation eligibility rules

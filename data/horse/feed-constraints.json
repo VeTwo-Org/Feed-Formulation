@@ -1,5 +1,5 @@
 {
-  "Alfalfa_Fresh_Late_Vegetation": {
+  "alfalfa_fresh_late_vegetation": {
     "solver": "warning",
     "warningMessage": "Large amounts of fresh alfalfa may increase the risk of digestive disturbances and produce excessive dietary calcium.",
     "recommendation": "Reduce the amount of fresh alfalfa and replace part of it with grass hay or another roughage source.",
@@ -12,7 +12,7 @@
       }
     }
   },
-  "Alfalfa_Fresh_Full_Bloom": {
+  "alfalfa_fresh_full_bloom": {
     "solver": "warning",
     "warningMessage": "High inclusion of mature fresh alfalfa may oversupply calcium and reduce dietary balance.",
     "recommendation": "Replace part of the alfalfa with grass forage to maintain a balanced forage composition.",
@@ -25,7 +25,7 @@
       }
     }
   },
-  "Alfalfa_Hay_Early_Bloom": {
+  "alfalfa_hay_early_bloom": {
     "solver": "warning",
     "warningMessage": "Large amounts of alfalfa hay can provide excessive calcium and protein beyond the animal's requirement.",
     "recommendation": "Use grass hay for part of the forage if calcium or crude protein exceeds the target.",
@@ -38,7 +38,7 @@
       }
     }
   },
-  "Alfalfa_Hay_Midbloom": {
+  "alfalfa_hay_midbloom": {
     "solver": "warning",
     "warningMessage": "High inclusion may lead to excess calcium and unnecessary protein intake.",
     "recommendation": "Replace part of the alfalfa hay with a lower-calcium forage.",
@@ -51,7 +51,7 @@
       }
     }
   },
-  "Alfalfa_Hay_Full_Bloom": {
+  "alfalfa_hay_full_bloom": {
     "solver": "warning",
     "warningMessage": "Feeding excessive alfalfa hay may increase dietary calcium beyond the desired level.",
     "recommendation": "Balance the ration with grass hay to improve the calcium-to-phosphorus ratio.",
@@ -64,7 +64,7 @@
       }
     }
   },
-  "Barley_Grain": {
+  "barley_grain": {
     "solver": "hard",
     "warningMessage": "Large quantities of barley grain increase the risk of starch overload, hindgut acidosis and colic.",
     "recommendation": "Reduce barley and replace part of the energy with fiber or fat sources.",
@@ -83,12 +83,12 @@
       }
     }
   },
-  "Barley_Hay": {
+  "barley_hay": {
     "solver": "none",
     "warningMessage": "",
     "recommendation": ""
   },
-  "Barley_Straw_Horse": {
+  "barley_straw_horse": {
     "solver": "warning",
     "warningMessage": "Excessive barley straw reduces digestibility and may increase the risk of impaction colic.",
     "recommendation": "Replace part of the straw with higher-quality forage.",
@@ -101,7 +101,7 @@
       }
     }
   },
-  "Beet": {
+  "beet": {
     "solver": "warning",
     "warningMessage": "Very high levels of beet pulp may reduce dietary balance and should be introduced gradually.",
     "recommendation": "Limit beet pulp and diversify fiber sources within the ration.",
@@ -120,7 +120,7 @@
       }
     }
   },
-  "Barseem_Green": {
+  "barseem_green": {
     "solver": "warning",
     "warningMessage": "Large quantities of fresh berseem may increase the risk of digestive upset due to its high moisture content.",
     "recommendation": "Offer with dry forage such as hay or straw to improve fiber intake.",
@@ -133,7 +133,7 @@
       }
     }
   },
-  "Barseem_Hay": {
+  "barseem_hay": {
     "solver": "warning",
     "warningMessage": "High inclusion may oversupply calcium and protein depending on the animal's requirements.",
     "recommendation": "Mix with grass hay to maintain a balanced forage composition.",
@@ -146,7 +146,7 @@
       }
     }
   },
-  "Corn": {
+  "corn": {
     "solver": "warning",
     "warningMessage": "Large amounts of fresh corn forage may dilute dietary dry matter intake and increase the risk of digestive disturbances.",
     "recommendation": "Combine with dry forage such as hay to maintain adequate fiber and dry matter intake.",
@@ -159,7 +159,7 @@
       }
     }
   },
-  "Corn_Grain": {
+  "corn_grain": {
     "solver": "hard",
     "warningMessage": "High levels of corn grain increase starch intake and may cause hindgut acidosis, colic and laminitis.",
     "recommendation": "Reduce corn grain and replace part of the energy with oats, beet pulp or vegetable oil.",
@@ -178,7 +178,7 @@
       }
     }
   },
-  "Corn_Silage_Horse": {
+  "corn_silage_horse": {
     "solver": "warning",
     "warningMessage": "Poor-quality corn silage or excessive inclusion may increase the risk of digestive disorders and spoilage-related problems.",
     "recommendation": "Use only high-quality silage and balance the ration with dry forage.",
@@ -197,7 +197,7 @@
       }
     }
   },
-  "Corn_Stove": {
+  "corn_stove": {
     "solver": "warning",
     "warningMessage": "Corn stover is poorly digestible and excessive amounts may increase the risk of impaction colic.",
     "recommendation": "Replace part of the corn stover with higher-quality forage.",
@@ -210,7 +210,7 @@
       }
     }
   },
-  "Cotton_Seeds": {
+  "cotton_seeds": {
     "solver": "hard",
     "warningMessage": "Excessive cottonseed may increase gossypol intake and reduce diet safety.",
     "recommendation": "Limit cottonseed and diversify protein sources with soybean meal or linseed meal.",
@@ -229,7 +229,7 @@
       }
     }
   },
-  "Fats_Animal": {
+  "fats_animal": {
     "solver": "hard",
     "warningMessage": "Animal fat is generally not recommended as a primary fat source for horses.",
     "recommendation": "Use vegetable oil instead of animal fat whenever possible.",
@@ -248,7 +248,7 @@
       }
     }
   },
-  "Fats_Oil_Vegetable": {
+  "fats_oil_vegetable": {
     "solver": "warning",
     "warningMessage": "Rapid introduction or excessive vegetable oil may reduce fiber digestion and feed intake.",
     "recommendation": "Increase oil gradually and keep adequate forage in the diet.",
@@ -267,7 +267,7 @@
       }
     }
   },
-  "Fish_Menhaden": {
+  "fish_menhaden": {
     "solver": "hard",
     "warningMessage": "Fish meal is highly concentrated and excessive use may reduce palatability and oversupply minerals.",
     "recommendation": "Reserve fish meal for specialized formulations and keep inclusion low.",
@@ -286,7 +286,7 @@
       }
     }
   },
-  "Horse_Beans": {
+  "horse_beans": {
     "solver": "warning",
     "warningMessage": "High inclusion of horse beans may reduce digestibility and increase digestive disturbances.",
     "recommendation": "Mix horse beans with other protein ingredients instead of using them alone.",
@@ -305,7 +305,7 @@
       }
     }
   },
-  "Linseed_Meal": {
+  "linseed_meal": {
     "solver": "warning",
     "warningMessage": "Excessive linseed meal may increase dietary fat and reduce ration balance.",
     "recommendation": "Use together with other protein sources instead of as the sole protein ingredient.",
@@ -324,7 +324,7 @@
       }
     }
   },
-  "Millet_Horse": {
+  "millet_horse": {
     "solver": "warning",
     "warningMessage": "High levels of millet forage may reduce overall nutrient density of the ration.",
     "recommendation": "Combine millet with higher-quality forage.",
@@ -337,7 +337,7 @@
       }
     }
   },
-  "Molasses": {
+  "molasses": {
     "solver": "hard",
     "warningMessage": "Excessive molasses increases sugar intake and may contribute to obesity, insulin dysregulation and laminitis.",
     "recommendation": "Limit molasses and replace excess energy with fiber or oil.",
@@ -356,7 +356,7 @@
       }
     }
   },
-  "Oats_Grain": {
+  "oats_grain": {
     "solver": "warning",
     "warningMessage": "Although safer than corn, excessive oats still increase starch intake.",
     "recommendation": "Split grain between meals and maintain adequate forage intake.",
@@ -375,7 +375,7 @@
       }
     }
   },
-  "Oats_Hay": {
+  "oats_hay": {
     "solver": "none",
     "warningMessage": "",
     "recommendation": "",
@@ -388,7 +388,7 @@
       }
     }
   },
-  "Oats_Straw": {
+  "oats_straw": {
     "solver": "warning",
     "warningMessage": "High levels of oat straw may reduce digestibility and increase the risk of impaction colic.",
     "recommendation": "Use oat straw only as part of the forage source, not as the primary forage.",
@@ -401,7 +401,7 @@
       }
     }
   },
-  "Peanut_Oil_Meal": {
+  "peanut_oil_meal": {
     "solver": "warning",
     "warningMessage": "High inclusion of peanut meal may reduce amino acid balance and increase the risk of aflatoxin exposure if feed quality is poor.",
     "recommendation": "Use peanut meal with other protein sources and ensure the ingredient is free from mold contamination.",
@@ -414,7 +414,7 @@
       }
     }
   },
-  "Rice_Bran_Horse": {
+  "rice_bran_horse": {
     "solver": "warning",
     "warningMessage": "Large amounts of rice bran may create an inverted calcium-to-phosphorus ratio and increase phosphorus intake.",
     "recommendation": "Balance rice bran with adequate calcium supplementation such as limestone or alfalfa.",
@@ -427,7 +427,7 @@
       }
     }
   },
-  "Rice_Grain": {
+  "rice_grain": {
     "solver": "warning",
     "warningMessage": "High levels of rice grain increase starch intake and may predispose horses to hindgut acidosis and digestive upset.",
     "recommendation": "Limit rice grain and combine it with adequate forage and slowly fermentable energy sources.",
@@ -440,7 +440,7 @@
       }
     }
   },
-  "Sorghum_Grain": {
+  "sorghum_grain": {
     "solver": "warning",
     "warningMessage": "Excessive sorghum grain may reduce starch digestibility and increase digestive disturbances.",
     "recommendation": "Mix sorghum with other grains and avoid making it the sole concentrate source.",
@@ -453,7 +453,7 @@
       }
     }
   },
-  "Soybean_Oil_Meal": {
+  "soybean_oil_meal": {
     "solver": "warning",
     "warningMessage": "Large amounts of soybean meal may oversupply crude protein beyond the horse's requirement.",
     "recommendation": "Use soybean meal only to meet protein requirements and combine it with energy ingredients.",
@@ -466,7 +466,7 @@
       }
     }
   },
-  "Sunflower_Oil_Meal": {
+  "sunflower_oil_meal": {
     "solver": "warning",
     "warningMessage": "High inclusion of sunflower meal increases dietary fiber and may reduce energy density.",
     "recommendation": "Balance sunflower meal with higher-energy ingredients when required.",
@@ -479,7 +479,7 @@
       }
     }
   },
-  "Wheat_Bran_Horse": {
+  "wheat_bran_horse": {
     "solver": "warning",
     "warningMessage": "Large amounts of wheat bran provide excessive phosphorus and may disrupt the calcium-to-phosphorus ratio.",
     "recommendation": "Always balance wheat bran with calcium-rich ingredients.",
@@ -492,7 +492,7 @@
       }
     }
   },
-  "Wheat_Grain": {
+  "wheat_grain": {
     "solver": "warning",
     "warningMessage": "High wheat grain intake may increase the risk of starch overload, colic and hindgut acidosis.",
     "recommendation": "Feed wheat grain in limited amounts and provide sufficient forage.",
@@ -505,7 +505,7 @@
       }
     }
   },
-  "Wheat_Straw_Horse": {
+  "wheat_straw_horse": {
     "solver": "warning",
     "warningMessage": "High levels of wheat straw reduce digestibility and may increase the risk of impaction colic.",
     "recommendation": "Use wheat straw only as a partial forage source and combine it with good-quality hay.",
@@ -518,7 +518,7 @@
       }
     }
   },
-  "Bone_Meal_Horse": {
+  "bone_meal_horse": {
     "solver": "warning",
     "warningMessage": "Excessive bone meal may oversupply calcium and phosphorus and disturb mineral balance.",
     "recommendation": "Use bone meal only to correct phosphorus or calcium deficiencies identified by the formulation engine.",
@@ -531,7 +531,7 @@
       }
     }
   },
-  "Calcium_Arbonate": {
+  "calcium_arbonate": {
     "solver": "warning",
     "warningMessage": "Excess calcium carbonate may produce an excessively high calcium-to-phosphorus ratio.",
     "recommendation": "Only supplement calcium carbonate when dietary calcium is below the requirement.",
@@ -544,7 +544,7 @@
       }
     }
   },
-  "Dicalcium_Phosphate": {
+  "dicalcium_phosphate": {
     "solver": "warning",
     "warningMessage": "Excess dicalcium phosphate may oversupply both calcium and phosphorus.",
     "recommendation": "Use only the quantity required to meet mineral requirements.",
@@ -557,7 +557,7 @@
       }
     }
   },
-  "Limestone": {
+  "limestone": {
     "solver": "warning",
     "warningMessage": "Excess limestone may produce an excessively high calcium intake and an imbalanced calcium-to-phosphorus ratio.",
     "recommendation": "Supplement limestone only when calcium is deficient.",
@@ -570,7 +570,7 @@
       }
     }
   },
-  "Oystershell": {
+  "oystershell": {
     "solver": "warning",
     "warningMessage": "Large amounts of oyster shell may provide unnecessary calcium and reduce mineral balance.",
     "recommendation": "Use oyster shell only when additional calcium is required.",
@@ -583,7 +583,7 @@
       }
     }
   },
-  "Sodium_Phosphate": {
+  "sodium_phosphate": {
     "solver": "warning",
     "warningMessage": "Excess sodium phosphate may oversupply phosphorus and disturb the calcium-to-phosphorus ratio.",
     "recommendation": "Supplement sodium phosphate only when phosphorus deficiency exists.",

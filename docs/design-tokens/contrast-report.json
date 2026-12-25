@@ -1,0 +1,653 @@
+{
+  "standard": "WCAG 2.2",
+  "generatedBy": "@vetwo/design-tokens validate",
+  "checks": [
+    {
+      "theme": "light",
+      "foregroundToken": "color.text.primary",
+      "backgroundToken": "color.surface.canvas",
+      "measuredRatio": 19.8,
+      "requiredThreshold": "4.5:1 WCAG 2.2 AA normal-text contrast",
+      "status": "PASS",
+      "aaaPass": true
+    },
+    {
+      "theme": "light",
+      "foregroundToken": "color.text.primary",
+      "backgroundToken": "color.surface.canvas",
+      "measuredRatio": 19.8,
+      "requiredThreshold": "3:1 WCAG 2.2 AA large-text contrast",
+      "status": "PASS",
+      "note": "Large-text AA threshold."
+    },
+    {
+      "theme": "light",
+      "foregroundToken": "color.text.secondary",
+      "backgroundToken": "color.surface.canvas",
+      "measuredRatio": 7.81,
+      "requiredThreshold": "4.5:1 WCAG 2.2 AA normal-text contrast",
+      "status": "PASS",
+      "aaaPass": true
+    },
+    {
+      "theme": "light",
+      "foregroundToken": "color.text.secondary",
+      "backgroundToken": "color.surface.canvas",
+      "measuredRatio": 7.81,
+      "requiredThreshold": "3:1 WCAG 2.2 AA large-text contrast",
+      "status": "PASS",
+      "note": "Large-text AA threshold."
+    },
+    {
+      "theme": "light",
+      "foregroundToken": "color.text.tertiary",
+      "backgroundToken": "color.surface.canvas",
+      "measuredRatio": 4.74,
+      "requiredThreshold": "4.5:1 WCAG 2.2 AA normal-text contrast",
+      "status": "PASS",
+      "aaaPass": false
+    },
+    {
+      "theme": "light",
+      "foregroundToken": "color.text.tertiary",
+      "backgroundToken": "color.surface.canvas",
+      "measuredRatio": 4.74,
+      "requiredThreshold": "3:1 WCAG 2.2 AA large-text contrast",
+      "status": "PASS",
+      "note": "Large-text AA threshold."
+    },
+    {
+      "theme": "light",
+      "foregroundToken": "color.text.placeholder",
+      "backgroundToken": "color.surface.primary",
+      "measuredRatio": 4.74,
+      "requiredThreshold": "4.5:1 WCAG 2.2 AA normal-text contrast",
+      "status": "PASS",
+      "aaaPass": false
+    },
+    {
+      "theme": "light",
+      "foregroundToken": "color.text.primary",
+      "backgroundToken": "color.surface.elevated",
+      "measuredRatio": 18.16,
+      "requiredThreshold": "4.5:1 WCAG 2.2 AA normal-text contrast",
+      "status": "PASS",
+      "aaaPass": true
+    },
+    {
+      "theme": "light",
+      "foregroundToken": "color.text.inverse",
+      "backgroundToken": "color.surface.inverse",
+      "measuredRatio": 19.8,
+      "requiredThreshold": "4.5:1 WCAG 2.2 AA normal-text contrast",
+      "status": "PASS",
+      "aaaPass": true
+    },
+    {
+      "theme": "light",
+      "foregroundToken": "color.border.default",
+      "backgroundToken": "color.surface.canvas",
+      "measuredRatio": 4.74,
+      "requiredThreshold": "3:1 WCAG 2.2 non-text contrast",
+      "status": "PASS"
+    },
+    {
+      "theme": "light",
+      "foregroundToken": "color.border.focus",
+      "backgroundToken": "color.surface.canvas",
+      "measuredRatio": 19.8,
+      "requiredThreshold": "3:1 WCAG 2.2 non-text contrast",
+      "status": "PASS"
+    },
+    {
+      "theme": "light",
+      "foregroundToken": "color.border.focus",
+      "backgroundToken": "color.surface.elevated",
+      "measuredRatio": 18.16,
+      "requiredThreshold": "3:1 WCAG 2.2 non-text contrast",
+      "status": "PASS"
+    },
+    {
+      "theme": "light",
+      "foregroundToken": "color.border.subtle",
+      "backgroundToken": "color.surface.canvas",
+      "measuredRatio": 1.48,
+      "requiredThreshold": "Advisory only (decorative or inactive state)",
+      "status": "ADVISORY",
+      "note": "Subtle separators are decorative and must not be the sole boundary of an interactive control."
+    },
+    {
+      "theme": "light",
+      "foregroundToken": "color.border.disabled",
+      "backgroundToken": "color.surface.canvas",
+      "measuredRatio": 1.48,
+      "requiredThreshold": "Advisory only (decorative or inactive state)",
+      "status": "ADVISORY",
+      "note": "Inactive control treatment is advisory; disabled content remains included for review."
+    },
+    {
+      "theme": "light",
+      "foregroundToken": "color.interactive.primary.foreground",
+      "backgroundToken": "color.interactive.primary.background",
+      "measuredRatio": 19.8,
+      "requiredThreshold": "4.5:1 WCAG 2.2 AA normal-text contrast",
+      "status": "PASS",
+      "aaaPass": true
+    },
+    {
+      "theme": "light",
+      "foregroundToken": "color.interactive.primary.border",
+      "backgroundToken": "color.surface.canvas",
+      "measuredRatio": 19.8,
+      "requiredThreshold": "3:1 WCAG 2.2 non-text contrast",
+      "status": "PASS",
+      "note": "Control boundary is checked against its surrounding canvas."
+    },
+    {
+      "theme": "light",
+      "foregroundToken": "color.interactive.secondary.foreground",
+      "backgroundToken": "color.interactive.secondary.background",
+      "measuredRatio": 16.44,
+      "requiredThreshold": "4.5:1 WCAG 2.2 AA normal-text contrast",
+      "status": "PASS",
+      "aaaPass": true
+    },
+    {
+      "theme": "light",
+      "foregroundToken": "color.interactive.secondary.border",
+      "backgroundToken": "color.surface.canvas",
+      "measuredRatio": 4.74,
+      "requiredThreshold": "3:1 WCAG 2.2 non-text contrast",
+      "status": "PASS",
+      "note": "Control boundary is checked against its surrounding canvas."
+    },
+    {
+      "theme": "light",
+      "foregroundToken": "color.interactive.tertiary.foreground",
+      "backgroundToken": "color.interactive.tertiary.background",
+      "measuredRatio": 17.93,
+      "requiredThreshold": "4.5:1 WCAG 2.2 AA normal-text contrast",
+      "status": "PASS",
+      "aaaPass": true
+    },
+    {
+      "theme": "light",
+      "foregroundToken": "color.interactive.tertiary.border",
+      "backgroundToken": "color.surface.canvas",
+      "measuredRatio": 4.74,
+      "requiredThreshold": "3:1 WCAG 2.2 non-text contrast",
+      "status": "PASS",
+      "note": "Control boundary is checked against its surrounding canvas."
+    },
+    {
+      "theme": "light",
+      "foregroundToken": "color.interactive.hover.foreground",
+      "backgroundToken": "color.interactive.hover.background",
+      "measuredRatio": 17.93,
+      "requiredThreshold": "4.5:1 WCAG 2.2 AA normal-text contrast",
+      "status": "PASS",
+      "aaaPass": true
+    },
+    {
+      "theme": "light",
+      "foregroundToken": "color.interactive.hover.border",
+      "backgroundToken": "color.surface.canvas",
+      "measuredRatio": 17.93,
+      "requiredThreshold": "3:1 WCAG 2.2 non-text contrast",
+      "status": "PASS",
+      "note": "Control boundary is checked against its surrounding canvas."
+    },
+    {
+      "theme": "light",
+      "foregroundToken": "color.interactive.pressed.foreground",
+      "backgroundToken": "color.interactive.pressed.background",
+      "measuredRatio": 15.13,
+      "requiredThreshold": "4.5:1 WCAG 2.2 AA normal-text contrast",
+      "status": "PASS",
+      "aaaPass": true
+    },
+    {
+      "theme": "light",
+      "foregroundToken": "color.interactive.pressed.border",
+      "backgroundToken": "color.surface.canvas",
+      "measuredRatio": 15.13,
+      "requiredThreshold": "3:1 WCAG 2.2 non-text contrast",
+      "status": "PASS",
+      "note": "Control boundary is checked against its surrounding canvas."
+    },
+    {
+      "theme": "light",
+      "foregroundToken": "color.interactive.selected.foreground",
+      "backgroundToken": "color.interactive.selected.background",
+      "measuredRatio": 14.23,
+      "requiredThreshold": "4.5:1 WCAG 2.2 AA normal-text contrast",
+      "status": "PASS",
+      "aaaPass": true
+    },
+    {
+      "theme": "light",
+      "foregroundToken": "color.interactive.selected.border",
+      "backgroundToken": "color.surface.canvas",
+      "measuredRatio": 4.74,
+      "requiredThreshold": "3:1 WCAG 2.2 non-text contrast",
+      "status": "PASS",
+      "note": "Control boundary is checked against its surrounding canvas."
+    },
+    {
+      "theme": "light",
+      "foregroundToken": "color.interactive.disabled.foreground",
+      "backgroundToken": "color.interactive.disabled.background",
+      "measuredRatio": 4.35,
+      "requiredThreshold": "Advisory only (decorative or inactive state)",
+      "status": "ADVISORY",
+      "note": "Inactive control contrast is advisory under applicable WCAG exceptions; retain visible state cues."
+    },
+    {
+      "theme": "light",
+      "foregroundToken": "color.interactive.disabled.border",
+      "backgroundToken": "color.surface.canvas",
+      "measuredRatio": 1.48,
+      "requiredThreshold": "Advisory only (decorative or inactive state)",
+      "status": "ADVISORY",
+      "note": "Inactive control boundary contrast is advisory; the measured value remains visible."
+    },
+    {
+      "theme": "light",
+      "foregroundToken": "color.status.success.foreground",
+      "backgroundToken": "color.status.success.background",
+      "measuredRatio": 16.44,
+      "requiredThreshold": "4.5:1 WCAG 2.2 AA normal-text contrast",
+      "status": "PASS",
+      "aaaPass": true
+    },
+    {
+      "theme": "light",
+      "foregroundToken": "color.status.success.border",
+      "backgroundToken": "color.status.success.background",
+      "measuredRatio": 4.35,
+      "requiredThreshold": "3:1 WCAG 2.2 non-text contrast",
+      "status": "PASS",
+      "note": "Status border is checked against its status surface; text and icon cues remain required."
+    },
+    {
+      "theme": "light",
+      "foregroundToken": "color.status.warning.foreground",
+      "backgroundToken": "color.status.warning.background",
+      "measuredRatio": 16.44,
+      "requiredThreshold": "4.5:1 WCAG 2.2 AA normal-text contrast",
+      "status": "PASS",
+      "aaaPass": true
+    },
+    {
+      "theme": "light",
+      "foregroundToken": "color.status.warning.border",
+      "backgroundToken": "color.status.warning.background",
+      "measuredRatio": 4.35,
+      "requiredThreshold": "3:1 WCAG 2.2 non-text contrast",
+      "status": "PASS",
+      "note": "Status border is checked against its status surface; text and icon cues remain required."
+    },
+    {
+      "theme": "light",
+      "foregroundToken": "color.status.danger.foreground",
+      "backgroundToken": "color.status.danger.background",
+      "measuredRatio": 16.44,
+      "requiredThreshold": "4.5:1 WCAG 2.2 AA normal-text contrast",
+      "status": "PASS",
+      "aaaPass": true
+    },
+    {
+      "theme": "light",
+      "foregroundToken": "color.status.danger.border",
+      "backgroundToken": "color.status.danger.background",
+      "measuredRatio": 4.35,
+      "requiredThreshold": "3:1 WCAG 2.2 non-text contrast",
+      "status": "PASS",
+      "note": "Status border is checked against its status surface; text and icon cues remain required."
+    },
+    {
+      "theme": "light",
+      "foregroundToken": "color.status.info.foreground",
+      "backgroundToken": "color.status.info.background",
+      "measuredRatio": 16.44,
+      "requiredThreshold": "4.5:1 WCAG 2.2 AA normal-text contrast",
+      "status": "PASS",
+      "aaaPass": true
+    },
+    {
+      "theme": "light",
+      "foregroundToken": "color.status.info.border",
+      "backgroundToken": "color.status.info.background",
+      "measuredRatio": 4.35,
+      "requiredThreshold": "3:1 WCAG 2.2 non-text contrast",
+      "status": "PASS",
+      "note": "Status border is checked against its status surface; text and icon cues remain required."
+    },
+    {
+      "theme": "dark",
+      "foregroundToken": "color.text.primary",
+      "backgroundToken": "color.surface.canvas",
+      "measuredRatio": 20.12,
+      "requiredThreshold": "4.5:1 WCAG 2.2 AA normal-text contrast",
+      "status": "PASS",
+      "aaaPass": true
+    },
+    {
+      "theme": "dark",
+      "foregroundToken": "color.text.primary",
+      "backgroundToken": "color.surface.canvas",
+      "measuredRatio": 20.12,
+      "requiredThreshold": "3:1 WCAG 2.2 AA large-text contrast",
+      "status": "PASS",
+      "note": "Large-text AA threshold."
+    },
+    {
+      "theme": "dark",
+      "foregroundToken": "color.text.secondary",
+      "backgroundToken": "color.surface.canvas",
+      "measuredRatio": 8.33,
+      "requiredThreshold": "4.5:1 WCAG 2.2 AA normal-text contrast",
+      "status": "PASS",
+      "aaaPass": true
+    },
+    {
+      "theme": "dark",
+      "foregroundToken": "color.text.secondary",
+      "backgroundToken": "color.surface.canvas",
+      "measuredRatio": 8.33,
+      "requiredThreshold": "3:1 WCAG 2.2 AA large-text contrast",
+      "status": "PASS",
+      "note": "Large-text AA threshold."
+    },
+    {
+      "theme": "dark",
+      "foregroundToken": "color.text.tertiary",
+      "backgroundToken": "color.surface.canvas",
+      "measuredRatio": 4.62,
+      "requiredThreshold": "4.5:1 WCAG 2.2 AA normal-text contrast",
+      "status": "PASS",
+      "aaaPass": false
+    },
+    {
+      "theme": "dark",
+      "foregroundToken": "color.text.tertiary",
+      "backgroundToken": "color.surface.canvas",
+      "measuredRatio": 4.62,
+      "requiredThreshold": "3:1 WCAG 2.2 AA large-text contrast",
+      "status": "PASS",
+      "note": "Large-text AA threshold."
+    },
+    {
+      "theme": "dark",
+      "foregroundToken": "color.text.placeholder",
+      "backgroundToken": "color.surface.primary",
+      "measuredRatio": 7.75,
+      "requiredThreshold": "4.5:1 WCAG 2.2 AA normal-text contrast",
+      "status": "PASS",
+      "aaaPass": true
+    },
+    {
+      "theme": "dark",
+      "foregroundToken": "color.text.primary",
+      "backgroundToken": "color.surface.elevated",
+      "measuredRatio": 17.65,
+      "requiredThreshold": "4.5:1 WCAG 2.2 AA normal-text contrast",
+      "status": "PASS",
+      "aaaPass": true
+    },
+    {
+      "theme": "dark",
+      "foregroundToken": "color.text.inverse",
+      "backgroundToken": "color.surface.inverse",
+      "measuredRatio": 18.97,
+      "requiredThreshold": "4.5:1 WCAG 2.2 AA normal-text contrast",
+      "status": "PASS",
+      "aaaPass": true
+    },
+    {
+      "theme": "dark",
+      "foregroundToken": "color.border.default",
+      "backgroundToken": "color.surface.canvas",
+      "measuredRatio": 8.33,
+      "requiredThreshold": "3:1 WCAG 2.2 non-text contrast",
+      "status": "PASS"
+    },
+    {
+      "theme": "dark",
+      "foregroundToken": "color.border.focus",
+      "backgroundToken": "color.surface.canvas",
+      "measuredRatio": 20.12,
+      "requiredThreshold": "3:1 WCAG 2.2 non-text contrast",
+      "status": "PASS"
+    },
+    {
+      "theme": "dark",
+      "foregroundToken": "color.border.focus",
+      "backgroundToken": "color.surface.elevated",
+      "measuredRatio": 17.65,
+      "requiredThreshold": "3:1 WCAG 2.2 non-text contrast",
+      "status": "PASS"
+    },
+    {
+      "theme": "dark",
+      "foregroundToken": "color.border.subtle",
+      "backgroundToken": "color.surface.canvas",
+      "measuredRatio": 1.44,
+      "requiredThreshold": "Advisory only (decorative or inactive state)",
+      "status": "ADVISORY",
+      "note": "Subtle separators are decorative and must not be the sole boundary of an interactive control."
+    },
+    {
+      "theme": "dark",
+      "foregroundToken": "color.border.disabled",
+      "backgroundToken": "color.surface.canvas",
+      "measuredRatio": 1.39,
+      "requiredThreshold": "Advisory only (decorative or inactive state)",
+      "status": "ADVISORY",
+      "note": "Inactive control treatment is advisory; disabled content remains included for review."
+    },
+    {
+      "theme": "dark",
+      "foregroundToken": "color.interactive.primary.foreground",
+      "backgroundToken": "color.interactive.primary.background",
+      "measuredRatio": 18.97,
+      "requiredThreshold": "4.5:1 WCAG 2.2 AA normal-text contrast",
+      "status": "PASS",
+      "aaaPass": true
+    },
+    {
+      "theme": "dark",
+      "foregroundToken": "color.interactive.primary.border",
+      "backgroundToken": "color.surface.canvas",
+      "measuredRatio": 20.12,
+      "requiredThreshold": "3:1 WCAG 2.2 non-text contrast",
+      "status": "PASS",
+      "note": "Control boundary is checked against its surrounding canvas."
+    },
+    {
+      "theme": "dark",
+      "foregroundToken": "color.interactive.secondary.foreground",
+      "backgroundToken": "color.interactive.secondary.background",
+      "measuredRatio": 14.5,
+      "requiredThreshold": "4.5:1 WCAG 2.2 AA normal-text contrast",
+      "status": "PASS",
+      "aaaPass": true
+    },
+    {
+      "theme": "dark",
+      "foregroundToken": "color.interactive.secondary.border",
+      "backgroundToken": "color.surface.canvas",
+      "measuredRatio": 4.43,
+      "requiredThreshold": "3:1 WCAG 2.2 non-text contrast",
+      "status": "PASS",
+      "note": "Control boundary is checked against its surrounding canvas."
+    },
+    {
+      "theme": "dark",
+      "foregroundToken": "color.interactive.tertiary.foreground",
+      "backgroundToken": "color.interactive.tertiary.background",
+      "measuredRatio": 20.12,
+      "requiredThreshold": "4.5:1 WCAG 2.2 AA normal-text contrast",
+      "status": "PASS",
+      "aaaPass": true
+    },
+    {
+      "theme": "dark",
+      "foregroundToken": "color.interactive.tertiary.border",
+      "backgroundToken": "color.surface.canvas",
+      "measuredRatio": 4.43,
+      "requiredThreshold": "3:1 WCAG 2.2 non-text contrast",
+      "status": "PASS",
+      "note": "Control boundary is checked against its surrounding canvas."
+    },
+    {
+      "theme": "dark",
+      "foregroundToken": "color.interactive.hover.foreground",
+      "backgroundToken": "color.interactive.hover.background",
+      "measuredRatio": 15.72,
+      "requiredThreshold": "4.5:1 WCAG 2.2 AA normal-text contrast",
+      "status": "PASS",
+      "aaaPass": true
+    },
+    {
+      "theme": "dark",
+      "foregroundToken": "color.interactive.hover.border",
+      "backgroundToken": "color.surface.canvas",
+      "measuredRatio": 16.67,
+      "requiredThreshold": "3:1 WCAG 2.2 non-text contrast",
+      "status": "PASS",
+      "note": "Control boundary is checked against its surrounding canvas."
+    },
+    {
+      "theme": "dark",
+      "foregroundToken": "color.interactive.pressed.foreground",
+      "backgroundToken": "color.interactive.pressed.background",
+      "measuredRatio": 13.36,
+      "requiredThreshold": "4.5:1 WCAG 2.2 AA normal-text contrast",
+      "status": "PASS",
+      "aaaPass": true
+    },
+    {
+      "theme": "dark",
+      "foregroundToken": "color.interactive.pressed.border",
+      "backgroundToken": "color.surface.canvas",
+      "measuredRatio": 14.17,
+      "requiredThreshold": "3:1 WCAG 2.2 non-text contrast",
+      "status": "PASS",
+      "note": "Control boundary is checked against its surrounding canvas."
+    },
+    {
+      "theme": "dark",
+      "foregroundToken": "color.interactive.selected.foreground",
+      "backgroundToken": "color.interactive.selected.background",
+      "measuredRatio": 14.5,
+      "requiredThreshold": "4.5:1 WCAG 2.2 AA normal-text contrast",
+      "status": "PASS",
+      "aaaPass": true
+    },
+    {
+      "theme": "dark",
+      "foregroundToken": "color.interactive.selected.border",
+      "backgroundToken": "color.surface.canvas",
+      "measuredRatio": 4.43,
+      "requiredThreshold": "3:1 WCAG 2.2 non-text contrast",
+      "status": "PASS",
+      "note": "Control boundary is checked against its surrounding canvas."
+    },
+    {
+      "theme": "dark",
+      "foregroundToken": "color.interactive.disabled.foreground",
+      "backgroundToken": "color.interactive.disabled.background",
+      "measuredRatio": 3.78,
+      "requiredThreshold": "Advisory only (decorative or inactive state)",
+      "status": "ADVISORY",
+      "note": "Inactive control contrast is advisory under applicable WCAG exceptions; retain visible state cues."
+    },
+    {
+      "theme": "dark",
+      "foregroundToken": "color.interactive.disabled.border",
+      "backgroundToken": "color.surface.canvas",
+      "measuredRatio": 1.39,
+      "requiredThreshold": "Advisory only (decorative or inactive state)",
+      "status": "ADVISORY",
+      "note": "Inactive control boundary contrast is advisory; the measured value remains visible."
+    },
+    {
+      "theme": "dark",
+      "foregroundToken": "color.status.success.foreground",
+      "backgroundToken": "color.status.success.background",
+      "measuredRatio": 16.33,
+      "requiredThreshold": "4.5:1 WCAG 2.2 AA normal-text contrast",
+      "status": "PASS",
+      "aaaPass": true
+    },
+    {
+      "theme": "dark",
+      "foregroundToken": "color.status.success.border",
+      "backgroundToken": "color.status.success.background",
+      "measuredRatio": 6.76,
+      "requiredThreshold": "3:1 WCAG 2.2 non-text contrast",
+      "status": "PASS",
+      "note": "Status border is checked against its status surface; text and icon cues remain required."
+    },
+    {
+      "theme": "dark",
+      "foregroundToken": "color.status.warning.foreground",
+      "backgroundToken": "color.status.warning.background",
+      "measuredRatio": 16.33,
+      "requiredThreshold": "4.5:1 WCAG 2.2 AA normal-text contrast",
+      "status": "PASS",
+      "aaaPass": true
+    },
+    {
+      "theme": "dark",
+      "foregroundToken": "color.status.warning.border",
+      "backgroundToken": "color.status.warning.background",
+      "measuredRatio": 6.76,
+      "requiredThreshold": "3:1 WCAG 2.2 non-text contrast",
+      "status": "PASS",
+      "note": "Status border is checked against its status surface; text and icon cues remain required."
+    },
+    {
+      "theme": "dark",
+      "foregroundToken": "color.status.danger.foreground",
+      "backgroundToken": "color.status.danger.background",
+      "measuredRatio": 16.33,
+      "requiredThreshold": "4.5:1 WCAG 2.2 AA normal-text contrast",
+      "status": "PASS",
+      "aaaPass": true
+    },
+    {
+      "theme": "dark",
+      "foregroundToken": "color.status.danger.border",
+      "backgroundToken": "color.status.danger.background",
+      "measuredRatio": 6.76,
+      "requiredThreshold": "3:1 WCAG 2.2 non-text contrast",
+      "status": "PASS",
+      "note": "Status border is checked against its status surface; text and icon cues remain required."
+    },
+    {
+      "theme": "dark",
+      "foregroundToken": "color.status.info.foreground",
+      "backgroundToken": "color.status.info.background",
+      "measuredRatio": 16.33,
+      "requiredThreshold": "4.5:1 WCAG 2.2 AA normal-text contrast",
+      "status": "PASS",
+      "aaaPass": true
+    },
+    {
+      "theme": "dark",
+      "foregroundToken": "color.status.info.border",
+      "backgroundToken": "color.status.info.background",
+      "measuredRatio": 6.76,
+      "requiredThreshold": "3:1 WCAG 2.2 non-text contrast",
+      "status": "PASS",
+      "note": "Status border is checked against its status surface; text and icon cues remain required."
+    }
+  ],
+  "summary": {
+    "pass": 64,
+    "fail": 0,
+    "advisory": 8
+  }
+}

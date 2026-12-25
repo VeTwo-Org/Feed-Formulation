@@ -1,0 +1,12 @@
+{
+  "species": "beef",
+  "name": "Beef",
+  "dataVersion": "1.0.0",
+  "schemaVersion": 1,
+  "package": "@vetwo/feed-data-beef",
+  "datasets": [
+    "requirements"
+  ],
+  "sourceHash": "bb811e0705992a50bbbaa131600d9564097726adc1d7f7e1ebbc58cdc840ba07",
+  "generator": "feed-data-build"
+}

@@ -26,6 +26,14 @@
       "import": "./consumption.json",
       "default": "./consumption.json"
     },
+    "./dietProportion.json": {
+      "import": "./dietProportion.json",
+      "default": "./dietProportion.json"
+    },
+    "./displayNames.json": {
+      "import": "./displayNames.json",
+      "default": "./displayNames.json"
+    },
     "./dryMatterBasis.json": {
       "import": "./dryMatterBasis.json",
       "default": "./dryMatterBasis.json"
@@ -78,9 +86,7 @@
     "horse"
   ],
   "scripts": {
-    "build": "bun run build:js && bun run build:dts",
-    "build:js": "bun build src/index.ts --outdir dist --format esm --target node --sourcemap=external",
-    "build:dts": "tsc --declaration --emitDeclarationOnly --project tsconfig.build.json",
+    "build": "tsup",
     "test": "vitest run",
     "check-types": "tsc --noEmit",
     "clean": "rm -rf dist coverage temp",
@@ -90,6 +96,7 @@
   },
   "devDependencies": {
     "typescript": "^5.9.0",
+    "tsup": "^8.5.1",
     "vitest": "^4.1.10",
     "publint": "^0.2.11"
   }

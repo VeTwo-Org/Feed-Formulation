@@ -1,0 +1,12 @@
+{
+  "species": "dairy",
+  "name": "Dairy",
+  "dataVersion": "1.0.0",
+  "schemaVersion": 1,
+  "package": "@vetwo/feed-data-dairy",
+  "datasets": [
+    "requirements"
+  ],
+  "sourceHash": "341c940b7157b1a343347bfcd20a6f324f2e701b5a129b5b8110da17f0843805",
+  "generator": "feed-data-build"
+}

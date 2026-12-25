@@ -12,6 +12,7 @@ optimization — those live in `@vetwo/feed-core` and friends.
 | Export | Records |
 | --- | --- |
 | `requirements` | 2 |
+| `displayNames` | 0 |
 | `feedConstraints` | 66 |
 | `units` | 8 |
 | `feeds` | 66 |
@@ -19,6 +20,8 @@ optimization — those live in `@vetwo/feed-core` and friends.
 | `feedCatalog` | 66 |
 
 The following domains have no source data and are therefore absent (not fabricated): `mineralRequirements`, `mineralsLimits`, `consumption`, `dryMatterBasis`, `milkProduction`, `lactation`, `dryMatterIntake`.
+
+Present-but-empty (source file exists and is `{}`): `displayNames`.
 
 ## Consume
 
@@ -32,6 +35,7 @@ Every dataset is also published as raw JSON with byte-identical content
 (for consumers written against file-based access):
 
 - `./requirements.json`
+- `./displayNames.json`
 - `./feedConstraints.json`
 - `./units.json`
 - `./feeds.json`

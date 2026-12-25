@@ -1,0 +1,12 @@
+{
+  "species": "rabbit",
+  "name": "Rabbit",
+  "dataVersion": "1.0.0",
+  "schemaVersion": 1,
+  "package": "@vetwo/feed-data-rabbit",
+  "datasets": [
+    "requirements"
+  ],
+  "sourceHash": "14452493b3b3bada81872a10cd74739ce98bebc1aaf55b63188ab0702193864b",
+  "generator": "feed-data-build"
+}

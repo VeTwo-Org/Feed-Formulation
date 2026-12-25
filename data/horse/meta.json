@@ -11,6 +11,8 @@
     "minerals-limits",
     "horse-unit",
     "consumption",
-    "dry-matter-basis"
+    "dry-matter-basis",
+    "diet-proportion",
+    "display-names"
   ]
 }

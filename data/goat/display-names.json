@@ -1,0 +1,9 @@
+{
+  "maintenance_only": "Maintenance Only",
+  "maintenance_plus_low_activity": "Maintenance, Low Activity",
+  "maintenance_plus_medium_activity": "Maintenance, Medium Activity",
+  "maintenance_plus_high_activity": "Maintenance, High Activity",
+  "growth_weight_gain": "Growth (Weight Gain)",
+  "late_pregnancy": "Late Pregnancy",
+  "milk_production_per_kg": "Milk Production"
+}

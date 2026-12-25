@@ -1,42 +1,42 @@
 feed_id,recommendation,solver,warningMessage,limit_maxFraction,limit_maxKg,limit_warningFraction,limit_warningKg
-Alfalfa_Fresh_Full_Bloom,Replace part of the alfalfa with grass forage to maintain a balanced forage composition.,warning,High inclusion of mature fresh alfalfa may oversupply calcium and reduce dietary balance.,0.5,,0.4,
-Alfalfa_Fresh_Late_Vegetation,Reduce the amount of fresh alfalfa and replace part of it with grass hay or another roughage source.,warning,Large amounts of fresh alfalfa may increase the risk of digestive disturbances and produce excessive dietary calcium.,0.5,,0.4,
-Alfalfa_Hay_Early_Bloom,Use grass hay for part of the forage if calcium or crude protein exceeds the target.,warning,Large amounts of alfalfa hay can provide excessive calcium and protein beyond the animal's requirement.,0.5,,0.4,
-Alfalfa_Hay_Full_Bloom,Balance the ration with grass hay to improve the calcium-to-phosphorus ratio.,warning,Feeding excessive alfalfa hay may increase dietary calcium beyond the desired level.,0.5,,0.4,
-Alfalfa_Hay_Midbloom,Replace part of the alfalfa hay with a lower-calcium forage.,warning,High inclusion may lead to excess calcium and unnecessary protein intake.,0.5,,0.4,
-Barley_Grain,Reduce barley and replace part of the energy with fiber or fat sources.,hard,"Large quantities of barley grain increase the risk of starch overload, hindgut acidosis and colic.",0.35,2,0.3,1.5
-Barley_Hay,,none,,,,,
-Barley_Straw_Horse,Replace part of the straw with higher-quality forage.,warning,Excessive barley straw reduces digestibility and may increase the risk of impaction colic.,0.3,,0.25,
-Barseem_Green,Offer with dry forage such as hay or straw to improve fiber intake.,warning,Large quantities of fresh berseem may increase the risk of digestive upset due to its high moisture content.,0.6,,0.5,
-Barseem_Hay,Mix with grass hay to maintain a balanced forage composition.,warning,High inclusion may oversupply calcium and protein depending on the animal's requirements.,0.5,,0.4,
-Beet,Limit beet pulp and diversify fiber sources within the ration.,warning,Very high levels of beet pulp may reduce dietary balance and should be introduced gradually.,0.3,3,0.25,2.5
-Bone_Meal_Horse,Use bone meal only to correct phosphorus or calcium deficiencies identified by the formulation engine.,warning,Excessive bone meal may oversupply calcium and phosphorus and disturb mineral balance.,0.02,,0.015,
-Calcium_Arbonate,Only supplement calcium carbonate when dietary calcium is below the requirement.,warning,Excess calcium carbonate may produce an excessively high calcium-to-phosphorus ratio.,0.015,,0.01,
-Corn,Combine with dry forage such as hay to maintain adequate fiber and dry matter intake.,warning,Large amounts of fresh corn forage may dilute dietary dry matter intake and increase the risk of digestive disturbances.,0.5,,0.4,
-Corn_Grain,"Reduce corn grain and replace part of the energy with oats, beet pulp or vegetable oil.",hard,"High levels of corn grain increase starch intake and may cause hindgut acidosis, colic and laminitis.",0.3,2,0.25,1.5
-Corn_Silage_Horse,Use only high-quality silage and balance the ration with dry forage.,warning,Poor-quality corn silage or excessive inclusion may increase the risk of digestive disorders and spoilage-related problems.,0.4,8,0.3,6
-Corn_Stove,Replace part of the corn stover with higher-quality forage.,warning,Corn stover is poorly digestible and excessive amounts may increase the risk of impaction colic.,0.3,,0.25,
-Cotton_Seeds,Limit cottonseed and diversify protein sources with soybean meal or linseed meal.,hard,Excessive cottonseed may increase gossypol intake and reduce diet safety.,0.15,1,0.1,0.7
-Dicalcium_Phosphate,Use only the quantity required to meet mineral requirements.,warning,Excess dicalcium phosphate may oversupply both calcium and phosphorus.,0.02,,0.015,
-Fats_Animal,Use vegetable oil instead of animal fat whenever possible.,hard,Animal fat is generally not recommended as a primary fat source for horses.,0.05,0.3,0.03,0.2
-Fats_Oil_Vegetable,Increase oil gradually and keep adequate forage in the diet.,warning,Rapid introduction or excessive vegetable oil may reduce fiber digestion and feed intake.,0.1,0.5,0.08,0.35
-Fish_Menhaden,Reserve fish meal for specialized formulations and keep inclusion low.,hard,Fish meal is highly concentrated and excessive use may reduce palatability and oversupply minerals.,0.05,0.3,0.03,0.2
-Horse_Beans,Mix horse beans with other protein ingredients instead of using them alone.,warning,High inclusion of horse beans may reduce digestibility and increase digestive disturbances.,0.2,2,0.15,1.5
-Limestone,Supplement limestone only when calcium is deficient.,warning,Excess limestone may produce an excessively high calcium intake and an imbalanced calcium-to-phosphorus ratio.,0.015,,0.01,
-Linseed_Meal,Use together with other protein sources instead of as the sole protein ingredient.,warning,Excessive linseed meal may increase dietary fat and reduce ration balance.,0.2,2,0.15,1.5
-Millet_Horse,Combine millet with higher-quality forage.,warning,High levels of millet forage may reduce overall nutrient density of the ration.,0.4,,0.3,
-Molasses,Limit molasses and replace excess energy with fiber or oil.,hard,"Excessive molasses increases sugar intake and may contribute to obesity, insulin dysregulation and laminitis.",0.1,0.5,0.08,0.3
-Oats_Grain,Split grain between meals and maintain adequate forage intake.,warning,"Although safer than corn, excessive oats still increase starch intake.",0.4,3,0.35,2.5
-Oats_Hay,,none,,0.7,,0.6,
-Oats_Straw,"Use oat straw only as part of the forage source, not as the primary forage.",warning,High levels of oat straw may reduce digestibility and increase the risk of impaction colic.,0.3,,0.25,
-Oystershell,Use oyster shell only when additional calcium is required.,warning,Large amounts of oyster shell may provide unnecessary calcium and reduce mineral balance.,0.015,,0.01,
-Peanut_Oil_Meal,Use peanut meal with other protein sources and ensure the ingredient is free from mold contamination.,warning,High inclusion of peanut meal may reduce amino acid balance and increase the risk of aflatoxin exposure if feed quality is poor.,0.2,,0.15,
-Rice_Bran_Horse,Balance rice bran with adequate calcium supplementation such as limestone or alfalfa.,warning,Large amounts of rice bran may create an inverted calcium-to-phosphorus ratio and increase phosphorus intake.,0.25,,0.2,
-Rice_Grain,Limit rice grain and combine it with adequate forage and slowly fermentable energy sources.,warning,High levels of rice grain increase starch intake and may predispose horses to hindgut acidosis and digestive upset.,0.25,,0.2,
-Sodium_Phosphate,Supplement sodium phosphate only when phosphorus deficiency exists.,warning,Excess sodium phosphate may oversupply phosphorus and disturb the calcium-to-phosphorus ratio.,0.015,,0.01,
-Sorghum_Grain,Mix sorghum with other grains and avoid making it the sole concentrate source.,warning,Excessive sorghum grain may reduce starch digestibility and increase digestive disturbances.,0.3,,0.25,
-Soybean_Oil_Meal,Use soybean meal only to meet protein requirements and combine it with energy ingredients.,warning,Large amounts of soybean meal may oversupply crude protein beyond the horse's requirement.,0.25,,0.2,
-Sunflower_Oil_Meal,Balance sunflower meal with higher-energy ingredients when required.,warning,High inclusion of sunflower meal increases dietary fiber and may reduce energy density.,0.2,,0.15,
-Wheat_Bran_Horse,Always balance wheat bran with calcium-rich ingredients.,warning,Large amounts of wheat bran provide excessive phosphorus and may disrupt the calcium-to-phosphorus ratio.,0.2,,0.15,
-Wheat_Grain,Feed wheat grain in limited amounts and provide sufficient forage.,warning,"High wheat grain intake may increase the risk of starch overload, colic and hindgut acidosis.",0.25,,0.2,
-Wheat_Straw_Horse,Use wheat straw only as a partial forage source and combine it with good-quality hay.,warning,High levels of wheat straw reduce digestibility and may increase the risk of impaction colic.,0.3,,0.25,
+alfalfa_fresh_full_bloom,Replace part of the alfalfa with grass forage to maintain a balanced forage composition.,warning,High inclusion of mature fresh alfalfa may oversupply calcium and reduce dietary balance.,0.5,,0.4,
+alfalfa_fresh_late_vegetation,Reduce the amount of fresh alfalfa and replace part of it with grass hay or another roughage source.,warning,Large amounts of fresh alfalfa may increase the risk of digestive disturbances and produce excessive dietary calcium.,0.5,,0.4,
+alfalfa_hay_early_bloom,Use grass hay for part of the forage if calcium or crude protein exceeds the target.,warning,Large amounts of alfalfa hay can provide excessive calcium and protein beyond the animal's requirement.,0.5,,0.4,
+alfalfa_hay_full_bloom,Balance the ration with grass hay to improve the calcium-to-phosphorus ratio.,warning,Feeding excessive alfalfa hay may increase dietary calcium beyond the desired level.,0.5,,0.4,
+alfalfa_hay_midbloom,Replace part of the alfalfa hay with a lower-calcium forage.,warning,High inclusion may lead to excess calcium and unnecessary protein intake.,0.5,,0.4,
+barley_grain,Reduce barley and replace part of the energy with fiber or fat sources.,hard,"Large quantities of barley grain increase the risk of starch overload, hindgut acidosis and colic.",0.35,2,0.3,1.5
+barley_hay,,none,,,,,
+barley_straw_horse,Replace part of the straw with higher-quality forage.,warning,Excessive barley straw reduces digestibility and may increase the risk of impaction colic.,0.3,,0.25,
+barseem_green,Offer with dry forage such as hay or straw to improve fiber intake.,warning,Large quantities of fresh berseem may increase the risk of digestive upset due to its high moisture content.,0.6,,0.5,
+barseem_hay,Mix with grass hay to maintain a balanced forage composition.,warning,High inclusion may oversupply calcium and protein depending on the animal's requirements.,0.5,,0.4,
+beet,Limit beet pulp and diversify fiber sources within the ration.,warning,Very high levels of beet pulp may reduce dietary balance and should be introduced gradually.,0.3,3,0.25,2.5
+bone_meal_horse,Use bone meal only to correct phosphorus or calcium deficiencies identified by the formulation engine.,warning,Excessive bone meal may oversupply calcium and phosphorus and disturb mineral balance.,0.02,,0.015,
+calcium_arbonate,Only supplement calcium carbonate when dietary calcium is below the requirement.,warning,Excess calcium carbonate may produce an excessively high calcium-to-phosphorus ratio.,0.015,,0.01,
+corn,Combine with dry forage such as hay to maintain adequate fiber and dry matter intake.,warning,Large amounts of fresh corn forage may dilute dietary dry matter intake and increase the risk of digestive disturbances.,0.5,,0.4,
+corn_grain,"Reduce corn grain and replace part of the energy with oats, beet pulp or vegetable oil.",hard,"High levels of corn grain increase starch intake and may cause hindgut acidosis, colic and laminitis.",0.3,2,0.25,1.5
+corn_silage_horse,Use only high-quality silage and balance the ration with dry forage.,warning,Poor-quality corn silage or excessive inclusion may increase the risk of digestive disorders and spoilage-related problems.,0.4,8,0.3,6
+corn_stove,Replace part of the corn stover with higher-quality forage.,warning,Corn stover is poorly digestible and excessive amounts may increase the risk of impaction colic.,0.3,,0.25,
+cotton_seeds,Limit cottonseed and diversify protein sources with soybean meal or linseed meal.,hard,Excessive cottonseed may increase gossypol intake and reduce diet safety.,0.15,1,0.1,0.7
+dicalcium_phosphate,Use only the quantity required to meet mineral requirements.,warning,Excess dicalcium phosphate may oversupply both calcium and phosphorus.,0.02,,0.015,
+fats_animal,Use vegetable oil instead of animal fat whenever possible.,hard,Animal fat is generally not recommended as a primary fat source for horses.,0.05,0.3,0.03,0.2
+fats_oil_vegetable,Increase oil gradually and keep adequate forage in the diet.,warning,Rapid introduction or excessive vegetable oil may reduce fiber digestion and feed intake.,0.1,0.5,0.08,0.35
+fish_menhaden,Reserve fish meal for specialized formulations and keep inclusion low.,hard,Fish meal is highly concentrated and excessive use may reduce palatability and oversupply minerals.,0.05,0.3,0.03,0.2
+horse_beans,Mix horse beans with other protein ingredients instead of using them alone.,warning,High inclusion of horse beans may reduce digestibility and increase digestive disturbances.,0.2,2,0.15,1.5
+limestone,Supplement limestone only when calcium is deficient.,warning,Excess limestone may produce an excessively high calcium intake and an imbalanced calcium-to-phosphorus ratio.,0.015,,0.01,
+linseed_meal,Use together with other protein sources instead of as the sole protein ingredient.,warning,Excessive linseed meal may increase dietary fat and reduce ration balance.,0.2,2,0.15,1.5
+millet_horse,Combine millet with higher-quality forage.,warning,High levels of millet forage may reduce overall nutrient density of the ration.,0.4,,0.3,
+molasses,Limit molasses and replace excess energy with fiber or oil.,hard,"Excessive molasses increases sugar intake and may contribute to obesity, insulin dysregulation and laminitis.",0.1,0.5,0.08,0.3
+oats_grain,Split grain between meals and maintain adequate forage intake.,warning,"Although safer than corn, excessive oats still increase starch intake.",0.4,3,0.35,2.5
+oats_hay,,none,,0.7,,0.6,
+oats_straw,"Use oat straw only as part of the forage source, not as the primary forage.",warning,High levels of oat straw may reduce digestibility and increase the risk of impaction colic.,0.3,,0.25,
+oystershell,Use oyster shell only when additional calcium is required.,warning,Large amounts of oyster shell may provide unnecessary calcium and reduce mineral balance.,0.015,,0.01,
+peanut_oil_meal,Use peanut meal with other protein sources and ensure the ingredient is free from mold contamination.,warning,High inclusion of peanut meal may reduce amino acid balance and increase the risk of aflatoxin exposure if feed quality is poor.,0.2,,0.15,
+rice_bran_horse,Balance rice bran with adequate calcium supplementation such as limestone or alfalfa.,warning,Large amounts of rice bran may create an inverted calcium-to-phosphorus ratio and increase phosphorus intake.,0.25,,0.2,
+rice_grain,Limit rice grain and combine it with adequate forage and slowly fermentable energy sources.,warning,High levels of rice grain increase starch intake and may predispose horses to hindgut acidosis and digestive upset.,0.25,,0.2,
+sodium_phosphate,Supplement sodium phosphate only when phosphorus deficiency exists.,warning,Excess sodium phosphate may oversupply phosphorus and disturb the calcium-to-phosphorus ratio.,0.015,,0.01,
+sorghum_grain,Mix sorghum with other grains and avoid making it the sole concentrate source.,warning,Excessive sorghum grain may reduce starch digestibility and increase digestive disturbances.,0.3,,0.25,
+soybean_oil_meal,Use soybean meal only to meet protein requirements and combine it with energy ingredients.,warning,Large amounts of soybean meal may oversupply crude protein beyond the horse's requirement.,0.25,,0.2,
+sunflower_oil_meal,Balance sunflower meal with higher-energy ingredients when required.,warning,High inclusion of sunflower meal increases dietary fiber and may reduce energy density.,0.2,,0.15,
+wheat_bran_horse,Always balance wheat bran with calcium-rich ingredients.,warning,Large amounts of wheat bran provide excessive phosphorus and may disrupt the calcium-to-phosphorus ratio.,0.2,,0.15,
+wheat_grain,Feed wheat grain in limited amounts and provide sufficient forage.,warning,"High wheat grain intake may increase the risk of starch overload, colic and hindgut acidosis.",0.25,,0.2,
+wheat_straw_horse,Use wheat straw only as a partial forage source and combine it with good-quality hay.,warning,High levels of wheat straw reduce digestibility and may increase the risk of impaction colic.,0.3,,0.25,

@@ -30,16 +30,16 @@
  * - Anything the projection cannot map fails loudly with a location —
  *   never guessed, never silently dropped.
  */
-import { canonicalize } from './canonical.js';
-import { effectiveDatasets } from './merge.js';
-import type { DataModel } from './model.js';
+import { canonicalize } from "./canonical.js";
+import { effectiveDatasets } from "./merge.js";
+import type { DataModel } from "./model.js";
 
 export type Scalar = string | number | boolean | null;
 
 export interface RelColumn {
   readonly name: string;
   /** Canonical semantic type; each adapter maps it to dialect DDL. */
-  readonly kind: 'text' | 'numeric' | 'integer' | 'boolean';
+  readonly kind: "text" | "numeric" | "integer" | "boolean";
   readonly nullable: boolean;
   readonly comment?: string;
 }
@@ -85,7 +85,7 @@ export interface RelationalModel {
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
-  return value !== null && typeof value === 'object' && !Array.isArray(value);
+  return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
 function fail(what: string, reason: string): never {
@@ -94,14 +94,21 @@ function fail(what: string, reason: string): never {
 
 function assertRecord(value: unknown, what: string): Record<string, unknown> {
   if (!isRecord(value))
-    fail(what, `expected a JSON object, got ${Array.isArray(value) ? 'array' : typeof value}`);
+    fail(
+      what,
+      `expected a JSON object, got ${Array.isArray(value) ? "array" : typeof value}`,
+    );
   return value as Record<string, unknown>;
 }
 
 /** A `[min, max]` numeric range pair — the range shape in nutrition data. */
 function asRange(value: unknown): [number, number] | null {
   if (!Array.isArray(value)) return null;
-  if (value.length === 2 && typeof value[0] === 'number' && typeof value[1] === 'number') {
+  if (
+    value.length === 2 &&
+    typeof value[0] === "number" &&
+    typeof value[1] === "number"
+  ) {
     return [value[0], value[1]];
   }
   return null;
@@ -117,18 +124,19 @@ function metricCells(
   record: Record<string, unknown>,
   what: string,
   out: Record<string, Scalar>,
-  taken: Set<string>
+  taken: Set<string>,
 ): void {
   for (const key of Object.keys(record).sort()) {
     const value = record[key];
     if (value === null || value === undefined) {
       out[key] = null;
       taken.add(key);
-    } else if (typeof value === 'string' || typeof value === 'boolean') {
+    } else if (typeof value === "string" || typeof value === "boolean") {
       out[key] = value;
       taken.add(key);
-    } else if (typeof value === 'number') {
-      if (!Number.isFinite(value)) fail(what, `non-finite number for ${JSON.stringify(key)}`);
+    } else if (typeof value === "number") {
+      if (!Number.isFinite(value))
+        fail(what, `non-finite number for ${JSON.stringify(key)}`);
       out[key] = value;
       taken.add(key);
     } else if (Array.isArray(value)) {
@@ -139,17 +147,23 @@ function metricCells(
         taken.add(`${key}_min`);
         taken.add(`${key}_max`);
       } else if (
-        value.every((e) => e === null || ['string', 'number', 'boolean'].includes(typeof e))
+        value.every(
+          (e) =>
+            e === null || ["string", "number", "boolean"].includes(typeof e),
+        )
       ) {
-        out[key] = value.map((e) => String(e)).join(';');
+        out[key] = value.map((e) => String(e)).join(";");
         taken.add(key);
       } else {
-        fail(what, `unsupported array value for ${JSON.stringify(key)}: ${JSON.stringify(value)}`);
+        fail(
+          what,
+          `unsupported array value for ${JSON.stringify(key)}: ${JSON.stringify(value)}`,
+        );
       }
     } else {
       fail(
         what,
-        `nested object for metric ${JSON.stringify(key)} has no relational mapping — declare one`
+        `nested object for metric ${JSON.stringify(key)} has no relational mapping — declare one`,
       );
     }
   }
@@ -161,8 +175,8 @@ interface Collected {
 }
 
 function kindOf(value: Scalar): string {
-  if (value === null) return 'null';
-  if (typeof value === 'number') return Number.isInteger(value) ? 'int' : 'num';
+  if (value === null) return "null";
+  if (typeof value === "number") return Number.isInteger(value) ? "int" : "num";
   return typeof value;
 }
 
@@ -176,7 +190,7 @@ function projectRecordMap(
   what: string,
   idColumn: string,
   extra: Record<string, Scalar>,
-  collected: Collected
+  collected: Collected,
 ): void {
   const records = assertRecord(data, what);
   for (const id of Object.keys(records).sort()) {
@@ -208,7 +222,7 @@ function projectSheepConcentration(
   data: unknown,
   what: string,
   extra: Record<string, Scalar>,
-  collected: Collected
+  collected: Collected,
 ): void {
   const top = assertRecord(data, what);
   const track = (row: Record<string, Scalar>): void => {
@@ -228,38 +242,42 @@ function projectSheepConcentration(
     for (const key of Object.keys(stages).sort()) {
       const node = stages[key];
       if (!isRecord(node)) {
-        fail('relational', `${what}.${animalClass}.${key}: expected an object`);
+        fail("relational", `${what}.${animalClass}.${key}: expected an object`);
       }
       const values = Object.values(node as Record<string, unknown>);
       const isFlat = values.every(
         (e) =>
           e === null ||
-          ['string', 'number', 'boolean'].includes(typeof e) ||
+          ["string", "number", "boolean"].includes(typeof e) ||
           (Array.isArray(e) &&
             (e as unknown[]).every(
-              (x) => x === null || ['string', 'number', 'boolean'].includes(typeof x)
-            ))
+              (x) =>
+                x === null ||
+                ["string", "number", "boolean"].includes(typeof x),
+            )),
       );
       if (isFlat) {
         // Weight-direct row: no stage in the source.
         const row: Record<string, Scalar> = {
           ...extra,
           animal_class: animalClass,
-          stage: '',
+          stage: "",
           body_weight_kg: key,
         };
         metricCells(
           node as Record<string, unknown>,
           `${what}.${animalClass}.${key}`,
           row,
-          new Set(Object.keys(row))
+          new Set(Object.keys(row)),
         );
         track(row);
       } else {
-        for (const weight of Object.keys(node as Record<string, unknown>).sort()) {
+        for (const weight of Object.keys(
+          node as Record<string, unknown>,
+        ).sort()) {
           const record = assertRecord(
             (node as Record<string, unknown>)[weight],
-            `${what}.${animalClass}.${key}.${weight}`
+            `${what}.${animalClass}.${key}.${weight}`,
           );
           const row: Record<string, Scalar> = {
             ...extra,
@@ -271,7 +289,7 @@ function projectSheepConcentration(
             record,
             `${what}.${animalClass}.${key}.${weight}`,
             row,
-            new Set(Object.keys(row))
+            new Set(Object.keys(row)),
           );
           track(row);
         }
@@ -291,18 +309,21 @@ function projectNested(
   levels: readonly string[],
   innerPath: readonly string[],
   extra: Record<string, Scalar>,
-  collected: Collected
+  collected: Collected,
 ): void {
   const walk = (
     node: unknown,
     depth: number,
     prefix: Record<string, Scalar>,
-    path: string
+    path: string,
   ): void => {
     if (depth === levels.length) {
       const record = assertRecord(node, path);
       const row: Record<string, Scalar> = { ...extra, ...prefix };
-      const taken = new Set<string>([...Object.keys(extra), ...Object.keys(prefix)]);
+      const taken = new Set<string>([
+        ...Object.keys(extra),
+        ...Object.keys(prefix),
+      ]);
       metricCells(record, path, row, taken);
       for (const [k, v] of Object.entries(row)) {
         if (v !== null && v !== undefined) {
@@ -319,14 +340,19 @@ function projectNested(
     }
     const group = assertRecord(node, path);
     for (const key of Object.keys(group).sort()) {
-      walk(group[key], depth + 1, { ...prefix, [levels[depth] as string]: key }, `${path}.${key}`);
+      walk(
+        group[key],
+        depth + 1,
+        { ...prefix, [levels[depth] as string]: key },
+        `${path}.${key}`,
+      );
     }
   };
   let node = data;
   let path = what;
   for (const step of innerPath) {
     if (!isRecord(node) || !Object.prototype.hasOwnProperty.call(node, step)) {
-      fail(what, `inner path $.${innerPath.join('.')} does not resolve`);
+      fail(what, `inner path $.${innerPath.join(".")} does not resolve`);
     }
     node = (node as Record<string, unknown>)[step];
     path += `.${step}`;
@@ -342,7 +368,7 @@ function projectMatrix(
   colColumn: string,
   valueColumn: string,
   extra: Record<string, Scalar>,
-  collected: Collected
+  collected: Collected,
 ): void {
   const matrix = assertRecord(data, what);
   for (const rowKey of Object.keys(matrix).sort()) {
@@ -350,11 +376,15 @@ function projectMatrix(
     for (const colKey of Object.keys(cols).sort()) {
       const value = cols[colKey];
       if (value === null || value === undefined) continue;
-      if (typeof value !== 'number' && typeof value !== 'string' && typeof value !== 'boolean') {
-        fail(`${what}.${rowKey}.${colKey}`, 'matrix cells must be scalars');
+      if (
+        typeof value !== "number" &&
+        typeof value !== "string" &&
+        typeof value !== "boolean"
+      ) {
+        fail(`${what}.${rowKey}.${colKey}`, "matrix cells must be scalars");
       }
-      if (typeof value === 'number' && !Number.isFinite(value)) {
-        fail(`${what}.${rowKey}.${colKey}`, 'non-finite number');
+      if (typeof value === "number" && !Number.isFinite(value)) {
+        fail(`${what}.${rowKey}.${colKey}`, "non-finite number");
       }
       const row: Record<string, Scalar> = {
         ...extra,
@@ -376,7 +406,7 @@ function projectMatrix(
 interface TableBuild {
   table: string;
   comment?: string;
-  idColumns: { name: string; comment?: string; kind?: 'text' | 'integer' }[];
+  idColumns: { name: string; comment?: string; kind?: "text" | "integer" }[];
   /** Primary key override; defaults to all id columns in order. */
   pk?: readonly string[];
   fks?: readonly RelForeignKey[];
@@ -387,29 +417,37 @@ interface TableBuild {
 function finishTable(
   build: TableBuild,
   collected: Collected,
-  speciesFk: boolean
+  speciesFk: boolean,
 ): { table: RelTable; rows: Record<string, Scalar>[] } {
   const idNames = new Set(build.idColumns.map((c) => c.name));
   const columns: RelColumn[] = [];
   for (const id of build.idColumns) {
     columns.push({
       name: id.name,
-      kind: id.kind ?? 'text',
+      kind: id.kind ?? "text",
       nullable: false,
       comment: id.comment,
     });
   }
   for (const metric of [...collected.metricKinds.keys()].sort()) {
     if (idNames.has(metric)) continue;
-    const kinds = [...(collected.metricKinds.get(metric) ?? new Set())].filter((k) => k !== 'null');
-    if (kinds.includes('string') && (kinds.includes('int') || kinds.includes('num'))) {
-      fail(build.table, `mixed text/numeric values for column ${JSON.stringify(metric)}`);
+    const kinds = [...(collected.metricKinds.get(metric) ?? new Set())].filter(
+      (k) => k !== "null",
+    );
+    if (
+      kinds.includes("string") &&
+      (kinds.includes("int") || kinds.includes("num"))
+    ) {
+      fail(
+        build.table,
+        `mixed text/numeric values for column ${JSON.stringify(metric)}`,
+      );
     }
-    const kind = kinds.includes('string')
-      ? 'text'
-      : kinds.includes('boolean') && kinds.length === 1
-        ? 'boolean'
-        : 'numeric';
+    const kind = kinds.includes("string")
+      ? "text"
+      : kinds.includes("boolean") && kinds.length === 1
+        ? "boolean"
+        : "numeric";
     columns.push({ name: metric, kind, nullable: true });
   }
   // Deterministic column order: id columns first (declared order), then metrics sorted.
@@ -423,9 +461,9 @@ function finishTable(
       ...(speciesFk
         ? [
             {
-              columns: ['species_id'],
-              refTable: 'species',
-              refColumns: ['id'],
+              columns: ["species_id"],
+              refTable: "species",
+              refColumns: ["id"],
             } as RelForeignKey,
           ]
         : []),
@@ -441,26 +479,41 @@ function newCollected(): Collected {
   return { rows: [], metricKinds: new Map() };
 }
 
-const SPECIES_FK_COMMENT = 'Owning species; references species(id).';
+const SPECIES_FK_COMMENT = "Owning species; references species(id).";
 
 /** All seven species ids in canonical order. */
-export const REL_SPECIES_ORDER = ['beef', 'dairy', 'goat', 'horse', 'poultry', 'rabbit', 'sheep'];
+export const REL_SPECIES_ORDER = [
+  "beef",
+  "dairy",
+  "goat",
+  "horse",
+  "poultry",
+  "rabbit",
+  "sheep",
+];
 
 export function buildRelationalModel(
   model: DataModel,
-  opts?: { only?: readonly string[]; generatorVersion?: string }
+  opts?: { only?: readonly string[]; generatorVersion?: string },
 ): RelationalModel {
-  const generatorVersion = opts?.generatorVersion ?? '1.0.0';
+  const generatorVersion = opts?.generatorVersion ?? "1.0.0";
   const wanted = [...(opts?.only ?? model.metadata.speciesIds)].filter((id) =>
-    model.metadata.speciesIds.includes(id)
+    model.metadata.speciesIds.includes(id),
   );
-  const unknown = [...(opts?.only ?? [])].filter((id) => !model.metadata.speciesIds.includes(id));
-  if (unknown.length > 0) fail('relational', `unknown species: ${unknown.join(', ')}`);
+  const unknown = [...(opts?.only ?? [])].filter(
+    (id) => !model.metadata.speciesIds.includes(id),
+  );
+  if (unknown.length > 0)
+    fail("relational", `unknown species: ${unknown.join(", ")}`);
   const ordered = REL_SPECIES_ORDER.filter((id) => wanted.includes(id));
 
   const tables: RelTable[] = [];
   const rows: RelRow[] = [];
-  const push = (table: RelTable, scope: string, values: Record<string, Scalar>): void => {
+  const push = (
+    table: RelTable,
+    scope: string,
+    values: Record<string, Scalar>,
+  ): void => {
     const full: Record<string, Scalar> = {};
     for (const col of table.columns) {
       full[col.name] = Object.prototype.hasOwnProperty.call(values, col.name)
@@ -472,20 +525,21 @@ export function buildRelationalModel(
 
   // ── species ──────────────────────────────────────────────────────────
   const speciesTable: RelTable = {
-    name: 'species',
-    comment: 'Species with generated datasets; every species-scoped row references this.',
+    name: "species",
+    comment:
+      "Species with generated datasets; every species-scoped row references this.",
     columns: [
       {
-        name: 'id',
-        kind: 'text',
+        name: "id",
+        kind: "text",
         nullable: false,
-        comment: 'Stable species id.',
+        comment: "Stable species id.",
       },
-      { name: 'display_name', kind: 'text', nullable: false },
-      { name: 'data_version', kind: 'text', nullable: false },
-      { name: 'source_dir', kind: 'text', nullable: false },
+      { name: "display_name", kind: "text", nullable: false },
+      { name: "data_version", kind: "text", nullable: false },
+      { name: "source_dir", kind: "text", nullable: false },
     ],
-    pk: ['id'],
+    pk: ["id"],
     fks: [],
     uniques: [],
     indexes: [],
@@ -493,11 +547,11 @@ export function buildRelationalModel(
   tables.push(speciesTable);
   for (const id of ordered) {
     const entry = model.species.get(id);
-    if (!entry) fail('relational', `unknown species in model: ${id}`);
+    if (!entry) fail("relational", `unknown species in model: ${id}`);
     push(speciesTable, id, {
       id,
       display_name: String(entry.definition.displayName),
-      data_version: String(model.metadata.dataVersions[id] ?? '1.0.0'),
+      data_version: String(model.metadata.dataVersions[id] ?? "1.0.0"),
       source_dir: String(entry.definition.sourceDirectory),
     });
   }
@@ -507,17 +561,20 @@ export function buildRelationalModel(
   // at projection time); the union table avoids duplicating shared rows ×7
   // while horse keeps its genuinely own catalog. `catalog_source` records
   // provenance per row.
-  const sharedFeeds = assertRecord(model.shared.files.get('feeds.json'), 'shared/feeds.json');
+  const sharedFeeds = assertRecord(
+    model.shared.files.get("feeds.json"),
+    "shared/feeds.json",
+  );
   const horseFeeds = assertRecord(
-    model.species.get('horse')?.datasets.get('feeds')?.data ?? {},
-    'horse/feeds.json'
+    model.species.get("horse")?.datasets.get("feeds")?.data ?? {},
+    "horse/feeds.json",
   );
   for (const id of Object.keys(horseFeeds)) {
     if (Object.prototype.hasOwnProperty.call(sharedFeeds, id)) {
       if (canonicalize(sharedFeeds[id]) !== canonicalize(horseFeeds[id])) {
         fail(
-          'relational',
-          `feed id ${JSON.stringify(id)} differs between shared and horse catalogs`
+          "relational",
+          `feed id ${JSON.stringify(id)} differs between shared and horse catalogs`,
         );
       }
     }
@@ -525,69 +582,70 @@ export function buildRelationalModel(
   const feedCollected = newCollected();
   projectRecordMap(
     sharedFeeds,
-    'shared/feeds.json',
-    'feed_id',
-    { catalog_source: 'shared' },
-    feedCollected
+    "shared/feeds.json",
+    "feed_id",
+    { catalog_source: "shared" },
+    feedCollected,
   );
   projectRecordMap(
     horseFeeds,
-    'horse/feeds.json',
-    'feed_id',
-    { catalog_source: 'horse' },
-    feedCollected
+    "horse/feeds.json",
+    "feed_id",
+    { catalog_source: "horse" },
+    feedCollected,
   );
   // `type` and `catalog_source` are text; everything else numeric-or-text by inference.
   const { table: feedsTable, rows: feedRows } = finishTable(
     {
-      table: 'feeds',
-      comment: 'Union feed catalog (shared + horse-own). Species membership via species_feeds.',
+      table: "feeds",
+      comment:
+        "Union feed catalog (shared + horse-own). Species membership via species_feeds.",
       idColumns: [
-        { name: 'feed_id', comment: 'Stable feed identifier.' },
+        { name: "feed_id", comment: "Stable feed identifier." },
         {
-          name: 'catalog_source',
+          name: "catalog_source",
           comment: "'shared' or 'horse' catalog provenance.",
         },
       ],
       // The union is disjoint by feed id (verified above): provenance is an
       // attribute, not identity.
-      pk: ['feed_id'],
+      pk: ["feed_id"],
     },
     feedCollected,
-    false
+    false,
   );
   tables.push(feedsTable);
-  for (const row of feedRows) push(feedsTable, 'shared', row);
+  for (const row of feedRows) push(feedsTable, "shared", row);
 
   const junctionTable: RelTable = {
-    name: 'species_feeds',
-    comment: 'Which feeds each species uses (its effective merged feed list).',
+    name: "species_feeds",
+    comment: "Which feeds each species uses (its effective merged feed list).",
     columns: [
       {
-        name: 'species_id',
-        kind: 'text',
+        name: "species_id",
+        kind: "text",
         nullable: false,
         comment: SPECIES_FK_COMMENT,
       },
       {
-        name: 'feed_id',
-        kind: 'text',
+        name: "feed_id",
+        kind: "text",
         nullable: false,
-        comment: 'References feeds(feed_id).',
+        comment: "References feeds(feed_id).",
       },
     ],
-    pk: ['species_id', 'feed_id'],
+    pk: ["species_id", "feed_id"],
     fks: [
-      { columns: ['species_id'], refTable: 'species', refColumns: ['id'] },
-      { columns: ['feed_id'], refTable: 'feeds', refColumns: ['feed_id'] },
+      { columns: ["species_id"], refTable: "species", refColumns: ["id"] },
+      { columns: ["feed_id"], refTable: "feeds", refColumns: ["feed_id"] },
     ],
     uniques: [],
-    indexes: [{ name: 'ix_species_feeds_feed', columns: ['feed_id'] }],
+    indexes: [{ name: "ix_species_feeds_feed", columns: ["feed_id"] }],
   };
   tables.push(junctionTable);
   for (const id of ordered) {
     const { datasets } = effectiveDatasets(model, id);
-    const feeds = datasets.find((d) => d.exportName === 'feeds');
+    const feeds = datasets.find((d) => d.exportName === "feeds");
     const keys = isRecord(feeds?.data)
       ? Object.keys(feeds.data as Record<string, unknown>).sort()
       : [];
@@ -603,27 +661,37 @@ export function buildRelationalModel(
     const entryCollected = newCollected();
     const limitCollected = newCollected();
     const horseConstraints = assertRecord(
-      model.species.get('horse')?.datasets.get('feedConstraints')?.data ?? {},
-      'horse/feed-constraints.json'
+      model.species.get("horse")?.datasets.get("feedConstraints")?.data ?? {},
+      "horse/feed-constraints.json",
     );
     for (const feedId of Object.keys(horseConstraints).sort()) {
-      const entry = assertRecord(horseConstraints[feedId], `horse/feed-constraints.json.${feedId}`);
+      const entry = assertRecord(
+        horseConstraints[feedId],
+        `horse/feed-constraints.json.${feedId}`,
+      );
       const limits =
-        entry['limits'] !== undefined
-          ? assertRecord(entry['limits'], `horse limits ${feedId}`)
+        entry["limits"] !== undefined
+          ? assertRecord(entry["limits"], `horse limits ${feedId}`)
           : {};
       const limitNames = Object.keys(limits).sort();
       const entryRow: Record<string, Scalar> = {
-        species_id: 'horse',
+        species_id: "horse",
         feed_id: feedId,
-        solver: typeof entry['solver'] === 'string' ? (entry['solver'] as string) : null,
+        solver:
+          typeof entry["solver"] === "string"
+            ? (entry["solver"] as string)
+            : null,
         warning_message:
-          typeof entry['warningMessage'] === 'string' ? (entry['warningMessage'] as string) : null,
+          typeof entry["warningMessage"] === "string"
+            ? (entry["warningMessage"] as string)
+            : null,
         recommendation:
-          typeof entry['recommendation'] === 'string' ? (entry['recommendation'] as string) : null,
+          typeof entry["recommendation"] === "string"
+            ? (entry["recommendation"] as string)
+            : null,
       };
       entryCollected.rows.push(entryRow);
-      for (const k of ['solver', 'warning_message', 'recommendation']) {
+      for (const k of ["solver", "warning_message", "recommendation"]) {
         const v = entryRow[k];
         if (v === null) continue;
         let set = entryCollected.metricKinds.get(k);
@@ -634,86 +702,100 @@ export function buildRelationalModel(
         set.add(kindOf(v));
       }
       for (const limitName of limitNames) {
-        const limit = assertRecord(limits[limitName], `horse limits ${feedId}.${limitName}`);
-        if (typeof limit['value'] !== 'number' || !Number.isFinite(limit['value'] as number)) {
-          fail('relational', `horse limit ${feedId}.${limitName} value must be a finite number`);
+        const limit = assertRecord(
+          limits[limitName],
+          `horse limits ${feedId}.${limitName}`,
+        );
+        if (
+          typeof limit["value"] !== "number" ||
+          !Number.isFinite(limit["value"] as number)
+        ) {
+          fail(
+            "relational",
+            `horse limit ${feedId}.${limitName} value must be a finite number`,
+          );
         }
         limitCollected.rows.push({
-          species_id: 'horse',
+          species_id: "horse",
           feed_id: feedId,
           limit_name: limitName,
-          limit_value: limit['value'] as number,
+          limit_value: limit["value"] as number,
         });
-        let set = limitCollected.metricKinds.get('limit_value');
+        let set = limitCollected.metricKinds.get("limit_value");
         if (!set) {
           set = new Set();
-          limitCollected.metricKinds.set('limit_value', set);
+          limitCollected.metricKinds.set("limit_value", set);
         }
-        set.add('num');
+        set.add("num");
       }
     }
     // Other species declare only `{}` constraint entries — assert that, then skip.
     for (const id of ordered) {
-      if (id === 'horse') continue;
-      const data = model.species.get(id)?.datasets.get('feedConstraints')?.data;
+      if (id === "horse") continue;
+      const data = model.species.get(id)?.datasets.get("feedConstraints")?.data;
       const records = assertRecord(data, `${id}/feed-constraints.json`);
       for (const feedId of Object.keys(records)) {
         const entry = records[feedId];
         if (!isRecord(entry) || Object.keys(entry).length > 0) {
           fail(
-            'relational',
-            `${id} constraint ${JSON.stringify(feedId)} is non-empty but has no relational mapping`
+            "relational",
+            `${id} constraint ${JSON.stringify(feedId)} is non-empty but has no relational mapping`,
           );
         }
       }
     }
     const entryBuilt = finishTable(
       {
-        table: 'feed_constraints',
+        table: "feed_constraints",
         comment:
-          'Solver constraint entries per feed (messages live here; numeric limits in feed_constraint_limits).',
+          "Solver constraint entries per feed (messages live here; numeric limits in feed_constraint_limits).",
         idColumns: [
-          { name: 'species_id', comment: SPECIES_FK_COMMENT },
-          { name: 'feed_id', comment: 'References feeds(feed_id).' },
+          { name: "species_id", comment: SPECIES_FK_COMMENT },
+          { name: "feed_id", comment: "References feeds(feed_id)." },
         ],
-        fks: [{ columns: ['feed_id'], refTable: 'feeds', refColumns: ['feed_id'] }],
-        indexes: [{ name: 'ix_feed_constraints_feed', columns: ['feed_id'] }],
+        fks: [
+          { columns: ["feed_id"], refTable: "feeds", refColumns: ["feed_id"] },
+        ],
+        indexes: [{ name: "ix_feed_constraints_feed", columns: ["feed_id"] }],
       },
       entryCollected,
-      true
+      true,
     );
     tables.push(entryBuilt.table);
-    for (const row of entryBuilt.rows) push(entryBuilt.table, 'horse', row);
+    for (const row of entryBuilt.rows) push(entryBuilt.table, "horse", row);
     const limitBuilt = finishTable(
       {
-        table: 'feed_constraint_limits',
-        comment: 'Numeric solver limits per constrained feed (one row per named limit).',
+        table: "feed_constraint_limits",
+        comment:
+          "Numeric solver limits per constrained feed (one row per named limit).",
         idColumns: [
-          { name: 'species_id', comment: SPECIES_FK_COMMENT },
+          { name: "species_id", comment: SPECIES_FK_COMMENT },
           {
-            name: 'feed_id',
-            comment: 'References feed_constraints(feed_id) within the species.',
+            name: "feed_id",
+            comment: "References feed_constraints(feed_id) within the species.",
           },
           {
-            name: 'limit_name',
-            comment: 'Constraint limit name (e.g. maxFraction).',
+            name: "limit_name",
+            comment: "Constraint limit name (e.g. maxFraction).",
           },
         ],
         fks: [
-          { columns: ['feed_id'], refTable: 'feeds', refColumns: ['feed_id'] },
+          { columns: ["feed_id"], refTable: "feeds", refColumns: ["feed_id"] },
           {
-            columns: ['species_id', 'feed_id'],
-            refTable: 'feed_constraints',
-            refColumns: ['species_id', 'feed_id'],
+            columns: ["species_id", "feed_id"],
+            refTable: "feed_constraints",
+            refColumns: ["species_id", "feed_id"],
           },
         ],
-        indexes: [{ name: 'ix_feed_constraint_limits_feed', columns: ['feed_id'] }],
+        indexes: [
+          { name: "ix_feed_constraint_limits_feed", columns: ["feed_id"] },
+        ],
       },
       limitCollected,
-      true
+      true,
     );
     tables.push(limitBuilt.table);
-    for (const row of limitBuilt.rows) push(limitBuilt.table, 'horse', row);
+    for (const row of limitBuilt.rows) push(limitBuilt.table, "horse", row);
   }
 
   interface DatasetPlan {
@@ -742,129 +824,132 @@ export function buildRelationalModel(
   }
   const plans: DatasetPlan[] = [
     {
-      species: 'horse',
-      dataset: 'requirements',
-      table: 'horse_requirements',
-      comment: 'Requirements by body weight and condition.',
-      levels: ['body_weight_kg', 'condition'],
+      species: "horse",
+      dataset: "requirements",
+      table: "horse_requirements",
+      comment: "Requirements by body weight and condition.",
+      levels: ["body_weight_kg", "condition"],
     },
     {
-      species: 'horse',
-      dataset: 'mineralRequirements',
-      table: 'horse_mineral_requirements',
-      comment: 'Mineral requirements by condition; [min,max] ranges split.',
-      levels: ['condition'],
+      species: "horse",
+      dataset: "mineralRequirements",
+      table: "horse_mineral_requirements",
+      comment: "Mineral requirements by condition; [min,max] ranges split.",
+      levels: ["condition"],
     },
     {
-      species: 'horse',
-      dataset: 'consumption',
-      table: 'horse_consumption',
-      comment: 'Voluntary intake ranges by condition (min/max pairs).',
-      levels: ['condition'],
+      species: "horse",
+      dataset: "consumption",
+      table: "horse_consumption",
+      comment: "Voluntary intake ranges by condition (min/max pairs).",
+      levels: ["condition"],
     },
     {
-      species: 'horse',
-      dataset: 'dryMatterBasis',
-      table: 'horse_dry_matter_basis',
-      comment: 'Requirements per dry-matter basis and condition.',
-      levels: ['basis', 'condition'],
+      species: "horse",
+      dataset: "dryMatterBasis",
+      table: "horse_dry_matter_basis",
+      comment: "Requirements per dry-matter basis and condition.",
+      levels: ["basis", "condition"],
     },
     {
-      species: 'dairy',
-      dataset: 'requirements',
-      table: 'dairy_requirements',
-      comment: 'Requirements by group and body weight.',
-      levels: ['group_name', 'body_weight_kg'],
+      species: "dairy",
+      dataset: "requirements",
+      table: "dairy_requirements",
+      comment: "Requirements by group and body weight.",
+      levels: ["group_name", "body_weight_kg"],
     },
     {
-      species: 'dairy',
-      dataset: 'milkProduction',
-      table: 'dairy_milk_production',
-      comment: 'Milk production requirements by fat class.',
-      levels: ['fat_class'],
+      species: "dairy",
+      dataset: "milkProduction",
+      table: "dairy_milk_production",
+      comment: "Milk production requirements by fat class.",
+      levels: ["fat_class"],
     },
     {
-      species: 'dairy',
-      dataset: 'lactation',
-      table: 'dairy_lactation',
-      comment: 'Lactation weight-change allowances.',
-      levels: ['direction'],
+      species: "dairy",
+      dataset: "lactation",
+      table: "dairy_lactation",
+      comment: "Lactation weight-change allowances.",
+      levels: ["direction"],
     },
     {
-      species: 'dairy',
-      dataset: 'dryMatterIntake',
-      table: 'dairy_dry_matter_intake',
-      comment: 'Dry-matter intake matrix unpivoted (fcm class × body weight).',
+      species: "dairy",
+      dataset: "dryMatterIntake",
+      table: "dairy_dry_matter_intake",
+      comment: "Dry-matter intake matrix unpivoted (fcm class × body weight).",
       levels: [],
-      innerPath: ['data'],
-      matrix: { row: 'fcm_class', col: 'body_weight_kg', value: 'intake_kg' },
+      innerPath: ["data"],
+      matrix: { row: "fcm_class", col: "body_weight_kg", value: "intake_kg" },
     },
     {
-      species: 'beef',
-      dataset: 'requirements',
-      table: 'beef_requirements',
-      comment: 'Requirements by subtype (heifer/steer) and body weight; ration options numbered.',
-      levels: ['subtype'],
-      innerPath: ['requirements'],
-      recordArray: { inner: [], indexColumn: 'option_index' },
+      species: "beef",
+      dataset: "requirements",
+      table: "beef_requirements",
+      comment:
+        "Requirements by subtype (heifer/steer) and body weight; ration options numbered.",
+      levels: ["subtype"],
+      innerPath: ["requirements"],
+      recordArray: { inner: [], indexColumn: "option_index" },
     },
     {
-      species: 'goat',
-      dataset: 'requirements',
-      table: 'goat_requirements',
-      comment: 'Requirements by section, activity and body weight.',
-      levels: ['section_name', 'activity', 'body_weight_kg'],
+      species: "goat",
+      dataset: "requirements",
+      table: "goat_requirements",
+      comment: "Requirements by section, activity and body weight.",
+      levels: ["section_name", "activity", "body_weight_kg"],
     },
     {
-      species: 'sheep',
-      dataset: 'requirements',
-      table: 'sheep_requirements',
-      comment: 'Requirements by stage and body weight.',
-      levels: ['stage', 'body_weight_kg'],
+      species: "sheep",
+      dataset: "requirements",
+      table: "sheep_requirements",
+      comment: "Requirements by stage and body weight.",
+      levels: ["stage", "body_weight_kg"],
       branches: [
         {
-          topKey: 'requirements',
-          table: 'sheep_requirements',
-          comment: 'Requirements by stage and body weight.',
-          levels: ['stage', 'body_weight_kg'],
+          topKey: "requirements",
+          table: "sheep_requirements",
+          comment: "Requirements by stage and body weight.",
+          levels: ["stage", "body_weight_kg"],
         },
         {
-          topKey: 'concentrationsPercent',
-          table: 'sheep_concentration_percent',
+          topKey: "concentrationsPercent",
+          table: "sheep_concentration_percent",
           comment:
             "Ration concentration percentages by animal class, stage and body weight (stage '' = weight-direct rows).",
-          levels: ['animal_class', 'stage', 'body_weight_kg'],
+          levels: ["animal_class", "stage", "body_weight_kg"],
           raggedStage: true,
         },
       ],
     },
     {
-      species: 'rabbit',
-      dataset: 'requirements',
-      table: 'rabbit_requirements',
-      comment: 'Requirements by stage.',
-      levels: ['stage'],
+      species: "rabbit",
+      dataset: "requirements",
+      table: "rabbit_requirements",
+      comment: "Requirements by stage.",
+      levels: ["stage"],
     },
   ];
   for (const plan of plans) {
     if (!ordered.includes(plan.species)) continue;
-    const data = model.species.get(plan.species)?.datasets.get(plan.dataset)?.data;
+    const data = model.species
+      .get(plan.species)
+      ?.datasets.get(plan.dataset)?.data;
     const emitOne = (
       tableName: string,
       comment: string,
-      idCols: { name: string; comment?: string; kind?: 'text' | 'integer' }[],
-      collected: Collected
+      idCols: { name: string; comment?: string; kind?: "text" | "integer" }[],
+      collected: Collected,
     ): void => {
       const { table, rows: tRows } = finishTable(
         { table: tableName, comment, idColumns: idCols },
         collected,
-        true
+        true,
       );
       tables.push(table);
       for (const row of tRows) push(table, plan.species, row);
     };
     const levelIdCols = (levels: readonly string[]) => [
-      { name: 'species_id', comment: SPECIES_FK_COMMENT },
+      { name: "species_id", comment: SPECIES_FK_COMMENT },
       ...levels.map((l) => ({
         name: l,
         comment: `Level key (${plan.species}/${plan.dataset}).` as string,
@@ -878,8 +963,8 @@ export function buildRelationalModel(
       const actual = Object.keys(top).sort();
       if (JSON.stringify(actual) !== JSON.stringify(expected)) {
         fail(
-          'relational',
-          `${plan.species}/${plan.dataset} top keys ${JSON.stringify(actual)} do not match declared branches ${JSON.stringify(expected)}`
+          "relational",
+          `${plan.species}/${plan.dataset} top keys ${JSON.stringify(actual)} do not match declared branches ${JSON.stringify(expected)}`,
         );
       }
       for (const branch of plan.branches) {
@@ -889,7 +974,7 @@ export function buildRelationalModel(
             top[branch.topKey],
             `${plan.species}/${plan.dataset}.${branch.topKey}`,
             extra,
-            branchCollected
+            branchCollected,
           );
         } else {
           projectNested(
@@ -898,18 +983,29 @@ export function buildRelationalModel(
             branch.levels,
             [],
             extra,
-            branchCollected
+            branchCollected,
           );
         }
-        emitOne(branch.table, branch.comment, levelIdCols(branch.levels), branchCollected);
+        emitOne(
+          branch.table,
+          branch.comment,
+          levelIdCols(branch.levels),
+          branchCollected,
+        );
       }
       continue;
     }
     if (plan.matrix) {
       let node: unknown = data;
       for (const step of plan.innerPath ?? []) {
-        if (!isRecord(node) || !Object.prototype.hasOwnProperty.call(node, step)) {
-          fail('relational', `${plan.species}/${plan.dataset}: inner path does not resolve`);
+        if (
+          !isRecord(node) ||
+          !Object.prototype.hasOwnProperty.call(node, step)
+        ) {
+          fail(
+            "relational",
+            `${plan.species}/${plan.dataset}: inner path does not resolve`,
+          );
         }
         node = (node as Record<string, unknown>)[step];
       }
@@ -920,7 +1016,7 @@ export function buildRelationalModel(
         plan.matrix.col,
         plan.matrix.value,
         extra,
-        collected
+        collected,
       );
     } else if (plan.recordArray) {
       // {subtype: {requirements: {weight: [records...]}}} → one row per
@@ -929,27 +1025,33 @@ export function buildRelationalModel(
       for (const group of Object.keys(top).sort()) {
         let node: unknown = top[group];
         for (const step of plan.innerPath ?? []) {
-          if (!isRecord(node) || !Object.prototype.hasOwnProperty.call(node, step)) {
+          if (
+            !isRecord(node) ||
+            !Object.prototype.hasOwnProperty.call(node, step)
+          ) {
             fail(
-              'relational',
-              `${plan.species}/${plan.dataset}.${group}: inner path does not resolve`
+              "relational",
+              `${plan.species}/${plan.dataset}.${group}: inner path does not resolve`,
             );
           }
           node = (node as Record<string, unknown>)[step];
         }
-        const byWeight = assertRecord(node, `${plan.species}/${plan.dataset}.${group}`);
+        const byWeight = assertRecord(
+          node,
+          `${plan.species}/${plan.dataset}.${group}`,
+        );
         for (const weight of Object.keys(byWeight).sort()) {
           const options = byWeight[weight];
           if (!Array.isArray(options)) {
             fail(
-              'relational',
-              `${plan.species}/${plan.dataset}.${group}.${weight}: expected an array of ration-option records`
+              "relational",
+              `${plan.species}/${plan.dataset}.${group}.${weight}: expected an array of ration-option records`,
             );
           }
           options.forEach((option, index) => {
             const record = assertRecord(
               option,
-              `${plan.species}/${plan.dataset}.${group}.${weight}[${index}]`
+              `${plan.species}/${plan.dataset}.${group}.${weight}[${index}]`,
             );
             const row: Record<string, Scalar> = {
               ...extra,
@@ -962,7 +1064,7 @@ export function buildRelationalModel(
               record,
               `${plan.species}/${plan.dataset}.${group}.${weight}[${index}]`,
               row,
-              taken
+              taken,
             );
             for (const [k, v] of Object.entries(row)) {
               if (v === null || v === undefined) continue;
@@ -978,7 +1080,7 @@ export function buildRelationalModel(
         }
       }
       // option_index is structural: integer, never a metric.
-      collected.metricKinds.set(plan.recordArray.indexColumn, new Set(['int']));
+      collected.metricKinds.set(plan.recordArray.indexColumn, new Set(["int"]));
     } else {
       projectNested(
         data,
@@ -986,25 +1088,27 @@ export function buildRelationalModel(
         plan.levels,
         plan.innerPath ?? [],
         extra,
-        collected
+        collected,
       );
     }
     // Level/id columns: species_id + declared levels (+ matrix axes or
     // beef's body weight + option index).
     const idCols = [
-      { name: 'species_id', comment: SPECIES_FK_COMMENT },
+      { name: "species_id", comment: SPECIES_FK_COMMENT },
       ...plan.levels.map((l) => ({
         name: l,
         comment: `Level key (${plan.species}/${plan.dataset}).`,
       })),
-      ...(plan.matrix ? [{ name: plan.matrix.row }, { name: plan.matrix.col }] : []),
+      ...(plan.matrix
+        ? [{ name: plan.matrix.row }, { name: plan.matrix.col }]
+        : []),
       ...(plan.recordArray
         ? [
-            { name: 'body_weight_kg' },
+            { name: "body_weight_kg" },
             {
               name: plan.recordArray.indexColumn,
-              kind: 'integer' as const,
-              comment: 'Position of the ration option in the source array.',
+              kind: "integer" as const,
+              comment: "Position of the ration option in the source array.",
             },
           ]
         : []),
@@ -1015,33 +1119,34 @@ export function buildRelationalModel(
 
   // ── horse minerals_limits ─────────────────────────────────────────────
   {
-    if (ordered.includes('horse')) {
+    if (ordered.includes("horse")) {
       const data = assertRecord(
-        model.species.get('horse')?.datasets.get('mineralsLimits')?.data ?? {},
-        'horse/minerals-limits.json'
+        model.species.get("horse")?.datasets.get("mineralsLimits")?.data ?? {},
+        "horse/minerals-limits.json",
       );
       const collected = newCollected();
       projectRecordMap(
         data,
-        'horse/minerals-limits.json',
-        'mineral',
-        { species_id: 'horse' },
-        collected
+        "horse/minerals-limits.json",
+        "mineral",
+        { species_id: "horse" },
+        collected,
       );
       const { table, rows: mRows } = finishTable(
         {
-          table: 'horse_mineral_limits',
-          comment: 'Horse mineral tolerance limits (unit + min/max + tolerance).',
+          table: "horse_mineral_limits",
+          comment:
+            "Horse mineral tolerance limits (unit + min/max + tolerance).",
           idColumns: [
-            { name: 'species_id', comment: SPECIES_FK_COMMENT },
-            { name: 'mineral', comment: 'Mineral name (e.g. calcium).' },
+            { name: "species_id", comment: SPECIES_FK_COMMENT },
+            { name: "mineral", comment: "Mineral name (e.g. calcium)." },
           ],
         },
         collected,
-        true
+        true,
       );
       tables.push(table);
-      for (const row of mRows) push(table, 'horse', row);
+      for (const row of mRows) push(table, "horse", row);
     }
   }
 
@@ -1053,7 +1158,7 @@ export function buildRelationalModel(
     data: unknown,
     what: string,
     extra: Record<string, Scalar>,
-    collected: Collected
+    collected: Collected,
   ): void => {
     const sections = assertRecord(data, what);
     for (const section of Object.keys(sections).sort()) {
@@ -1063,8 +1168,8 @@ export function buildRelationalModel(
       const scalars = subKeys.filter((k) => !groups.includes(k));
       if (groups.length > 0 && scalars.length > 0) {
         fail(
-          'relational',
-          `${what}.${section} mixes groups with scalar leaves — declare an explicit mapping`
+          "relational",
+          `${what}.${section} mixes groups with scalar leaves — declare an explicit mapping`,
         );
       }
       if (groups.length === 0) {
@@ -1076,27 +1181,30 @@ export function buildRelationalModel(
             subgroup: null,
             key,
             value: Array.isArray(value)
-              ? (value as unknown[]).map(String).join(';')
+              ? (value as unknown[]).map(String).join(";")
               : (value as Scalar),
           });
-          for (const col of ['section', 'subgroup', 'key', 'value']) {
+          for (const col of ["section", "subgroup", "key", "value"]) {
             let set = collected.metricKinds.get(col);
             if (!set) {
               set = new Set();
               collected.metricKinds.set(col, set);
             }
-            set.add('string');
+            set.add("string");
           }
         }
       } else {
         for (const subgroup of groups.sort()) {
-          const leaves = assertRecord(body[subgroup], `${what}.${section}.${subgroup}`);
+          const leaves = assertRecord(
+            body[subgroup],
+            `${what}.${section}.${subgroup}`,
+          );
           for (const key of Object.keys(leaves).sort()) {
             const value = leaves[key];
-            if (value !== null && typeof value === 'object') {
+            if (value !== null && typeof value === "object") {
               fail(
-                'relational',
-                `${what}.${section}.${subgroup}.${key} is nested deeper than one subgroup level`
+                "relational",
+                `${what}.${section}.${subgroup}.${key} is nested deeper than one subgroup level`,
               );
             }
             collected.rows.push({
@@ -1106,13 +1214,13 @@ export function buildRelationalModel(
               key,
               value: value as Scalar,
             });
-            for (const col of ['section', 'subgroup', 'key', 'value']) {
+            for (const col of ["section", "subgroup", "key", "value"]) {
               let set = collected.metricKinds.get(col);
               if (!set) {
                 set = new Set();
                 collected.metricKinds.set(col, set);
               }
-              set.add('string');
+              set.add("string");
             }
           }
         }
@@ -1121,20 +1229,25 @@ export function buildRelationalModel(
   };
   {
     const collected = newCollected();
-    projectUnits(model.shared.files.get('units.json'), 'shared/units.json', {}, collected);
+    projectUnits(
+      model.shared.files.get("units.json"),
+      "shared/units.json",
+      {},
+      collected,
+    );
     const built = finishTable(
       {
-        table: 'shared_units',
-        comment: 'Global unit reference (sections, optional subgroups).',
-        idColumns: [{ name: 'section' }, { name: 'subgroup' }, { name: 'key' }],
+        table: "shared_units",
+        comment: "Global unit reference (sections, optional subgroups).",
+        idColumns: [{ name: "section" }, { name: "subgroup" }, { name: "key" }],
       },
       collected,
-      false
+      false,
     );
     // Subgroup is part of the PK: absent subgroups become '' so keys stay NOT NULL.
     tables.push(built.table);
     for (const row of built.rows) {
-      push(built.table, 'shared', { ...row, subgroup: row['subgroup'] ?? '' });
+      push(built.table, "shared", { ...row, subgroup: row["subgroup"] ?? "" });
     }
   }
   {
@@ -1142,141 +1255,168 @@ export function buildRelationalModel(
     for (const id of ordered) {
       const { datasets } = effectiveDatasets(model, id);
       // Species-specific overlay = merged units minus shared-identical sections.
-      const merged = datasets.find((d) => d.exportName === 'units')?.data;
-      const sharedUnits = model.shared.files.get('units.json');
+      const merged = datasets.find((d) => d.exportName === "units")?.data;
+      const sharedUnits = model.shared.files.get("units.json");
       if (!isRecord(merged) || !isRecord(sharedUnits)) continue;
       const overlay: Record<string, unknown> = {};
       for (const [section, body] of Object.entries(merged)) {
         if (
           !Object.prototype.hasOwnProperty.call(sharedUnits, section) ||
-          canonicalize((sharedUnits as Record<string, unknown>)[section]) !== canonicalize(body)
+          canonicalize((sharedUnits as Record<string, unknown>)[section]) !==
+            canonicalize(body)
         ) {
           overlay[section] = body;
         }
       }
       if (Object.keys(overlay).length === 0) continue;
-      projectUnits(overlay, `${id} units overlay`, { species_id: id }, collected);
+      projectUnits(
+        overlay,
+        `${id} units overlay`,
+        { species_id: id },
+        collected,
+      );
     }
     // Re-tag kinds for the species variant (same text columns + species_id).
     const built = finishTable(
       {
-        table: 'species_units',
-        comment: 'Species-specific unit overlays; shared sections live in shared_units.',
+        table: "species_units",
+        comment:
+          "Species-specific unit overlays; shared sections live in shared_units.",
         idColumns: [
-          { name: 'species_id', comment: SPECIES_FK_COMMENT },
-          { name: 'section' },
-          { name: 'subgroup' },
-          { name: 'key' },
+          { name: "species_id", comment: SPECIES_FK_COMMENT },
+          { name: "section" },
+          { name: "subgroup" },
+          { name: "key" },
         ],
       },
       collected,
-      true
+      true,
     );
     tables.push(built.table);
     for (const row of built.rows) {
       // Only overlay rows carry species_id (shared rows were diffed out above).
-      push(built.table, String(row['species_id']), {
+      push(built.table, String(row["species_id"]), {
         ...row,
-        subgroup: row['subgroup'] ?? '',
+        subgroup: row["subgroup"] ?? "",
       });
     }
   }
 
   // ── shared_feed_units ──────────────────────────────────────────────────
   {
-    const data = assertRecord(model.shared.files.get('feed-units.json'), 'shared/feed-units.json');
+    const data = assertRecord(
+      model.shared.files.get("feed-units.json"),
+      "shared/feed-units.json",
+    );
     const collected = newCollected();
     for (const group of Object.keys(data).sort()) {
-      const leaves = assertRecord(data[group], `shared/feed-units.json.${group}`);
+      const leaves = assertRecord(
+        data[group],
+        `shared/feed-units.json.${group}`,
+      );
       for (const key of Object.keys(leaves).sort()) {
         const value = leaves[key];
-        if (value !== null && typeof value === 'object') {
-          fail('relational', `shared/feed-units.json.${group}.${key} is not a scalar`);
+        if (value !== null && typeof value === "object") {
+          fail(
+            "relational",
+            `shared/feed-units.json.${group}.${key} is not a scalar`,
+          );
         }
         collected.rows.push({ group_name: group, key, value: value as Scalar });
-        for (const col of ['group_name', 'key', 'value']) {
+        for (const col of ["group_name", "key", "value"]) {
           let set = collected.metricKinds.get(col);
           if (!set) {
             set = new Set();
             collected.metricKinds.set(col, set);
           }
-          set.add('string');
+          set.add("string");
         }
       }
     }
     const built = finishTable(
       {
-        table: 'shared_feed_units',
-        comment: 'Units for feed composition metrics, by feed group.',
-        idColumns: [{ name: 'group_name' }, { name: 'key' }],
+        table: "shared_feed_units",
+        comment: "Units for feed composition metrics, by feed group.",
+        idColumns: [{ name: "group_name" }, { name: "key" }],
       },
       collected,
-      false
+      false,
     );
     const fixed: RelTable = {
       ...built.table,
       columns: built.table.columns.map((c) => ({
         ...c,
-        kind: 'text' as const,
+        kind: "text" as const,
         nullable: false,
       })),
     };
     tables.push(fixed);
-    for (const row of built.rows) push(fixed, 'shared', row);
+    for (const row of built.rows) push(fixed, "shared", row);
   }
 
   // ── metadata ───────────────────────────────────────────────────────────
   const metaTable: RelTable = {
-    name: 'meta',
-    comment: 'Generation metadata (deterministic; no timestamps).',
+    name: "meta",
+    comment: "Generation metadata (deterministic; no timestamps).",
     columns: [
-      { name: 'key', kind: 'text', nullable: false },
-      { name: 'value', kind: 'text', nullable: false },
+      { name: "key", kind: "text", nullable: false },
+      { name: "value", kind: "text", nullable: false },
     ],
-    pk: ['key'],
+    pk: ["key"],
     fks: [],
     uniques: [],
     indexes: [],
   };
   tables.push(metaTable);
   const metaRows: [string, string][] = [
-    ['generator', 'scripts/data'],
-    ['generator_version', generatorVersion],
-    ['relational_schema_version', '1'],
-    ['source_root', model.metadata.sourceRoot],
-    ['species_ids', ordered.join(',')],
+    ["generator", "scripts/data"],
+    ["generator_version", generatorVersion],
+    ["relational_schema_version", "1"],
+    ["source_root", model.metadata.sourceRoot],
+    ["species_ids", ordered.join(",")],
   ];
   for (const id of ordered) {
-    metaRows.push([`data_version:${id}`, String(model.metadata.dataVersions[id] ?? '1.0.0')]);
+    metaRows.push([
+      `data_version:${id}`,
+      String(model.metadata.dataVersions[id] ?? "1.0.0"),
+    ]);
   }
-  metaRows.push([`data_version:shared`, String(model.metadata.dataVersions['shared'] ?? '1.0.0')]);
-  for (const [k, v] of metaRows) push(metaTable, 'meta', { key: k, value: v });
+  metaRows.push([
+    `data_version:shared`,
+    String(model.metadata.dataVersions["shared"] ?? "1.0.0"),
+  ]);
+  for (const [k, v] of metaRows) push(metaTable, "meta", { key: k, value: v });
 
   // Deterministic table order: fixed declaration sequence above.
   return { tables, rows, speciesIds: ordered, generatorVersion };
 }
 
 /** Rows visible in a per-species output (own scope + required shared rows). */
-export function rowsForSpecies(rel: RelationalModel, speciesId: string): RelRow[] {
+export function rowsForSpecies(
+  rel: RelationalModel,
+  speciesId: string,
+): RelRow[] {
   const feedIds = new Set(
     rel.rows
-      .filter((r) => r.table === 'species_feeds' && r.scope === speciesId)
-      .map((r) => String(r.values['feed_id']))
+      .filter((r) => r.table === "species_feeds" && r.scope === speciesId)
+      .map((r) => String(r.values["feed_id"])),
   );
   return rel.rows.filter((r) => {
     if (r.scope === speciesId) return true;
-    if (r.table === 'meta') {
+    if (r.table === "meta") {
       // Global generation metadata stays; other species' data versions
       // are neither this species' data nor required shared data.
-      const key = String(r.values['key']);
+      const key = String(r.values["key"]);
       return (
-        !key.startsWith('data_version:') ||
+        !key.startsWith("data_version:") ||
         key === `data_version:${speciesId}` ||
-        key === 'data_version:shared'
+        key === "data_version:shared"
       );
     }
-    if (r.table === 'shared_units' || r.table === 'shared_feed_units') return true;
-    if (r.table === 'feeds' && feedIds.has(String(r.values['feed_id']))) return true;
+    if (r.table === "shared_units" || r.table === "shared_feed_units")
+      return true;
+    if (r.table === "feeds" && feedIds.has(String(r.values["feed_id"])))
+      return true;
     return false;
   });
 }

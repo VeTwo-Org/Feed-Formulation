@@ -9,6 +9,16 @@ export const manifest = {
       "records": 37
     },
     {
+      "file": "diet-proportion.json",
+      "name": "dietProportion",
+      "records": 41
+    },
+    {
+      "file": "display-names.json",
+      "name": "displayNames",
+      "records": 37
+    },
+    {
       "file": "dry-matter-basis.json",
       "name": "dryMatterBasis",
       "records": 2

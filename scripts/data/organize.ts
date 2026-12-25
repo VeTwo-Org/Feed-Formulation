@@ -1,10 +1,19 @@
-import { copyFile, mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join, relative, resolve } from 'node:path';
-import { canonicalize } from './forensics-duplicates';
-import { isUnitKey } from './units-consolidate';
+import {
+  copyFile,
+  mkdir,
+  readdir,
+  readFile,
+  rename,
+  rm,
+  writeFile,
+} from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join, relative, resolve } from "node:path";
+import { canonicalize } from "./forensics-duplicates";
+import { isUnitKey } from "./units-consolidate";
 
-export type OrgType = 'moved' | 'split' | 'consolidated' | 'preserved' | 'removed';
+export type OrgType =
+  "moved" | "split" | "consolidated" | "preserved" | "removed";
 
 export interface OrgTransformation {
   sourceFile: string;
@@ -44,7 +53,7 @@ interface AssemblePart {
 }
 
 interface DestPlan {
-  kind: 'copy' | 'assemble';
+  kind: "copy" | "assemble";
   from?: string;
   parts?: AssemblePart[];
 }
@@ -59,100 +68,112 @@ interface SplitRule {
 
 const SPLIT_RULES: SplitRule[] = [
   {
-    source: 'proposed/horse/requirements.json',
+    source: "proposed/horse/requirements.json",
     dests: {
-      'horse/requirements.json': [{ sourcePath: '$.requirements', destKey: null }],
-      'horse/mineral-requirements.json': [{ sourcePath: '$.minerals', destKey: null }],
-      'horse/consumption.json': [{ sourcePath: '$.consumptionRange', destKey: null }],
-      'horse/dry-matter-basis.json': [
-        { sourcePath: '$.DMbasis100', destKey: 'DMbasis100' },
-        { sourcePath: '$.DMbasis90', destKey: 'DMbasis90' },
+      "horse/requirements.json": [
+        { sourcePath: "$.requirements", destKey: null },
+      ],
+      "horse/mineral-requirements.json": [
+        { sourcePath: "$.minerals", destKey: null },
+      ],
+      "horse/consumption.json": [
+        { sourcePath: "$.consumptionRange", destKey: null },
+      ],
+      "horse/dry-matter-basis.json": [
+        { sourcePath: "$.DMbasis100", destKey: "DMbasis100" },
+        { sourcePath: "$.DMbasis90", destKey: "DMbasis90" },
       ],
     },
-    note: 'requirement tables, mineral requirement tables, intake ranges and DM-basis tables are independent concepts; units covered by the shared catalog',
+    note: "requirement tables, mineral requirement tables, intake ranges and DM-basis tables are independent concepts; units covered by the shared catalog",
   },
   {
-    source: 'proposed/dairy/requirements.json',
+    source: "proposed/dairy/requirements.json",
     dests: {
-      'dairy/requirements.json': [{ sourcePath: '$.requirements', destKey: null }],
-      'dairy/milk-production.json': [
-        { sourcePath: '$.milk_production_by_fat_percentage', destKey: null },
+      "dairy/requirements.json": [
+        { sourcePath: "$.requirements", destKey: null },
       ],
-      'dairy/lactation.json': [
-        { sourcePath: '$.live_weight_change_during_lactation', destKey: null },
+      "dairy/milk-production.json": [
+        { sourcePath: "$.milk_production_by_fat_percentage", destKey: null },
       ],
-      'dairy/dry-matter-intake.json': [{ sourcePath: '$.dry_matter_intake', destKey: null }],
+      "dairy/lactation.json": [
+        { sourcePath: "$.live_weight_change_during_lactation", destKey: null },
+      ],
+      "dairy/dry-matter-intake.json": [
+        { sourcePath: "$.dry_matter_intake", destKey: null },
+      ],
     },
-    note: 'requirements, milk-production, lactation weight change and intake tables are independent concepts; units covered by the shared catalog',
+    note: "requirements, milk-production, lactation weight change and intake tables are independent concepts; units covered by the shared catalog",
   },
   {
-    source: 'proposed/sheep/requirements.json',
+    source: "proposed/sheep/requirements.json",
     dests: {
-      'sheep/requirements.json': [
-        { sourcePath: '$.requirements', destKey: 'requirements' },
+      "sheep/requirements.json": [
+        { sourcePath: "$.requirements", destKey: "requirements" },
         {
-          sourcePath: '$.concentrationsPercent',
-          destKey: 'concentrationsPercent',
+          sourcePath: "$.concentrationsPercent",
+          destKey: "concentrationsPercent",
         },
       ],
     },
-    note: 'concentrations are requirement data and stay with requirements; units covered by the shared catalog',
+    note: "concentrations are requirement data and stay with requirements; units covered by the shared catalog",
   },
   {
-    source: 'proposed/rabbit/requirements.json',
+    source: "proposed/rabbit/requirements.json",
     dests: {
-      'rabbit/requirements.json': [{ sourcePath: '$.rabbit_requirements', destKey: null }],
-    },
-    note: 'single requirements concept, unwrapped; units covered by the shared catalog',
-  },
-  {
-    source: 'proposed/beef/requirements.json',
-    dests: {
-      'beef/requirements.json': [
-        { sourcePath: '$.heifer', destKey: 'heifer' },
-        { sourcePath: '$.steer', destKey: 'steer' },
+      "rabbit/requirements.json": [
+        { sourcePath: "$.rabbit_requirements", destKey: null },
       ],
     },
-    note: 'heifer/steer categories kept namespaced in one file (no evidence splitting helps); catalog-covered unit tables stripped, relying on the shared catalog',
+    note: "single requirements concept, unwrapped; units covered by the shared catalog",
   },
   {
-    source: 'proposed/goat/requirements.json',
+    source: "proposed/beef/requirements.json",
     dests: {
-      'goat/requirements.json': [
-        { sourcePath: '$.goat_requirements', destKey: 'goat_requirements' },
+      "beef/requirements.json": [
+        { sourcePath: "$.heifer", destKey: "heifer" },
+        { sourcePath: "$.steer", destKey: "steer" },
+      ],
+    },
+    note: "heifer/steer categories kept namespaced in one file (no evidence splitting helps); catalog-covered unit tables stripped, relying on the shared catalog",
+  },
+  {
+    source: "proposed/goat/requirements.json",
+    dests: {
+      "goat/requirements.json": [
+        { sourcePath: "$.goat_requirements", destKey: "goat_requirements" },
         {
-          sourcePath: '$.additional_requirements',
-          destKey: 'additional_requirements',
+          sourcePath: "$.additional_requirements",
+          destKey: "additional_requirements",
         },
       ],
     },
-    note: 'maintenance and adjustment requirements are one requirements concept; kept together',
+    note: "maintenance and adjustment requirements are one requirements concept; kept together",
   },
   {
-    source: 'shared/general-feeds.json',
+    source: "shared/general-feeds.json",
     dests: {
-      'shared/feeds.json': [{ sourcePath: '$.feedStuff', destKey: null }],
+      "shared/feeds.json": [{ sourcePath: "$.feedStuff", destKey: null }],
     },
-    note: 'catalog table separated from its units table; units covered by the shared catalog',
+    note: "catalog table separated from its units table; units covered by the shared catalog",
   },
 ];
 
 /** Whole files moved byte-identically (preview-relative paths). */
 const MOVED_FILES = [
-  'proposed/horse/meta.json',
-  'proposed/horse/feeds.json',
-  'proposed/horse/minerals.json',
-  'proposed/dairy/meta.json',
-  'proposed/goat/meta.json',
-  'proposed/sheep/meta.json',
-  'proposed/beef/meta.json',
-  'proposed/poultry/meta.json',
-  'proposed/poultry/feeds.json',
-  'proposed/rabbit/meta.json',
+  "proposed/horse/meta.json",
+  "proposed/horse/feeds.json",
+  "proposed/horse/minerals.json",
+  "proposed/dairy/meta.json",
+  "proposed/goat/meta.json",
+  "proposed/sheep/meta.json",
+  "proposed/beef/meta.json",
+  "proposed/poultry/meta.json",
+  "proposed/poultry/feeds.json",
+  "proposed/rabbit/meta.json",
 ];
 
 function movedDest(source: string): string {
-  if (source.startsWith('proposed/')) return source.slice('proposed/'.length);
+  if (source.startsWith("proposed/")) return source.slice("proposed/".length);
   return source;
 }
 
@@ -162,12 +183,15 @@ export interface OrgInputs {
   catalog: { definitions: { id: string; key: string; value: unknown }[] };
 }
 
-function getPath(node: unknown, path: string): { found: boolean; value: unknown } {
-  if (path === '$') return { found: true, value: node };
-  const parts = path.slice(2).split('.');
+function getPath(
+  node: unknown,
+  path: string,
+): { found: boolean; value: unknown } {
+  if (path === "$") return { found: true, value: node };
+  const parts = path.slice(2).split(".");
   let cur = node;
   for (const part of parts) {
-    if (cur === null || typeof cur !== 'object' || Array.isArray(cur)) {
+    if (cur === null || typeof cur !== "object" || Array.isArray(cur)) {
       return { found: false, value: undefined };
     }
     if (!Object.prototype.hasOwnProperty.call(cur, part)) {
@@ -179,9 +203,9 @@ function getPath(node: unknown, path: string): { found: boolean; value: unknown 
 }
 
 function findCoveringDef(
-  catalog: OrgInputs['catalog'],
+  catalog: OrgInputs["catalog"],
   key: string,
-  value: unknown
+  value: unknown,
 ): string | null {
   const want = canonicalize(value);
   for (const d of catalog.definitions) {
@@ -203,18 +227,18 @@ export interface StrippedUnit {
  */
 export function stripCoveredUnits(
   node: unknown,
-  catalog: OrgInputs['catalog']
+  catalog: OrgInputs["catalog"],
 ): { cleaned: unknown; removed: StrippedUnit[]; kept: string[] } {
   const removed: StrippedUnit[] = [];
   const kept: string[] = [];
   const walk = (current: unknown, path: string): unknown => {
-    if (current === null || typeof current !== 'object') return current;
+    if (current === null || typeof current !== "object") return current;
     if (Array.isArray(current)) {
       return current.map((item, i) => walk(item, `${path}[${i}]`));
     }
     const out: Record<string, unknown> = {};
     for (const [key, value] of Object.entries(current)) {
-      const child = path === '$' ? `$.${key}` : `${path}.${key}`;
+      const child = path === "$" ? `$.${key}` : `${path}.${key}`;
       if (isUnitKey(key)) {
         const defId = findCoveringDef(catalog, key, value);
         if (defId !== null) {
@@ -229,11 +253,12 @@ export function stripCoveredUnits(
     }
     return out;
   };
-  return { cleaned: walk(node, '$'), removed, kept };
+  return { cleaned: walk(node, "$"), removed, kept };
 }
 
 function topEntries(value: unknown): [string, unknown][] {
-  if (value === null || typeof value !== 'object' || Array.isArray(value)) return [];
+  if (value === null || typeof value !== "object" || Array.isArray(value))
+    return [];
   return Object.entries(value);
 }
 
@@ -261,8 +286,9 @@ export function buildOrgPlan(inputs: OrgInputs): {
       review.push({
         topic: `split rule skipped, source absent: ${rule.source}`,
         sources: [],
-        decision: 'rule not applied',
-        reason: 'source file absent from preview inputs — nothing to split, nothing lost',
+        decision: "rule not applied",
+        reason:
+          "source file absent from preview inputs — nothing to split, nothing lost",
       });
       continue;
     }
@@ -272,18 +298,26 @@ export function buildOrgPlan(inputs: OrgInputs): {
       for (const part of parts) {
         const { found, value } = getPath(sourceValue, part.sourcePath);
         if (!found) {
-          throw new Error(`split path ${part.sourcePath} not found in ${rule.source}`);
+          throw new Error(
+            `split path ${part.sourcePath} not found in ${rule.source}`,
+          );
         }
-        const topKey = part.sourcePath === '$' ? '' : part.sourcePath.slice(2).split('.')[0]!;
+        const topKey =
+          part.sourcePath === "$"
+            ? ""
+            : part.sourcePath.slice(2).split(".")[0]!;
         routed.add(topKey);
         const stripped = stripCoveredUnits(value, inputs.catalog);
         for (const r of stripped.removed) {
           transformations.push({
             sourceFile: rule.source,
-            sourcePath: part.sourcePath === '$' ? r.subPath : part.sourcePath + r.subPath.slice(1),
-            destFile: 'shared/units.json',
+            sourcePath:
+              part.sourcePath === "$"
+                ? r.subPath
+                : part.sourcePath + r.subPath.slice(1),
+            destFile: "shared/units.json",
             destPath: `$.definitions[${r.defId}]`,
-            type: 'consolidated',
+            type: "consolidated",
             detail: `nested unit table already preserved in the shared catalog as ${r.defId}; species file relies on the catalog`,
             coveringDef: r.defId,
           });
@@ -292,8 +326,9 @@ export function buildOrgPlan(inputs: OrgInputs): {
           review.push({
             topic: `unit table kept in place: ${rule.source} → ${keptPath}`,
             sources: [`${rule.source} (${keptPath})`],
-            decision: 'kept in the species file — no covering definition in shared/units.json',
-            reason: 'not provably generic; removing it would lose information',
+            decision:
+              "kept in the species file — no covering definition in shared/units.json",
+            reason: "not provably generic; removing it would lose information",
           });
         }
         assembled.push({
@@ -306,12 +341,12 @@ export function buildOrgPlan(inputs: OrgInputs): {
           sourceFile: rule.source,
           sourcePath: part.sourcePath,
           destFile,
-          destPath: part.destKey === null ? '$' : `$.${part.destKey}`,
-          type: 'split',
+          destPath: part.destKey === null ? "$" : `$.${part.destKey}`,
+          type: "split",
           detail: rule.note,
         });
       }
-      dests.set(destFile, { kind: 'assemble', parts: assembled });
+      dests.set(destFile, { kind: "assemble", parts: assembled });
     }
     // Remainder: only catalog-covered unit tables may be left behind.
     for (const [key, value] of topEntries(sourceValue)) {
@@ -320,22 +355,22 @@ export function buildOrgPlan(inputs: OrgInputs): {
         const defId = findCoveringDef(inputs.catalog, key, value);
         if (defId === null) {
           throw new Error(
-            `units table $.${key} in ${rule.source} has no covering definition in shared/units.json — refusing to drop it`
+            `units table $.${key} in ${rule.source} has no covering definition in shared/units.json — refusing to drop it`,
           );
         }
         transformations.push({
           sourceFile: rule.source,
           sourcePath: `$.${key}`,
-          destFile: 'shared/units.json',
+          destFile: "shared/units.json",
           destPath: `$.definitions[${defId}]`,
-          type: 'consolidated',
+          type: "consolidated",
           detail: `generic unit labels already preserved in the shared catalog as ${defId}; species file relies on the catalog`,
           coveringDef: defId,
         });
         continue;
       }
       throw new Error(
-        `unrouted top-level key $.${key} in ${rule.source} — no split rule covers it, refusing to guess`
+        `unrouted top-level key $.${key} in ${rule.source} — no split rule covers it, refusing to guess`,
       );
     }
   }
@@ -345,19 +380,20 @@ export function buildOrgPlan(inputs: OrgInputs): {
       review.push({
         topic: `move source absent: ${source}`,
         sources: [],
-        decision: 'nothing moved',
-        reason: 'source file absent from preview inputs — nothing to move, nothing lost',
+        decision: "nothing moved",
+        reason:
+          "source file absent from preview inputs — nothing to move, nothing lost",
       });
       continue;
     }
-    dests.set(movedDest(source), { kind: 'copy', from: source });
+    dests.set(movedDest(source), { kind: "copy", from: source });
     transformations.push({
       sourceFile: source,
-      sourcePath: '$',
+      sourcePath: "$",
       destFile: movedDest(source),
-      destPath: '$',
-      type: 'moved',
-      detail: 'byte-identical move into the source-model layout',
+      destPath: "$",
+      type: "moved",
+      detail: "byte-identical move into the source-model layout",
     });
   }
 
@@ -365,71 +401,76 @@ export function buildOrgPlan(inputs: OrgInputs): {
   // Anything else is preserved byte-identically and flagged for review —
   // never deleted on suspicion.
   const accounted = new Set<string>([...routedSources, ...MOVED_FILES]);
-  const sharedFeeds = inputs.files.get('shared/general-feeds.json');
+  const sharedFeeds = inputs.files.get("shared/general-feeds.json");
   const sharedFeedStuff =
-    sharedFeeds !== null && typeof sharedFeeds === 'object' && !Array.isArray(sharedFeeds)
-      ? (sharedFeeds as Record<string, unknown>)['feedStuff']
+    sharedFeeds !== null &&
+    typeof sharedFeeds === "object" &&
+    !Array.isArray(sharedFeeds)
+      ? (sharedFeeds as Record<string, unknown>)["feedStuff"]
       : undefined;
   for (const [rel, value] of inputs.files) {
-    if (!rel.startsWith('proposed/')) continue;
+    if (!rel.startsWith("proposed/")) continue;
     if (accounted.has(rel)) continue;
-    if (rel.endsWith('/meta.json')) continue;
+    if (rel.endsWith("/meta.json")) continue;
     const isEmpty =
       value !== null &&
-      typeof value === 'object' &&
+      typeof value === "object" &&
       !Array.isArray(value) &&
       Object.keys(value).length === 0;
     const isSharedCopy =
-      sharedFeedStuff !== undefined && canonicalize(value) === canonicalize(sharedFeedStuff);
+      sharedFeedStuff !== undefined &&
+      canonicalize(value) === canonicalize(sharedFeedStuff);
     if (!isEmpty && !isSharedCopy) {
-      const species = rel.split('/')[1] ?? '?';
-      const base = rel.split('/').pop() ?? rel;
-      dests.set(`${species}/${base}`, { kind: 'copy', from: rel });
+      const species = rel.split("/")[1] ?? "?";
+      const base = rel.split("/").pop() ?? rel;
+      dests.set(`${species}/${base}`, { kind: "copy", from: rel });
       transformations.push({
         sourceFile: rel,
-        sourcePath: '$',
+        sourcePath: "$",
         destFile: `${species}/${base}`,
-        destPath: '$',
-        type: 'moved',
-        detail: 'unclassified file — preserved byte-identically, needs ownership review',
+        destPath: "$",
+        type: "moved",
+        detail:
+          "unclassified file — preserved byte-identically, needs ownership review",
       });
       review.push({
         topic: `unclassified file preserved: ${rel}`,
         sources: [rel],
-        decision: 'kept as-is pending classification',
-        reason: 'not covered by any split rule and not a recognized uniform fill',
+        decision: "kept as-is pending classification",
+        reason:
+          "not covered by any split rule and not a recognized uniform fill",
       });
       continue;
     }
     transformations.push({
       sourceFile: rel,
-      sourcePath: '$',
+      sourcePath: "$",
       destFile: rel,
-      destPath: '$',
-      type: 'removed',
+      destPath: "$",
+      type: "removed",
       detail: isEmpty
-        ? 'empty placeholder with no scientific content — superseded uniform fill; real source untouched'
-        : 'superseded uniform fill (shared-catalog copy) — content retained authoritatively in shared/feeds.json; not duplicated into species',
+        ? "empty placeholder with no scientific content — superseded uniform fill; real source untouched"
+        : "superseded uniform fill (shared-catalog copy) — content retained authoritatively in shared/feeds.json; not duplicated into species",
     });
   }
 
   // Raw mirror superseded by the consolidated catalog: every top-level
   // section must resolve to a catalog definition or planning aborts.
-  const feedUnits = inputs.files.get('shared/feed-units.json');
+  const feedUnits = inputs.files.get("shared/feed-units.json");
   if (feedUnits !== undefined) {
     for (const [key, value] of topEntries(feedUnits)) {
       const defId = findCoveringDef(inputs.catalog, key, value);
       if (defId === null) {
         throw new Error(
-          `shared/feed-units.json section $.${key} has no covering catalog definition — refusing to remove it`
+          `shared/feed-units.json section $.${key} has no covering catalog definition — refusing to remove it`,
         );
       }
       transformations.push({
-        sourceFile: 'shared/feed-units.json',
+        sourceFile: "shared/feed-units.json",
         sourcePath: `$.${key}`,
-        destFile: 'shared/units.json',
+        destFile: "shared/units.json",
         destPath: `$.definitions[${defId}]`,
-        type: 'consolidated',
+        type: "consolidated",
         detail: `already preserved in the shared catalog as ${defId}; single registry, no duplication`,
         coveringDef: defId,
       });
@@ -438,25 +479,26 @@ export function buildOrgPlan(inputs: OrgInputs): {
 
   review.push(
     {
-      topic: 'beef heifer/steer namespacing kept in one file',
-      sources: ['proposed/beef/requirements.json'],
-      decision: 'kept namespaced under beef/requirements.json',
+      topic: "beef heifer/steer namespacing kept in one file",
+      sources: ["proposed/beef/requirements.json"],
+      decision: "kept namespaced under beef/requirements.json",
       reason:
-        'both categories share structure and authorship; no evidence splitting improves the model',
+        "both categories share structure and authorship; no evidence splitting improves the model",
     },
     {
-      topic: 'goat maintenance + adjustment requirements kept together',
-      sources: ['proposed/goat/requirements.json'],
-      decision: 'kept in one goat/requirements.json',
-      reason: 'one requirements concept; adjustment tables belong with the base tables',
+      topic: "goat maintenance + adjustment requirements kept together",
+      sources: ["proposed/goat/requirements.json"],
+      decision: "kept in one goat/requirements.json",
+      reason:
+        "one requirements concept; adjustment tables belong with the base tables",
     },
     {
-      topic: 'poultry empty feeds placeholder preserved as mirror',
-      sources: ['proposed/poultry/feeds.json'],
-      decision: 'moved byte-identically to poultry/feeds.json',
+      topic: "poultry empty feeds placeholder preserved as mirror",
+      sources: ["proposed/poultry/feeds.json"],
+      decision: "moved byte-identically to poultry/feeds.json",
       reason:
-        'genuine mirror of real source data (explicit {}), not a preview artifact — kept, still empty, still awaiting real poultry data',
-    }
+        "genuine mirror of real source data (explicit {}), not a preview artifact — kept, still empty, still awaiting real poultry data",
+    },
   );
 
   const byDest = (a: OrgTransformation, b: OrgTransformation) =>
@@ -471,9 +513,12 @@ export interface OrgInputsLoaded {
 }
 
 /** Renders a destination file from its plan. Deterministic key order. */
-export function renderDest(plan: DestPlan, files: Map<string, unknown>): string {
-  if (plan.kind === 'copy') {
-    throw new Error('copy destinations are byte-copied, not rendered');
+export function renderDest(
+  plan: DestPlan,
+  files: Map<string, unknown>,
+): string {
+  if (plan.kind === "copy") {
+    throw new Error("copy destinations are byte-copied, not rendered");
   }
   const out: Record<string, unknown> = {};
   for (const part of plan.parts ?? []) {
@@ -483,7 +528,8 @@ export function renderDest(plan: DestPlan, files: Map<string, unknown>): string 
     } else {
       const sourceValue = files.get(part.sourceFile);
       const resolved = getPath(sourceValue, part.sourcePath);
-      if (!resolved.found) throw new Error(`missing ${part.sourcePath} in ${part.sourceFile}`);
+      if (!resolved.found)
+        throw new Error(`missing ${part.sourcePath} in ${part.sourceFile}`);
       value = resolved.value;
     }
     if (part.destKey === null) {
@@ -495,7 +541,7 @@ export function renderDest(plan: DestPlan, files: Map<string, unknown>): string 
 }
 
 function relPosix(root: string, abs: string): string {
-  return relative(root, abs).replace(/\\/g, '/');
+  return relative(root, abs).replace(/\\/g, "/");
 }
 
 export interface OrganizeResult {
@@ -520,12 +566,14 @@ export interface OrganizeResult {
  * stage to temp → verify → replace obsolete layout → write map/reports.
  * Only writes inside `previewDir`. Never resolves `data/`.
  */
-export async function organizePreview(previewDir: string): Promise<OrganizeResult> {
+export async function organizePreview(
+  previewDir: string,
+): Promise<OrganizeResult> {
   const root = resolve(previewDir);
 
   // 1. Load inputs: proposed/**/*.json + shared/*.json (datasets only —
   //    reports, map and README are documentation, the catalog is preserved).
-  const SKIP = new Set(['report.json', 'transformation-map.json', 'README.md']);
+  const SKIP = new Set(["report.json", "transformation-map.json", "README.md"]);
   const files = new Map<string, unknown>();
   async function walk(dir: string): Promise<void> {
     const entries = await readdir(dir, { withFileTypes: true });
@@ -533,23 +581,25 @@ export async function organizePreview(previewDir: string): Promise<OrganizeResul
     for (const entry of entries) {
       const abs = join(dir, entry.name);
       if (entry.isDirectory()) {
-        if (entry.name.startsWith('_staging')) continue;
+        if (entry.name.startsWith("_staging")) continue;
         await walk(abs);
         continue;
       }
-      if (!entry.isFile() || !entry.name.endsWith('.json')) continue;
+      if (!entry.isFile() || !entry.name.endsWith(".json")) continue;
       const rel = relPosix(root, abs);
-      if (rel === 'shared/units.json' || SKIP.has(entry.name)) continue;
-      files.set(rel, JSON.parse(await readFile(abs, 'utf-8')));
+      if (rel === "shared/units.json" || SKIP.has(entry.name)) continue;
+      files.set(rel, JSON.parse(await readFile(abs, "utf-8")));
     }
   }
   await walk(root);
 
-  const catalogRaw = JSON.parse(await readFile(join(root, 'shared', 'units.json'), 'utf-8')) as {
-    definitions: { id: string; key: string; value: unknown }[];
-  };
+  const catalogRaw = JSON.parse(
+    await readFile(join(root, "shared", "units.json"), "utf-8"),
+  ) as { definitions: { id: string; key: string; value: unknown }[] };
   if (!Array.isArray(catalogRaw.definitions)) {
-    throw new Error('shared/units.json is not a consolidated catalog — aborting');
+    throw new Error(
+      "shared/units.json is not a consolidated catalog — aborting",
+    );
   }
 
   // 2. Plan + render into a staging dir.
@@ -561,8 +611,8 @@ export async function organizePreview(previewDir: string): Promise<OrganizeResul
   try {
     for (const [dest, plan] of [...dests.entries()].sort()) {
       const abs = join(staging, dest);
-      await mkdir(abs.slice(0, abs.lastIndexOf('/')), { recursive: true });
-      if (plan.kind === 'copy') {
+      await mkdir(abs.slice(0, abs.lastIndexOf("/")), { recursive: true });
+      if (plan.kind === "copy") {
         await copyFile(join(root, plan.from!), abs);
       } else {
         await writeFile(abs, renderDest(plan, files));
@@ -580,7 +630,7 @@ export async function organizePreview(previewDir: string): Promise<OrganizeResul
           await walkStaged(abs);
         } else {
           stagedFiles.push(relPosix(staging, abs));
-          JSON.parse(await readFile(abs, 'utf-8'));
+          JSON.parse(await readFile(abs, "utf-8"));
         }
       }
     }
@@ -591,36 +641,39 @@ export async function organizePreview(previewDir: string): Promise<OrganizeResul
       }
     }
     for (const rel of stagedFiles) {
-      if (!rel.includes('/') || rel.startsWith('shared/')) continue;
-      const parsed = JSON.parse(await readFile(join(staging, rel), 'utf-8'));
-      const leftovers = findUnitTables(parsed, '$');
+      if (!rel.includes("/") || rel.startsWith("shared/")) continue;
+      const parsed = JSON.parse(await readFile(join(staging, rel), "utf-8"));
+      const leftovers = findUnitTables(parsed, "$");
       if (leftovers.length > 0) {
         throw new Error(
-          `staged ${rel} still contains unit tables without catalog coverage: ${leftovers.join(', ')}`
+          `staged ${rel} still contains unit tables without catalog coverage: ${leftovers.join(", ")}`,
         );
       }
     }
 
     // 4. Commit: remove obsolete layout, move staged tree into place.
-    await rm(join(root, 'proposed'), { recursive: true, force: true });
+    await rm(join(root, "proposed"), { recursive: true, force: true });
     for (const rel of stagedFiles) {
       const abs = join(root, rel);
-      await mkdir(abs.slice(0, abs.lastIndexOf('/')), { recursive: true });
+      await mkdir(abs.slice(0, abs.lastIndexOf("/")), { recursive: true });
       await rename(join(staging, rel), abs);
     }
     // Remove superseded shared mirrors (content lives in the catalog).
-    await rm(join(root, 'shared', 'feed-units.json'), { force: true });
-    await rm(join(root, 'shared', 'general-feeds.json'), { force: true });
+    await rm(join(root, "shared", "feed-units.json"), { force: true });
+    await rm(join(root, "shared", "general-feeds.json"), { force: true });
 
     const map = {
       version: 1 as const,
-      scope: 'data/',
-      generatedBy: 'data:organize',
+      scope: "data/",
+      generatedBy: "data:organize",
       transformations,
       review,
     };
-    await writeFile(join(root, 'transformation-map.json'), `${JSON.stringify(map, null, 2)}\n`);
-    await writeFile(join(root, 'README.md'), ORGANIZED_README);
+    await writeFile(
+      join(root, "transformation-map.json"),
+      `${JSON.stringify(map, null, 2)}\n`,
+    );
+    await writeFile(join(root, "README.md"), ORGANIZED_README);
 
     // Final tree (staging is gone; reports + catalog + new layout remain).
     const treeLines: string[] = [];
@@ -634,32 +687,37 @@ export async function organizePreview(previewDir: string): Promise<OrganizeResul
         }
       }
     }
-    await walkFinal(root, '');
+    await walkFinal(root, "");
     const species = [
       ...new Set(
         [...dests.keys()]
-          .filter((d) => !d.startsWith('shared/'))
-          .map((d) => d.split('/')[0] as string)
+          .filter((d) => !d.startsWith("shared/"))
+          .map((d) => d.split("/")[0] as string),
       ),
     ].sort();
-    const shared = [...dests.keys()].filter((d) => d.startsWith('shared/')).sort();
-    if (!shared.includes('shared/units.json')) shared.push('shared/units.json');
+    const shared = [...dests.keys()]
+      .filter((d) => d.startsWith("shared/"))
+      .sort();
+    if (!shared.includes("shared/units.json")) shared.push("shared/units.json");
     shared.sort();
     return {
       destFiles: [...dests.keys()].sort(),
       removedInputs: transformations
-        .filter((t) => t.type === 'removed' || t.type === 'consolidated')
+        .filter((t) => t.type === "removed" || t.type === "consolidated")
         .map((t) => t.sourceFile)
         .filter((v, i, a) => a.indexOf(v) === i)
         .sort(),
       map,
       species,
       shared,
-      speciesFiles: [...dests.keys()].filter((d) => !d.startsWith('shared/')).length,
+      speciesFiles: [...dests.keys()].filter((d) => !d.startsWith("shared/"))
+        .length,
       splitSources: new Set(
-        transformations.filter((t) => t.type === 'split').map((t) => t.sourceFile)
+        transformations
+          .filter((t) => t.type === "split")
+          .map((t) => t.sourceFile),
       ).size,
-      tree: treeLines.join('\n'),
+      tree: treeLines.join("\n"),
     };
   } finally {
     await rm(staging, { recursive: true, force: true });
@@ -667,22 +725,22 @@ export async function organizePreview(previewDir: string): Promise<OrganizeResul
 }
 
 function findUnitTables(node: unknown, path: string): string[] {
-  if (node === null || typeof node !== 'object') return [];
+  if (node === null || typeof node !== "object") return [];
   if (Array.isArray(node)) {
     return node.flatMap((item, i) => findUnitTables(item, `${path}[${i}]`));
   }
   const out: string[] = [];
   for (const [key, value] of Object.entries(node)) {
     const lower = key.toLowerCase();
-    const child = path === '$' ? `$.${key}` : `${path}.${key}`;
+    const child = path === "$" ? `$.${key}` : `${path}.${key}`;
     if (
-      (lower === 'unit' ||
-        lower === 'units' ||
-        lower === 'unites' ||
-        lower.endsWith('_unit') ||
-        lower.endsWith('_units')) &&
+      (lower === "unit" ||
+        lower === "units" ||
+        lower === "unites" ||
+        lower.endsWith("_unit") ||
+        lower.endsWith("_units")) &&
       value !== null &&
-      typeof value === 'object'
+      typeof value === "object"
     ) {
       // Whole unit tables must be catalog-covered (or planning aborts);
       // scalar unit fields (e.g. `"unit": "g/day"`) are integral record
@@ -713,48 +771,48 @@ export function buildNamingReport(forensic: {
   const overlaps = forensic.recordOverlaps ?? [];
   const naming = (forensic.cleanup ?? []).filter(
     (c) =>
-      c.issue === 'possible key typo / inconsistent naming' ||
-      c.issue === 'inconsistent key casing' ||
-      c.issue.startsWith('naming-convention')
+      c.issue === "possible key typo / inconsistent naming" ||
+      c.issue === "inconsistent key casing" ||
+      c.issue.startsWith("naming-convention"),
   );
   const lines: string[] = [
-    '# Naming Inconsistencies — Review List',
-    '',
-    '> Generated by `pnpm data:organize`. Nothing was renamed.',
-    '> Each entry needs a human decision before the migration phase.',
-    '',
-    '## Cross-catalog id overlaps (feed identities)',
-    '',
+    "# Naming Inconsistencies — Review List",
+    "",
+    "> Generated by `pnpm data:organize`. Nothing was renamed.",
+    "> Each entry needs a human decision before the migration phase.",
+    "",
+    "## Cross-catalog id overlaps (feed identities)",
+    "",
   ];
   if (overlaps.length === 0) {
-    lines.push('_none_');
+    lines.push("_none_");
   } else {
     for (const o of overlaps) {
       lines.push(
-        `- \`${o.keyA}\` (\`${o.fileA}\`) ↔ \`${o.keyB}\` (\`${o.fileB}\`) — ${o.verdict}: ${o.evidence}`
+        `- \`${o.keyA}\` (\`${o.fileA}\`) ↔ \`${o.keyB}\` (\`${o.fileB}\`) — ${o.verdict}: ${o.evidence}`,
       );
     }
   }
-  lines.push('', '## Key spelling / casing / convention findings', '');
+  lines.push("", "## Key spelling / casing / convention findings", "");
   if (naming.length === 0) {
-    lines.push('_none_');
+    lines.push("_none_");
   } else {
     for (const n of naming) {
       lines.push(`- \`${n.path}\` **${n.issue}**: ${n.detail}`);
     }
   }
   lines.push(
-    '',
-    '## Known pairs awaiting governance decisions',
-    '',
-    '- `pTotal` ↔ `total`, `availableP` ↔ `pAvailable`, `dryMatterIntake` ↔ `dry_matter_intake`,',
-    '  `vitA` ↔ `vita`, `growing_24m_moderate` ↔ `growing_24moderate`, `Limestone` ↔ `limeStone`,',
-    '  `Millet` ↔ `millet`, `Cotton_seeds` ↔ `cottonSeed`, `DMbasis` ↔ `DMbasis90`',
-    '',
-    'Decide canonical spellings in the migration phase. Do not rename silently.',
-    ''
+    "",
+    "## Known pairs awaiting governance decisions",
+    "",
+    "- `pTotal` ↔ `total`, `availableP` ↔ `pAvailable`, `dryMatterIntake` ↔ `dry_matter_intake`,",
+    "  `vitA` ↔ `vita`, `growing_24m_moderate` ↔ `growing_24moderate`, `limestone` ↔ `limeStone`,",
+    "  `millet` ↔ `millet`, `Cotton_seeds` ↔ `cottonSeed`, `DMbasis` ↔ `DMbasis90`",
+    "",
+    "Decide canonical spellings in the migration phase. Do not rename silently.",
+    "",
   );
-  return lines.join('\n');
+  return lines.join("\n");
 }
 
 export const ORGANIZED_README = `# data — organized source model (READ THIS FIRST)
@@ -774,8 +832,8 @@ This directory is a **preview-only reorganization** produced by
   preserved, removed).
 - \`naming-report.md\` lists naming inconsistencies for human review.
   Nothing was renamed.
-- Feed identifiers are canonical \`Word_Word\` (Capitalized): every feed id in
-  \`feeds.json\`/\`feed-constraints.json\` matches \`^[A-Z][a-z0-9]*(_[A-Z][a-z0-9]*)*$\`.
+- Feed identifiers are canonical lowercase snake_case: every feed id in
+  \`feeds.json\`/\`feed-constraints.json\` matches \`^[a-z0-9]+(_[a-z0-9]+)*$\`.
   The seven horse records whose names collide with *different* shared
   records carry a \`_Horse\` suffix (distinct equine analyses, never merged).
 - \`report.json\` / \`report.md\` are the earlier forensic findings and
@@ -803,8 +861,8 @@ of this directory.
 `;
 
 async function mkStaging(root: string): Promise<string> {
-  const { mkdtemp } = await import('node:fs/promises');
+  const { mkdtemp } = await import("node:fs/promises");
   // Inside the preview dir so the final move is a same-filesystem rename.
   // Always removed in the organizer's finally block.
-  return mkdtemp(join(root, '_staging-'));
+  return mkdtemp(join(root, "_staging-"));
 }

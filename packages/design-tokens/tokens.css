@@ -1,0 +1,137 @@
+/*==========================================================================================//
+//  VeTwo Design Tokens — Black & White Theme                                               //
+//  Consumes the neutral primitives in @vetwo/design-tokens/colors.css and exposes the semantic tokens      //
+//  that styles/globals.css maps into Tailwind utilities.                                    //
+//  Source of truth: @vetwo/design-tokens/design-tokens.json                                             //
+//==========================================================================================*/
+
+@import "./Color.css";
+
+:root {
+  color-scheme: light;
+
+  /* Core surfaces & text */
+  --background: var(--color-white);
+  --foreground: var(--color-ink-950);
+  --card: var(--color-white);
+  --card-foreground: var(--color-ink-950);
+  --popover: var(--color-white);
+  --popover-foreground: var(--color-ink-950);
+
+  /* Controls */
+  --primary: var(--color-ink-950);
+  --primary-foreground: var(--color-white);
+  --secondary: var(--color-ink-100);
+  --secondary-foreground: var(--color-ink-900);
+  --muted: var(--color-ink-100);
+  --muted-foreground: var(--color-ink-600);
+  --accent: var(--color-ink-950);
+  --accent-foreground: var(--color-white);
+  --destructive: var(--color-ink-700);
+  --destructive-foreground: var(--color-white);
+
+  /* Lines & focus */
+  --border: var(--color-ink-300);
+  --input: var(--color-ink-400);
+  --ring: var(--color-ink-950);
+
+  /* Data visualisation (monochrome ramp) */
+  --chart-1: var(--color-ink-950);
+  --chart-2: var(--color-ink-700);
+  --chart-3: var(--color-ink-500);
+  --chart-4: var(--color-ink-400);
+  --chart-5: var(--color-ink-300);
+
+  /* Sidebar */
+  --sidebar: var(--color-ink-50);
+  --sidebar-foreground: var(--color-ink-950);
+  --sidebar-primary: var(--color-ink-950);
+  --sidebar-primary-foreground: var(--color-white);
+  --sidebar-accent: var(--color-ink-100);
+  --sidebar-accent-foreground: var(--color-ink-950);
+  --sidebar-border: var(--color-ink-300);
+  --sidebar-ring: var(--color-ink-950);
+
+  /* Editorial surfaces */
+  --paper-deep: var(--color-ink-100);
+  --ink-soft: var(--color-ink-700);
+
+  /* Species accents — tonal only, never hue */
+  --species-accent-1: var(--color-ink-950);
+  --species-accent-2: var(--color-ink-800);
+  --species-accent-3: var(--color-ink-700);
+  --species-accent-4: var(--color-ink-600);
+  --species-accent-5: var(--color-ink-900);
+  --species-accent-6: var(--color-ink-700);
+  --species-accent-7: var(--color-ink-600);
+  --species-accent-8: var(--color-ink-800);
+
+  /* Form, layout & motion tokens from design-tokens.json */
+  --content-max-width: 1280px;
+  --reading-max-width: 840px;
+  --radius: 0.375rem;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --transition-fast: 150ms;
+  --transition-base: 250ms;
+  --overlay: rgb(0 0 0 / 0.55);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.08);
+  --shadow-elevated: 0 12px 32px -24px rgb(0 0 0 / 0.3);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: var(--color-black);
+  --foreground: var(--color-ink-50);
+  --card: #0c0c0c;
+  --card-foreground: var(--color-ink-50);
+  --popover: #141414;
+  --popover-foreground: var(--color-ink-50);
+
+  --primary: var(--color-ink-50);
+  --primary-foreground: var(--color-ink-950);
+  --secondary: #1c1c1c;
+  --secondary-foreground: var(--color-ink-100);
+  --muted: #171717;
+  --muted-foreground: var(--color-ink-400);
+  --accent: var(--color-ink-50);
+  --accent-foreground: var(--color-ink-950);
+  --destructive: var(--color-ink-300);
+  --destructive-foreground: var(--color-ink-950);
+
+  --border: #2e2e2e;
+  --input: var(--color-ink-700);
+  --ring: var(--color-ink-50);
+
+  --chart-1: var(--color-ink-50);
+  --chart-2: var(--color-ink-300);
+  --chart-3: var(--color-ink-400);
+  --chart-4: var(--color-ink-500);
+  --chart-5: var(--color-ink-600);
+
+  --sidebar: #0c0c0c;
+  --sidebar-foreground: var(--color-ink-50);
+  --sidebar-primary: var(--color-ink-50);
+  --sidebar-primary-foreground: var(--color-ink-950);
+  --sidebar-accent: #1c1c1c;
+  --sidebar-accent-foreground: var(--color-ink-50);
+  --sidebar-border: #2e2e2e;
+  --sidebar-ring: var(--color-ink-50);
+
+  --paper-deep: #0c0c0c;
+  --ink-soft: var(--color-ink-300);
+
+  --species-accent-1: var(--color-ink-50);
+  --species-accent-2: var(--color-ink-300);
+  --species-accent-3: var(--color-ink-400);
+  --species-accent-4: var(--color-ink-500);
+  --species-accent-5: var(--color-ink-200);
+  --species-accent-6: var(--color-ink-400);
+  --species-accent-7: var(--color-ink-300);
+  --species-accent-8: var(--color-ink-200);
+
+  --overlay: rgb(0 0 0 / 0.72);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-elevated: 0 8px 24px rgb(0 0 0 / 0.45);
+}

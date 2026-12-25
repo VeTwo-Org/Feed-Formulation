@@ -14,12 +14,13 @@ optimization — those live in `@vetwo/feed-core` and friends.
 | `feeds` | 0 |
 | `feedConstraints` | 66 |
 | `requirements` | 0 |
+| `displayNames` | 0 |
 | `units` | 7 |
 | `feedCatalog` | 0 |
 
 The following domains have no source data and are therefore absent (not fabricated): `mineralRequirements`, `mineralsLimits`, `consumption`, `dryMatterBasis`, `milkProduction`, `lactation`, `dryMatterIntake`.
 
-Present-but-empty (source file exists and is `{}`): `feeds`, `requirements`, `feedCatalog`.
+Present-but-empty (source file exists and is `{}`): `feeds`, `requirements`, `displayNames`, `feedCatalog`.
 
 ## Consume
 
@@ -35,6 +36,7 @@ Every dataset is also published as raw JSON with byte-identical content
 - `./feeds.json`
 - `./feedConstraints.json`
 - `./requirements.json`
+- `./displayNames.json`
 - `./units.json`
 - `./feedCatalog.json`
 

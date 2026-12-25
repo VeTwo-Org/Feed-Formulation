@@ -15,13 +15,15 @@ export interface DuplicateKey {
 
 export function findDuplicateTopLevelKeys(raw: string): DuplicateKey[] {
   const trimmed = raw.trimStart();
-  if (!trimmed.startsWith('{')) return [];
+  if (!trimmed.startsWith("{")) return [];
 
   const seen = new Map<string, number[]>();
   let depth = 0;
   let line =
     1 +
-    (raw.length - trimmed.length > 0 ? countLines(raw.slice(0, raw.length - trimmed.length)) : 0);
+    (raw.length - trimmed.length > 0
+      ? countLines(raw.slice(0, raw.length - trimmed.length))
+      : 0);
   let i = raw.length - trimmed.length;
   let inString = false;
   let escaped = false;
@@ -36,12 +38,12 @@ export function findDuplicateTopLevelKeys(raw: string): DuplicateKey[] {
 
   while (i < raw.length) {
     const ch = raw[i] as string;
-    if (ch === '\n') line += 1;
+    if (ch === "\n") line += 1;
 
     if (inString) {
       if (escaped) {
         escaped = false;
-      } else if (ch === '\\') {
+      } else if (ch === "\\") {
         escaped = true;
       } else if (ch === '"') {
         inString = false;
@@ -49,8 +51,11 @@ export function findDuplicateTopLevelKeys(raw: string): DuplicateKey[] {
           // A string at depth 1 followed by `:` is an object key.
           let j = i + 1;
           while (j < raw.length && /\s/.test(raw[j] as string)) j += 1;
-          if (raw[j] === ':') {
-            recordKey(JSON.parse(raw.slice(tokenStart, i + 1)) as string, tokenLine);
+          if (raw[j] === ":") {
+            recordKey(
+              JSON.parse(raw.slice(tokenStart, i + 1)) as string,
+              tokenLine,
+            );
           }
         }
       }
@@ -62,9 +67,9 @@ export function findDuplicateTopLevelKeys(raw: string): DuplicateKey[] {
       inString = true;
       tokenStart = i;
       tokenLine = line;
-    } else if (ch === '{' || ch === '[') {
+    } else if (ch === "{" || ch === "[") {
       depth += 1;
-    } else if (ch === '}' || ch === ']') {
+    } else if (ch === "}" || ch === "]") {
       depth = Math.max(0, depth - 1);
     }
     i += 1;
@@ -78,6 +83,6 @@ export function findDuplicateTopLevelKeys(raw: string): DuplicateKey[] {
 
 function countLines(text: string): number {
   let n = 0;
-  for (const ch of text) if (ch === '\n') n += 1;
+  for (const ch of text) if (ch === "\n") n += 1;
   return n;
 }

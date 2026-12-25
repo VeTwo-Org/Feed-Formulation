@@ -1,5 +1,5 @@
 {
-  "Alfalfa_Hay": {
+  "alfalfa_hay": {
     "dm": 90,
     "de": 2,
     "cp": 17,
@@ -8,9 +8,10 @@
     "cf": 25,
     "ca": 1.2,
     "p": 0.2,
-    "type": "roughage"
+    "type": "roughage",
+    "displayName": "Alfalfa Hay"
   },
-  "Oats_Grain": {
+  "oats_grain": {
     "dm": 89,
     "de": 2.9,
     "cp": 11,
@@ -19,6 +20,7 @@
     "cf": 10,
     "ca": 0.1,
     "p": 0.3,
-    "type": "concentrate"
+    "type": "concentrate",
+    "displayName": "Oats Grain"
   }
 }

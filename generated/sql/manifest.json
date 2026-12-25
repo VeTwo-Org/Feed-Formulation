@@ -7,52 +7,52 @@
   "files": [
     {
       "path": "all.sql",
-      "sha256": "e89a458681b6aca52f61ea6fcb3549c823bb468bb0dd65b697069f240e57a88f",
+      "sha256": "605f3473a9c3962c7f86ce0c72d55bfec1f60d0be0a2975ec7fd7ff4b2cb7397",
       "tables": 23,
       "rows": 1577
     },
     {
       "path": "beef.sql",
-      "sha256": "37ad29a1f4e20ff25d489fe1e0c05d76c7d5dbfe28491c8e5da0fce160c57a44",
+      "sha256": "9cb273092bb0fc2ac61863efc635a1c5c604ac9f196de6d87c68281a95220120",
       "tables": 23,
       "rows": 397
     },
     {
       "path": "dairy.sql",
-      "sha256": "f77c75db6a9d2ed93f583b1df9225548747642e73afd6595e6a4907a3d48dc8d",
+      "sha256": "7aed75d7cc52752d44f9a715f4ac13a106ff94ebdbcfadc0ddde4d3dce961fb3",
       "tables": 23,
       "rows": 374
     },
     {
       "path": "goat.sql",
-      "sha256": "b3e237f6fa06c3bd9f6abfce0a5d25ee9f33305e022b7e30cc2252a309ab346f",
+      "sha256": "a82e6f5d0fa91ca26f59ba07eedf8a405fa0282f9fccf8afde65d848ed1c111b",
       "tables": 23,
       "rows": 331
     },
     {
       "path": "horse.sql",
-      "sha256": "1bc5f4d0cae3abefb7347a580b4200089ced74d36370f8ea6cc64b5db4570bcc",
+      "sha256": "eabbeba6af45d6d4a14986ed2f0b26d3c7ba4f310a43564f907a105e02c24d77",
       "tables": 23,
       "rows": 807
     },
     {
       "path": "poultry.sql",
-      "sha256": "462bf937c64393bcfb0c77a16422d843744634b61ae16021b38a9d696c25c3ba",
+      "sha256": "1dbfdd2d3328946f5e933e720172cf9641ed52adcb7cff528d7fd4f0934fcf83",
       "tables": 23,
       "rows": 152
     },
     {
       "path": "rabbit.sql",
-      "sha256": "09eb364b80d24e34480b375c519927b69011c6ee559eea304f85d4d175e69f0c",
+      "sha256": "9b76d5c464ed8aa3119ffaa492e2956b207574319ae533d7a7506b694e2ce16a",
       "tables": 23,
       "rows": 303
     },
     {
       "path": "sheep.sql",
-      "sha256": "fb3c6963c9e75c67102cb121c15c70d9249ea971a3c71e6e09eb518c246f8f21",
+      "sha256": "2f9c0c49f8cea1aedda9c53d31450d7ca6d8f4085bb3dcf4cbebeb3f46742d17",
       "tables": 23,
       "rows": 377
     }
   ],
-  "overallSha256": "ea706dc5419eb05b6a4dd3e1369c0f3154afcba74aee1178c2828f3b86546273"
+  "overallSha256": "1286646451cf2484c75b3abf32d4ca22a807713fc0170bdeaa31f6f91c8262c5"
 }

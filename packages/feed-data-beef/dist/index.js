@@ -1159,75 +1159,80 @@ var requirements = {
     }
   }
 };
+
+// src/displayNames.ts
+var displayNames = {};
+
 // src/feedConstraints.ts
 var feedConstraints = {
-  "Alfalfa_Hay": {},
-  "Animal_Tallow_Commercial": {},
-  "Barley": {},
-  "Barley_Straw": {},
-  "Berseem_Green": {},
-  "Berseem_Hay": {},
-  "Berseem_Straw": {},
-  "Blood_Meal_Spray_Dried": {},
-  "Bone_Meal": {},
-  "Brewers_Yeast": {},
-  "Broad_Bean_Hulls": {},
-  "Broad_Bean_Straw": {},
-  "Calcium_Phosphate_Dibasic": {},
-  "Calcium_Phosphate_Dibasic_Local": {},
-  "Corn_Ears": {},
-  "Corn_Gluten_Feed20": {},
-  "Corn_Gluten_Meal40": {},
-  "Corn_Gluten_Meal60": {},
-  "Corn_Oil_Refined": {},
-  "Corn_Silage": {},
-  "Cotton_Seed": {},
-  "Cotton_Seed_Meal_Decorticated_Solvent": {},
-  "Cotton_Seed_Meal_Undecorticated_Mechanical": {},
-  "Cotton_Seed_Meal_Undecorticated_Solvent": {},
-  "Cotton_Seed_Oil": {},
-  "Dl_Methionine99": {},
-  "Dl_Methionine_Analog86_Ca": {},
-  "Fish_Meal45": {},
-  "Fish_Meal70": {},
-  "Fish_Meal_Herring": {},
-  "Fish_Meal_Low_Fat65": {},
-  "L_Lysine_Hcl98": {},
-  "Lime_Stone": {},
-  "Linseed_Flaxseed": {},
-  "Linseed_Meal_Undecorticated_Mechanical": {},
-  "Meat_And_Bone_Meal45_Low_Fat": {},
-  "Meat_And_Bone_Meal50": {},
-  "Meat_And_Bone_Meal55": {},
-  "Meat_Meal50_Low_Fat": {},
-  "Meat_Meal55_Low_Fat": {},
-  "Meat_Meal60_Low_Fat": {},
-  "Millet": {},
-  "Oyster_Shell_Ground": {},
-  "Peanut": {},
-  "Peanut_Kernel_Meal_Solvent": {},
-  "Poultry_By_Product_Meal": {},
-  "Poultry_Fat": {},
-  "Rice_Bran": {},
-  "Rice_Husks": {},
-  "Rice_Straw": {},
-  "Safflower_Seed": {},
-  "Skimmed_Milk_Powder": {},
-  "Sodium_Phosphate_Dibasic": {},
-  "Soybean_Oil_Refined": {},
-  "Soybean_Seed": {},
-  "Soybean_Solvent_Extracted44": {},
-  "Soybean_Solvent_Extracted48": {},
-  "Sugar_Cane_Molasses": {},
-  "Sunflower_Oil_Refined": {},
-  "Sunflower_Seed_Meal_Undecorticated_Solvent": {},
-  "Urea": {},
-  "Wheat_Bran": {},
-  "Wheat_Straw": {},
-  "Whey_Powder": {},
-  "White_Corn": {},
-  "Yellow_Corn": {}
+  "alfalfa_hay": {},
+  "animal_tallow_commercial": {},
+  "barley": {},
+  "barley_straw": {},
+  "berseem_green": {},
+  "berseem_hay": {},
+  "berseem_straw": {},
+  "blood_meal_spray_dried": {},
+  "bone_meal": {},
+  "brewers_yeast": {},
+  "broad_bean_hulls": {},
+  "broad_bean_straw": {},
+  "calcium_phosphate_dibasic": {},
+  "calcium_phosphate_dibasic_local": {},
+  "corn_ears": {},
+  "corn_gluten_feed20": {},
+  "corn_gluten_meal40": {},
+  "corn_gluten_meal60": {},
+  "corn_oil_refined": {},
+  "corn_silage": {},
+  "cotton_seed": {},
+  "cotton_seed_meal_decorticated_solvent": {},
+  "cotton_seed_meal_undecorticated_mechanical": {},
+  "cotton_seed_meal_undecorticated_solvent": {},
+  "cotton_seed_oil": {},
+  "dl_methionine99": {},
+  "dl_methionine_analog86_ca": {},
+  "fish_meal45": {},
+  "fish_meal70": {},
+  "fish_meal_herring": {},
+  "fish_meal_low_fat65": {},
+  "l_lysine_hcl98": {},
+  "lime_stone": {},
+  "linseed_flaxseed": {},
+  "linseed_meal_undecorticated_mechanical": {},
+  "meat_and_bone_meal45_low_fat": {},
+  "meat_and_bone_meal50": {},
+  "meat_and_bone_meal55": {},
+  "meat_meal50_low_fat": {},
+  "meat_meal55_low_fat": {},
+  "meat_meal60_low_fat": {},
+  "millet": {},
+  "oyster_shell_ground": {},
+  "peanut": {},
+  "peanut_kernel_meal_solvent": {},
+  "poultry_by_product_meal": {},
+  "poultry_fat": {},
+  "rice_bran": {},
+  "rice_husks": {},
+  "rice_straw": {},
+  "safflower_seed": {},
+  "skimmed_milk_powder": {},
+  "sodium_phosphate_dibasic": {},
+  "soybean_oil_refined": {},
+  "soybean_seed": {},
+  "soybean_solvent_extracted44": {},
+  "soybean_solvent_extracted48": {},
+  "sugar_cane_molasses": {},
+  "sunflower_oil_refined": {},
+  "sunflower_seed_meal_undecorticated_solvent": {},
+  "urea": {},
+  "wheat_bran": {},
+  "wheat_straw": {},
+  "whey_powder": {},
+  "white_corn": {},
+  "yellow_corn": {}
 };
+
 // src/units.ts
 var units = {
   "animal": {
@@ -1396,13 +1401,15 @@ var units = {
     "traceMinerals": "mg/day"
   }
 };
+
 // src/feeds.ts
 var feeds = {
-  "Alfalfa_Hay": {
+  "alfalfa_hay": {
     "ash": 8,
     "ca": 1.3,
     "cf": 25,
     "cp": 15.5,
+    "displayName": "Alfalfa Hay",
     "dm": 90,
     "ee": 2,
     "lysine": 0.78,
@@ -1416,11 +1423,12 @@ var feeds = {
     "ruminantTdn": 49,
     "type": "roughage"
   },
-  "Animal_Tallow_Commercial": {
+  "animal_tallow_commercial": {
     "ash": 0,
     "ca": 0,
     "cf": 0,
     "cp": 0,
+    "displayName": "Animal Tallow, Commercial",
     "dm": 0,
     "ee": 0,
     "lysine": 0,
@@ -1434,11 +1442,12 @@ var feeds = {
     "ruminantTdn": 0,
     "type": "energy"
   },
-  "Barley": {
+  "barley": {
     "ash": 2.7,
     "ca": 0.06,
     "cf": 6.3,
     "cp": 9.6,
+    "displayName": "Barley",
     "dm": 89,
     "ee": 2,
     "lysine": 0.35,
@@ -1448,15 +1457,16 @@ var feeds = {
     "pAvailable": 0.17,
     "pTotal": 0.35,
     "poultryMe": 2600,
-    "rabbitDe": 3000,
+    "rabbitDe": 3e3,
     "ruminantTdn": 75,
     "type": "energy"
   },
-  "Barley_Straw": {
+  "barley_straw": {
     "ash": 7,
     "ca": 0.33,
     "cf": 40,
     "cp": 4,
+    "displayName": "Barley Straw",
     "dm": 90,
     "ee": 1.6,
     "lysine": 0,
@@ -1470,11 +1480,12 @@ var feeds = {
     "ruminantTdn": 43,
     "type": "roughage"
   },
-  "Berseem_Green": {
+  "berseem_green": {
     "ash": 2.3,
     "ca": 0.57,
     "cf": 3.7,
     "cp": 2.7,
+    "displayName": "Berseem Green",
     "dm": 16,
     "ee": 0.6,
     "lysine": 0,
@@ -1488,11 +1499,12 @@ var feeds = {
     "ruminantTdn": 10,
     "type": "roughage"
   },
-  "Berseem_Hay": {
+  "berseem_hay": {
     "ash": 11.6,
     "ca": 2.28,
     "cf": 21.9,
     "cp": 13.7,
+    "displayName": "Berseem Hay",
     "dm": 90,
     "ee": 2.2,
     "lysine": 0,
@@ -1506,11 +1518,12 @@ var feeds = {
     "ruminantTdn": 52,
     "type": "roughage"
   },
-  "Berseem_Straw": {
+  "berseem_straw": {
     "ash": 0,
     "ca": 0,
     "cf": 39,
     "cp": 6,
+    "displayName": "Berseem Straw",
     "dm": 90,
     "ee": 0.8,
     "lysine": 0,
@@ -1524,11 +1537,12 @@ var feeds = {
     "ruminantTdn": 40,
     "type": "roughage"
   },
-  "Blood_Meal_Spray_Dried": {
+  "blood_meal_spray_dried": {
     "ash": 5.7,
     "ca": 0.3,
     "cf": 1,
     "cp": 85.6,
+    "displayName": "Blood Meal, Spray Dried",
     "dm": 93,
     "ee": 1.5,
     "lysine": 8,
@@ -1542,11 +1556,12 @@ var feeds = {
     "ruminantTdn": 85,
     "type": "protein"
   },
-  "Bone_Meal": {
+  "bone_meal": {
     "ash": 75,
     "ca": 27.5,
     "cf": 0,
     "cp": 7,
+    "displayName": "Bone Meal",
     "dm": 93,
     "ee": 1.5,
     "lysine": 0,
@@ -1560,11 +1575,12 @@ var feeds = {
     "ruminantTdn": 0,
     "type": "mineral_phosphorus"
   },
-  "Brewers_Yeast": {
+  "brewers_yeast": {
     "ash": 7,
     "ca": 0.15,
     "cf": 2.7,
     "cp": 46,
+    "displayName": "Brewers Yeast",
     "dm": 93,
     "ee": 1.5,
     "lysine": 3.3,
@@ -1578,11 +1594,12 @@ var feeds = {
     "ruminantTdn": 73,
     "type": "protein"
   },
-  "Broad_Bean_Hulls": {
+  "broad_bean_hulls": {
     "ash": 5.2,
     "ca": 0.58,
     "cf": 33,
     "cp": 6,
+    "displayName": "Broad Bean Hulls",
     "dm": 90,
     "ee": 1.5,
     "lysine": 0,
@@ -1596,11 +1613,12 @@ var feeds = {
     "ruminantTdn": 56,
     "type": "roughage"
   },
-  "Broad_Bean_Straw": {
+  "broad_bean_straw": {
     "ash": 12,
     "ca": 1.37,
     "cf": 40,
     "cp": 5.5,
+    "displayName": "Broad Bean Straw",
     "dm": 90,
     "ee": 1,
     "lysine": 0,
@@ -1614,11 +1632,12 @@ var feeds = {
     "ruminantTdn": 45,
     "type": "roughage"
   },
-  "Calcium_Phosphate_Dibasic": {
+  "calcium_phosphate_dibasic": {
     "ash": 0,
     "ca": 22,
     "cf": 0,
     "cp": 0,
+    "displayName": "Calcium Phosphate, Dibasic",
     "dm": 97,
     "ee": 0,
     "lysine": 0,
@@ -1632,11 +1651,12 @@ var feeds = {
     "ruminantTdn": 0,
     "type": "mineral_phosphorus"
   },
-  "Calcium_Phosphate_Dibasic_Local": {
+  "calcium_phosphate_dibasic_local": {
     "ash": 0,
     "ca": 24,
     "cf": 0,
     "cp": 0,
+    "displayName": "Calcium Phosphate, Dibasic, Local",
     "dm": 97,
     "ee": 0,
     "lysine": 0,
@@ -1650,11 +1670,12 @@ var feeds = {
     "ruminantTdn": 0,
     "type": "mineral_phosphorus"
   },
-  "Corn_Ears": {
+  "corn_ears": {
     "ash": 1.6,
     "ca": 0.08,
     "cf": 8,
     "cp": 8.3,
+    "displayName": "Corn Ears",
     "dm": 87,
     "ee": 3.5,
     "lysine": 0.17,
@@ -1668,11 +1689,12 @@ var feeds = {
     "ruminantTdn": 72,
     "type": "energy"
   },
-  "Corn_Gluten_Feed20": {
+  "corn_gluten_feed20": {
     "ash": 4.6,
     "ca": 0.2,
     "cf": 7.9,
     "cp": 20.2,
+    "displayName": "Corn Gluten Feed 20%",
     "dm": 88,
     "ee": 2.6,
     "lysine": 0.6,
@@ -1686,11 +1708,12 @@ var feeds = {
     "ruminantTdn": 72,
     "type": "protein"
   },
-  "Corn_Gluten_Meal40": {
+  "corn_gluten_meal40": {
     "ash": 3.1,
     "ca": 0.15,
     "cf": 4.4,
     "cp": 42.7,
+    "displayName": "Corn Gluten Meal 40%",
     "dm": 88,
     "ee": 2.2,
     "lysine": 0.8,
@@ -1704,11 +1727,12 @@ var feeds = {
     "ruminantTdn": 78,
     "type": "protein"
   },
-  "Corn_Gluten_Meal60": {
+  "corn_gluten_meal60": {
     "ash": 1.6,
     "ca": 0.07,
     "cf": 2,
     "cp": 62,
+    "displayName": "Corn Gluten Meal 60%",
     "dm": 90,
     "ee": 2.2,
     "lysine": 1,
@@ -1722,11 +1746,12 @@ var feeds = {
     "ruminantTdn": 81,
     "type": "protein"
   },
-  "Corn_Oil_Refined": {
+  "corn_oil_refined": {
     "ash": 0,
     "ca": 0,
     "cf": 0,
     "cp": 0,
+    "displayName": "Corn Oil, Refined",
     "dm": 0,
     "ee": 0,
     "lysine": 0,
@@ -1740,11 +1765,12 @@ var feeds = {
     "ruminantTdn": 0,
     "type": "energy"
   },
-  "Corn_Silage": {
+  "corn_silage": {
     "ash": 1.5,
     "ca": 0,
     "cf": 6.6,
     "cp": 2.2,
+    "displayName": "Corn Silage",
     "dm": 30,
     "ee": 0.8,
     "lysine": 0,
@@ -1758,11 +1784,12 @@ var feeds = {
     "ruminantTdn": 18,
     "type": "roughage"
   },
-  "Cotton_Seed": {
+  "cotton_seed": {
     "ash": 4.4,
     "ca": 0.14,
     "cf": 19.1,
     "cp": 22,
+    "displayName": "Cotton Seed",
     "dm": 92,
     "ee": 21,
     "lysine": 1.28,
@@ -1776,11 +1803,12 @@ var feeds = {
     "ruminantTdn": 88,
     "type": "protein"
   },
-  "Cotton_Seed_Meal_Decorticated_Solvent": {
+  "cotton_seed_meal_decorticated_solvent": {
     "ash": 6.4,
     "ca": 0.2,
     "cf": 14,
     "cp": 41,
+    "displayName": "Cotton Seed Meal, Decorticated, Solvent Extraction",
     "dm": 91,
     "ee": 1.5,
     "lysine": 1.6,
@@ -1794,11 +1822,12 @@ var feeds = {
     "ruminantTdn": 72,
     "type": "protein"
   },
-  "Cotton_Seed_Meal_Undecorticated_Mechanical": {
+  "cotton_seed_meal_undecorticated_mechanical": {
     "ash": 6,
     "ca": 0.3,
     "cf": 23,
     "cp": 24,
+    "displayName": "Cotton Seed Meal, Undecorticated, Mechanical Extraction",
     "dm": 92,
     "ee": 6,
     "lysine": 0.95,
@@ -1812,11 +1841,12 @@ var feeds = {
     "ruminantTdn": 61,
     "type": "protein"
   },
-  "Cotton_Seed_Meal_Undecorticated_Solvent": {
+  "cotton_seed_meal_undecorticated_solvent": {
     "ash": 5,
     "ca": 0.27,
     "cf": 24,
     "cp": 26,
+    "displayName": "Cotton Seed Meal, Undecorticated, Solvent Extraction",
     "dm": 90,
     "ee": 1.5,
     "lysine": 1,
@@ -1830,11 +1860,12 @@ var feeds = {
     "ruminantTdn": 60,
     "type": "protein"
   },
-  "Cotton_Seed_Oil": {
+  "cotton_seed_oil": {
     "ash": 0,
     "ca": 0,
     "cf": 0,
     "cp": 0,
+    "displayName": "Cotton Seed Oil",
     "dm": 0,
     "ee": 0,
     "lysine": 0,
@@ -1848,11 +1879,12 @@ var feeds = {
     "ruminantTdn": 0,
     "type": "energy"
   },
-  "Dl_Methionine99": {
+  "dl_methionine99": {
     "ash": 0,
     "ca": 0,
     "cf": 0,
     "cp": 57.5,
+    "displayName": "DL-Methionine 99%",
     "dm": 0,
     "ee": 0,
     "lysine": 0,
@@ -1866,11 +1898,12 @@ var feeds = {
     "ruminantTdn": 0,
     "type": "amino_acid"
   },
-  "Dl_Methionine_Analog86_Ca": {
+  "dl_methionine_analog86_ca": {
     "ash": 0,
     "ca": 0,
     "cf": 0,
     "cp": 0,
+    "displayName": "DL-Methionine Analog 86% Ca",
     "dm": 0,
     "ee": 0,
     "lysine": 0,
@@ -1884,11 +1917,12 @@ var feeds = {
     "ruminantTdn": 0,
     "type": "amino_acid"
   },
-  "Fish_Meal45": {
+  "fish_meal45": {
     "ash": 35,
     "ca": 12.5,
     "cf": 2,
     "cp": 45,
+    "displayName": "Fish Meal 45%",
     "dm": 90,
     "ee": 10,
     "lysine": 2.43,
@@ -1902,11 +1936,12 @@ var feeds = {
     "ruminantTdn": 0,
     "type": "protein"
   },
-  "Fish_Meal70": {
+  "fish_meal70": {
     "ash": 13,
     "ca": 3.5,
     "cf": 1,
     "cp": 70,
+    "displayName": "Fish Meal 70%",
     "dm": 92,
     "ee": 8,
     "lysine": 5,
@@ -1920,11 +1955,12 @@ var feeds = {
     "ruminantTdn": 74,
     "type": "protein"
   },
-  "Fish_Meal_Herring": {
+  "fish_meal_herring": {
     "ash": 12,
     "ca": 2.5,
     "cf": 0.6,
     "cp": 72,
+    "displayName": "Fish Meal, Herring",
     "dm": 92,
     "ee": 10,
     "lysine": 5.7,
@@ -1938,11 +1974,12 @@ var feeds = {
     "ruminantTdn": 76,
     "type": "protein"
   },
-  "Fish_Meal_Low_Fat65": {
+  "fish_meal_low_fat65": {
     "ash": 18.5,
     "ca": 5.5,
     "cf": 8,
     "cp": 65,
+    "displayName": "Fish Meal, Low Fat 65%",
     "dm": 92,
     "ee": 5.5,
     "lysine": 5,
@@ -1956,11 +1993,12 @@ var feeds = {
     "ruminantTdn": 70,
     "type": "protein"
   },
-  "L_Lysine_Hcl98": {
+  "l_lysine_hcl98": {
     "ash": 0,
     "ca": 0,
     "cf": 0,
     "cp": 94.2,
+    "displayName": "L-Lysine HCl 98%",
     "dm": 0,
     "ee": 0,
     "lysine": 78.4,
@@ -1974,11 +2012,12 @@ var feeds = {
     "ruminantTdn": 0,
     "type": "amino_acid"
   },
-  "Lime_Stone": {
+  "lime_stone": {
     "ash": 0,
     "ca": 37,
     "cf": 0,
     "cp": 0,
+    "displayName": "Lime Stone",
     "dm": 94,
     "ee": 0,
     "lysine": 0,
@@ -1992,11 +2031,12 @@ var feeds = {
     "ruminantTdn": 0,
     "type": "mineral_calcium"
   },
-  "Linseed_Flaxseed": {
+  "linseed_flaxseed": {
     "ash": 5,
     "ca": 0.25,
     "cf": 7,
     "cp": 22,
+    "displayName": "Linseed / Flaxseed",
     "dm": 91,
     "ee": 34,
     "lysine": 0.92,
@@ -2010,11 +2050,12 @@ var feeds = {
     "ruminantTdn": 107,
     "type": "protein"
   },
-  "Linseed_Meal_Undecorticated_Mechanical": {
+  "linseed_meal_undecorticated_mechanical": {
     "ash": 6,
     "ca": 0.4,
     "cf": 9,
     "cp": 34,
+    "displayName": "Linseed Meal, Undecorticated, Mechanical Extraction",
     "dm": 90,
     "ee": 5,
     "lysine": 1.15,
@@ -2028,11 +2069,12 @@ var feeds = {
     "ruminantTdn": 75,
     "type": "protein"
   },
-  "Meat_And_Bone_Meal45_Low_Fat": {
+  "meat_and_bone_meal45_low_fat": {
     "ash": 41.1,
     "ca": 12.9,
     "cf": 1,
     "cp": 42.7,
+    "displayName": "Meat and Bone Meal 45%, Low Fat",
     "dm": 93,
     "ee": 7.4,
     "lysine": 2.11,
@@ -2046,11 +2088,12 @@ var feeds = {
     "ruminantTdn": 60,
     "type": "protein"
   },
-  "Meat_And_Bone_Meal50": {
+  "meat_and_bone_meal50": {
     "ash": 29.5,
     "ca": 10.3,
     "cf": 2,
     "cp": 50,
+    "displayName": "Meat and Bone Meal 50%",
     "dm": 93,
     "ee": 11,
     "lysine": 2.6,
@@ -2064,11 +2107,12 @@ var feeds = {
     "ruminantTdn": 67,
     "type": "protein"
   },
-  "Meat_And_Bone_Meal55": {
+  "meat_and_bone_meal55": {
     "ash": 20.5,
     "ca": 7,
     "cf": 2,
     "cp": 55,
+    "displayName": "Meat and Bone Meal 55%",
     "dm": 93,
     "ee": 9.3,
     "lysine": 3.2,
@@ -2078,15 +2122,16 @@ var feeds = {
     "pAvailable": 3.5,
     "pTotal": 3.9,
     "poultryMe": 2500,
-    "rabbitDe": 3000,
+    "rabbitDe": 3e3,
     "ruminantTdn": 66,
     "type": "protein"
   },
-  "Meat_Meal50_Low_Fat": {
+  "meat_meal50_low_fat": {
     "ash": 32.6,
     "ca": 10.2,
     "cf": 1,
     "cp": 50,
+    "displayName": "Meat Meal 50%, Low Fat",
     "dm": 93,
     "ee": 5,
     "lysine": 2.8,
@@ -2100,11 +2145,12 @@ var feeds = {
     "ruminantTdn": 61,
     "type": "protein"
   },
-  "Meat_Meal55_Low_Fat": {
+  "meat_meal55_low_fat": {
     "ash": 28.8,
     "ca": 9,
     "cf": 0.5,
     "cp": 56,
+    "displayName": "Meat Meal 55%, Low Fat",
     "dm": 93,
     "ee": 5,
     "lysine": 2.95,
@@ -2118,11 +2164,12 @@ var feeds = {
     "ruminantTdn": 62,
     "type": "protein"
   },
-  "Meat_Meal60_Low_Fat": {
+  "meat_meal60_low_fat": {
     "ash": 22.5,
     "ca": 7,
     "cf": 1,
     "cp": 60,
+    "displayName": "Meat Meal 60%, Low Fat",
     "dm": 93,
     "ee": 4,
     "lysine": 3.45,
@@ -2136,11 +2183,12 @@ var feeds = {
     "ruminantTdn": 66,
     "type": "protein"
   },
-  "Millet": {
+  "millet": {
     "ash": 3.2,
     "ca": 0.03,
     "cf": 7,
     "cp": 11.6,
+    "displayName": "Millet",
     "dm": 88,
     "ee": 3.6,
     "lysine": 0.25,
@@ -2154,11 +2202,12 @@ var feeds = {
     "ruminantTdn": 74,
     "type": "energy"
   },
-  "Oyster_Shell_Ground": {
+  "oyster_shell_ground": {
     "ash": 0,
     "ca": 38,
     "cf": 0,
     "cp": 0,
+    "displayName": "Oyster Shell, Ground",
     "dm": 96,
     "ee": 0,
     "lysine": 0,
@@ -2172,11 +2221,12 @@ var feeds = {
     "ruminantTdn": 0,
     "type": "mineral_calcium"
   },
-  "Peanut": {
+  "peanut": {
     "ash": 2.8,
     "ca": 0.15,
     "cf": 17.4,
     "cp": 25,
+    "displayName": "Peanut",
     "dm": 94.2,
     "ee": 35,
     "lysine": 0,
@@ -2190,11 +2240,12 @@ var feeds = {
     "ruminantTdn": 103,
     "type": "protein"
   },
-  "Peanut_Kernel_Meal_Solvent": {
+  "peanut_kernel_meal_solvent": {
     "ash": 5.9,
     "ca": 0.14,
     "cf": 5.2,
     "cp": 54,
+    "displayName": "Peanut Kernel Meal, Solvent Extraction",
     "dm": 91,
     "ee": 1.3,
     "lysine": 1.79,
@@ -2208,11 +2259,12 @@ var feeds = {
     "ruminantTdn": 71,
     "type": "protein"
   },
-  "Poultry_By_Product_Meal": {
+  "poultry_by_product_meal": {
     "ash": 16,
     "ca": 3.5,
     "cf": 2,
     "cp": 58,
+    "displayName": "Poultry By-Product Meal",
     "dm": 93,
     "ee": 14,
     "lysine": 3,
@@ -2226,11 +2278,12 @@ var feeds = {
     "ruminantTdn": 74,
     "type": "protein"
   },
-  "Poultry_Fat": {
+  "poultry_fat": {
     "ash": 0,
     "ca": 0,
     "cf": 0,
     "cp": 0,
+    "displayName": "Poultry Fat",
     "dm": 0,
     "ee": 0,
     "lysine": 0,
@@ -2244,11 +2297,12 @@ var feeds = {
     "ruminantTdn": 0,
     "type": "energy"
   },
-  "Rice_Bran": {
+  "rice_bran": {
     "ash": 11.6,
     "ca": 0.07,
     "cf": 11.6,
     "cp": 12.7,
+    "displayName": "Rice Bran",
     "dm": 91,
     "ee": 13.7,
     "lysine": 0.49,
@@ -2262,11 +2316,12 @@ var feeds = {
     "ruminantTdn": 65,
     "type": "energy"
   },
-  "Rice_Husks": {
+  "rice_husks": {
     "ash": 18.9,
     "ca": 0.1,
     "cf": 39.4,
     "cp": 3,
+    "displayName": "Rice Husks",
     "dm": 92,
     "ee": 7,
     "lysine": 0,
@@ -2280,11 +2335,12 @@ var feeds = {
     "ruminantTdn": 11,
     "type": "roughage"
   },
-  "Rice_Straw": {
+  "rice_straw": {
     "ash": 16,
     "ca": 0,
     "cf": 40,
     "cp": 4,
+    "displayName": "Rice Straw",
     "dm": 90,
     "ee": 1,
     "lysine": 0,
@@ -2298,11 +2354,12 @@ var feeds = {
     "ruminantTdn": 40,
     "type": "roughage"
   },
-  "Safflower_Seed": {
+  "safflower_seed": {
     "ash": 2.9,
     "ca": 0.24,
     "cf": 29,
     "cp": 16,
+    "displayName": "Safflower Seed",
     "dm": 94,
     "ee": 29,
     "lysine": 0.53,
@@ -2316,11 +2373,12 @@ var feeds = {
     "ruminantTdn": 84,
     "type": "energy"
   },
-  "Skimmed_Milk_Powder": {
+  "skimmed_milk_powder": {
     "ash": 7.8,
     "ca": 1.3,
     "cf": 0.1,
     "cp": 34,
+    "displayName": "Skimmed Milk Powder",
     "dm": 94,
     "ee": 1,
     "lysine": 2.8,
@@ -2330,15 +2388,16 @@ var feeds = {
     "pAvailable": 1,
     "pTotal": 1,
     "poultryMe": 2650,
-    "rabbitDe": 4000,
+    "rabbitDe": 4e3,
     "ruminantTdn": 82,
     "type": "protein"
   },
-  "Sodium_Phosphate_Dibasic": {
+  "sodium_phosphate_dibasic": {
     "ash": 0,
     "ca": 0,
     "cf": 0,
     "cp": 0,
+    "displayName": "Sodium Phosphate, Dibasic",
     "dm": 97,
     "ee": 0,
     "lysine": 0,
@@ -2352,11 +2411,12 @@ var feeds = {
     "ruminantTdn": 0,
     "type": "mineral_phosphorus"
   },
-  "Soybean_Oil_Refined": {
+  "soybean_oil_refined": {
     "ash": 0,
     "ca": 0,
     "cf": 0,
     "cp": 0,
+    "displayName": "Soybean Oil, Refined",
     "dm": 0,
     "ee": 0,
     "lysine": 0,
@@ -2370,11 +2430,12 @@ var feeds = {
     "ruminantTdn": 0,
     "type": "energy"
   },
-  "Soybean_Seed": {
+  "soybean_seed": {
     "ash": 4.5,
     "ca": 0.25,
     "cf": 6,
     "cp": 37,
+    "displayName": "Soybean Seed",
     "dm": 89,
     "ee": 18,
     "lysine": 2.35,
@@ -2388,11 +2449,12 @@ var feeds = {
     "ruminantTdn": 83,
     "type": "protein"
   },
-  "Soybean_Solvent_Extracted44": {
+  "soybean_solvent_extracted44": {
     "ash": 6.5,
     "ca": 0.3,
     "cf": 7.3,
     "cp": 44,
+    "displayName": "Soybean Solvent Extracted 44%",
     "dm": 87,
     "ee": 1.5,
     "lysine": 2.95,
@@ -2406,11 +2468,12 @@ var feeds = {
     "ruminantTdn": 75,
     "type": "protein"
   },
-  "Soybean_Solvent_Extracted48": {
+  "soybean_solvent_extracted48": {
     "ash": 5.5,
     "ca": 0.27,
     "cf": 3.2,
     "cp": 48.6,
+    "displayName": "Soybean Solvent Extracted 48%",
     "dm": 88,
     "ee": 1.2,
     "lysine": 3.18,
@@ -2424,11 +2487,12 @@ var feeds = {
     "ruminantTdn": 78,
     "type": "protein"
   },
-  "Sugar_Cane_Molasses": {
+  "sugar_cane_molasses": {
     "ash": 9.8,
     "ca": 0.75,
     "cf": 0,
     "cp": 4.4,
+    "displayName": "Sugar Cane Molasses",
     "dm": 75,
     "ee": 0.1,
     "lysine": 0.02,
@@ -2442,11 +2506,12 @@ var feeds = {
     "ruminantTdn": 54,
     "type": "energy"
   },
-  "Sunflower_Oil_Refined": {
+  "sunflower_oil_refined": {
     "ash": 0,
     "ca": 0,
     "cf": 0,
     "cp": 0,
+    "displayName": "Sunflower Oil, Refined",
     "dm": 0,
     "ee": 0,
     "lysine": 0,
@@ -2460,11 +2525,12 @@ var feeds = {
     "ruminantTdn": 0,
     "type": "energy"
   },
-  "Sunflower_Seed_Meal_Undecorticated_Solvent": {
+  "sunflower_seed_meal_undecorticated_solvent": {
     "ash": 6.2,
     "ca": 0.34,
     "cf": 25,
     "cp": 28,
+    "displayName": "Sunflower Seed Meal, Undecorticated, Solvent Extraction",
     "dm": 89,
     "ee": 2,
     "lysine": 1,
@@ -2478,11 +2544,12 @@ var feeds = {
     "ruminantTdn": 50,
     "type": "protein"
   },
-  "Urea": {
+  "urea": {
     "ash": 0,
     "ca": 0,
     "cf": 0,
     "cp": 287,
+    "displayName": "Urea",
     "dm": 98,
     "ee": 0,
     "lysine": 0,
@@ -2496,11 +2563,12 @@ var feeds = {
     "ruminantTdn": 0,
     "type": "protein"
   },
-  "Wheat_Bran": {
+  "wheat_bran": {
     "ash": 6,
     "ca": 0.15,
     "cf": 11,
     "cp": 15,
+    "displayName": "Wheat Bran",
     "dm": 88,
     "ee": 4,
     "lysine": 0.65,
@@ -2514,11 +2582,12 @@ var feeds = {
     "ruminantTdn": 63,
     "type": "energy"
   },
-  "Wheat_Straw": {
+  "wheat_straw": {
     "ash": 8,
     "ca": 0.16,
     "cf": 42.1,
     "cp": 3.2,
+    "displayName": "Wheat Straw",
     "dm": 90,
     "ee": 1.5,
     "lysine": 0,
@@ -2532,11 +2601,12 @@ var feeds = {
     "ruminantTdn": 44,
     "type": "roughage"
   },
-  "Whey_Powder": {
+  "whey_powder": {
     "ash": 9,
     "ca": 0.9,
     "cf": 0.2,
     "cp": 13,
+    "displayName": "Whey Powder",
     "dm": 94,
     "ee": 0.7,
     "lysine": 1,
@@ -2550,11 +2620,12 @@ var feeds = {
     "ruminantTdn": 78,
     "type": "energy"
   },
-  "White_Corn": {
+  "white_corn": {
     "ash": 1.4,
     "ca": 0.02,
     "cf": 1.9,
     "cp": 8.9,
+    "displayName": "White Corn",
     "dm": 88,
     "ee": 4.3,
     "lysine": 0.27,
@@ -2568,11 +2639,12 @@ var feeds = {
     "ruminantTdn": 80,
     "type": "energy"
   },
-  "Yellow_Corn": {
+  "yellow_corn": {
     "ash": 1.4,
     "ca": 0.02,
     "cf": 2.3,
     "cp": 7.7,
+    "displayName": "Yellow Corn",
     "dm": 88,
     "ee": 3.8,
     "lysine": 0.24,
@@ -2587,6 +2659,7 @@ var feeds = {
     "type": "energy"
   }
 };
+
 // src/feedUnits.ts
 var feedUnits = {
   "feedUnits": {
@@ -2617,280 +2690,353 @@ var feedUnits = {
     "ruminantTdn": "%"
   }
 };
+
 // src/feedCatalog.ts
 var feedCatalog = {
   "feeds": [
     {
-      "id": "Alfalfa_Hay",
-      "name": "Alfalfa_Hay"
+      "displayName": "Alfalfa Hay",
+      "id": "alfalfa_hay",
+      "name": "alfalfa_hay"
     },
     {
-      "id": "Animal_Tallow_Commercial",
-      "name": "Animal_Tallow_Commercial"
+      "displayName": "Animal Tallow, Commercial",
+      "id": "animal_tallow_commercial",
+      "name": "animal_tallow_commercial"
     },
     {
-      "id": "Barley",
-      "name": "Barley"
+      "displayName": "Barley",
+      "id": "barley",
+      "name": "barley"
     },
     {
-      "id": "Barley_Straw",
-      "name": "Barley_Straw"
+      "displayName": "Barley Straw",
+      "id": "barley_straw",
+      "name": "barley_straw"
     },
     {
-      "id": "Berseem_Green",
-      "name": "Berseem_Green"
+      "displayName": "Berseem Green",
+      "id": "berseem_green",
+      "name": "berseem_green"
     },
     {
-      "id": "Berseem_Hay",
-      "name": "Berseem_Hay"
+      "displayName": "Berseem Hay",
+      "id": "berseem_hay",
+      "name": "berseem_hay"
     },
     {
-      "id": "Berseem_Straw",
-      "name": "Berseem_Straw"
+      "displayName": "Berseem Straw",
+      "id": "berseem_straw",
+      "name": "berseem_straw"
     },
     {
-      "id": "Blood_Meal_Spray_Dried",
-      "name": "Blood_Meal_Spray_Dried"
+      "displayName": "Blood Meal, Spray Dried",
+      "id": "blood_meal_spray_dried",
+      "name": "blood_meal_spray_dried"
     },
     {
-      "id": "Bone_Meal",
-      "name": "Bone_Meal"
+      "displayName": "Bone Meal",
+      "id": "bone_meal",
+      "name": "bone_meal"
     },
     {
-      "id": "Brewers_Yeast",
-      "name": "Brewers_Yeast"
+      "displayName": "Brewers Yeast",
+      "id": "brewers_yeast",
+      "name": "brewers_yeast"
     },
     {
-      "id": "Broad_Bean_Hulls",
-      "name": "Broad_Bean_Hulls"
+      "displayName": "Broad Bean Hulls",
+      "id": "broad_bean_hulls",
+      "name": "broad_bean_hulls"
     },
     {
-      "id": "Broad_Bean_Straw",
-      "name": "Broad_Bean_Straw"
+      "displayName": "Broad Bean Straw",
+      "id": "broad_bean_straw",
+      "name": "broad_bean_straw"
     },
     {
-      "id": "Calcium_Phosphate_Dibasic",
-      "name": "Calcium_Phosphate_Dibasic"
+      "displayName": "Calcium Phosphate, Dibasic",
+      "id": "calcium_phosphate_dibasic",
+      "name": "calcium_phosphate_dibasic"
     },
     {
-      "id": "Calcium_Phosphate_Dibasic_Local",
-      "name": "Calcium_Phosphate_Dibasic_Local"
+      "displayName": "Calcium Phosphate, Dibasic, Local",
+      "id": "calcium_phosphate_dibasic_local",
+      "name": "calcium_phosphate_dibasic_local"
     },
     {
-      "id": "Corn_Ears",
-      "name": "Corn_Ears"
+      "displayName": "Corn Ears",
+      "id": "corn_ears",
+      "name": "corn_ears"
     },
     {
-      "id": "Corn_Gluten_Feed20",
-      "name": "Corn_Gluten_Feed20"
+      "displayName": "Corn Gluten Feed 20%",
+      "id": "corn_gluten_feed20",
+      "name": "corn_gluten_feed20"
     },
     {
-      "id": "Corn_Gluten_Meal40",
-      "name": "Corn_Gluten_Meal40"
+      "displayName": "Corn Gluten Meal 40%",
+      "id": "corn_gluten_meal40",
+      "name": "corn_gluten_meal40"
     },
     {
-      "id": "Corn_Gluten_Meal60",
-      "name": "Corn_Gluten_Meal60"
+      "displayName": "Corn Gluten Meal 60%",
+      "id": "corn_gluten_meal60",
+      "name": "corn_gluten_meal60"
     },
     {
-      "id": "Corn_Oil_Refined",
-      "name": "Corn_Oil_Refined"
+      "displayName": "Corn Oil, Refined",
+      "id": "corn_oil_refined",
+      "name": "corn_oil_refined"
     },
     {
-      "id": "Corn_Silage",
-      "name": "Corn_Silage"
+      "displayName": "Corn Silage",
+      "id": "corn_silage",
+      "name": "corn_silage"
     },
     {
-      "id": "Cotton_Seed",
-      "name": "Cotton_Seed"
+      "displayName": "Cotton Seed",
+      "id": "cotton_seed",
+      "name": "cotton_seed"
     },
     {
-      "id": "Cotton_Seed_Meal_Decorticated_Solvent",
-      "name": "Cotton_Seed_Meal_Decorticated_Solvent"
+      "displayName": "Cotton Seed Meal, Decorticated, Solvent Extraction",
+      "id": "cotton_seed_meal_decorticated_solvent",
+      "name": "cotton_seed_meal_decorticated_solvent"
     },
     {
-      "id": "Cotton_Seed_Meal_Undecorticated_Mechanical",
-      "name": "Cotton_Seed_Meal_Undecorticated_Mechanical"
+      "displayName": "Cotton Seed Meal, Undecorticated, Mechanical Extraction",
+      "id": "cotton_seed_meal_undecorticated_mechanical",
+      "name": "cotton_seed_meal_undecorticated_mechanical"
     },
     {
-      "id": "Cotton_Seed_Meal_Undecorticated_Solvent",
-      "name": "Cotton_Seed_Meal_Undecorticated_Solvent"
+      "displayName": "Cotton Seed Meal, Undecorticated, Solvent Extraction",
+      "id": "cotton_seed_meal_undecorticated_solvent",
+      "name": "cotton_seed_meal_undecorticated_solvent"
     },
     {
-      "id": "Cotton_Seed_Oil",
-      "name": "Cotton_Seed_Oil"
+      "displayName": "Cotton Seed Oil",
+      "id": "cotton_seed_oil",
+      "name": "cotton_seed_oil"
     },
     {
-      "id": "Dl_Methionine99",
-      "name": "Dl_Methionine99"
+      "displayName": "DL-Methionine 99%",
+      "id": "dl_methionine99",
+      "name": "dl_methionine99"
     },
     {
-      "id": "Dl_Methionine_Analog86_Ca",
-      "name": "Dl_Methionine_Analog86_Ca"
+      "displayName": "DL-Methionine Analog 86% Ca",
+      "id": "dl_methionine_analog86_ca",
+      "name": "dl_methionine_analog86_ca"
     },
     {
-      "id": "Fish_Meal45",
-      "name": "Fish_Meal45"
+      "displayName": "Fish Meal 45%",
+      "id": "fish_meal45",
+      "name": "fish_meal45"
     },
     {
-      "id": "Fish_Meal70",
-      "name": "Fish_Meal70"
+      "displayName": "Fish Meal 70%",
+      "id": "fish_meal70",
+      "name": "fish_meal70"
     },
     {
-      "id": "Fish_Meal_Herring",
-      "name": "Fish_Meal_Herring"
+      "displayName": "Fish Meal, Herring",
+      "id": "fish_meal_herring",
+      "name": "fish_meal_herring"
     },
     {
-      "id": "Fish_Meal_Low_Fat65",
-      "name": "Fish_Meal_Low_Fat65"
+      "displayName": "Fish Meal, Low Fat 65%",
+      "id": "fish_meal_low_fat65",
+      "name": "fish_meal_low_fat65"
     },
     {
-      "id": "L_Lysine_Hcl98",
-      "name": "L_Lysine_Hcl98"
+      "displayName": "L-Lysine HCl 98%",
+      "id": "l_lysine_hcl98",
+      "name": "l_lysine_hcl98"
     },
     {
-      "id": "Lime_Stone",
-      "name": "Lime_Stone"
+      "displayName": "Lime Stone",
+      "id": "lime_stone",
+      "name": "lime_stone"
     },
     {
-      "id": "Linseed_Flaxseed",
-      "name": "Linseed_Flaxseed"
+      "displayName": "Linseed / Flaxseed",
+      "id": "linseed_flaxseed",
+      "name": "linseed_flaxseed"
     },
     {
-      "id": "Linseed_Meal_Undecorticated_Mechanical",
-      "name": "Linseed_Meal_Undecorticated_Mechanical"
+      "displayName": "Linseed Meal, Undecorticated, Mechanical Extraction",
+      "id": "linseed_meal_undecorticated_mechanical",
+      "name": "linseed_meal_undecorticated_mechanical"
     },
     {
-      "id": "Meat_And_Bone_Meal45_Low_Fat",
-      "name": "Meat_And_Bone_Meal45_Low_Fat"
+      "displayName": "Meat and Bone Meal 45%, Low Fat",
+      "id": "meat_and_bone_meal45_low_fat",
+      "name": "meat_and_bone_meal45_low_fat"
     },
     {
-      "id": "Meat_And_Bone_Meal50",
-      "name": "Meat_And_Bone_Meal50"
+      "displayName": "Meat and Bone Meal 50%",
+      "id": "meat_and_bone_meal50",
+      "name": "meat_and_bone_meal50"
     },
     {
-      "id": "Meat_And_Bone_Meal55",
-      "name": "Meat_And_Bone_Meal55"
+      "displayName": "Meat and Bone Meal 55%",
+      "id": "meat_and_bone_meal55",
+      "name": "meat_and_bone_meal55"
     },
     {
-      "id": "Meat_Meal50_Low_Fat",
-      "name": "Meat_Meal50_Low_Fat"
+      "displayName": "Meat Meal 50%, Low Fat",
+      "id": "meat_meal50_low_fat",
+      "name": "meat_meal50_low_fat"
     },
     {
-      "id": "Meat_Meal55_Low_Fat",
-      "name": "Meat_Meal55_Low_Fat"
+      "displayName": "Meat Meal 55%, Low Fat",
+      "id": "meat_meal55_low_fat",
+      "name": "meat_meal55_low_fat"
     },
     {
-      "id": "Meat_Meal60_Low_Fat",
-      "name": "Meat_Meal60_Low_Fat"
+      "displayName": "Meat Meal 60%, Low Fat",
+      "id": "meat_meal60_low_fat",
+      "name": "meat_meal60_low_fat"
     },
     {
-      "id": "Millet",
-      "name": "Millet"
+      "displayName": "Millet",
+      "id": "millet",
+      "name": "millet"
     },
     {
-      "id": "Oyster_Shell_Ground",
-      "name": "Oyster_Shell_Ground"
+      "displayName": "Oyster Shell, Ground",
+      "id": "oyster_shell_ground",
+      "name": "oyster_shell_ground"
     },
     {
-      "id": "Peanut",
-      "name": "Peanut"
+      "displayName": "Peanut",
+      "id": "peanut",
+      "name": "peanut"
     },
     {
-      "id": "Peanut_Kernel_Meal_Solvent",
-      "name": "Peanut_Kernel_Meal_Solvent"
+      "displayName": "Peanut Kernel Meal, Solvent Extraction",
+      "id": "peanut_kernel_meal_solvent",
+      "name": "peanut_kernel_meal_solvent"
     },
     {
-      "id": "Poultry_By_Product_Meal",
-      "name": "Poultry_By_Product_Meal"
+      "displayName": "Poultry By-Product Meal",
+      "id": "poultry_by_product_meal",
+      "name": "poultry_by_product_meal"
     },
     {
-      "id": "Poultry_Fat",
-      "name": "Poultry_Fat"
+      "displayName": "Poultry Fat",
+      "id": "poultry_fat",
+      "name": "poultry_fat"
     },
     {
-      "id": "Rice_Bran",
-      "name": "Rice_Bran"
+      "displayName": "Rice Bran",
+      "id": "rice_bran",
+      "name": "rice_bran"
     },
     {
-      "id": "Rice_Husks",
-      "name": "Rice_Husks"
+      "displayName": "Rice Husks",
+      "id": "rice_husks",
+      "name": "rice_husks"
     },
     {
-      "id": "Rice_Straw",
-      "name": "Rice_Straw"
+      "displayName": "Rice Straw",
+      "id": "rice_straw",
+      "name": "rice_straw"
     },
     {
-      "id": "Safflower_Seed",
-      "name": "Safflower_Seed"
+      "displayName": "Safflower Seed",
+      "id": "safflower_seed",
+      "name": "safflower_seed"
     },
     {
-      "id": "Skimmed_Milk_Powder",
-      "name": "Skimmed_Milk_Powder"
+      "displayName": "Skimmed Milk Powder",
+      "id": "skimmed_milk_powder",
+      "name": "skimmed_milk_powder"
     },
     {
-      "id": "Sodium_Phosphate_Dibasic",
-      "name": "Sodium_Phosphate_Dibasic"
+      "displayName": "Sodium Phosphate, Dibasic",
+      "id": "sodium_phosphate_dibasic",
+      "name": "sodium_phosphate_dibasic"
     },
     {
-      "id": "Soybean_Oil_Refined",
-      "name": "Soybean_Oil_Refined"
+      "displayName": "Soybean Oil, Refined",
+      "id": "soybean_oil_refined",
+      "name": "soybean_oil_refined"
     },
     {
-      "id": "Soybean_Seed",
-      "name": "Soybean_Seed"
+      "displayName": "Soybean Seed",
+      "id": "soybean_seed",
+      "name": "soybean_seed"
     },
     {
-      "id": "Soybean_Solvent_Extracted44",
-      "name": "Soybean_Solvent_Extracted44"
+      "displayName": "Soybean Solvent Extracted 44%",
+      "id": "soybean_solvent_extracted44",
+      "name": "soybean_solvent_extracted44"
     },
     {
-      "id": "Soybean_Solvent_Extracted48",
-      "name": "Soybean_Solvent_Extracted48"
+      "displayName": "Soybean Solvent Extracted 48%",
+      "id": "soybean_solvent_extracted48",
+      "name": "soybean_solvent_extracted48"
     },
     {
-      "id": "Sugar_Cane_Molasses",
-      "name": "Sugar_Cane_Molasses"
+      "displayName": "Sugar Cane Molasses",
+      "id": "sugar_cane_molasses",
+      "name": "sugar_cane_molasses"
     },
     {
-      "id": "Sunflower_Oil_Refined",
-      "name": "Sunflower_Oil_Refined"
+      "displayName": "Sunflower Oil, Refined",
+      "id": "sunflower_oil_refined",
+      "name": "sunflower_oil_refined"
     },
     {
-      "id": "Sunflower_Seed_Meal_Undecorticated_Solvent",
-      "name": "Sunflower_Seed_Meal_Undecorticated_Solvent"
+      "displayName": "Sunflower Seed Meal, Undecorticated, Solvent Extraction",
+      "id": "sunflower_seed_meal_undecorticated_solvent",
+      "name": "sunflower_seed_meal_undecorticated_solvent"
     },
     {
-      "id": "Urea",
-      "name": "Urea"
+      "displayName": "Urea",
+      "id": "urea",
+      "name": "urea"
     },
     {
-      "id": "Wheat_Bran",
-      "name": "Wheat_Bran"
+      "displayName": "Wheat Bran",
+      "id": "wheat_bran",
+      "name": "wheat_bran"
     },
     {
-      "id": "Wheat_Straw",
-      "name": "Wheat_Straw"
+      "displayName": "Wheat Straw",
+      "id": "wheat_straw",
+      "name": "wheat_straw"
     },
     {
-      "id": "Whey_Powder",
-      "name": "Whey_Powder"
+      "displayName": "Whey Powder",
+      "id": "whey_powder",
+      "name": "whey_powder"
     },
     {
-      "id": "White_Corn",
-      "name": "White_Corn"
+      "displayName": "White Corn",
+      "id": "white_corn",
+      "name": "white_corn"
     },
     {
-      "id": "Yellow_Corn",
-      "name": "Yellow_Corn"
+      "displayName": "Yellow Corn",
+      "id": "yellow_corn",
+      "name": "yellow_corn"
     }
   ],
   "species": "beef"
 };
+
 // src/manifest.ts
 var manifest = {
   "dataVersion": "1.0.0",
   "datasets": [
+    {
+      "file": "display-names.json",
+      "name": "displayNames",
+      "records": 0
+    },
     {
       "file": "derived:feeds",
       "name": "feedCatalog",
@@ -2938,6 +3084,7 @@ var manifest = {
 // src/index.ts
 var species = "beef";
 export {
+  displayNames,
   feedCatalog,
   feedConstraints,
   feedUnits,
@@ -2947,5 +3094,4 @@ export {
   species,
   units
 };
-
-//# debugId=0CFAD67CEF8EA0F464756E2164756E21
+//# sourceMappingURL=index.js.map

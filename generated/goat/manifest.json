@@ -1,0 +1,12 @@
+{
+  "species": "goat",
+  "name": "Goat",
+  "dataVersion": "1.0.0",
+  "schemaVersion": 1,
+  "package": "@vetwo/feed-data-goat",
+  "datasets": [
+    "requirements"
+  ],
+  "sourceHash": "588867df4f5c8aa98faf9d3217d2fa9bdac90707adc6da1092f98b3eafe1e14d",
+  "generator": "feed-data-build"
+}

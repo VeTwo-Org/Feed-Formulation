@@ -4,6 +4,11 @@ export const manifest = {
   "dataVersion": "1.0.0",
   "datasets": [
     {
+      "file": "display-names.json",
+      "name": "displayNames",
+      "records": 7
+    },
+    {
       "file": "derived:feeds",
       "name": "feedCatalog",
       "records": 66

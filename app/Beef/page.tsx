@@ -1,10 +1,10 @@
-import type { Metadata } from 'next';
+import type { Metadata } from "next";
 
-import { SpeciesView } from '@/components/SpeciesView';
-import { beef } from '@/lib/species';
+import { SpeciesView } from "@/components/SpeciesView";
+import { beef } from "@/lib/species";
 
 export const metadata: Metadata = {
-  title: 'Beef | Feed Formulation',
+  title: "Beef | Nutrix",
   description: beef.description,
 };
 

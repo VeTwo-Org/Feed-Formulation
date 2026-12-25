@@ -1,0 +1,42 @@
+{
+  "name": "@vetwo/design-tokens",
+  "version": "1.2.0",
+  "description": "Canonical VeTwo design tokens with web CSS compatibility exports",
+  "license": "MIT",
+  "author": "VeTwo-dev",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "design-tokens.json",
+    "Color.css",
+    "tokens.css",
+    "README.md"
+  ],
+  "exports": {
+    ".": "./design-tokens.json",
+    "./design-tokens.json": "./design-tokens.json",
+    "./css": "./tokens.css",
+    "./colors.css": "./Color.css",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "pnpm run validate && pnpm run check-types",
+    "validate": "tsx src/validate.ts",
+    "test": "tsx --test src/design-tokens.test.ts",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "format:check": "prettier --check package.json README.md design-tokens.json Color.css tokens.css src"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "prettier": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:",
+    "zod": "catalog:"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

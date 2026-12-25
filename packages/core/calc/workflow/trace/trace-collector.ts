@@ -4,12 +4,7 @@
 //  threaded event loop). Enforces max event limits and reports truncation explicitly.      //
 //==========================================================================================//
 
-import type {
-  TraceEvent,
-  TraceValue,
-  LineageLink,
-  ErrorInfo,
-} from "./trace-event";
+import type { TraceEvent, TraceValue, LineageLink, ErrorInfo } from "./trace-event";
 
 // -----------------------------------------------------------------------------
 // Collector options
@@ -57,7 +52,8 @@ export class TraceCollector {
     }
     if (this.events.length >= this.maxEvents) {
       this.truncated = true;
-      this.truncationDiagnostic = `Trace storage limit reached (${this.maxEvents} events). Event ${event.eventId} of type "${event.type}" was not stored. Trace is truncated and must not be treated as complete.`;
+      this.truncationDiagnostic =
+        `Trace storage limit reached (${this.maxEvents} events). Event ${event.eventId} of type "${event.type}" was not stored. Trace is truncated and must not be treated as complete.`;
       return false;
     }
     const normalized: TraceEvent = {
@@ -193,20 +189,19 @@ export class TraceCollector {
       executionId: options?.executionId,
       parentExecutionId,
       workflowId: options?.workflowId,
-      status:
-        options?.status ??
+      status: options?.status ??
         (this.truncated
           ? "partial"
           : events.length > 0
             ? "complete"
             : "partial"),
-      events,
-      values: this.values,
-      lineage: this.lineage,
-      truncated: this.truncated,
-      truncationDiagnostic: this.truncationDiagnostic,
-      instrumentationErrors: this.instrumentationErrors,
-    } as {
+    events,
+    values: this.values,
+    lineage: this.lineage,
+    truncated: this.truncated,
+    truncationDiagnostic: this.truncationDiagnostic,
+    instrumentationErrors: this.instrumentationErrors,
+  } as {
       traceId: string;
       executionId: string | undefined;
       parentExecutionId: string | undefined;

@@ -8,6 +8,8 @@ export default defineConfig({
     "calc/requirements/index.ts",
     "calc/consumption/index.ts",
     "calc/workflow/index.ts",
+    "calc/animal-status/index.ts",
+    "calc/validation/index.ts",
   ],
   format: ["esm"],
   target: "node20",

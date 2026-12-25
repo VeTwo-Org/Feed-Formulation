@@ -1,0 +1,13 @@
+{
+  "species": "horse",
+  "name": "Horse",
+  "dataVersion": "1.0.0",
+  "schemaVersion": 1,
+  "package": "@vetwo/feed-data-horse",
+  "datasets": [
+    "feeds",
+    "requirements"
+  ],
+  "sourceHash": "2f0bc07847416603904c667715a942b3da44fecb69dfb7c5c0a78736446a58a5",
+  "generator": "feed-data-build"
+}

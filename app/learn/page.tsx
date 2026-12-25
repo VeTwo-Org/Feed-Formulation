@@ -3,145 +3,273 @@
 //  Entry point for the educational web experience. Lists all publishable workflows.        //
 //==========================================================================================//
 
-import Link from 'next/link';
-import { BookOpen, Microscope, Scale, Calculator } from 'lucide-react';
+import Link from "next/link";
+import {
+  ArrowRight,
+  BookOpen,
+  Calculator,
+  Home,
+  Microscope,
+  Scale,
+} from "lucide-react";
 
-import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
+import { Button } from "@/components/ui/button";
 
 const WORKFLOWS = [
   {
-    id: 'ANIMAL_STATUS',
-    title: 'Animal Status Resolution',
-    domain: 'Animal Status',
+    id: "ANIMAL_STATUS",
+    title: "Animal Status Resolution",
+    domain: "Animal Status",
     description:
       "Resolve an animal's nutritional status from species, age, weight, and production stage. Supports horse with built-in resolver.",
     icon: Microscope,
     steps: 7,
-    levels: ['overview', 'standard', 'deep-dive'],
-    species: ['horse'],
+    levels: ["overview", "standard", "deep-dive"],
+    species: ["horse"],
   },
   {
-    id: 'NUTRIENT_REQUIREMENTS',
-    title: 'Nutrient Requirements Resolution',
-    domain: 'Nutrition',
+    id: "NUTRIENT_REQUIREMENTS",
+    title: "Nutrient Requirements Resolution",
+    domain: "Nutrition",
     description:
-      'Look up nutrient requirements for all seven species. Handles weight-based lookups, units, and species-specific data gaps.',
+      "Look up nutrient requirements for all seven species. Handles weight-based lookups, units, and species-specific data gaps.",
     icon: Scale,
     steps: 3,
-    levels: ['overview', 'standard', 'deep-dive'],
-    species: ['horse', 'dairy', 'beef', 'goat', 'sheep', 'rabbit', 'poultry'],
+    levels: ["overview", "standard", "deep-dive"],
+    species: [
+      "horse",
+      "dairy",
+      "beef",
+      "goat",
+      "sheep",
+      "rabbit",
+      "poultry",
+    ],
   },
   {
-    id: 'HORSE_DFI',
-    title: 'Horse Daily Feed Intake',
-    domain: 'Consumption',
+    id: "HORSE_DFI",
+    title: "Horse Daily Feed Intake",
+    domain: "Consumption",
     description:
-      'Calculate daily feed intake range for horses from consumption percentage and body weight using the DFI formula.',
+      "Calculate daily feed intake range for horses from consumption percentage and body weight using the DFI formula.",
     icon: Calculator,
     steps: 4,
-    levels: ['overview', 'standard', 'deep-dive'],
-    species: ['horse'],
+    levels: ["overview", "standard", "deep-dive"],
+    species: ["horse"],
+  },
+];
+
+const GUIDE_STEPS = [
+  {
+    value: "level",
+    title: "1. Choose a level",
+    body: "Overview for orientation, Standard for step-by-step detail, Deep Dive for implementation references and provenance.",
+  },
+  {
+    value: "diagram",
+    title: "2. Follow the diagram",
+    body: "Each workflow opens with an SVG diagram showing the execution flow. Click nodes to jump to step explanations.",
+  },
+  {
+    value: "formulas",
+    title: "3. Study formulas and traces",
+    body: "Worked calculations show symbol definitions, substitutions, and intermediate results. Runtime traces show actual execution data where available.",
   },
 ];
 
 export const metadata = {
-  title: 'Learning — Feed Formulation',
+  title: "Learning — Nutrix",
   description:
-    'Educational workflow guides for animal feed formulation: animal status, nutrient requirements, and daily feed intake.',
+    "Educational workflow guides for animal feed formulation: animal status, nutrient requirements, and daily feed intake.",
 };
 
 export default function LearningHub() {
   return (
-    <div className="mx-auto w-full max-w-6xl px-5 py-12 sm:px-8 lg:py-20">
-      <section className="text-center mb-16">
-        <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
-          <BookOpen className="size-3.5" aria-hidden />
-          Workflow Learning
-        </p>
+    <div className="mx-auto w-full max-w-[1240px] px-5 py-8 sm:px-8 lg:py-12">
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink asChild>
+              <Link href="/" className="inline-flex items-center gap-1.5">
+                <Home className="size-3.5" aria-hidden />
+                Home
+              </Link>
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>Learning hub</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
 
-        <h1 className="mx-auto mt-6 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
-          Learn feed formulation workflows
+      <header className="hero-rise mt-10 max-w-4xl">
+        <h1 className="font-display text-[clamp(2.8rem,5.5vw,4.8rem)] leading-[0.96] font-semibold tracking-[-0.035em] text-balance">
+          Learn feed formulation{" "}
+          <span className="font-normal text-accent italic">workflows</span>
         </h1>
-
-        <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-          Step-by-step educational guides for each feed formulation workflow. Every page is
-          generated from verified canonical definitions, with formulas, data provenance, and
-          optional runtime trace evidence.
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+          Step-by-step educational guides for each feed formulation workflow.
+          Every page is generated from verified canonical definitions, with
+          formulas, data provenance, and optional runtime trace evidence.
         </p>
-      </section>
-
-      <section className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {WORKFLOWS.map((wf) => (
-          <WorkflowCard key={wf.id} wf={wf} />
-        ))}
-      </section>
-
-      <section className="mt-16 border-t border-border pt-12">
-        <h2 className="text-2xl font-semibold tracking-tight mb-6">How to use these guides</h2>
-        <div className="grid gap-4 md:grid-cols-3">
-          <Card className="p-6 sm:p-8">
-            <h3 className="text-lg font-semibold">1. Choose a level</h3>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Overview for orientation, Standard for step-by-step detail, Deep Dive for
-              implementation references and provenance.
-            </p>
-          </Card>
-          <Card className="p-6 sm:p-8">
-            <h3 className="text-lg font-semibold">2. Follow the diagram</h3>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Each workflow opens with an SVG diagram showing the execution flow. Click nodes to
-              jump to step explanations.
-            </p>
-          </Card>
-          <Card className="p-6 sm:p-8">
-            <h3 className="text-lg font-semibold">3. Study formulas and traces</h3>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Worked calculations show symbol definitions, substitutions, and intermediate results.
-              Runtime traces show actual execution data where available.
-            </p>
-          </Card>
+        <div className="mt-7 flex flex-wrap items-center gap-3">
+          <Button asChild variant="outline">
+            <Link href="/#species">Browse species</Link>
+          </Button>
+          <Link
+            href="/"
+            className="link-underline inline-flex items-center gap-2 px-2 py-2 text-sm font-medium"
+          >
+            Back to home
+          </Link>
         </div>
-      </section>
+      </header>
+
+      <div className="mt-14 grid gap-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
+        <section aria-labelledby="workflow-index">
+          <div className="flex items-end justify-between gap-4 border-b border-foreground/20 pb-4">
+            <h2
+              id="workflow-index"
+              className="font-display text-2xl font-semibold tracking-[-0.015em] sm:text-3xl"
+            >
+              Workflow guides
+            </h2>
+            <span className="editorial-label shrink-0 text-muted-foreground">
+              {WORKFLOWS.length} published
+            </span>
+          </div>
+
+          <ol>
+            {WORKFLOWS.map((wf) => (
+              <WorkflowRow key={wf.id} wf={wf} />
+            ))}
+          </ol>
+        </section>
+
+        <aside className="lg:sticky lg:top-28 lg:self-start">
+          <div className="paper-panel p-6 sm:p-7">
+            <div className="flex items-center gap-3">
+              <span className="flex size-9 shrink-0 items-center justify-center border border-border bg-secondary/60 text-accent">
+                <BookOpen className="size-4" aria-hidden />
+              </span>
+              <h2 className="font-display text-2xl leading-tight font-semibold tracking-[-0.015em]">
+                How to use these guides
+              </h2>
+            </div>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              Each workflow page is organised the same way, so you can move
+              between guides without relearning the layout.
+            </p>
+
+            <Accordion
+              type="single"
+              collapsible
+              defaultValue="level"
+              className="mt-5 border-t border-border"
+            >
+              {GUIDE_STEPS.map((step) => (
+                <AccordionItem
+                  key={step.value}
+                  value={step.value}
+                  className="border-b border-border"
+                >
+                  <AccordionTrigger className="py-4 text-left font-display text-base font-medium hover:no-underline">
+                    {step.title}
+                  </AccordionTrigger>
+                  <AccordionContent className="pb-4 text-sm leading-relaxed text-muted-foreground">
+                    {step.body}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
+
+          <p className="mt-5 px-1 text-xs leading-relaxed text-muted-foreground">
+            Web and PDF study guides share one publishing model, so every
+            formula, source, and trace stays consistent across formats.
+          </p>
+        </aside>
+      </div>
     </div>
   );
 }
 
-function WorkflowCard({ wf }: { wf: (typeof WORKFLOWS)[number] }) {
+function WorkflowRow({ wf }: { wf: (typeof WORKFLOWS)[number] }) {
   const Icon = wf.icon;
+
   return (
-    <Card className="group hover:border-primary/50 transition-colors">
-      <div className="p-6 sm:p-8">
-        <div className="flex items-center justify-between mb-4">
-          <div className="flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
-            <Icon className="size-5" aria-hidden />
-          </div>
-          <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
-            {wf.domain}
-          </span>
-        </div>
-        <h3 className="text-lg font-semibold mb-2">{wf.title}</h3>
-        <p className="text-sm text-muted-foreground mb-6 line-clamp-3">{wf.description}</p>
-        <div className="flex flex-wrap gap-2 mb-4">
-          <span className="inline-flex items-center rounded-full border border-border px-2.5 py-0.5 text-xs font-semibold text-muted-foreground">
-            {wf.steps} steps
-          </span>
-          {wf.levels.map((level) => (
-            <span
-              key={level}
-              className="inline-flex items-center rounded-full border border-border px-2.5 py-0.5 text-xs font-semibold text-muted-foreground"
-            >
-              {level}
+    <li className="group border-b border-border py-8">
+      <div className="grid gap-5 sm:grid-cols-[auto_1fr_auto] sm:items-start">
+        <span className="flex size-11 items-center justify-center border border-border bg-secondary/50 text-accent transition-colors group-hover:border-accent/50">
+          <Icon className="size-5" strokeWidth={1.75} aria-hidden />
+        </span>
+
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="editorial-label text-accent">{wf.domain}</span>
+            <span className="text-muted-foreground/40" aria-hidden>
+              /
             </span>
-          ))}
+            <span className="editorial-label text-muted-foreground">
+              {wf.steps} steps
+            </span>
+          </div>
+
+          <h3 className="mt-2 font-display text-2xl leading-tight font-semibold tracking-[-0.02em] sm:text-3xl">
+            <Link
+              href={`/learn/${wf.id}`}
+              className="transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-4"
+            >
+              {wf.title}
+            </Link>
+          </h3>
+
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            {wf.description}
+          </p>
+
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            {wf.levels.map((level) => (
+              <span
+                key={level}
+                className="border border-border px-2 py-1 font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase"
+              >
+                {level.replace("-", " ")}
+              </span>
+            ))}
+          </div>
         </div>
-        <Link
-          href={`/learn/${wf.id}`}
-          className="w-full inline-flex items-center justify-center rounded-xl border border-border bg-background px-4 py-2 text-sm font-semibold hover:bg-primary hover:text-primary-foreground transition-colors"
+
+        <Button
+          asChild
+          variant="outline"
+          size="sm"
+          className="mt-1 w-fit sm:justify-self-end"
         >
-          Open workflow <span aria-hidden>→</span>
-        </Link>
+          <Link href={`/learn/${wf.id}`}>
+            Open workflow
+            <ArrowRight
+              className="size-3.5 transition-transform group-hover:translate-x-0.5"
+              aria-hidden
+            />
+          </Link>
+        </Button>
       </div>
-    </Card>
+    </li>
   );
 }

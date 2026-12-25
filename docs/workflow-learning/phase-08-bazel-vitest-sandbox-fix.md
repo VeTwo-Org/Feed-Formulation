@@ -18,7 +18,7 @@ Resolved the two documented Bazel test limitations that prevented `//packages/co
 The test defined its output directory as:
 
 ```ts
-const OUTPUT_DIR = path.join(process.cwd(), 'docs', 'educational');
+const OUTPUT_DIR = path.join(process.cwd(), "docs", "educational");
 ```
 
 This is the canonical repository documentation directory. Under Bazel's `linux-sandbox`, the repository tree is mounted read-only, so `fs.writeFileSync` to `docs/educational/HORSE_DFI-overview.md` failed with `EROFS: read-only file system`.
@@ -55,7 +55,7 @@ Test-generated documents are now written to a writable temp directory under `/tm
 
 ```ts
 const isDirectRun =
-  typeof process !== 'undefined' &&
+  typeof process !== "undefined" &&
   process.argv[1] !== undefined &&
   fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
 
@@ -98,13 +98,13 @@ Added `size = "large"` to the `vetwo_vitest` target, giving the suite roughly a 
 
 All commands executed against the real repository state:
 
-| Command                                   | Result                                     |
-| ----------------------------------------- | ------------------------------------------ |
-| `bazel build //packages/core:vitest`      | **PASSED**                                 |
-| `bazel test //packages/core:vitest`       | **PASSED** (all 27 test files, 1038 tests) |
-| `pnpm --filter @vetwo/feed-core test`     | **PASSED** (27 files / 1038 tests)         |
+| Command | Result |
+|---------|--------|
+| `bazel build //packages/core:vitest` | **PASSED** |
+| `bazel test //packages/core:vitest` | **PASSED** (all 27 test files, 1038 tests) |
+| `pnpm --filter @vetwo/feed-core test` | **PASSED** (27 files / 1038 tests) |
 | `pnpm --dir packages/core workflow:audit` | **PASS** — 0 ERRORs / 0 WARNINGs / 0 INFOs |
-| `git diff --check`                        | clean (no whitespace errors)               |
+| `git diff --check` | clean (no whitespace errors) |
 
 ### Pre-existing, unrelated failures (not caused by this phase)
 
@@ -117,13 +117,13 @@ No sandbox isolation was bypassed, no tests were weakened or mocked, and no cano
 
 ## 4. Changed Files
 
-| File                                                   | Change                                                                                                      |
-| ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
-| `packages/core/test/educational-doc-generator.test.ts` | OUTPUT_DIR → temp dir; added `os` import                                                                    |
-| `packages/core/scripts/educational-doc-generator.ts`   | Guarded `main()` with `isDirectRun`; added `fileURLToPath` import                                           |
-| `packages/core/package.json`                           | Added `@pdf-lib/fontkit` and `pdf-lib` to dependencies                                                      |
-| `packages/core/BUILD.bazel`                            | Added `@pdf-lib/fontkit` and `pdf-lib` to vitest target `deps`; added `size = "large"` to the vitest target |
-| `pnpm-lock.yaml`                                       | Updated by `pnpm install` (new dependency resolution)                                                       |
+| File | Change |
+|------|--------|
+| `packages/core/test/educational-doc-generator.test.ts` | OUTPUT_DIR → temp dir; added `os` import |
+| `packages/core/scripts/educational-doc-generator.ts` | Guarded `main()` with `isDirectRun`; added `fileURLToPath` import |
+| `packages/core/package.json` | Added `@pdf-lib/fontkit` and `pdf-lib` to dependencies |
+| `packages/core/BUILD.bazel` | Added `@pdf-lib/fontkit` and `pdf-lib` to vitest target `deps`; added `size = "large"` to the vitest target |
+| `pnpm-lock.yaml` | Updated by `pnpm install` (new dependency resolution) |
 
 ---
 

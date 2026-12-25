@@ -9,6 +9,7 @@
     "lactation",
     "dry-matter-intake",
     "feed-constraints",
-    "dairy-unit"
+    "dairy-unit",
+    "display-names"
   ]
 }

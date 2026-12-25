@@ -3,5 +3,10 @@
   "name": "Goat",
   "schemaVersion": 1,
   "dataVersion": "1.0.0",
-  "requiredDatasets": ["requirements", "feed-constraints", "goat-unit"]
+  "requiredDatasets": [
+    "requirements",
+    "feed-constraints",
+    "goat-unit",
+    "display-names"
+  ]
 }

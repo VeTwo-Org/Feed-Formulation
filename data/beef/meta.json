@@ -3,5 +3,10 @@
   "name": "Beef",
   "schemaVersion": 1,
   "dataVersion": "1.0.0",
-  "requiredDatasets": ["requirements", "feed-constraints", "beef-unit"]
+  "requiredDatasets": [
+    "requirements",
+    "feed-constraints",
+    "beef-unit",
+    "display-names"
+  ]
 }

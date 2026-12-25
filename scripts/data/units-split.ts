@@ -1,6 +1,6 @@
-import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
-import { canonicalize } from './forensics-duplicates';
+import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { join, resolve } from "node:path";
+import { canonicalize } from "./forensics-duplicates";
 
 export interface SpeciesMove {
   sourceFile: string;
@@ -22,73 +22,73 @@ export interface SpeciesMove {
  */
 export const SPECIES_MOVES: SpeciesMove[] = [
   {
-    sourceFile: 'horse/mineral-requirements.json',
-    sourceKey: 'mineralUnits',
-    destFile: 'horse/horse-unit.json',
-    destKey: 'mineralUnits',
-    note: 'mineral requirement units belong to the horse unit ownership file',
+    sourceFile: "horse/mineral-requirements.json",
+    sourceKey: "mineralUnits",
+    destFile: "horse/horse-unit.json",
+    destKey: "mineralUnits",
+    note: "mineral requirement units belong to the horse unit ownership file",
   },
   {
-    sourceFile: 'horse/requirements.json',
-    sourceKey: 'requirementsUnits',
-    destFile: 'horse/horse-unit.json',
-    destKey: 'requirementsUnits',
-    note: 'horse requirement units belong to the horse unit ownership file',
+    sourceFile: "horse/requirements.json",
+    sourceKey: "requirementsUnits",
+    destFile: "horse/horse-unit.json",
+    destKey: "requirementsUnits",
+    note: "horse requirement units belong to the horse unit ownership file",
   },
   {
-    sourceFile: 'horse/dry-matter-basis.json',
-    sourceKey: 'units',
-    destFile: 'horse/horse-unit.json',
-    destKey: 'dryMatterBasis',
-    note: 'renamed from generic `units` to the precise semantic name: these are dry-matter-basis units',
+    sourceFile: "horse/dry-matter-basis.json",
+    sourceKey: "units",
+    destFile: "horse/horse-unit.json",
+    destKey: "dryMatterBasis",
+    note: "renamed from generic `units` to the precise semantic name: these are dry-matter-basis units",
   },
   {
-    sourceFile: 'dairy/requirements.json',
-    sourceKey: 'requirementsUnits',
-    destFile: 'dairy/dairy-unit.json',
-    destKey: 'requirementsUnits',
-    note: 'dairy requirement units belong to the dairy unit ownership file',
+    sourceFile: "dairy/requirements.json",
+    sourceKey: "requirementsUnits",
+    destFile: "dairy/dairy-unit.json",
+    destKey: "requirementsUnits",
+    note: "dairy requirement units belong to the dairy unit ownership file",
   },
   {
-    sourceFile: 'dairy/dry-matter-intake.json',
-    sourceKey: 'units',
-    destFile: 'dairy/dairy-unit.json',
-    destKey: 'dryMatterIntake',
-    wrapKey: 'units',
-    note: 'intake unit label nests under its domain key, value preserved exactly',
+    sourceFile: "dairy/dry-matter-intake.json",
+    sourceKey: "units",
+    destFile: "dairy/dairy-unit.json",
+    destKey: "dryMatterIntake",
+    wrapKey: "units",
+    note: "intake unit label nests under its domain key, value preserved exactly",
   },
   {
-    sourceFile: 'rabbit/requirements.json',
-    sourceKey: 'requirementsUnits',
-    destFile: 'rabbit/rabbit-unit.json',
-    destKey: 'requirementsUnits',
-    note: 'rabbit requirement units belong to the rabbit unit ownership file',
+    sourceFile: "rabbit/requirements.json",
+    sourceKey: "requirementsUnits",
+    destFile: "rabbit/rabbit-unit.json",
+    destKey: "requirementsUnits",
+    note: "rabbit requirement units belong to the rabbit unit ownership file",
   },
   {
-    sourceFile: 'sheep/requirements.json',
-    sourceKey: 'requirementsUnits',
-    destFile: 'sheep/sheep-unit.json',
-    destKey: 'requirementsUnits',
-    note: 'sheep requirement units belong to the sheep unit ownership file',
+    sourceFile: "sheep/requirements.json",
+    sourceKey: "requirementsUnits",
+    destFile: "sheep/sheep-unit.json",
+    destKey: "requirementsUnits",
+    note: "sheep requirement units belong to the sheep unit ownership file",
   },
   {
-    sourceFile: 'beef/requirements.json',
-    sourceKey: 'requirementsUnits',
-    destFile: 'beef/beef-unit.json',
-    destKey: 'requirementsUnits',
-    note: 'beef requirementsUnits (nested heifer/steer) belong to the beef unit ownership file',
+    sourceFile: "beef/requirements.json",
+    sourceKey: "requirementsUnits",
+    destFile: "beef/beef-unit.json",
+    destKey: "requirementsUnits",
+    note: "beef requirementsUnits (nested heifer/steer) belong to the beef unit ownership file",
   },
 ];
 
 /** Sections that must remain the entire shared registry — nothing else. */
 export const GLOBAL_SECTIONS = [
-  'animal',
-  'economics',
-  'feed',
-  'feedConstraints',
-  'mineralsLimits',
-  'requirements',
-  'solver',
+  "animal",
+  "economics",
+  "feed",
+  "feedConstraints",
+  "mineralsLimits",
+  "requirements",
+  "solver",
 ];
 
 export interface SplitResult {
@@ -99,7 +99,7 @@ export interface SplitResult {
 }
 
 async function readJson(abs: string): Promise<unknown> {
-  return JSON.parse(await readFile(abs, 'utf-8'));
+  return JSON.parse(await readFile(abs, "utf-8"));
 }
 
 /** New filename for a species unit file. */
@@ -112,21 +112,24 @@ export function unitFilename(species: string): string {
  * filenames. Moves bytes identically, removes the old file, returns the
  * new relative paths. Throws on conflicting duplicates.
  */
-export async function migrateUnitFilenames(root: string, species: string[]): Promise<string[]> {
+export async function migrateUnitFilenames(
+  root: string,
+  species: string[],
+): Promise<string[]> {
   const renamed: string[] = [];
   for (const s of species) {
     const oldRel = `${s}/units.json`;
     const newRel = unitFilename(s);
     let oldContent: string | null = null;
     try {
-      oldContent = await readFile(join(root, oldRel), 'utf-8');
+      oldContent = await readFile(join(root, oldRel), "utf-8");
     } catch {
       oldContent = null;
     }
     if (oldContent === null) continue;
     let newContent: string | null = null;
     try {
-      newContent = await readFile(join(root, newRel), 'utf-8');
+      newContent = await readFile(join(root, newRel), "utf-8");
     } catch {
       newContent = null;
     }
@@ -139,7 +142,7 @@ export async function migrateUnitFilenames(root: string, species: string[]): Pro
       renamed.push(newRel);
     } else {
       throw new Error(
-        `${oldRel} and ${newRel} both exist with different content — refusing to guess which wins`
+        `${oldRel} and ${newRel} both exist with different content — refusing to guess which wins`,
       );
     }
   }
@@ -149,7 +152,7 @@ export async function migrateUnitFilenames(root: string, species: string[]): Pro
 /** Rewrites map entries pointing at pre-rename species paths. Returns true if anything changed. */
 export function rewriteMapUnitPaths(
   map: { transformations: unknown[] },
-  species: string[]
+  species: string[],
 ): boolean {
   let changed = false;
   for (const t of map.transformations as {
@@ -167,14 +170,16 @@ export function rewriteMapUnitPaths(
 }
 
 /** Species = subdirectories carrying meta.json. Sorted, deterministic. */
-export async function discoverSpeciesDirs(previewDir: string): Promise<string[]> {
+export async function discoverSpeciesDirs(
+  previewDir: string,
+): Promise<string[]> {
   const root = resolve(previewDir);
   const entries = await readdir(root, { withFileTypes: true });
   const species: string[] = [];
   for (const entry of entries) {
-    if (!entry.isDirectory() || entry.name === 'shared') continue;
+    if (!entry.isDirectory() || entry.name === "shared") continue;
     try {
-      await readFile(join(root, entry.name, 'meta.json'), 'utf-8');
+      await readFile(join(root, entry.name, "meta.json"), "utf-8");
       species.push(entry.name);
     } catch {
       continue;
@@ -194,27 +199,29 @@ export async function discoverSpeciesDirs(previewDir: string): Promise<string[]>
  * - source missing + dest missing → throw (data loss somewhere)
  * - dest different → throw (collision; human content wins)
  */
-export async function splitSpeciesUnits(previewDir: string): Promise<SplitResult> {
+export async function splitSpeciesUnits(
+  previewDir: string,
+): Promise<SplitResult> {
   const root = resolve(previewDir);
 
   // Preconditions: shared registry exactly global; feed domain intact.
-  const sharedUnits = (await readJson(join(root, 'shared', 'units.json'))) as Record<
-    string,
-    unknown
-  >;
+  const sharedUnits = (await readJson(
+    join(root, "shared", "units.json"),
+  )) as Record<string, unknown>;
   const sharedKeys = Object.keys(sharedUnits).sort();
   if (canonicalize(sharedKeys) !== canonicalize([...GLOBAL_SECTIONS].sort())) {
     throw new Error(
-      `shared/units.json is not the expected global registry — refusing to run (keys: ${sharedKeys.join(', ')})`
+      `shared/units.json is not the expected global registry — refusing to run (keys: ${sharedKeys.join(", ")})`,
     );
   }
-  const feedUnits = (await readJson(join(root, 'shared', 'feed-units.json'))) as Record<
-    string,
-    unknown
-  >;
-  for (const key of ['feedUnits', 'generalFeedsUnits']) {
+  const feedUnits = (await readJson(
+    join(root, "shared", "feed-units.json"),
+  )) as Record<string, unknown>;
+  for (const key of ["feedUnits", "generalFeedsUnits"]) {
     if (!Object.prototype.hasOwnProperty.call(feedUnits, key)) {
-      throw new Error(`shared/feed-units.json lacks \`${key}\` — refusing to run`);
+      throw new Error(
+        `shared/feed-units.json lacks \`${key}\` — refusing to run`,
+      );
     }
   }
 
@@ -230,7 +237,11 @@ export async function splitSpeciesUnits(previewDir: string): Promise<SplitResult
     let current: Record<string, unknown> = {};
     try {
       const parsed = await readJson(join(root, destFile));
-      if (parsed !== null && typeof parsed === 'object' && !Array.isArray(parsed)) {
+      if (
+        parsed !== null &&
+        typeof parsed === "object" &&
+        !Array.isArray(parsed)
+      ) {
         current = parsed as Record<string, unknown>;
       }
     } catch {
@@ -240,12 +251,16 @@ export async function splitSpeciesUnits(previewDir: string): Promise<SplitResult
     return current;
   }
 
-  const moved: SplitResult['moved'] = [];
+  const moved: SplitResult["moved"] = [];
   for (const move of SPECIES_MOVES) {
     let source: Record<string, unknown> = {};
     try {
       const parsed = await readJson(join(root, move.sourceFile));
-      if (parsed !== null && typeof parsed === 'object' && !Array.isArray(parsed)) {
+      if (
+        parsed !== null &&
+        typeof parsed === "object" &&
+        !Array.isArray(parsed)
+      ) {
         source = parsed as Record<string, unknown>;
       }
     } catch {
@@ -254,57 +269,80 @@ export async function splitSpeciesUnits(previewDir: string): Promise<SplitResult
     const srcHas = Object.prototype.hasOwnProperty.call(source, move.sourceKey);
     const value = srcHas ? source[move.sourceKey] : undefined;
     const placed =
-      move.wrapKey !== undefined && value !== undefined ? { [move.wrapKey]: value } : value;
+      move.wrapKey !== undefined && value !== undefined
+        ? { [move.wrapKey]: value }
+        : value;
     const current = await destOf(move.destFile);
     const destHas = Object.prototype.hasOwnProperty.call(current, move.destKey);
 
     if (srcHas && !destHas) {
       current[move.destKey] = placed;
-      await mkdir(join(root, move.destFile).slice(0, join(root, move.destFile).lastIndexOf('/')), {
-        recursive: true,
-      });
-      await writeFile(join(root, move.destFile), `${JSON.stringify(current, null, 2)}\n`);
+      await mkdir(
+        join(root, move.destFile).slice(
+          0,
+          join(root, move.destFile).lastIndexOf("/"),
+        ),
+        {
+          recursive: true,
+        },
+      );
+      await writeFile(
+        join(root, move.destFile),
+        `${JSON.stringify(current, null, 2)}\n`,
+      );
       // Verify before stripping the source.
-      const check = JSON.parse(await readFile(join(root, move.destFile), 'utf-8')) as Record<
-        string,
-        unknown
-      >;
+      const check = JSON.parse(
+        await readFile(join(root, move.destFile), "utf-8"),
+      ) as Record<string, unknown>;
       if (canonicalize(check[move.destKey]) !== canonicalize(placed)) {
-        throw new Error(`verify failed after writing ${move.destFile}#${move.destKey}`);
+        throw new Error(
+          `verify failed after writing ${move.destFile}#${move.destKey}`,
+        );
       }
       const stripped = { ...source };
       delete stripped[move.sourceKey];
-      await writeFile(join(root, move.sourceFile), `${JSON.stringify(stripped, null, 2)}\n`);
+      await writeFile(
+        join(root, move.sourceFile),
+        `${JSON.stringify(stripped, null, 2)}\n`,
+      );
       moved.push({ destFile: move.destFile, destKey: move.destKey });
     } else if (srcHas && destHas) {
       if (canonicalize(current[move.destKey]) !== canonicalize(placed)) {
         throw new Error(
-          `collision: ${move.destFile} already defines \`${move.destKey}\` with different content — refusing to overwrite`
+          `collision: ${move.destFile} already defines \`${move.destKey}\` with different content — refusing to overwrite`,
         );
       }
       // Heal partial run: dest verified, strip the leftover source key.
       const stripped = { ...source };
       delete stripped[move.sourceKey];
-      await writeFile(join(root, move.sourceFile), `${JSON.stringify(stripped, null, 2)}\n`);
+      await writeFile(
+        join(root, move.sourceFile),
+        `${JSON.stringify(stripped, null, 2)}\n`,
+      );
       moved.push({ destFile: move.destFile, destKey: move.destKey });
     } else if (!srcHas && destHas) {
       // Already relocated by an earlier run: dest holds an object placed
       // there by this same plan. Anything else is corruption.
-      if (current[move.destKey] === null || typeof current[move.destKey] !== 'object') {
+      if (
+        current[move.destKey] === null ||
+        typeof current[move.destKey] !== "object"
+      ) {
         throw new Error(
-          `state inconsistent at ${move.destFile}#${move.destKey} — inspect manually`
+          `state inconsistent at ${move.destFile}#${move.destKey} — inspect manually`,
         );
       }
     } else {
       throw new Error(
-        `lost unit table: ${move.sourceKey} in neither ${move.sourceFile} nor ${move.destFile} — inspect manually`
+        `lost unit table: ${move.sourceKey} in neither ${move.sourceFile} nor ${move.destFile} — inspect manually`,
       );
     }
   }
 
   // Empty species files (no owned units): exactly {}.
   const withMoves = new Set(
-    species.filter((s) => SPECIES_MOVES.some((m) => m.destFile === `${s}/${s}-unit.json`))
+    species.filter((s) =>
+      SPECIES_MOVES.some((m) => m.destFile === `${s}/${s}-unit.json`),
+    ),
   );
   const emptySpecies: string[] = [];
   for (const s of species) {
@@ -317,33 +355,33 @@ export async function splitSpeciesUnits(previewDir: string): Promise<SplitResult
       current = undefined;
     }
     if (current === undefined) {
-      await writeFile(abs, '{}\n');
+      await writeFile(abs, "{}\n");
       emptySpecies.push(s);
     } else if (
       current !== null &&
-      typeof current === 'object' &&
+      typeof current === "object" &&
       !Array.isArray(current) &&
       Object.keys(current).length === 0
     ) {
       emptySpecies.push(s);
     } else {
       throw new Error(
-        `${s}/${s}-unit.json exists with unexpected content outside this plan — refusing to overwrite`
+        `${s}/${s}-unit.json exists with unexpected content outside this plan — refusing to overwrite`,
       );
     }
   }
 
   // Provenance: append without touching existing entries.
   // Pre-rename species paths are rewritten first (provenance kept).
-  const mapAbs = join(root, 'transformation-map.json');
+  const mapAbs = join(root, "transformation-map.json");
   let map: { transformations: unknown[]; [k: string]: unknown };
   try {
-    map = JSON.parse(await readFile(mapAbs, 'utf-8'));
+    map = JSON.parse(await readFile(mapAbs, "utf-8"));
   } catch {
     map = {
       version: 1,
-      scope: 'data/',
-      generatedBy: 'data:organize',
+      scope: "data/",
+      generatedBy: "data:organize",
       transformations: [],
       review: [],
     };
@@ -357,22 +395,28 @@ export async function splitSpeciesUnits(previewDir: string): Promise<SplitResult
         destFile: string;
         destPath: string;
       }[]
-    ).some((t) => t.type === 'moved' && t.destFile === destFile && t.destPath === destPath);
+    ).some(
+      (t) =>
+        t.type === "moved" &&
+        t.destFile === destFile &&
+        t.destPath === destPath,
+    );
   for (const move of SPECIES_MOVES) {
     const entry = {
       sourceFile: move.sourceFile,
       sourcePath: `$.${move.sourceKey}`,
       destFile: move.destFile,
       destPath: `$.${move.destKey}`,
-      type: 'moved',
+      type: "moved",
       detail: `${move.note} (ownership split; values preserved exactly, no normalization)`,
     };
     if (!hasEntry(entry.destFile, entry.destPath)) {
       map.transformations.push(entry);
     }
   }
-  (map.transformations as { destFile: string; destPath: string }[]).sort((a, b) =>
-    `${a.destFile}${a.destPath}` < `${b.destFile}${b.destPath}` ? -1 : 1
+  (map.transformations as { destFile: string; destPath: string }[]).sort(
+    (a, b) =>
+      `${a.destFile}${a.destPath}` < `${b.destFile}${b.destPath}` ? -1 : 1,
   );
   await writeFile(mapAbs, `${JSON.stringify(map, null, 2)}\n`);
 

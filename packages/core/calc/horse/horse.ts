@@ -24,15 +24,15 @@ const req = Requirement as unknown as HorseRequirements;
  * 1. دالة حساب الأعلاف الأساسية (الدريس والتبن)
  */
 function calcBaseForage(CP: number, DE: number) {
-  const hayAmount = (CP * 100) / feed.Barseem_Hay.cp;
-  const hayEnergy = hayAmount * feed.Barseem_Hay.de;
-  const hay_Ca = hayAmount * feed.Barseem_Hay.ca * 10;
-  const hay_P = hayAmount * feed.Barseem_Hay.p * 10;
+  const hayAmount = (CP * 100) / feed.barseem_hay.cp;
+  const hayEnergy = hayAmount * feed.barseem_hay.de;
+  const hay_Ca = hayAmount * feed.barseem_hay.ca * 10;
+  const hay_P = hayAmount * feed.barseem_hay.p * 10;
 
   const wheatStrawEnergy = DE - hayEnergy;
-  const wheatStrawAmount = wheatStrawEnergy / feed.Wheat_Straw_Horse.de;
-  const wheatStraw_Ca = wheatStrawAmount * feed.Wheat_Straw_Horse.ca * 10;
-  const wheatStraw_P = wheatStrawAmount * feed.Wheat_Straw_Horse.p * 10;
+  const wheatStrawAmount = wheatStrawEnergy / feed.wheat_straw_horse.de;
+  const wheatStraw_Ca = wheatStrawAmount * feed.wheat_straw_horse.ca * 10;
+  const wheatStraw_P = wheatStrawAmount * feed.wheat_straw_horse.p * 10;
 
   return {
     hayAmount,

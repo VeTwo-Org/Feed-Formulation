@@ -1,0 +1,1352 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "@vetwo/design-tokens",
+  "version": "1.2.0",
+  "description": "Single source of truth for VeTwo website design tokens — black and white monochrome",
+  "primitives": {
+    "color": {
+      "neutral": {
+        "0": {
+          "$type": "color",
+          "$value": "#FFFFFF",
+          "$description": "Existing VeTwo neutral value."
+        },
+        "50": {
+          "$type": "color",
+          "$value": "#FAFAFA",
+          "$description": "Existing VeTwo neutral value."
+        },
+        "100": {
+          "$type": "color",
+          "$value": "#F5F5F5",
+          "$description": "Existing VeTwo neutral value."
+        },
+        "200": {
+          "$type": "color",
+          "$value": "#E5E5E5",
+          "$description": "Existing VeTwo neutral value."
+        },
+        "300": {
+          "$type": "color",
+          "$value": "#D4D4D4",
+          "$description": "Existing VeTwo neutral value."
+        },
+        "400": {
+          "$type": "color",
+          "$value": "#A3A3A3",
+          "$description": "Existing VeTwo neutral value."
+        },
+        "500": {
+          "$type": "color",
+          "$value": "#737373",
+          "$description": "Existing VeTwo neutral value."
+        },
+        "600": {
+          "$type": "color",
+          "$value": "#525252",
+          "$description": "Existing VeTwo neutral value."
+        },
+        "700": {
+          "$type": "color",
+          "$value": "#404040",
+          "$description": "Existing VeTwo neutral value."
+        },
+        "750": {
+          "$type": "color",
+          "$value": "#2E2E2E",
+          "$description": "Preserved from the existing runtime CSS theme."
+        },
+        "800": {
+          "$type": "color",
+          "$value": "#262626",
+          "$description": "Existing VeTwo neutral value."
+        },
+        "850": {
+          "$type": "color",
+          "$value": "#1C1C1C",
+          "$description": "Preserved from the existing runtime CSS theme."
+        },
+        "900": {
+          "$type": "color",
+          "$value": "#171717",
+          "$description": "Existing VeTwo neutral value."
+        },
+        "925": {
+          "$type": "color",
+          "$value": "#141414",
+          "$description": "Preserved from the existing runtime CSS theme."
+        },
+        "950": {
+          "$type": "color",
+          "$value": "#0C0C0C",
+          "$description": "Preserved from the existing runtime CSS theme."
+        },
+        "975": {
+          "$type": "color",
+          "$value": "#0A0A0A",
+          "$description": "Existing VeTwo neutral value."
+        },
+        "1000": {
+          "$type": "color",
+          "$value": "#000000",
+          "$description": "Existing VeTwo neutral value."
+        },
+        "475": {
+          "$type": "color",
+          "$value": "#767676",
+          "$description": "Added as the smallest AA correction: the previous #737373 neutral measured 4.48:1 on black and missed 4.5:1 normal-text AA."
+        }
+      },
+      "alpha": {
+        "black16": {
+          "$type": "color",
+          "$value": "rgba(0, 0, 0, 0.16)",
+          "$description": "Existing light-theme border alpha."
+        },
+        "black28": {
+          "$type": "color",
+          "$value": "rgba(0, 0, 0, 0.28)",
+          "$description": "Existing light-theme input alpha."
+        },
+        "black32": {
+          "$type": "color",
+          "$value": "rgba(10, 10, 10, 0.32)",
+          "$description": "Existing light-theme input alpha."
+        },
+        "black55": {
+          "$type": "color",
+          "$value": "rgba(0, 0, 0, 0.55)",
+          "$description": "Existing light-theme overlay alpha."
+        },
+        "black72": {
+          "$type": "color",
+          "$value": "rgba(0, 0, 0, 0.72)",
+          "$description": "Existing dark-theme overlay alpha."
+        },
+        "white16": {
+          "$type": "color",
+          "$value": "rgba(255, 255, 255, 0.16)",
+          "$description": "Existing dark-theme border alpha."
+        },
+        "white28": {
+          "$type": "color",
+          "$value": "rgba(255, 255, 255, 0.28)",
+          "$description": "Existing dark-theme input alpha."
+        }
+      }
+    },
+    "opacity": {
+      "0": {
+        "$type": "number",
+        "$value": 0,
+        "$description": "Fully transparent."
+      },
+      "8": {
+        "$type": "number",
+        "$value": 0.08,
+        "$description": "Subtle decorative treatment."
+      },
+      "16": {
+        "$type": "number",
+        "$value": 0.16,
+        "$description": "Existing border alpha."
+      },
+      "28": {
+        "$type": "number",
+        "$value": 0.28,
+        "$description": "Existing input alpha."
+      },
+      "32": {
+        "$type": "number",
+        "$value": 0.32,
+        "$description": "Existing light input alpha."
+      },
+      "55": {
+        "$type": "number",
+        "$value": 0.55,
+        "$description": "Existing light overlay alpha."
+      },
+      "72": {
+        "$type": "number",
+        "$value": 0.72,
+        "$description": "Existing dark overlay alpha."
+      },
+      "100": {
+        "$type": "number",
+        "$value": 1,
+        "$description": "Fully opaque."
+      }
+    },
+    "fontFamily": {
+      "sans": {
+        "$type": "fontFamily",
+        "$value": [
+          "var(--font-instrument)",
+          "ui-sans-serif",
+          "system-ui",
+          "sans-serif"
+        ],
+        "$description": "Instrument Sans first; platform sans fallbacks. Arabic glyph coverage is unverified."
+      },
+      "display": {
+        "$type": "fontFamily",
+        "$value": [
+          "var(--font-fraunces)",
+          "Iowan Old Style",
+          "Palatino Linotype",
+          "Georgia",
+          "serif"
+        ],
+        "$description": "Fraunces first; editorial serif fallbacks."
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": [
+          "var(--font-plex-mono)",
+          "ui-monospace",
+          "SFMono-Regular",
+          "Menlo",
+          "monospace"
+        ],
+        "$description": "IBM Plex Mono first; platform monospace fallbacks."
+      }
+    },
+    "fontWeight": {
+      "regular": {
+        "$type": "fontWeight",
+        "$value": 400
+      },
+      "medium": {
+        "$type": "fontWeight",
+        "$value": 500
+      },
+      "semibold": {
+        "$type": "fontWeight",
+        "$value": 600
+      },
+      "bold": {
+        "$type": "fontWeight",
+        "$value": 700
+      }
+    },
+    "fontSize": {
+      "12": {
+        "$type": "dimension",
+        "$value": "12px",
+        "$description": "Preserved from the existing font.scalePx."
+      },
+      "14": {
+        "$type": "dimension",
+        "$value": "14px",
+        "$description": "Preserved from the existing font.scalePx."
+      },
+      "16": {
+        "$type": "dimension",
+        "$value": "16px",
+        "$description": "Preserved from the existing font.scalePx."
+      },
+      "20": {
+        "$type": "dimension",
+        "$value": "20px",
+        "$description": "Preserved from the existing font.scalePx."
+      },
+      "24": {
+        "$type": "dimension",
+        "$value": "24px",
+        "$description": "Preserved from the existing font.scalePx."
+      },
+      "30": {
+        "$type": "dimension",
+        "$value": "30px",
+        "$description": "Preserved from the existing font.scalePx."
+      },
+      "36": {
+        "$type": "dimension",
+        "$value": "36px",
+        "$description": "Preserved from the existing font.scalePx."
+      },
+      "44": {
+        "$type": "dimension",
+        "$value": "44px",
+        "$description": "Preserved from the existing font.scalePx."
+      },
+      "52": {
+        "$type": "dimension",
+        "$value": "52px",
+        "$description": "Preserved from the existing font.scalePx."
+      }
+    },
+    "lineHeight": {
+      "tight": {
+        "$type": "number",
+        "$value": 1.2,
+        "$description": "Compact text rhythm."
+      },
+      "normal": {
+        "$type": "number",
+        "$value": 1.5,
+        "$description": "Default readable text rhythm."
+      },
+      "relaxed": {
+        "$type": "number",
+        "$value": 1.7,
+        "$description": "Long-form reading rhythm."
+      }
+    },
+    "letterSpacing": {
+      "tighter": {
+        "$type": "dimension",
+        "$value": "-0.04em",
+        "$description": "Existing display tracking lower bound."
+      },
+      "tight": {
+        "$type": "dimension",
+        "$value": "-0.02em",
+        "$description": "Restrained display tracking."
+      },
+      "normal": {
+        "$type": "dimension",
+        "$value": "0em",
+        "$description": "Neutral tracking."
+      },
+      "wide": {
+        "$type": "dimension",
+        "$value": "0.02em",
+        "$description": "Small positive emphasis."
+      },
+      "wider": {
+        "$type": "dimension",
+        "$value": "0.08em",
+        "$description": "Optional uppercase label tracking; verify in typography phase."
+      }
+    },
+    "spacing": {
+      "4": {
+        "$type": "dimension",
+        "$value": "4px",
+        "$description": "Preserved existing layout spacing value."
+      },
+      "8": {
+        "$type": "dimension",
+        "$value": "8px",
+        "$description": "Preserved existing layout spacing value."
+      },
+      "12": {
+        "$type": "dimension",
+        "$value": "12px",
+        "$description": "Preserved existing layout spacing value."
+      },
+      "16": {
+        "$type": "dimension",
+        "$value": "16px",
+        "$description": "Preserved existing layout spacing value."
+      },
+      "24": {
+        "$type": "dimension",
+        "$value": "24px",
+        "$description": "Preserved existing layout spacing value."
+      },
+      "32": {
+        "$type": "dimension",
+        "$value": "32px",
+        "$description": "Preserved existing layout spacing value."
+      },
+      "48": {
+        "$type": "dimension",
+        "$value": "48px",
+        "$description": "Preserved existing layout spacing value."
+      },
+      "64": {
+        "$type": "dimension",
+        "$value": "64px",
+        "$description": "Preserved existing layout spacing value."
+      }
+    },
+    "sizing": {
+      "0": {
+        "$type": "dimension",
+        "$value": "0px",
+        "$description": "General dimensional primitive; not a component role."
+      },
+      "1": {
+        "$type": "dimension",
+        "$value": "1px",
+        "$description": "General dimensional primitive; not a component role."
+      },
+      "2": {
+        "$type": "dimension",
+        "$value": "2px",
+        "$description": "General dimensional primitive; not a component role."
+      },
+      "4": {
+        "$type": "dimension",
+        "$value": "4px",
+        "$description": "General dimensional primitive; not a component role."
+      },
+      "8": {
+        "$type": "dimension",
+        "$value": "8px",
+        "$description": "General dimensional primitive; not a component role."
+      },
+      "12": {
+        "$type": "dimension",
+        "$value": "12px",
+        "$description": "General dimensional primitive; not a component role."
+      },
+      "16": {
+        "$type": "dimension",
+        "$value": "16px",
+        "$description": "General dimensional primitive; not a component role."
+      },
+      "24": {
+        "$type": "dimension",
+        "$value": "24px",
+        "$description": "General dimensional primitive; not a component role."
+      },
+      "32": {
+        "$type": "dimension",
+        "$value": "32px",
+        "$description": "General dimensional primitive; not a component role."
+      },
+      "48": {
+        "$type": "dimension",
+        "$value": "48px",
+        "$description": "General dimensional primitive; not a component role."
+      },
+      "64": {
+        "$type": "dimension",
+        "$value": "64px",
+        "$description": "General dimensional primitive; not a component role."
+      }
+    },
+    "radius": {
+      "none": {
+        "$type": "dimension",
+        "$value": "0px",
+        "$description": "Square editorial edge."
+      },
+      "xs": {
+        "$type": "dimension",
+        "$value": "2px",
+        "$description": "Minimal rounding."
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "4px",
+        "$description": "Small restrained rounding."
+      },
+      "control": {
+        "$type": "dimension",
+        "$value": "6px",
+        "$description": "Preserves existing control/card radius."
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "8px",
+        "$description": "Largest standard corner radius."
+      },
+      "full": {
+        "$type": "dimension",
+        "$value": "9999px",
+        "$description": "Utility pill shape; use only when semantically required."
+      }
+    },
+    "borderWidth": {
+      "none": {
+        "$type": "dimension",
+        "$value": "0px",
+        "$description": "No border."
+      },
+      "hairline": {
+        "$type": "dimension",
+        "$value": "1px",
+        "$description": "Standard divider or outline."
+      },
+      "focus": {
+        "$type": "dimension",
+        "$value": "2px",
+        "$description": "Visible focus indicator; preserve existing width."
+      }
+    },
+    "zIndex": {
+      "base": {
+        "$type": "number",
+        "$value": 0,
+        "$description": "Normal document layer."
+      },
+      "sticky": {
+        "$type": "number",
+        "$value": 10,
+        "$description": "Sticky navigation and persistent controls."
+      },
+      "dropdown": {
+        "$type": "number",
+        "$value": 20,
+        "$description": "Dropdown menus."
+      },
+      "popover": {
+        "$type": "number",
+        "$value": 30,
+        "$description": "Popovers and transient anchored surfaces."
+      },
+      "tooltip": {
+        "$type": "number",
+        "$value": 40,
+        "$description": "Tooltips."
+      },
+      "modal": {
+        "$type": "number",
+        "$value": 50,
+        "$description": "Modal surfaces."
+      },
+      "notification": {
+        "$type": "number",
+        "$value": 60,
+        "$description": "Notifications; preserves existing global texture layer level for later reconciliation."
+      },
+      "globalOverlay": {
+        "$type": "number",
+        "$value": 70,
+        "$description": "Top-level blocking overlays."
+      }
+    }
+  },
+  "themes": {
+    "light": {
+      "color": {
+        "text": {
+          "primary": {
+            "$type": "color",
+            "$value": "{primitives.color.neutral.975}"
+          },
+          "secondary": {
+            "$type": "color",
+            "$value": "{primitives.color.neutral.600}"
+          },
+          "tertiary": {
+            "$type": "color",
+            "$value": "{primitives.color.neutral.500}"
+          },
+          "disabled": {
+            "$type": "color",
+            "$value": "{primitives.color.neutral.500}"
+          },
+          "inverse": {
+            "$type": "color",
+            "$value": "{primitives.color.neutral.0}"
+          },
+          "link": {
+            "$type": "color",
+            "$value": "{primitives.color.neutral.975}"
+          },
+          "placeholder": {
+            "$type": "color",
+            "$value": "{primitives.color.neutral.500}"
+          }
+        },
+        "surface": {
+          "canvas": {
+            "$type": "color",
+            "$value": "{primitives.color.neutral.0}"
+          },
+          "primary": {
+            "$type": "color",
+            "$value": "{primitives.color.neutral.0}"
+          },
+          "secondary": {
+            "$type": "color",
+            "$value": "{primitives.color.neutral.100}"
+          },
+          "elevated": {
+            "$type": "color",
+            "$value": "{primitives.color.neutral.100}"
+          },
+          "sunken": {
+            "$type": "color",
+            "$value": "{primitives.color.neutral.200}"
+          },
+          "overlay": {
+            "$type": "color",
+            "$value": "{primitives.color.alpha.black55}"
+          },
+          "inverse": {
+            "$type": "color",
+            "$value": "{primitives.color.neutral.975}"
+          }
+        },
+        "border": {
+          "subtle": {
+            "$type": "color",
+            "$value": "{primitives.color.neutral.300}"
+          },
+          "default": {
+            "$type": "color",
+            "$value": "{primitives.color.neutral.500}"
+          },
+          "strong": {
+            "$type": "color",
+            "$value": "{primitives.color.neutral.700}"
+          },
+          "focus": {
+            "$type": "color",
+            "$value": "{primitives.color.neutral.975}"
+          },
+          "disabled": {
+            "$type": "color",
+            "$value": "{primitives.color.neutral.300}"
+          }
+        },
+        "interactive": {
+          "primary": {
+            "foreground": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.0}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.975}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.975}"
+            }
+          },
+          "secondary": {
+            "foreground": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.900}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.100}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.500}"
+            }
+          },
+          "tertiary": {
+            "foreground": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.900}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.0}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.500}"
+            }
+          },
+          "hover": {
+            "foreground": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.0}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.900}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.900}"
+            }
+          },
+          "pressed": {
+            "foreground": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.0}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.800}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.800}"
+            }
+          },
+          "selected": {
+            "foreground": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.900}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.200}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.500}"
+            }
+          },
+          "disabled": {
+            "foreground": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.500}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.100}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.300}"
+            }
+          }
+        },
+        "status": {
+          "success": {
+            "foreground": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.900}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.100}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.500}"
+            },
+            "icon": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.900}"
+            },
+            "subtleBackground": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.100}"
+            }
+          },
+          "warning": {
+            "foreground": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.900}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.100}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.500}"
+            },
+            "icon": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.900}"
+            },
+            "subtleBackground": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.100}"
+            }
+          },
+          "danger": {
+            "foreground": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.900}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.100}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.500}"
+            },
+            "icon": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.900}"
+            },
+            "subtleBackground": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.100}"
+            }
+          },
+          "info": {
+            "foreground": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.900}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.100}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.500}"
+            },
+            "icon": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.900}"
+            },
+            "subtleBackground": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.100}"
+            }
+          }
+        }
+      }
+    },
+    "dark": {
+      "color": {
+        "text": {
+          "primary": {
+            "$type": "color",
+            "$value": "{primitives.color.neutral.50}"
+          },
+          "secondary": {
+            "$type": "color",
+            "$value": "{primitives.color.neutral.400}"
+          },
+          "tertiary": {
+            "$type": "color",
+            "$value": "{primitives.color.neutral.475}"
+          },
+          "disabled": {
+            "$type": "color",
+            "$value": "{primitives.color.neutral.500}"
+          },
+          "inverse": {
+            "$type": "color",
+            "$value": "{primitives.color.neutral.975}"
+          },
+          "link": {
+            "$type": "color",
+            "$value": "{primitives.color.neutral.50}"
+          },
+          "placeholder": {
+            "$type": "color",
+            "$value": "{primitives.color.neutral.400}"
+          }
+        },
+        "surface": {
+          "canvas": {
+            "$type": "color",
+            "$value": "{primitives.color.neutral.1000}"
+          },
+          "primary": {
+            "$type": "color",
+            "$value": "{primitives.color.neutral.950}"
+          },
+          "secondary": {
+            "$type": "color",
+            "$value": "{primitives.color.neutral.900}"
+          },
+          "elevated": {
+            "$type": "color",
+            "$value": "{primitives.color.neutral.925}"
+          },
+          "sunken": {
+            "$type": "color",
+            "$value": "{primitives.color.neutral.950}"
+          },
+          "overlay": {
+            "$type": "color",
+            "$value": "{primitives.color.alpha.black72}"
+          },
+          "inverse": {
+            "$type": "color",
+            "$value": "{primitives.color.neutral.50}"
+          }
+        },
+        "border": {
+          "subtle": {
+            "$type": "color",
+            "$value": "{primitives.color.alpha.white16}"
+          },
+          "default": {
+            "$type": "color",
+            "$value": "{primitives.color.neutral.400}"
+          },
+          "strong": {
+            "$type": "color",
+            "$value": "{primitives.color.neutral.300}"
+          },
+          "focus": {
+            "$type": "color",
+            "$value": "{primitives.color.neutral.50}"
+          },
+          "disabled": {
+            "$type": "color",
+            "$value": "{primitives.color.neutral.800}"
+          }
+        },
+        "interactive": {
+          "primary": {
+            "foreground": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.975}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.50}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.50}"
+            }
+          },
+          "secondary": {
+            "foreground": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.50}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.800}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.500}"
+            }
+          },
+          "tertiary": {
+            "foreground": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.50}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.1000}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.500}"
+            }
+          },
+          "hover": {
+            "foreground": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.975}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.200}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.200}"
+            }
+          },
+          "pressed": {
+            "foreground": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.975}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.300}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.300}"
+            }
+          },
+          "selected": {
+            "foreground": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.50}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.800}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.500}"
+            }
+          },
+          "disabled": {
+            "foreground": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.500}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.900}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.800}"
+            }
+          }
+        },
+        "status": {
+          "success": {
+            "foreground": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.50}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.850}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.400}"
+            },
+            "icon": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.50}"
+            },
+            "subtleBackground": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.900}"
+            }
+          },
+          "warning": {
+            "foreground": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.50}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.850}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.400}"
+            },
+            "icon": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.50}"
+            },
+            "subtleBackground": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.900}"
+            }
+          },
+          "danger": {
+            "foreground": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.50}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.850}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.400}"
+            },
+            "icon": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.50}"
+            },
+            "subtleBackground": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.900}"
+            }
+          },
+          "info": {
+            "foreground": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.50}"
+            },
+            "background": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.850}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.400}"
+            },
+            "icon": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.50}"
+            },
+            "subtleBackground": {
+              "$type": "color",
+              "$value": "{primitives.color.neutral.900}"
+            }
+          }
+        }
+      }
+    }
+  },
+  "color": {
+    "background": "#000000",
+    "surface": "#0C0C0C",
+    "elevated": "#141414",
+    "primaryText": "#FAFAFA",
+    "secondaryText": "#A3A3A3",
+    "secondaryGreen": "#D4D4D4",
+    "accent": "#FAFAFA",
+    "alternateAccent": "#E5E5E5",
+    "success": "#E5E5E5",
+    "warning": "#D4D4D4",
+    "danger": "#A3A3A3",
+    "info": "#D4D4D4",
+    "border": "rgba(255, 255, 255, 0.16)",
+    "input": "rgba(255, 255, 255, 0.28)",
+    "onAccent": "#0A0A0A"
+  },
+  "colorLight": {
+    "background": "#FFFFFF",
+    "surface": "#FFFFFF",
+    "elevated": "#F5F5F5",
+    "primaryText": "#0A0A0A",
+    "secondaryText": "#525252",
+    "secondaryGreen": "#404040",
+    "accent": "#0A0A0A",
+    "alternateAccent": "#404040",
+    "success": "#404040",
+    "warning": "#525252",
+    "danger": "#404040",
+    "info": "#525252",
+    "border": "rgba(10, 10, 10, 0.16)",
+    "input": "rgba(10, 10, 10, 0.32)",
+    "onAccent": "#FFFFFF"
+  },
+  "contrastNotes": {
+    "primaryTextOnBackground": "Measured ~19.1:1 (AAA pass). Verify with tooling after render.",
+    "secondaryTextOnBackground": "Measured ~7.6:1 (AA pass, near AAA boundary). Do not use below 12px.",
+    "accentOnBackground": "Monochrome accent is near-black in light mode and near-white in dark mode; never rely on hue for status.",
+    "policy": "Never communicate status through colour alone; always include icon, label, or tonal pattern."
+  },
+  "font": {
+    "sans": "Instrument Sans",
+    "arabic": "Instrument Sans",
+    "display": "Fraunces",
+    "mono": "IBM Plex Mono",
+    "monoNote": "IBM Plex Mono via next/font/google (weights 400/500/600).",
+    "displayNote": "Headings use Fraunces (font-display role).",
+    "weights": [400, 500, 600, 700],
+    "weightSources": {
+      "Instrument Sans": "next/font/google, variable, latin subset, display swap; self-hosted at runtime",
+      "Fraunces": "next/font/google, variable, latin subset, display swap; self-hosted at runtime",
+      "IBM Plex Mono": "next/font/google, weights 400/500/600, latin subset, display swap; self-hosted at runtime"
+    },
+    "stacks": {
+      "sans": [
+        "var(--font-instrument)",
+        "ui-sans-serif",
+        "system-ui",
+        "sans-serif"
+      ],
+      "display": [
+        "var(--font-fraunces)",
+        "Iowan Old Style",
+        "Palatino Linotype",
+        "Georgia",
+        "serif"
+      ],
+      "mono": [
+        "var(--font-plex-mono)",
+        "ui-monospace",
+        "SFMono-Regular",
+        "Menlo",
+        "monospace"
+      ]
+    },
+    "scalePx": [12, 14, 16, 20, 24, 30, 36, 44, 52],
+    "trackingRule": "Avoid tracking tighter than -0.04em on display text.",
+    "strategy": "Self-hosted via next/font/google; remote font requests at runtime are prohibited."
+  },
+  "layout": {
+    "contentMaxWidth": 1280,
+    "readingMaxWidth": 840,
+    "grid": {
+      "mobile": {
+        "columns": 4,
+        "margin": 16,
+        "gutter": 16
+      },
+      "tablet": {
+        "columns": 8,
+        "margin": 24,
+        "gutter": 24
+      },
+      "desktop": {
+        "columns": 12,
+        "margin": 32,
+        "gutter": 24
+      }
+    },
+    "spacing": [4, 8, 12, 16, 24, 32, 48, 64],
+    "radius": {
+      "control": 6,
+      "card": 6
+    },
+    "radiusNote": "Restrained editorial treatment: compact controls, dedicated paper panels, no decorative rounding.",
+    "border": {
+      "subtle": "rgba(255, 255, 255, 0.16)",
+      "subtleLight": "rgba(10, 10, 10, 0.16)"
+    },
+    "shadow": {
+      "card": "0 1px 2px rgba(0, 0, 0, 0.4)",
+      "elevated": "0 8px 24px rgba(0, 0, 0, 0.45)"
+    },
+    "focus": {
+      "ring": "#0A0A0A",
+      "ringDark": "#FAFAFA",
+      "width": 2,
+      "offset": 2
+    },
+    "transition": {
+      "fast": 150,
+      "base": 250
+    }
+  },
+  "legacyMetadata": {
+    "color": {
+      "background": {
+        "deprecated": true,
+        "replacement": "themes.dark.color.surface.canvas",
+        "reason": "Compatibility path maps to the semantic theme token."
+      },
+      "surface": {
+        "deprecated": true,
+        "replacement": "themes.dark.color.surface.primary",
+        "reason": "Compatibility path maps to the semantic theme token."
+      },
+      "elevated": {
+        "deprecated": true,
+        "replacement": "themes.dark.color.surface.elevated",
+        "reason": "Compatibility path maps to the semantic theme token."
+      },
+      "primaryText": {
+        "deprecated": true,
+        "replacement": "themes.dark.color.text.primary",
+        "reason": "Compatibility path maps to the semantic theme token."
+      },
+      "secondaryText": {
+        "deprecated": true,
+        "replacement": "themes.dark.color.text.secondary",
+        "reason": "Compatibility path maps to the semantic theme token."
+      },
+      "secondaryGreen": {
+        "deprecated": true,
+        "replacement": null,
+        "reason": "No exact semantic replacement; retained as a compatibility value until consumer migration."
+      },
+      "accent": {
+        "deprecated": true,
+        "replacement": "themes.dark.color.interactive.primary.background",
+        "reason": "Compatibility path maps to the semantic theme token."
+      },
+      "alternateAccent": {
+        "deprecated": true,
+        "replacement": null,
+        "reason": "No exact semantic replacement; retained as a compatibility value until consumer migration."
+      },
+      "success": {
+        "deprecated": true,
+        "replacement": null,
+        "reason": "No exact semantic replacement; retained as a compatibility value until consumer migration."
+      },
+      "warning": {
+        "deprecated": true,
+        "replacement": null,
+        "reason": "No exact semantic replacement; retained as a compatibility value until consumer migration."
+      },
+      "danger": {
+        "deprecated": true,
+        "replacement": null,
+        "reason": "No exact semantic replacement; retained as a compatibility value until consumer migration."
+      },
+      "info": {
+        "deprecated": true,
+        "replacement": null,
+        "reason": "No exact semantic replacement; retained as a compatibility value until consumer migration."
+      },
+      "border": {
+        "deprecated": true,
+        "replacement": null,
+        "reason": "No exact semantic replacement; retained as a compatibility value until consumer migration."
+      },
+      "input": {
+        "deprecated": true,
+        "replacement": null,
+        "reason": "No exact semantic replacement; retained as a compatibility value until consumer migration."
+      },
+      "onAccent": {
+        "deprecated": true,
+        "replacement": "themes.dark.color.interactive.primary.foreground",
+        "reason": "Compatibility path maps to the semantic theme token."
+      }
+    },
+    "colorLight": {
+      "background": {
+        "deprecated": true,
+        "replacement": "themes.light.color.surface.canvas",
+        "reason": "Compatibility path maps to the semantic theme token."
+      },
+      "surface": {
+        "deprecated": true,
+        "replacement": "themes.light.color.surface.primary",
+        "reason": "Compatibility path maps to the semantic theme token."
+      },
+      "elevated": {
+        "deprecated": true,
+        "replacement": "themes.light.color.surface.elevated",
+        "reason": "Compatibility path maps to the semantic theme token."
+      },
+      "primaryText": {
+        "deprecated": true,
+        "replacement": "themes.light.color.text.primary",
+        "reason": "Compatibility path maps to the semantic theme token."
+      },
+      "secondaryText": {
+        "deprecated": true,
+        "replacement": "themes.light.color.text.secondary",
+        "reason": "Compatibility path maps to the semantic theme token."
+      },
+      "secondaryGreen": {
+        "deprecated": true,
+        "replacement": null,
+        "reason": "No exact semantic replacement; retained as a compatibility value until consumer migration."
+      },
+      "accent": {
+        "deprecated": true,
+        "replacement": "themes.light.color.interactive.primary.background",
+        "reason": "Compatibility path maps to the semantic theme token."
+      },
+      "alternateAccent": {
+        "deprecated": true,
+        "replacement": null,
+        "reason": "No exact semantic replacement; retained as a compatibility value until consumer migration."
+      },
+      "success": {
+        "deprecated": true,
+        "replacement": null,
+        "reason": "No exact semantic replacement; retained as a compatibility value until consumer migration."
+      },
+      "warning": {
+        "deprecated": true,
+        "replacement": null,
+        "reason": "No exact semantic replacement; retained as a compatibility value until consumer migration."
+      },
+      "danger": {
+        "deprecated": true,
+        "replacement": null,
+        "reason": "No exact semantic replacement; retained as a compatibility value until consumer migration."
+      },
+      "info": {
+        "deprecated": true,
+        "replacement": null,
+        "reason": "No exact semantic replacement; retained as a compatibility value until consumer migration."
+      },
+      "border": {
+        "deprecated": true,
+        "replacement": null,
+        "reason": "No exact semantic replacement; retained as a compatibility value until consumer migration."
+      },
+      "input": {
+        "deprecated": true,
+        "replacement": null,
+        "reason": "No exact semantic replacement; retained as a compatibility value until consumer migration."
+      },
+      "onAccent": {
+        "deprecated": true,
+        "replacement": "themes.light.color.interactive.primary.foreground",
+        "reason": "Compatibility path maps to the semantic theme token."
+      }
+    }
+  },
+  "statusAccessibility": {
+    "policy": "Status meaning must be communicated with visible text, an icon, or a distinct structural treatment in addition to monochrome color. Status icon color aliases the status foreground.",
+    "disabledPolicy": "Inactive controls are exempt from specified WCAG contrast criteria in applicable circumstances; this system still reports their measured ratios as advisory and does not hide poor contrast."
+  }
+}

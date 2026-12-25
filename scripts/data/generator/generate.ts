@@ -1,30 +1,35 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { join, relative, resolve, sep } from 'node:path';
-import { canonicalize, serializeCanonical } from './canonical.js';
-import { resolvePackageDir } from './discover.js';
-import { SHARED_DATA_VERSION } from './species.js';
-import { buildManifest, datasetJsonBody, emitDatasetModule, emitIndexModule } from './emit.js';
-import { effectiveDatasets } from './merge.js';
-import { buildDataModel } from './model.js';
-import type { DataModel } from './model.js';
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { join, relative, resolve, sep } from "node:path";
+import { canonicalize, serializeCanonical } from "./canonical.js";
+import { resolvePackageDir } from "./discover.js";
+import { SHARED_DATA_VERSION } from "./species.js";
+import {
+  buildManifest,
+  datasetJsonBody,
+  emitDatasetModule,
+  emitIndexModule,
+} from "./emit.js";
+import { effectiveDatasets } from "./merge.js";
+import { buildDataModel } from "./model.js";
+import type { DataModel } from "./model.js";
 import type {
   GenerationReport,
   LoadedDataset,
   SpeciesContext,
   SpeciesDataDefinition,
   SpeciesManifest,
-} from './types.js';
+} from "./types.js";
 import {
   checkSharedConflict,
   throwIfIssues,
   validateConstraintReferences,
   validateSpecies,
-} from './validate.js';
-import type { ValidationIssue } from './types.js';
+} from "./validate.js";
+import type { ValidationIssue } from "./types.js";
 
-export const GENERATOR_VERSION = '1.0.0';
-const GENERATOR_NAME = 'scripts/data';
-const PACKAGE_VERSION = '1.0.0';
+export const GENERATOR_VERSION = "1.0.0";
+const GENERATOR_NAME = "scripts/data";
+const PACKAGE_VERSION = "1.0.0";
 
 interface EmittedFile {
   path: string;
@@ -35,7 +40,7 @@ function tsModule(
   exportName: string,
   value: unknown,
   source: string,
-  dataVersion: string
+  dataVersion: string,
 ): EmittedFile {
   return {
     path: `src/${exportName}.ts`,
@@ -46,57 +51,55 @@ function tsModule(
 function packageJson(
   def: SpeciesDataDefinition,
   datasets: readonly string[],
-  jsonFiles: readonly string[]
+  jsonFiles: readonly string[],
 ): string {
   const exportsMap: Record<string, unknown> = {
-    '.': {
-      types: './dist/index.d.ts',
-      import: './dist/index.js',
-      default: './dist/index.js',
+    ".": {
+      types: "./dist/index.d.ts",
+      import: "./dist/index.js",
+      default: "./dist/index.js",
     },
   };
   for (const file of jsonFiles) {
     exportsMap[`./${file}`] = { import: `./${file}`, default: `./${file}` };
   }
-  exportsMap['./package.json'] = './package.json';
+  exportsMap["./package.json"] = "./package.json";
   return (
     JSON.stringify(
       {
         name: def.packageName,
         version: PACKAGE_VERSION,
         description: `${def.displayName} feed formulation data (generated — do not edit by hand)`,
-        type: 'module',
-        license: 'MIT',
-        author: 'VeTwo-dev',
+        type: "module",
+        license: "MIT",
+        author: "VeTwo-dev",
         sideEffects: false,
-        engines: { node: '>=20' },
-        files: ['dist', '*.json'],
-        main: './dist/index.js',
-        module: './dist/index.js',
-        types: './dist/index.d.ts',
+        engines: { node: ">=20" },
+        files: ["dist", "*.json"],
+        main: "./dist/index.js",
+        module: "./dist/index.js",
+        types: "./dist/index.d.ts",
         exports: exportsMap,
-        keywords: ['vetwo', 'feed-data', def.id],
+        keywords: ["vetwo", "feed-data", def.id],
         scripts: {
-          build: 'bun run build:js && bun run build:dts',
-          'build:js':
-            'bun build src/index.ts --outdir dist --format esm --target node --sourcemap=external',
-          'build:dts': 'tsc --declaration --emitDeclarationOnly --project tsconfig.build.json',
-          test: 'vitest run',
-          'check-types': 'tsc --noEmit',
-          clean: 'rm -rf dist coverage temp',
-          verify: 'pnpm run check-types && pnpm run build && pnpm run test',
-          publint: 'publint',
+          build: "tsup",
+          test: "vitest run",
+          "check-types": "tsc --noEmit",
+          clean: "rm -rf dist coverage temp",
+          verify: "pnpm run check-types && pnpm run build && pnpm run test",
+          publint: "publint",
           lint: 'echo "(eslint disabled)" && exit 0',
         },
         devDependencies: {
-          typescript: '^5.9.0',
-          vitest: '^4.1.10',
-          publint: '^0.2.11',
+          typescript: "^5.9.0",
+          tsup: "^8.5.1",
+          vitest: "^4.1.10",
+          publint: "^0.2.11",
         },
       },
       null,
-      2
-    ) + '\n'
+      2,
+    ) + "\n"
   );
 }
 
@@ -114,19 +117,17 @@ const TSCONFIG = `{
 }
 `;
 
-const TSCONFIG_BUILD = `{
-  "compilerOptions": {
-    "rootDir": "src",
-    "outDir": "dist",
-    "noEmit": false,
-    "esModuleInterop": true,
-    "resolveJsonModule": true,
-    "skipLibCheck": true,
-    "module": "esnext",
-    "moduleResolution": "bundler"
-  },
-  "include": ["src"]
-}
+const TSUP_CONFIG = `import { defineConfig } from "tsup";
+
+export default defineConfig({
+  entry: ["src/index.ts"],
+  format: ["esm"],
+  target: "node20",
+  dts: true,
+  sourcemap: true,
+  clean: true,
+  splitting: false,
+});
 `;
 
 const VITEST_CONFIG = `import { defineConfig } from "vitest/config";
@@ -147,9 +148,11 @@ function readmeMd(
   emptyPresent: readonly string[],
   jsonFiles: readonly string[],
   embeddedShared: readonly string[],
-  jsonOnlyNames: readonly string[]
+  jsonOnlyNames: readonly string[],
 ): string {
-  const rows = datasets.map((d) => `| \`${d.name}\` | ${d.records} |`).join('\n');
+  const rows = datasets
+    .map((d) => `| \`${d.name}\` | ${d.records} |`)
+    .join("\n");
   const content = `# ${def.packageName}
 
 > AUTO-GENERATED by ${GENERATOR_NAME} — do not edit by hand.
@@ -167,20 +170,20 @@ ${rows}
 
 ${
   absent.length > 0
-    ? `The following domains have no source data and are therefore absent (not fabricated): ${absent.map((a) => `\`${a}\``).join(', ')}.\n\n`
-    : ''
+    ? `The following domains have no source data and are therefore absent (not fabricated): ${absent.map((a) => `\`${a}\``).join(", ")}.\n\n`
+    : ""
 }${
     emptyPresent.length > 0
-      ? `Present-but-empty (source file exists and is \`{}\`): ${emptyPresent.map((a) => `\`${a}\``).join(', ')}.\n\n`
-      : ''
+      ? `Present-but-empty (source file exists and is \`{}\`): ${emptyPresent.map((a) => `\`${a}\``).join(", ")}.\n\n`
+      : ""
   }${
     jsonOnlyNames.length > 0
-      ? `## Dynamic data (JSON only)\n\nThe following datasets are published as raw JSON only — no TypeScript\nexport — because they carry values that must not enter the static\nscientific surface: ${jsonOnlyNames.map((a) => `\`${a}.json\``).join(', ')}. Load them at runtime from the package subpath.\n\n`
-      : ''
+      ? `## Dynamic data (JSON only)\n\nThe following datasets are published as raw JSON only — no TypeScript\nexport — because they carry values that must not enter the static\nscientific surface: ${jsonOnlyNames.map((a) => `\`${a}.json\``).join(", ")}. Load them at runtime from the package subpath.\n\n`
+      : ""
   }## Consume
 
 \`\`\`ts
-import { metadata${datasets.length > 0 ? `, ${datasets[0]!.name}` : ''} } from "${def.packageName}";
+import { metadata${datasets.length > 0 ? `, ${datasets[0]!.name}` : ""} } from "${def.packageName}";
 \`\`\`
 
 ## Raw JSON access
@@ -188,12 +191,12 @@ import { metadata${datasets.length > 0 ? `, ${datasets[0]!.name}` : ''} } from "
 Every dataset is also published as raw JSON with byte-identical content
 (for consumers written against file-based access):
 
-${jsonFiles.map((f) => `- \`./${f}\``).join('\n')}
+${jsonFiles.map((f) => `- \`./${f}\``).join("\n")}
 
 ${
   embeddedShared.length > 0
-    ? `## Shared content\n\nThe following shared sources are embedded in this package at compile time (intentional generated duplication for independence — see \`manifest.embeddedShared\`): ${embeddedShared.map((f) => `\`${f}\``).join(', ')}.\n\n`
-    : ''
+    ? `## Shared content\n\nThe following shared sources are embedded in this package at compile time (intentional generated duplication for independence — see \`manifest.embeddedShared\`): ${embeddedShared.map((f) => `\`${f}\``).join(", ")}.\n\n`
+    : ""
 }`;
   return `${content.trimEnd()}\n`;
 }
@@ -203,35 +206,38 @@ function smokeTest(
   datasets: readonly { exportName: string; records: number }[],
   absent: readonly string[],
   twins: readonly { file: string; exportName: string }[],
-  jsonOnlyNames: readonly string[]
+  jsonOnlyNames: readonly string[],
 ): string {
   const checks = datasets
     .map(
       (d) =>
-        `  expect((pkg as Record<string, unknown>)[${JSON.stringify(d.exportName)}]).toBeDefined();`
+        `  expect((pkg as Record<string, unknown>)[${JSON.stringify(d.exportName)}]).toBeDefined();`,
     )
-    .join('\n');
+    .join("\n");
   const absentChecks = absent
     .map((a) => `  expect(${JSON.stringify(a)} in pkg).toBe(false);`)
-    .join('\n');
+    .join("\n");
   const twinImports = twins
-    .map((t) => `import ${t.file.slice(0, -'.json'.length)}Json from "../${t.file}";`)
-    .join('\n');
+    .map(
+      (t) =>
+        `import ${t.file.slice(0, -".json".length)}Json from "../${t.file}";`,
+    )
+    .join("\n");
   const twinChecks = twins
     .map(
       (t) =>
-        `  expect(${t.file.slice(0, -'.json'.length)}Json).toEqual((pkg as Record<string, unknown>)[${JSON.stringify(t.exportName)}]);`
+        `  expect(${t.file.slice(0, -".json".length)}Json).toEqual((pkg as Record<string, unknown>)[${JSON.stringify(t.exportName)}]);`,
     )
-    .join('\n');
+    .join("\n");
   const jsonOnlyImports = jsonOnlyNames
     .map((n) => `import ${n}Json from "../${n}.json";`)
-    .join('\n');
+    .join("\n");
   const jsonOnlyChecks = jsonOnlyNames
     .map(
       (n) =>
-        `  expect(${n}Json).toMatchObject({ species: ${JSON.stringify(def.id)} });\n  expect(${JSON.stringify(n)} in pkg).toBe(false);`
+        `  expect(${n}Json).toMatchObject({ species: ${JSON.stringify(def.id)} });\n  expect(${JSON.stringify(n)} in pkg).toBe(false);`,
     )
-    .join('\n');
+    .join("\n");
   return `import { describe, expect, it } from "vitest";
 import * as pkg from "../src/index.js";
 ${twinImports}
@@ -261,8 +267,8 @@ ${twinChecks}
 ${
   jsonOnlyNames.length > 0
     ? `\n  it("publishes JSON-only datasets without a TypeScript export", () => {\n${jsonOnlyChecks}\n  });\n`
-    : ''
-}${absentChecks.length > 0 ? `\n  it("omits absent domains instead of fabricating them", () => {\n${absentChecks}\n  });\n` : ''}
+    : ""
+}${absentChecks.length > 0 ? `\n  it("omits absent domains instead of fabricating them", () => {\n${absentChecks}\n  });\n` : ""}
 });
 `;
 }
@@ -271,14 +277,16 @@ ${
 function jsonTwinFiles(files: { path: string }[]): string[] {
   return files
     .map((f) => f.path)
-    .filter((p) => p.endsWith('.json') && !p.includes('/'))
+    .filter((p) => p.endsWith(".json") && !p.includes("/"))
     .sort();
 }
 
 function dataVersionOf(context: SpeciesContext): string {
-  const v = context.meta['dataVersion'];
-  if (typeof v !== 'string' || v.length === 0) {
-    throw new Error(`[${context.definition.id}] meta.dataVersion must be a non-empty string`);
+  const v = context.meta["dataVersion"];
+  if (typeof v !== "string" || v.length === 0) {
+    throw new Error(
+      `[${context.definition.id}] meta.dataVersion must be a non-empty string`,
+    );
   }
   return v;
 }
@@ -320,7 +328,9 @@ export function buildPackageFiles(args: {
     // package subpath export.
     if (!dataset.jsonOnly) {
       const source = `${def.sourceDirectory}/${dataset.file}`;
-      files.push(tsModule(dataset.exportName, dataset.data, source, args.dataVersion));
+      files.push(
+        tsModule(dataset.exportName, dataset.data, source, args.dataVersion),
+      );
     }
     files.push({
       path: `${dataset.exportName}.json`,
@@ -339,13 +349,13 @@ export function buildPackageFiles(args: {
   for (const alias of args.aliases) {
     if (args.datasets.some((d) => d.exportName === alias.alias)) {
       throw new Error(
-        `[${def.id}] json alias ${JSON.stringify(alias.alias)} collides with a dataset export name`
+        `[${def.id}] json alias ${JSON.stringify(alias.alias)} collides with a dataset export name`,
       );
     }
     const target = args.datasets.find((d) => d.exportName === alias.exportName);
     if (!target) {
       throw new Error(
-        `[${def.id}] json alias ${JSON.stringify(alias.alias)} refers to unknown export ${JSON.stringify(alias.exportName)}`
+        `[${def.id}] json alias ${JSON.stringify(alias.alias)} refers to unknown export ${JSON.stringify(alias.exportName)}`,
       );
     }
     files.push({
@@ -358,11 +368,19 @@ export function buildPackageFiles(args: {
   // TypeScript exports: everything except JSON-only datasets. Index re-exports
   // exactly these; JSON-only datasets publish through the package.json
   // subpath `./<name>.json` instead.
-  const tsExports = args.datasets.filter((d) => !d.jsonOnly).map((d) => d.exportName);
-  const jsonOnlyExports = args.datasets.filter((d) => d.jsonOnly).map((d) => d.exportName);
+  const tsExports = args.datasets
+    .filter((d) => !d.jsonOnly)
+    .map((d) => d.exportName);
+  const jsonOnlyExports = args.datasets
+    .filter((d) => d.jsonOnly)
+    .map((d) => d.exportName);
   const absent =
-    def.id === 'shared' ? [] : potentialExports(def).filter((e) => !declaredExports.has(e));
-  const emptyPresent = args.datasets.filter((d) => d.records === 0).map((d) => d.exportName);
+    def.id === "shared"
+      ? []
+      : potentialExports(def).filter((e) => !declaredExports.has(e));
+  const emptyPresent = args.datasets
+    .filter((d) => d.records === 0)
+    .map((d) => d.exportName);
 
   const manifest = buildManifest({
     speciesId: def.id,
@@ -375,26 +393,26 @@ export function buildPackageFiles(args: {
     embeddedShared: args.embeddedShared,
   });
   files.push({
-    path: 'src/manifest.ts',
+    path: "src/manifest.ts",
     bytes: emitDatasetModule(
-      'manifest',
+      "manifest",
       manifest,
       `${def.sourceDirectory}/meta.json`,
-      args.dataVersion
+      args.dataVersion,
     ),
   });
   files.push({
-    path: 'src/index.ts',
-    bytes: emitIndexModule([...tsExports, 'manifest'], def.id),
+    path: "src/index.ts",
+    bytes: emitIndexModule([...tsExports, "manifest"], def.id),
   });
-  files.push({ path: 'manifest.json', bytes: serializeCanonical(manifest) });
+  files.push({ path: "manifest.json", bytes: serializeCanonical(manifest) });
   files.push({
-    path: 'package.json',
+    path: "package.json",
     bytes: packageJson(def, tsExports, jsonTwinFiles(files)),
   });
-  files.push({ path: 'tsconfig.json', bytes: TSCONFIG });
-  files.push({ path: 'tsconfig.build.json', bytes: TSCONFIG_BUILD });
-  files.push({ path: 'vitest.config.ts', bytes: VITEST_CONFIG });
+  files.push({ path: "tsconfig.json", bytes: TSCONFIG });
+  files.push({ path: "tsup.config.ts", bytes: TSUP_CONFIG });
+  files.push({ path: "vitest.config.ts", bytes: VITEST_CONFIG });
   const tsDatasets = args.datasets.filter((d) => !d.jsonOnly);
   const tsTwins = tsDatasets.map((d) => ({
     file: `${d.exportName}.json`,
@@ -409,7 +427,7 @@ export function buildPackageFiles(args: {
     ...args.aliases.map((a) => `${a.alias}.json`),
   ];
   files.push({
-    path: 'README.md',
+    path: "README.md",
     bytes: readmeMd(
       def,
       manifestDatasets,
@@ -417,16 +435,22 @@ export function buildPackageFiles(args: {
       emptyPresent,
       jsonFiles,
       args.embeddedShared,
-      jsonOnlyExports
+      jsonOnlyExports,
     ),
   });
   files.push({
-    path: 'test/smoke.test.ts',
-    bytes: smokeTest(def, tsDatasets, absent, [...tsTwins, ...aliases], jsonOnlyExports),
+    path: "test/smoke.test.ts",
+    bytes: smokeTest(
+      def,
+      tsDatasets,
+      absent,
+      [...tsTwins, ...aliases],
+      jsonOnlyExports,
+    ),
   });
 
   // License mirrors the monorepo MIT license (read at generation time).
-  files.push({ path: 'LICENSE', bytes: '' });
+  files.push({ path: "LICENSE", bytes: "" });
   return { files, manifest, notes };
 }
 
@@ -441,7 +465,7 @@ export async function planSpeciesPackage(
     outRoot: string;
     sharedFeeds: ReadonlyMap<string, unknown>;
     generatorVersion: string;
-  }
+  },
 ): Promise<{
   files: EmittedFile[];
   manifest: SpeciesManifest;
@@ -451,23 +475,32 @@ export async function planSpeciesPackage(
   const issues: ValidationIssue[] = validateSpecies(context);
   if (issues.length > 0) throwIfIssues(issues);
 
-  const dataVersion = def.id === 'shared' ? SHARED_DATA_VERSION : dataVersionOf(context);
+  const dataVersion =
+    def.id === "shared" ? SHARED_DATA_VERSION : dataVersionOf(context);
   const notes: string[] = [];
 
   const knownFeedIds = new Set<string>(options.sharedFeeds.keys());
   for (const dataset of context.datasets) {
-    if (dataset.definition.exportName === 'feedConstraints') {
-      if (def.id === 'horse') {
-        const horseFeeds = context.datasets.find((d) => d.definition.exportName === 'feeds');
-        if (horseFeeds && typeof horseFeeds.data === 'object' && horseFeeds.data !== null) {
+    if (dataset.definition.exportName === "feedConstraints") {
+      if (def.id === "horse") {
+        const horseFeeds = context.datasets.find(
+          (d) => d.definition.exportName === "feeds",
+        );
+        if (
+          horseFeeds &&
+          typeof horseFeeds.data === "object" &&
+          horseFeeds.data !== null
+        ) {
           for (const k of Object.keys(horseFeeds.data)) knownFeedIds.add(k);
         }
       }
-      issues.push(...validateConstraintReferences(def.id, dataset.data, knownFeedIds));
+      issues.push(
+        ...validateConstraintReferences(def.id, dataset.data, knownFeedIds),
+      );
     }
-    if (dataset.definition.exportName === 'feeds' && def.id !== 'shared') {
+    if (dataset.definition.exportName === "feeds" && def.id !== "shared") {
       if (
-        typeof dataset.data === 'object' &&
+        typeof dataset.data === "object" &&
         dataset.data !== null &&
         !Array.isArray(dataset.data)
       ) {
@@ -477,13 +510,13 @@ export async function planSpeciesPackage(
               def.id,
               feedId,
               value,
-              options.sharedFeeds.get(feedId)
+              options.sharedFeeds.get(feedId),
             );
             if (conflict) {
               issues.push(conflict);
             } else {
               notes.push(
-                `feed id ${JSON.stringify(feedId)} identical in species and shared catalogs; species copy authoritative`
+                `feed id ${JSON.stringify(feedId)} identical in species and shared catalogs; species copy authoritative`,
               );
             }
           }
@@ -505,7 +538,7 @@ export async function planSpeciesPackage(
     generatorVersion: options.generatorVersion,
     embeddedShared: [],
     aliases: def.jsonAliases ?? [],
-    sourceRootDisplay: 'data',
+    sourceRootDisplay: "data",
   });
   return { files: built.files, manifest: built.manifest, notes };
 }
@@ -514,17 +547,17 @@ export async function planSpeciesPackage(
 function potentialExports(def: SpeciesDataDefinition): string[] {
   void def;
   return [
-    'feeds',
-    'feedConstraints',
-    'requirements',
-    'mineralRequirements',
-    'mineralsLimits',
-    'units',
-    'consumption',
-    'dryMatterBasis',
-    'milkProduction',
-    'lactation',
-    'dryMatterIntake',
+    "feeds",
+    "feedConstraints",
+    "requirements",
+    "mineralRequirements",
+    "mineralsLimits",
+    "units",
+    "consumption",
+    "dryMatterBasis",
+    "milkProduction",
+    "lactation",
+    "dryMatterIntake",
   ];
 }
 
@@ -543,7 +576,7 @@ export interface GenerateAllOptions {
   readonly only?: readonly string[];
   readonly generatorVersion?: string;
   /** Production (default) or mock generation. Mirrors BuildModelOptions.mode. */
-  readonly mode?: 'production' | 'mock';
+  readonly mode?: "production" | "mock";
 }
 
 /**
@@ -554,35 +587,45 @@ export interface GenerateAllOptions {
  */
 export async function planAllFromModel(
   model: DataModel,
-  options: GenerateAllOptions
+  options: GenerateAllOptions,
 ): Promise<{
   planned: PlannedPackage[];
   sharedFeeds: ReadonlyMap<string, unknown>;
 }> {
   const generatorVersion = options.generatorVersion ?? GENERATOR_VERSION;
-  if ((options.only ?? []).includes('shared')) {
+  if ((options.only ?? []).includes("shared")) {
     throw new Error(
-      'shared is not an emittable package: shared content merges into species packages (see manifest.embeddedShared)'
+      "shared is not an emittable package: shared content merges into species packages (see manifest.embeddedShared)",
     );
   }
   // The shared definition is load-only: excluded from default emission.
   const wanted = new Set(
-    (options.only ?? options.definitions.map((d) => d.id)).filter((id) => id !== 'shared')
+    (options.only ?? options.definitions.map((d) => d.id)).filter(
+      (id) => id !== "shared",
+    ),
   );
-  const unknown = [...wanted].filter((id) => !options.definitions.some((d) => d.id === id));
+  const unknown = [...wanted].filter(
+    (id) => !options.definitions.some((d) => d.id === id),
+  );
   if (unknown.length > 0) {
-    throw new Error(`unknown species: ${unknown.join(', ')}`);
+    throw new Error(`unknown species: ${unknown.join(", ")}`);
   }
 
   const sharedFeeds = new Map<string, unknown>();
-  const catalog = model.shared.files.get('feeds.json');
-  if (catalog !== null && typeof catalog === 'object' && !Array.isArray(catalog)) {
+  const catalog = model.shared.files.get("feeds.json");
+  if (
+    catalog !== null &&
+    typeof catalog === "object" &&
+    !Array.isArray(catalog)
+  ) {
     for (const [k, v] of Object.entries(catalog)) sharedFeeds.set(k, v);
   }
 
   const planned: PlannedPackage[] = [];
   for (const def of options.definitions.filter((d) => wanted.has(d.id))) {
-    planned.push(await planMergedPackage(model, def, options.repoRoot, generatorVersion));
+    planned.push(
+      await planMergedPackage(model, def, options.repoRoot, generatorVersion),
+    );
   }
   return { planned, sharedFeeds };
 }
@@ -599,13 +642,15 @@ export async function planAllPackages(options: GenerateAllOptions): Promise<{
 }> {
   const generatorVersion = options.generatorVersion ?? GENERATOR_VERSION;
   const wanted = new Set(
-    (options.only ?? options.definitions.map((d) => d.id)).filter((id) => id !== 'shared')
+    (options.only ?? options.definitions.map((d) => d.id)).filter(
+      (id) => id !== "shared",
+    ),
   );
   const model = await buildDataModel(options.sourceRoot, options.definitions, {
     only: [...wanted],
     generatorVersion,
     sourceRootDisplay: displaySourceRoot(options),
-    mode: options.mode ?? 'production',
+    mode: options.mode ?? "production",
   });
   return planAllFromModel(model, options);
 }
@@ -619,12 +664,12 @@ export async function planMergedPackage(
   model: DataModel,
   def: SpeciesDataDefinition,
   repoRoot: string,
-  generatorVersion: string
+  generatorVersion: string,
 ): Promise<PlannedPackage> {
   resolvePackageDir(repoRoot, def);
   const { datasets, embeddedShared } = effectiveDatasets(model, def.id);
   const dataVersion = model.metadata.dataVersions[def.id];
-  if (typeof dataVersion !== 'string' || dataVersion.length === 0) {
+  if (typeof dataVersion !== "string" || dataVersion.length === 0) {
     throw new Error(`[${def.id}] missing dataVersion in canonical model`);
   }
   const built = buildPackageFiles({
@@ -652,30 +697,32 @@ export async function planMergedPackage(
 
 function displaySourceRoot(options: GenerateAllOptions): string {
   const rel = relative(options.repoRoot, resolve(options.sourceRoot));
-  return rel === '' ? '.' : rel.split(sep).join('/');
+  return rel === "" ? "." : rel.split(sep).join("/");
 }
 
 /** Writes planned trees under outRoot and verifies every byte. */
 export async function writePlannedPackages(
   options: GenerateAllOptions,
-  planned: readonly PlannedPackage[]
+  planned: readonly PlannedPackage[],
 ): Promise<GenerationReport> {
   const outRoot = resolve(options.outRoot);
-  const mode = options.mode ?? 'production';
+  const mode = options.mode ?? "production";
   // Production writes only under <repo>/packages; mock writes only under
   // <repo>/generated/mock/packages. The two can never cross, so synthetic
   // fixtures can never overwrite shipped packages.
   const allowedRoot =
-    mode === 'mock'
-      ? resolve(join(options.repoRoot, 'generated', 'mock', 'packages'))
-      : resolve(join(options.repoRoot, 'packages'));
-  const label = mode === 'mock' ? 'generated/mock/packages' : 'packages';
-  if (outRoot !== allowedRoot && !outRoot.startsWith(allowedRoot + '/')) {
-    throw new Error(`refusing to write outside ${label}/ in ${mode} mode: ${options.outRoot}`);
+    mode === "mock"
+      ? resolve(join(options.repoRoot, "generated", "mock", "packages"))
+      : resolve(join(options.repoRoot, "packages"));
+  const label = mode === "mock" ? "generated/mock/packages" : "packages";
+  if (outRoot !== allowedRoot && !outRoot.startsWith(allowedRoot + "/")) {
+    throw new Error(
+      `refusing to write outside ${label}/ in ${mode} mode: ${options.outRoot}`,
+    );
   }
   const licenseText: string = await readFile(
-    join(options.repoRoot, 'packages', 'core', 'LICENSE'),
-    'utf-8'
+    join(options.repoRoot, "packages", "core", "LICENSE"),
+    "utf-8",
   );
   const reportSpecies: {
     readonly packageName: string;
@@ -692,19 +739,19 @@ export async function writePlannedPackages(
     const packageDir = join(outRoot, pkg.definition.packageDir);
     for (const file of pkg.files) {
       const abs = join(packageDir, file.path);
-      const bytes = file.path === 'LICENSE' ? licenseText : file.bytes;
-      await mkdir(abs.slice(0, abs.lastIndexOf('/')), { recursive: true });
+      const bytes = file.path === "LICENSE" ? licenseText : file.bytes;
+      await mkdir(abs.slice(0, abs.lastIndexOf("/")), { recursive: true });
       await writeFile(abs, bytes);
       filesWritten += 1;
     }
     // Post-write verification: every planned file exists with exact bytes.
     for (const file of pkg.files) {
       const abs = join(packageDir, file.path);
-      const expected = file.path === 'LICENSE' ? licenseText : file.bytes;
-      const actual: string = await readFile(abs, 'utf-8');
+      const expected = file.path === "LICENSE" ? licenseText : file.bytes;
+      const actual: string = await readFile(abs, "utf-8");
       if (actual !== expected) {
         throw new Error(
-          `verification failed after writing ${pkg.definition.packageName}/${file.path}`
+          `verification failed after writing ${pkg.definition.packageName}/${file.path}`,
         );
       }
     }
@@ -728,7 +775,9 @@ export async function writePlannedPackages(
  * Writes happen only under outRoot (must resolve inside <repo>/packages).
  * Sources are only ever read.
  */
-export async function generateAllPackages(options: GenerateAllOptions): Promise<GenerationReport> {
+export async function generateAllPackages(
+  options: GenerateAllOptions,
+): Promise<GenerationReport> {
   const { planned } = await planAllPackages(options);
   return writePlannedPackages(options, planned);
 }

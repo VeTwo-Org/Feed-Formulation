@@ -1,5 +1,5 @@
 {
-  "Alfalfa_Hay": {
+  "alfalfa_hay": {
     "solver": "warning",
     "warningMessage": "Synthetic mock warning (fixture only).",
     "recommendation": "Synthetic mock recommendation (fixture only).",
@@ -12,5 +12,5 @@
       }
     }
   },
-  "Oats_Grain": {}
+  "oats_grain": {}
 }

@@ -49,13 +49,21 @@
       "import": "./dist/workflow/index.js",
       "default": "./dist/workflow/index.js"
     },
+    "./animal-status": {
+      "types": "./dist/animal-status/index.d.ts",
+      "import": "./dist/animal-status/index.js",
+      "default": "./dist/animal-status/index.js"
+    },
+    "./validation": {
+      "types": "./dist/validation/index.d.ts",
+      "import": "./dist/validation/index.js",
+      "default": "./dist/validation/index.js"
+    },
     "./package.json": "./package.json"
   },
   "scripts": {
-    "dev": "bun run build:js --watch",
-    "build": "bun run build:js && bun run build:dts",
-    "build:js": "bun build calc/main.ts calc/forceDynamicFormulation.ts calc/softDynamicFormulation.ts calc/requirements/index.ts calc/consumption/index.ts calc/workflow/index.ts --outdir dist --format esm --target node --sourcemap=external",
-    "build:dts": "tsc --declaration --emitDeclarationOnly --project tsconfig.build.json --outDir dist --rootDir .",
+    "dev": "tsup --watch",
+    "build": "tsup",
     "clean": "rm -rf dist coverage temp",
     "check-types": "tsc --noEmit",
     "format": "prettier --write .",

@@ -27,20 +27,20 @@ Canonical Workflow Definitions (W2)
 
 ### Modules and responsibilities
 
-| Module                                           | File                                                                                                                               | Responsibility                                                                                                                                                                       |
-| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Canonical workflow schema + validation           | `packages/core/calc/workflow/schema.ts`, `validator.ts`                                                                            | `WorkflowDefinition`, `WorkflowStep`, `FormulaMetadataSchema`, `DataProvenanceSchema`, `validateWorkflow()`                                                                          |
-| Workflow definitions (canonical source of truth) | `packages/core/calc/workflow/definitions/{animal-status,horse-dfi,nutrient-requirements}.ts`                                       | `ANIMAL_STATUS_WORKFLOW` (7 steps), `HORSE_DFI_WORKFLOW` (4 steps), `NUTRIENT_REQUIREMENTS_WORKFLOW` (3 steps)                                                                       |
-| Educational metadata schema + registry           | `packages/core/calc/workflow/educational/{schema,index,horse-dfi,animal-status,nutrient-requirements}.ts`                          | `EducationalWorkflow`, `getEducationalWorkflow()`, `listEducationalWorkflows()`, `hasEducationalWorkflow()`                                                                          |
-| Runtime trace module                             | `packages/core/calc/workflow/trace/*.ts`                                                                                           | `TraceEvent`, `TraceContext`, `TraceCollector`, provenance, calculation, lineage, validation, serialization, educational adapter                                                     |
-| Instrumented domain files (opt-in trace)         | `consumption/{calculator,resolver,workflow}.ts`, `requirements/{resolver,workflow}.ts`, `animal-status/{engine,horse/resolver}.ts` | Actual execution traces recorded observationally; no domain behavior change                                                                                                          |
-| Design system                                    | `packages/core/scripts/design-tokens.ts`                                                                                           | `DESIGN_TOKENS` — shared typography, colors, spacing, node/edge semantics                                                                                                            |
-| Diagram generator                                | `packages/core/scripts/diagram-generator.ts`, `generate-diagrams.ts`                                                               | `buildDiagramModel()`, `renderSVG()`, `renderPNG()`, CLI `diagrams:generate` → `docs/diagrams/`                                                                                      |
-| Educational doc generator                        | `packages/core/scripts/educational-doc-generator.ts`                                                                               | `generateEducationalDocument()`, `generateAllDocuments()`, CLI `docs:educational:generate` → `docs/educational/`                                                                     |
-| Publishing model                                 | `packages/core/scripts/publishing-model.ts`                                                                                        | `buildPublishingModel()`, `validatePublishingModel()`, `listPublishableWorkflows()`, `computeSourceHash()`                                                                           |
-| PDF generator                                    | `packages/core/scripts/pdf-generator.ts`                                                                                           | `generatePdf()`, CLI `pdf:generate`/`pdf:generate:all` → `packages/core/docs/pdf/`                                                                                                   |
-| Web renderer                                     | `app/learn/page.tsx`, `app/learn/[workflowId]/page.tsx`                                                                            | `/learn` index + `/learn/[workflowId]?level=` detail pages consuming publishing model                                                                                                |
-| Completeness & freshness validator               | `packages/core/scripts/workflow-audit.ts`                                                                                          | `auditWorkflows()`, `auditCrossDefinition()`, `auditFreshness()`, `auditEducationalCoverage()`, `auditCrossFormatContent()`, CLI `workflow:audit`/`workflow:audit:update` → manifest |
+| Module | File | Responsibility |
+|--------|------|----------------|
+| Canonical workflow schema + validation | `packages/core/calc/workflow/schema.ts`, `validator.ts` | `WorkflowDefinition`, `WorkflowStep`, `FormulaMetadataSchema`, `DataProvenanceSchema`, `validateWorkflow()` |
+| Workflow definitions (canonical source of truth) | `packages/core/calc/workflow/definitions/{animal-status,horse-dfi,nutrient-requirements}.ts` | `ANIMAL_STATUS_WORKFLOW` (7 steps), `HORSE_DFI_WORKFLOW` (4 steps), `NUTRIENT_REQUIREMENTS_WORKFLOW` (3 steps) |
+| Educational metadata schema + registry | `packages/core/calc/workflow/educational/{schema,index,horse-dfi,animal-status,nutrient-requirements}.ts` | `EducationalWorkflow`, `getEducationalWorkflow()`, `listEducationalWorkflows()`, `hasEducationalWorkflow()` |
+| Runtime trace module | `packages/core/calc/workflow/trace/*.ts` | `TraceEvent`, `TraceContext`, `TraceCollector`, provenance, calculation, lineage, validation, serialization, educational adapter |
+| Instrumented domain files (opt-in trace) | `consumption/{calculator,resolver,workflow}.ts`, `requirements/{resolver,workflow}.ts`, `animal-status/{engine,horse/resolver}.ts` | Actual execution traces recorded observationally; no domain behavior change |
+| Design system | `packages/core/scripts/design-tokens.ts` | `DESIGN_TOKENS` — shared typography, colors, spacing, node/edge semantics |
+| Diagram generator | `packages/core/scripts/diagram-generator.ts`, `generate-diagrams.ts` | `buildDiagramModel()`, `renderSVG()`, `renderPNG()`, CLI `diagrams:generate` → `docs/diagrams/` |
+| Educational doc generator | `packages/core/scripts/educational-doc-generator.ts` | `generateEducationalDocument()`, `generateAllDocuments()`, CLI `docs:educational:generate` → `docs/educational/` |
+| Publishing model | `packages/core/scripts/publishing-model.ts` | `buildPublishingModel()`, `validatePublishingModel()`, `listPublishableWorkflows()`, `computeSourceHash()` |
+| PDF generator | `packages/core/scripts/pdf-generator.ts` | `generatePdf()`, CLI `pdf:generate`/`pdf:generate:all` → `packages/core/docs/pdf/` |
+| Web renderer | `app/learn/page.tsx`, `app/learn/[workflowId]/page.tsx` | `/learn` index + `/learn/[workflowId]?level=` detail pages consuming publishing model |
+| Completeness & freshness validator | `packages/core/scripts/workflow-audit.ts` | `auditWorkflows()`, `auditCrossDefinition()`, `auditFreshness()`, `auditEducationalCoverage()`, `auditCrossFormatContent()`, CLI `workflow:audit`/`workflow:audit:update` → manifest |
 
 ### Source-of-truth discipline (verified)
 
@@ -54,16 +54,16 @@ Canonical Workflow Definitions (W2)
 
 ## 2. Phase W1–W6.5 Completion Summary
 
-| Phase | Name                               | Status                | Key Deliverables                                                                                                                                                |
-| ----- | ---------------------------------- | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| W1    | Documentation Governance           | complete              | Standards, phase tracking, four-way provenance (Canonical/Generated/Runtime/Derived), AGENTS.md/ROADMAP.md integration                                          |
-| W2    | Architecture                       | complete              | Canonical workflow schema + validation engine; 3 verified definitions (ANIMAL_STATUS, NUTRIENT_REQUIREMENTS, HORSE_DFI)                                         |
-| W3    | Diagrams                           | complete              | SVG + PNG for all 3 workflows via shared DESIGN_TOKENS; `diagrams:generate`; 95 tests pass; byte-stable SVG                                                     |
-| W4    | Educational Docs                   | complete              | 9 Markdown docs (3 workflows × 3 levels) via shared generator; `docs:educational:generate`; 17 tests pass                                                       |
-| W5    | Runtime Tracing                    | complete              | `calc/workflow/trace/` module; 7 domain files instrumented opt-in; 33 tests pass; observational-only, lenient integrity                                         |
-| W6    | Web/PDF                            | complete              | Publishing model single source of truth; `/learn` pages; 9 PDFs (3 workflows × 3 levels); 18 tests pass                                                         |
-| W6.5  | PDF Reproducibility & TS Integrity | complete              | Deterministic PDF `CreationDate`/`ModDate` pinned to `sourceHash`-derived date → byte-identical PDFs; root `tsconfig` excludes Bazel/`packages`; 0 bazel errors |
-| W7    | Final Integration & Validation     | complete (this phase) | Completeness/freshness validator + manifest; cross-format consistency tests; onboarding procedure; coverage matrix; final report; validation gates              |
+| Phase | Name | Status | Key Deliverables |
+|-------|------|--------|------------------|
+| W1 | Documentation Governance | complete | Standards, phase tracking, four-way provenance (Canonical/Generated/Runtime/Derived), AGENTS.md/ROADMAP.md integration |
+| W2 | Architecture | complete | Canonical workflow schema + validation engine; 3 verified definitions (ANIMAL_STATUS, NUTRIENT_REQUIREMENTS, HORSE_DFI) |
+| W3 | Diagrams | complete | SVG + PNG for all 3 workflows via shared DESIGN_TOKENS; `diagrams:generate`; 95 tests pass; byte-stable SVG |
+| W4 | Educational Docs | complete | 9 Markdown docs (3 workflows × 3 levels) via shared generator; `docs:educational:generate`; 17 tests pass |
+| W5 | Runtime Tracing | complete | `calc/workflow/trace/` module; 7 domain files instrumented opt-in; 33 tests pass; observational-only, lenient integrity |
+| W6 | Web/PDF | complete | Publishing model single source of truth; `/learn` pages; 9 PDFs (3 workflows × 3 levels); 18 tests pass |
+| W6.5 | PDF Reproducibility & TS Integrity | complete | Deterministic PDF `CreationDate`/`ModDate` pinned to `sourceHash`-derived date → byte-identical PDFs; root `tsconfig` excludes Bazel/`packages`; 0 bazel errors |
+| W7 | Final Integration & Validation | complete (this phase) | Completeness/freshness validator + manifest; cross-format consistency tests; onboarding procedure; coverage matrix; final report; validation gates |
 
 ---
 
@@ -105,22 +105,22 @@ Do not treat unsupported capabilities as errors when explicitly declared unsuppo
 
 ### Diagnostic taxonomy (ERROR / WARNING / INFO)
 
-| Code                                                                       | Severity | Meaning                                              |
-| -------------------------------------------------------------------------- | -------- | ---------------------------------------------------- |
-| `WORKFLOW_INVALID` / `PUBLISHING_MODEL_INVALID`                            | ERROR    | Definition or model fails schema/semantic validation |
-| `DUPLICATE_WORKFLOW_ID` / `DUPLICATE_STEP_ID`                              | ERROR    | Cross-definition ID collision                        |
-| `IMPLEMENTATION_FILE_MISSING`                                              | ERROR    | Referenced implementation file does not exist        |
-| `PROVENANCE_INCOMPLETE` / `PROVENANCE_MISSING_DESCRIPTION`                 | ERROR    | Data source metadata incomplete                      |
-| `DIAGRAM_MISSING`                                                          | ERROR    | Required SVG/PNG diagram absent                      |
-| `IMPLEMENTATION_EXPORT_NOT_FOUND`                                          | WARNING  | Export not found by heuristic scan (verify manually) |
-| `EDUCATIONAL_DOC_MISSING` / `PDF_MISSING` / `EDUCATIONAL_METADATA_MISSING` | WARNING  | Generated artifact/metadata absent                   |
-| `EDUCATIONAL_STEP_COVERAGE_MISSING`                                        | WARNING  | Canonical step absent from educational metadata      |
-| `CROSS_FORMAT_STEP_ORDER_MISMATCH`                                         | ERROR    | Publishing model step order/IDs ≠ canonical          |
-| `EDUCATIONAL_STEP_ORDER_MISMATCH`                                          | WARNING  | Educational step order/IDs ≠ canonical               |
-| `FRESHNESS_MANIFEST_MISSING`                                               | INFO     | No manifest to compare against                       |
-| `FRESHNESS_NOT_RECORDED`                                                   | WARNING  | Workflow has no manifest entry                       |
-| `FRESHNESS_STALE`                                                          | WARNING  | Manifest `sourceHash` differs from current           |
-| `IMPLEMENTATION_NOT_VERIFIED`                                              | INFO     | Implementation exists but not marked verified        |
+| Code | Severity | Meaning |
+|------|----------|---------|
+| `WORKFLOW_INVALID` / `PUBLISHING_MODEL_INVALID` | ERROR | Definition or model fails schema/semantic validation |
+| `DUPLICATE_WORKFLOW_ID` / `DUPLICATE_STEP_ID` | ERROR | Cross-definition ID collision |
+| `IMPLEMENTATION_FILE_MISSING` | ERROR | Referenced implementation file does not exist |
+| `PROVENANCE_INCOMPLETE` / `PROVENANCE_MISSING_DESCRIPTION` | ERROR | Data source metadata incomplete |
+| `DIAGRAM_MISSING` | ERROR | Required SVG/PNG diagram absent |
+| `IMPLEMENTATION_EXPORT_NOT_FOUND` | WARNING | Export not found by heuristic scan (verify manually) |
+| `EDUCATIONAL_DOC_MISSING` / `PDF_MISSING` / `EDUCATIONAL_METADATA_MISSING` | WARNING | Generated artifact/metadata absent |
+| `EDUCATIONAL_STEP_COVERAGE_MISSING` | WARNING | Canonical step absent from educational metadata |
+| `CROSS_FORMAT_STEP_ORDER_MISMATCH` | ERROR | Publishing model step order/IDs ≠ canonical |
+| `EDUCATIONAL_STEP_ORDER_MISMATCH` | WARNING | Educational step order/IDs ≠ canonical |
+| `FRESHNESS_MANIFEST_MISSING` | INFO | No manifest to compare against |
+| `FRESHNESS_NOT_RECORDED` | WARNING | Workflow has no manifest entry |
+| `FRESHNESS_STALE` | WARNING | Manifest `sourceHash` differs from current |
+| `IMPLEMENTATION_NOT_VERIFIED` | INFO | Implementation exists but not marked verified |
 
 ### Freshness manifest
 
@@ -140,15 +140,15 @@ Tests: `packages/core/test/workflow-audit.test.ts` (14 tests, all passing) — c
 
 ## 5. Publishing Commands (Task 4)
 
-| Output                          | Command                                                                  | Output directory                                |
-| ------------------------------- | ------------------------------------------------------------------------ | ----------------------------------------------- |
-| SVG + PNG diagrams              | `pnpm --dir packages/core diagrams:generate`                             | `docs/diagrams/`                                |
-| Educational Markdown docs       | `pnpm --dir packages/core docs:educational:generate`                     | `docs/educational/`                             |
-| PDF (single workflow/level)     | `pnpm --dir packages/core pdf:generate <workflowId> <level> <outputDir>` | specified dir                                   |
-| PDF (all workflows × deep-dive) | `pnpm --dir packages/core pdf:generate:all deep-dive docs/pdf`           | `packages/core/docs/pdf/`                       |
-| Web build                       | `pnpm run web:build`                                                     | `.next/` (`/learn`, `/learn/[workflowId]`)      |
-| Completeness & freshness audit  | `pnpm --dir packages/core workflow:audit`                                | —                                               |
-| Manifest refresh                | `pnpm --dir packages/core workflow:audit:update`                         | `docs/workflow-learning/workflow-manifest.json` |
+| Output | Command | Output directory |
+|--------|---------|------------------|
+| SVG + PNG diagrams | `pnpm --dir packages/core diagrams:generate` | `docs/diagrams/` |
+| Educational Markdown docs | `pnpm --dir packages/core docs:educational:generate` | `docs/educational/` |
+| PDF (single workflow/level) | `pnpm --dir packages/core pdf:generate <workflowId> <level> <outputDir>` | specified dir |
+| PDF (all workflows × deep-dive) | `pnpm --dir packages/core pdf:generate:all deep-dive docs/pdf` | `packages/core/docs/pdf/` |
+| Web build | `pnpm run web:build` | `.next/` (`/learn`, `/learn/[workflowId]`) |
+| Completeness & freshness audit | `pnpm --dir packages/core workflow:audit` | — |
+| Manifest refresh | `pnpm --dir packages/core workflow:audit:update` | `docs/workflow-learning/workflow-manifest.json` |
 
 ### Reproducibility guarantees & limitations
 
@@ -169,11 +169,11 @@ Tests: `packages/core/test/workflow-audit.test.ts` (14 tests, all passing) — c
 
 Honest per-species, per-operation classification. No universal animal coverage is claimed based on Horse-only implementation. No fake species data, mock scientific values, or invented execution traces are presented as production.
 
-| Workflow              | Horse                | Dairy                      | Beef         | Goat         | Sheep        | Rabbit       | Poultry      | Implemented | Documented | Notes                                                                                                                                                                                                                                   |
-| --------------------- | -------------------- | -------------------------- | ------------ | ------------ | ------------ | ------------ | ------------ | ----------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ANIMAL_STATUS         | ✅ built-in resolver | ❌ mock only (test runner) | ❌ mock only | ❌ mock only | ❌ mock only | ❌ mock only | ❌ mock only | Yes         | Yes        | Only Horse ships a built-in production resolver; other species use per-species mock resolvers in the E2E runner only                                                                                                                    |
-| HORSE_DFI             | ✅                   | —                          | —            | —            | —            | —            | —            | Yes         | Yes        | Horse-only by design; `total` consumption only; no other species consumption/energy rules                                                                                                                                               |
-| NUTRIENT_REQUIREMENTS | ✅                   | ✅                         | ✅           | ✅           | ⚠️ partial   | ⚠️ partial   | ⚠️ partial   | Yes         | Yes        | All 7 species modeled at data level; production gaps: Sheep `dm_percent: "% Body Weight"` unsupported unit blocks full sheep lookups; Rabbit DE basis ambiguous + weightless; Beef/Goat lack `cp`/`de` keys; Poultry requirements empty |
+| Workflow | Horse | Dairy | Beef | Goat | Sheep | Rabbit | Poultry | Implemented | Documented | Notes |
+|----------|-------|-------|------|------|-------|--------|---------|-------------|------------|-------|
+| ANIMAL_STATUS | ✅ built-in resolver | ❌ mock only (test runner) | ❌ mock only | ❌ mock only | ❌ mock only | ❌ mock only | ❌ mock only | Yes | Yes | Only Horse ships a built-in production resolver; other species use per-species mock resolvers in the E2E runner only |
+| HORSE_DFI | ✅ | — | — | — | — | — | — | Yes | Yes | Horse-only by design; `total` consumption only; no other species consumption/energy rules |
+| NUTRIENT_REQUIREMENTS | ✅ | ✅ | ✅ | ✅ | ⚠️ partial | ⚠️ partial | ⚠️ partial | Yes | Yes | All 7 species modeled at data level; production gaps: Sheep `dm_percent: "% Body Weight"` unsupported unit blocks full sheep lookups; Rabbit DE basis ambiguous + weightless; Beef/Goat lack `cp`/`de` keys; Poultry requirements empty |
 
 **Legend:** ✅ implemented & documented, ⚠️ partial (documented production gaps, not blockers), ❌ not implemented in production (mock only in tests), — not applicable.
 
@@ -206,30 +206,29 @@ Inspected actual generated outputs:
 
 All commands executed against the real repository state (not mocked or suppressed):
 
-| Gate                           | Command                                                   | Result                                                                                                                                                                                                                  |
-| ------------------------------ | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Core typecheck                 | `pnpm --dir packages/core exec tsc --noEmit`              | clean (0 errors)                                                                                                                                                                                                        |
-| Root typecheck                 | `npx tsc --noEmit -p tsconfig.json`                       | 0 bazel errors; 12 pre-existing `scripts/data/` zod errors (out of scope, pre-existing)                                                                                                                                 |
-| Full core test suite           | `pnpm --dir packages/core exec vitest run`                | **27 files / 1037 tests passing**                                                                                                                                                                                       |
-| Schema + definition validation | `workflow:audit` (uses `validateWorkflow`)                | **PASS — 0 ERRORs / 0 WARNINGs / 0 INFOs**                                                                                                                                                                              |
-| Workflow graph / duplicate IDs | `auditCrossDefinition()`                                  | clean                                                                                                                                                                                                                   |
-| Educational metadata           | `auditEducationalCoverage()` / `hasEducationalWorkflow()` | all 3 workflows registered + full step coverage                                                                                                                                                                         |
-| Diagram generation + tests     | `diagrams:generate` + `diagram-generator.test.ts`         | **95 tests pass**, all `valid=true`, SVG byte-stable                                                                                                                                                                    |
-| SVG/PNG generation             | `diagrams:generate`                                       | 6 files generated (3 SVG + 3 PNG)                                                                                                                                                                                       |
-| Web publishing build           | `web:build`                                               | succeeds; `/learn`, `/learn/[workflowId]`, deep-dive/standard levels return 200                                                                                                                                         |
-| PDF generation + validation    | `pdf:generate:all` + `pdf-generator.test.ts`              | **19 tests pass**, byte-identical, cross-format content consistency                                                                                                                                                     |
-| Runtime trace tests            | `trace.test.ts`                                           | **33 tests pass**                                                                                                                                                                                                       |
-| SourceHash / freshness         | `workflow:audit` + manifest                               | manifest current; `FRESHNESS_STALE` detected when tampered                                                                                                                                                              |
-| Cross-format consistency       | PDF-text vs publishing model test                         | **passes** (title, all step IDs, all formula IDs in rendered text)                                                                                                                                                      |
-| Bazel build                    | `bazel build //...`                                       | **succeeds**                                                                                                                                                                                                            |
-| Bazel test                     | `bazel test //...`                                        | 8/9 targets pass; `//packages/core:vitest` fails in sandbox (EROFS read-only `docs/educational/` write + `pdf-lib` module unresolvable) — environment constraint, not a code regression; all 1002 tests pass under pnpm |
-| Format check (prettier)        | `format:check`                                            | clean                                                                                                                                                                                                                   |
-| `git diff --check`             | `git diff --check`                                        | clean (no whitespace errors)                                                                                                                                                                                            |
+| Gate | Command | Result |
+|------|---------|--------|
+| Core typecheck | `pnpm --dir packages/core exec tsc --noEmit` | clean (0 errors) |
+| Root typecheck | `npx tsc --noEmit -p tsconfig.json` | 0 bazel errors; 12 pre-existing `scripts/data/` zod errors (out of scope, pre-existing) |
+| Full core test suite | `pnpm --dir packages/core exec vitest run` | **27 files / 1037 tests passing** |
+| Schema + definition validation | `workflow:audit` (uses `validateWorkflow`) | **PASS — 0 ERRORs / 0 WARNINGs / 0 INFOs** |
+| Workflow graph / duplicate IDs | `auditCrossDefinition()` | clean |
+| Educational metadata | `auditEducationalCoverage()` / `hasEducationalWorkflow()` | all 3 workflows registered + full step coverage |
+| Diagram generation + tests | `diagrams:generate` + `diagram-generator.test.ts` | **95 tests pass**, all `valid=true`, SVG byte-stable |
+| SVG/PNG generation | `diagrams:generate` | 6 files generated (3 SVG + 3 PNG) |
+| Web publishing build | `web:build` | succeeds; `/learn`, `/learn/[workflowId]`, deep-dive/standard levels return 200 |
+| PDF generation + validation | `pdf:generate:all` + `pdf-generator.test.ts` | **19 tests pass**, byte-identical, cross-format content consistency |
+| Runtime trace tests | `trace.test.ts` | **33 tests pass** |
+| SourceHash / freshness | `workflow:audit` + manifest | manifest current; `FRESHNESS_STALE` detected when tampered |
+| Cross-format consistency | PDF-text vs publishing model test | **passes** (title, all step IDs, all formula IDs in rendered text) |
+| Bazel build | `bazel build //...` | **succeeds** |
+| Bazel test | `bazel test //...` | 8/9 targets pass; `//packages/core:vitest` fails in sandbox (EROFS read-only `docs/educational/` write + `pdf-lib` module unresolvable) — environment constraint, not a code regression; all 1002 tests pass under pnpm |
+| Format check (prettier) | `format:check` | clean |
+| `git diff --check` | `git diff --check` | clean (no whitespace errors) |
 
 ### Honest classification of Bazel test failure
 
 `//packages/core:vitest` fails under Bazel for two infrastructure reasons unrelated to this phase's changes:
-
 1. `EROFS: read-only file system` — Bazel sandbox prevents `educational-doc-generator` from writing test output to `docs/educational/`.
 2. `pdf-lib` module resolution failure — `pdf-lib` (a root workspace dependency) is not resolvable inside the Bazel sandbox's module graph.
 
@@ -262,7 +261,6 @@ Both are pre-existing sandbox limitations; the same tests pass fully under `pnpm
 **W7 = SUCCESS**
 
 All acceptance criteria met:
-
 - ✅ Complete architecture works as an integrated system (single publishing model consumed by Web + PDF; canonical definitions source of truth).
 - ✅ Workflow onboarding process documented and repeatable (mandatory vs optional steps).
 - ✅ Automated completeness & freshness validation works (`workflow:audit` PASS).

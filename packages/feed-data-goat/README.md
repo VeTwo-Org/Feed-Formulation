@@ -12,6 +12,7 @@ optimization — those live in `@vetwo/feed-core` and friends.
 | Export | Records |
 | --- | --- |
 | `requirements` | 2 |
+| `displayNames` | 7 |
 | `feedConstraints` | 66 |
 | `units` | 7 |
 | `feeds` | 66 |
@@ -32,6 +33,7 @@ Every dataset is also published as raw JSON with byte-identical content
 (for consumers written against file-based access):
 
 - `./requirements.json`
+- `./displayNames.json`
 - `./feedConstraints.json`
 - `./units.json`
 - `./feeds.json`

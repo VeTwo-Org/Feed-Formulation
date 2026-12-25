@@ -1,0 +1,21 @@
+// Declaration emit for @vetwo/feed-workflow-learning.
+//
+// The package builds JavaScript via tsup (dts:false) because tsup's built-in
+// declaration emit hits a pre-existing parser error at
+// src/validation/validator.ts:59:35 (a `function error(` helper) that also
+// affects @vetwo/feed-core and is documented as out-of-scope. Declarations are
+// therefore generated with the TypeScript compiler directly (the same pattern
+// used for @vetwo/feed-core), producing one .d.ts per source entry under dist/,
+// matching the exports map (dist/index.d.ts, dist/svg/index.d.ts, ...).
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "include": ["src"],
+  "exclude": ["dist", "node_modules", "coverage", "temp", "test"]
+}

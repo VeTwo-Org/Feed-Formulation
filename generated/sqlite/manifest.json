@@ -7,25 +7,25 @@
   "files": [
     {
       "path": "all.sqlite",
-      "bytes": 352256,
+      "bytes": 356352,
       "tables": 23,
       "rows": 1577
     },
     {
       "path": "beef.sqlite",
-      "bytes": 233472,
+      "bytes": 237568,
       "tables": 23,
       "rows": 397
     },
     {
       "path": "dairy.sqlite",
-      "bytes": 225280,
+      "bytes": 229376,
       "tables": 23,
       "rows": 374
     },
     {
       "path": "goat.sqlite",
-      "bytes": 233472,
+      "bytes": 237568,
       "tables": 23,
       "rows": 331
     },
@@ -43,13 +43,13 @@
     },
     {
       "path": "rabbit.sqlite",
-      "bytes": 225280,
+      "bytes": 229376,
       "tables": 23,
       "rows": 303
     },
     {
       "path": "sheep.sqlite",
-      "bytes": 233472,
+      "bytes": 237568,
       "tables": 23,
       "rows": 377
     }

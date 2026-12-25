@@ -50,13 +50,17 @@ export interface AutomaticConditionInput {
   readonly lactatingMonth?: number; // 1-6, female only
   // Spec extension: unified breeding status enum
   readonly breedingStatus?:
-    "breeding" | "nonbreeding" | "pregnant" | "lactating";
+    | "breeding"
+    | "nonbreeding"
+    | "pregnant"
+    | "lactating";
   readonly pregnancyMonth?: number; // 1-11, female only (alias for pregnantMonth)
   readonly lactationMonth?: number; // 1-6, female only (alias for lactatingMonth)
 }
 
 export type AnimalConditionInput =
-  ManualConditionInput | AutomaticConditionInput;
+  | ManualConditionInput
+  | AutomaticConditionInput;
 
 // -----------------------------------------------------------------------------
 // Output status — discriminated union. Each variant carries only the fields
@@ -147,7 +151,10 @@ export type GrowingStatus =
   | "growing_24m_very_heavy";
 
 export type WorkingStatus =
-  "working_light" | "working_moderate" | "working_heavy" | "working_very_heavy";
+  | "working_light"
+  | "working_moderate"
+  | "working_heavy"
+  | "working_very_heavy";
 
 export type MaintainedStatus = "adult_minimum" | "adult_average" | "adult_high";
 

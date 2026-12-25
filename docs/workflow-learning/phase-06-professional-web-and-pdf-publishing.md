@@ -85,12 +85,12 @@ Permanent rules for W6 (non-negotiable):
 **Library API:**
 
 ```ts
-import { generatePdf } from './pdf-generator';
+import { generatePdf } from "./pdf-generator";
 await generatePdf({
-  workflowId: 'HORSE_DFI',
-  level: 'deep-dive', // overview | standard | deep-dive (default overview)
-  outputPath: 'docs/pdf/HORSE_DFI-deep-dive.pdf',
-  includeTrace: false, // include a runtime-trace page when trace data exists
+  workflowId: "HORSE_DFI",
+  level: "deep-dive",           // overview | standard | deep-dive (default overview)
+  outputPath: "docs/pdf/HORSE_DFI-deep-dive.pdf",
+  includeTrace: false,          // include a runtime-trace page when trace data exists
 });
 ```
 
@@ -107,20 +107,20 @@ filename and includes the runtime-trace page when the model carries trace data.
 
 ### C.2 Page structure (per document)
 
-| Page          | Section                   | Notes                                                                                                                                                   |
-| ------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1             | Cover                     | Title, domain, series, intro, metadata (workflowId, level, steps, generator)                                                                            |
-| 2             | Contents                  | Accurate page numbers, omits Formulas when none exist, omits Trace unless present                                                                       |
-| 3             | Introduction              | Intro paragraph, learning objectives, prerequisites                                                                                                     |
-| 4             | Workflow Diagram          | SVG-rendered diagram image                                                                                                                              |
-| 5+            | Step-by-Step Explanation  | One block per step (colored by operationType), inputs listed                                                                                            |
-| (conditional) | Formulas & Calculations   | Per formula: purpose, general formula, multi-line substitution, symbols table, input-values table, intermediate results, result, ranges, interpretation |
-| (conditional) | Data Sources & Provenance | Per step with a data source: source name/path, lookup key, category                                                                                     |
-|               | Summary                   | Workflow summary paragraph                                                                                                                              |
-|               | Glossary                  | Term/definition pairs                                                                                                                                   |
-|               | References                | Implementation/definition file references                                                                                                               |
-| (conditional) | Runtime Trace             | Trace id, execution id, status, per-step statuses (when `includeTrace` and trace present)                                                               |
-| final         | Publication Information   | Provenance, level, source, diagram system, web/PDF shared-source note                                                                                   |
+| Page | Section | Notes |
+|------|---------|-------|
+| 1 | Cover | Title, domain, series, intro, metadata (workflowId, level, steps, generator) |
+| 2 | Contents | Accurate page numbers, omits Formulas when none exist, omits Trace unless present |
+| 3 | Introduction | Intro paragraph, learning objectives, prerequisites |
+| 4 | Workflow Diagram | SVG-rendered diagram image |
+| 5+ | Step-by-Step Explanation | One block per step (colored by operationType), inputs listed |
+| (conditional) | Formulas & Calculations | Per formula: purpose, general formula, multi-line substitution, symbols table, input-values table, intermediate results, result, ranges, interpretation |
+| (conditional) | Data Sources & Provenance | Per step with a data source: source name/path, lookup key, category |
+| | Summary | Workflow summary paragraph |
+| | Glossary | Term/definition pairs |
+| | References | Implementation/definition file references |
+| (conditional) | Runtime Trace | Trace id, execution id, status, per-step statuses (when `includeTrace` and trace present) |
+| final | Publication Information | Provenance, level, source, diagram system, web/PDF shared-source note |
 
 Page numbers are computed by a two-pass render (a scratch document measures each section's start
 page, then the real document is built with an accurate TOC). The TOC omits "Formulas & Calculations"
@@ -216,11 +216,11 @@ Full core suite: **1021 tests passing across 26 files** (includes the 16 new tes
 
 `packages/core/docs/pdf/` — 9 PDFs (3 workflows × 3 levels), each 11–12 pages:
 
-| Workflow              | overview | standard | deep-dive |
-| --------------------- | -------- | -------- | --------- |
-| ANIMAL_STATUS         | 12p      | 12p      | 12p       |
-| NUTRIENT_REQUIREMENTS | 11p      | 11p      | 11p       |
-| HORSE_DFI             | 12p      | 12p      | 12p       |
+| Workflow | overview | standard | deep-dive |
+|----------|----------|----------|-----------|
+| ANIMAL_STATUS | 12p | 12p | 12p |
+| NUTRIENT_REQUIREMENTS | 11p | 11p | 11p |
+| HORSE_DFI | 12p | 12p | 12p |
 
 Web build succeeds: 13 static routes + `/learn/[workflowId]` dynamic.
 

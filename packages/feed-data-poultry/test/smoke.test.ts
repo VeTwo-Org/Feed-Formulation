@@ -3,6 +3,7 @@ import * as pkg from "../src/index.js";
 import feedsJson from "../feeds.json";
 import feedConstraintsJson from "../feedConstraints.json";
 import requirementsJson from "../requirements.json";
+import displayNamesJson from "../displayNames.json";
 import unitsJson from "../units.json";
 import feedCatalogJson from "../feedCatalog.json";
 
@@ -25,6 +26,7 @@ describe("@vetwo/feed-data-poultry", () => {
   expect((pkg as Record<string, unknown>)["feeds"]).toBeDefined();
   expect((pkg as Record<string, unknown>)["feedConstraints"]).toBeDefined();
   expect((pkg as Record<string, unknown>)["requirements"]).toBeDefined();
+  expect((pkg as Record<string, unknown>)["displayNames"]).toBeDefined();
   expect((pkg as Record<string, unknown>)["units"]).toBeDefined();
   expect((pkg as Record<string, unknown>)["feedCatalog"]).toBeDefined();
   });
@@ -33,6 +35,7 @@ describe("@vetwo/feed-data-poultry", () => {
   expect(feedsJson).toEqual((pkg as Record<string, unknown>)["feeds"]);
   expect(feedConstraintsJson).toEqual((pkg as Record<string, unknown>)["feedConstraints"]);
   expect(requirementsJson).toEqual((pkg as Record<string, unknown>)["requirements"]);
+  expect(displayNamesJson).toEqual((pkg as Record<string, unknown>)["displayNames"]);
   expect(unitsJson).toEqual((pkg as Record<string, unknown>)["units"]);
   expect(feedCatalogJson).toEqual((pkg as Record<string, unknown>)["feedCatalog"]);
   });

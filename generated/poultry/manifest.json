@@ -1,0 +1,13 @@
+{
+  "species": "poultry",
+  "name": "Poultry",
+  "dataVersion": "1.0.0",
+  "schemaVersion": 1,
+  "package": "@vetwo/feed-data-poultry",
+  "datasets": [
+    "feeds",
+    "requirements"
+  ],
+  "sourceHash": "adc091e4533c3782fcf3b4c278be086a47f7fe54e5bef4c208fd4bce97fce7c4",
+  "generator": "feed-data-build"
+}

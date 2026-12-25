@@ -54,3 +54,16 @@ export {
   loadHorseStatusDefinitions,
   HORSE_STATUS_IDS,
 } from "./horse/definitions";
+
+// -----------------------------------------------------------------------------
+// Display name adapter (presentation metadata; IDs remain calc keys)
+// -----------------------------------------------------------------------------
+
+export type { AnimalStatusOption } from "./displayNames";
+export {
+  getStatusOptions,
+  getStatusLabel,
+  hasStatusOptions,
+  getSupportedSpecies,
+  assertCanonicalStatusId,
+} from "./displayNames";

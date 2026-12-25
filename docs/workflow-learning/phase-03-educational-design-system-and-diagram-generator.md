@@ -11,11 +11,11 @@ Phase W3 implements the first professional visual publishing layer of the VeTwo 
 
 The generator consumes canonical workflow definitions from `@vetwo/feed-core` (`./workflow`) and produces professional educational diagrams for three verified workflows:
 
-| Workflow ID             | Name                             | SVG                                       | PNG                                       | Steps |
-| ----------------------- | -------------------------------- | ----------------------------------------- | ----------------------------------------- | ----- |
-| `ANIMAL_STATUS`         | Animal Status Resolution         | `docs/diagrams/ANIMAL_STATUS.svg`         | `docs/diagrams/ANIMAL_STATUS.png`         | 7     |
-| `NUTRIENT_REQUIREMENTS` | Nutrient Requirements Resolution | `docs/diagrams/NUTRIENT_REQUIREMENTS.svg` | `docs/diagrams/NUTRIENT_REQUIREMENTS.png` | 3     |
-| `HORSE_DFI`             | Horse Daily Feed Intake          | `docs/diagrams/HORSE_DFI.svg`             | `docs/diagrams/HORSE_DFI.png`             | 4     |
+| Workflow ID | Name | SVG | PNG | Steps |
+|-------------|------|-----|-----|-------|
+| `ANIMAL_STATUS` | Animal Status Resolution | `docs/diagrams/ANIMAL_STATUS.svg` | `docs/diagrams/ANIMAL_STATUS.png` | 7 |
+| `NUTRIENT_REQUIREMENTS` | Nutrient Requirements Resolution | `docs/diagrams/NUTRIENT_REQUIREMENTS.svg` | `docs/diagrams/NUTRIENT_REQUIREMENTS.png` | 3 |
+| `HORSE_DFI` | Horse Daily Feed Intake | `docs/diagrams/HORSE_DFI.svg` | `docs/diagrams/HORSE_DFI.png` | 4 |
 
 Visual quality, educational readability, and technical correctness are equally mandatory acceptance criteria. Scientific calculations, domain logic, and public APIs are unchanged.
 
@@ -31,13 +31,13 @@ Visual quality, educational readability, and technical correctness are equally m
 
 ### B.2 Typography Tokens
 
-| Token         | Size | Weight    | Usage                                      |
-| ------------- | ---- | --------- | ------------------------------------------ |
-| `fontDisplay` | 20px | bold      | Diagram title                              |
-| `fontSection` | 14px | bold      | Section headings                           |
-| `fontBody`    | 11px | regular   | Body text, descriptions                    |
-| `fontCaption` | 9px  | regular   | Captions, step IDs, provenance tags        |
-| `fontLabel`   | 10px | regular   | Edge labels, input/output labels           |
+| Token | Size | Weight | Usage |
+|-------|------|--------|-------|
+| `fontDisplay` | 20px | bold | Diagram title |
+| `fontSection` | 14px | bold | Section headings |
+| `fontBody` | 11px | regular | Body text, descriptions |
+| `fontCaption` | 9px | regular | Captions, step IDs, provenance tags |
+| `fontLabel` | 10px | regular | Edge labels, input/output labels |
 | `fontFormula` | 11px | monospace | Mathematical expressions, unit conversions |
 
 Line heights: `1.5` for body, `1.4` for captions, `1.6` for formulas.
@@ -48,81 +48,81 @@ Font family: `sans-serif` (system), `monospace` for formulas. No external fonts 
 
 **Semantic node colors:**
 
-| Component           | Fill      | Stroke    | Usage                      |
-| ------------------- | --------- | --------- | -------------------------- |
-| Input/Processing    | `#e6f3ff` | `#0066cc` | Data intake, orchestration |
-| Lookup              | `#e6ffe6` | `#00aa00` | Data retrieval             |
-| Calculation         | `#fff0e6` | `#ff6600` | Mathematical computation   |
-| Validation/Decision | `#fff9e6` | `#ffaa00` | Validation, branching      |
-| Output/Terminal     | `#e6ffe6` | `#00aa00` | Results, exit points       |
-| Error               | `#ffe6e6` | `#cc0000` | Failure paths              |
+| Component | Fill | Stroke | Usage |
+|-----------|------|--------|-------|
+| Input/Processing | `#e6f3ff` | `#0066cc` | Data intake, orchestration |
+| Lookup | `#e6ffe6` | `#00aa00` | Data retrieval |
+| Calculation | `#fff0e6` | `#ff6600` | Mathematical computation |
+| Validation/Decision | `#fff9e6` | `#ffaa00` | Validation, branching |
+| Output/Terminal | `#e6ffe6` | `#00aa00` | Results, exit points |
+| Error | `#ffe6e6` | `#cc0000` | Failure paths |
 
 **Text colors:**
 
-| Token         | Value     | Usage                        |
-| ------------- | --------- | ---------------------------- |
-| `textMain`    | `#000000` | Primary text                 |
-| `textMuted`   | `#555555` | Descriptions, secondary text |
-| `textStepId`  | `#666666` | Step identifiers             |
-| `textFormula` | `#333333` | Formula expressions          |
-| `inputLabel`  | `#0066cc` | Input lines                  |
-| `outputLabel` | `#00aa00` | Output lines                 |
+| Token | Value | Usage |
+|-------|-------|-------|
+| `textMain` | `#000000` | Primary text |
+| `textMuted` | `#555555` | Descriptions, secondary text |
+| `textStepId` | `#666666` | Step identifiers |
+| `textFormula` | `#333333` | Formula expressions |
+| `inputLabel` | `#0066cc` | Input lines |
+| `outputLabel` | `#00aa00` | Output lines |
 
 **Provenance colors:**
 
-| Category  | Color     | Usage                       |
-| --------- | --------- | --------------------------- |
-| Canonical | `#0066cc` | Authoritative source data   |
-| Generated | `#00aa00` | Generated representations   |
-| Runtime   | `#ffaa00` | Execution-time values       |
-| Derived   | `#cc00cc` | Computed/transformed values |
+| Category | Color | Usage |
+|----------|-------|-------|
+| Canonical | `#0066cc` | Authoritative source data |
+| Generated | `#00aa00` | Generated representations |
+| Runtime | `#ffaa00` | Execution-time values |
+| Derived | `#cc00cc` | Computed/transformed values |
 
 **Edge colors:**
 
-| Type    | Color     | Usage                   |
-| ------- | --------- | ----------------------- |
-| Success | `#333333` | Normal execution flow   |
+| Type | Color | Usage |
+|------|-------|-------|
+| Success | `#333333` | Normal execution flow |
 | Failure | `#cc0000` | Error/conditional paths |
 
 ### B.4 Spacing & Layout Tokens
 
-| Token               | Value   | Usage                                     |
-| ------------------- | ------- | ----------------------------------------- |
-| `margin`            | 60px    | Canvas/page margin                        |
-| `nodeWidth`         | 220px   | Standard node box width                   |
-| `nodeMinHeight`     | 70px    | Minimum node box height                   |
-| `nodePaddingX`      | 60px    | Horizontal spacing between nodes          |
-| `nodePaddingY`      | 80px    | Vertical spacing between levels           |
-| `innerPaddingX`     | 8px     | Internal horizontal padding               |
-| `innerPaddingY`     | 8px     | Internal vertical padding                 |
-| `levelHeight`       | dynamic | Level height = max node height + paddingY |
-| `sideBranchOffset`  | 260px   | Error node horizontal offset              |
-| `titleHeight`       | 40px    | Header area height                        |
-| `legendHeight`      | 100px   | Legend area height                        |
-| `sectionGap`        | 4px     | Gap between content sections              |
-| `titleLineGap`      | 2px     | Gap after title lines                     |
-| `formulaLineHeight` | 16px    | Formula line spacing                      |
+| Token | Value | Usage |
+|-------|-------|-------|
+| `margin` | 60px | Canvas/page margin |
+| `nodeWidth` | 220px | Standard node box width |
+| `nodeMinHeight` | 70px | Minimum node box height |
+| `nodePaddingX` | 60px | Horizontal spacing between nodes |
+| `nodePaddingY` | 80px | Vertical spacing between levels |
+| `innerPaddingX` | 8px | Internal horizontal padding |
+| `innerPaddingY` | 8px | Internal vertical padding |
+| `levelHeight` | dynamic | Level height = max node height + paddingY |
+| `sideBranchOffset` | 260px | Error node horizontal offset |
+| `titleHeight` | 40px | Header area height |
+| `legendHeight` | 100px | Legend area height |
+| `sectionGap` | 4px | Gap between content sections |
+| `titleLineGap` | 2px | Gap after title lines |
+| `formulaLineHeight` | 16px | Formula line spacing |
 
 Corner radius: `6px` for nodes, `4px` for legend boxes. Border thickness: `2px` for nodes, `1px` for legend.
 
 ### B.5 Semantic Component Definitions
 
-| Component              | Visual Treatment                              | Semantic Source                                                    |
-| ---------------------- | --------------------------------------------- | ------------------------------------------------------------------ |
-| Workflow start / input | Node with `IN:` lines                         | Step `inputs` where `source: "caller"`                             |
-| Data retrieval         | Lookup node style                             | `operationType: "lookup"`                                          |
-| Validation             | Validation/decision node style                | `operationType: "validation"`                                      |
-| Processing             | Processing node style                         | `operationType: "processing"` or `"orchestration"`                 |
-| Calculation            | Calculation node style with formula lines     | `operationType: "calculation"`                                     |
-| Decision               | Decision node style with multiple transitions | `successTransitions.length > 1` or `failureTransitions.length > 0` |
-| Branch                 | Edge labeled "success" / "failure"            | Step transition arrays                                             |
-| Output                 | Output node style                             | Step `outputs`                                                     |
-| Error                  | Error node style, red                         | Step `failureTransitions.length > 0`                               |
-| Data source            | Provenance tag `[category]` bottom-right      | Step `dataSources`                                                 |
-| Formula                | `F:` monospace line inside node               | Step `formulas`                                                    |
-| Important note         | Description text inside node                  | Step `description`                                                 |
-| Warning                | Not currently used (reserved)                 | N/A                                                                |
-| Result summary         | Output lines inside node                      | Step `outputs`                                                     |
+| Component | Visual Treatment | Semantic Source |
+|-----------|-----------------|-----------------|
+| Workflow start / input | Node with `IN:` lines | Step `inputs` where `source: "caller"` |
+| Data retrieval | Lookup node style | `operationType: "lookup"` |
+| Validation | Validation/decision node style | `operationType: "validation"` |
+| Processing | Processing node style | `operationType: "processing"` or `"orchestration"` |
+| Calculation | Calculation node style with formula lines | `operationType: "calculation"` |
+| Decision | Decision node style with multiple transitions | `successTransitions.length > 1` or `failureTransitions.length > 0` |
+| Branch | Edge labeled "success" / "failure" | Step transition arrays |
+| Output | Output node style | Step `outputs` |
+| Error | Error node style, red | Step `failureTransitions.length > 0` |
+| Data source | Provenance tag `[category]` bottom-right | Step `dataSources` |
+| Formula | `F:` monospace line inside node | Step `formulas` |
+| Important note | Description text inside node | Step `description` |
+| Warning | Not currently used (reserved) | N/A |
+| Result summary | Output lines inside node | Step `outputs` |
 
 ### B.6 Accessibility & Contrast
 
@@ -198,17 +198,16 @@ Full educational formula treatment (purpose, symbols, substitution, intermediate
 
 ## D. Generated Artifacts
 
-| Artifact                      | Path                                      | Format         |
-| ----------------------------- | ----------------------------------------- | -------------- |
-| Animal Status diagram         | `docs/diagrams/ANIMAL_STATUS.svg`         | SVG            |
-| Animal Status diagram         | `docs/diagrams/ANIMAL_STATUS.png`         | PNG (2× scale) |
-| Nutrient Requirements diagram | `docs/diagrams/NUTRIENT_REQUIREMENTS.svg` | SVG            |
+| Artifact | Path | Format |
+|----------|------|--------|
+| Animal Status diagram | `docs/diagrams/ANIMAL_STATUS.svg` | SVG |
+| Animal Status diagram | `docs/diagrams/ANIMAL_STATUS.png` | PNG (2× scale) |
+| Nutrient Requirements diagram | `docs/diagrams/NUTRIENT_REQUIREMENTS.svg` | SVG |
 | Nutrient Requirements diagram | `docs/diagrams/NUTRIENT_REQUIREMENTS.png` | PNG (2× scale) |
-| Horse DFI diagram             | `docs/diagrams/HORSE_DFI.svg`             | SVG            |
-| Horse DFI diagram             | `docs/diagrams/HORSE_DFI.png`             | PNG (2× scale) |
+| Horse DFI diagram | `docs/diagrams/HORSE_DFI.svg` | SVG |
+| Horse DFI diagram | `docs/diagrams/HORSE_DFI.png` | PNG (2× scale) |
 
 Source files:
-
 - `packages/core/scripts/design-tokens.ts` — shared design tokens
 - `packages/core/scripts/diagram-generator.ts` — core generator
 - `packages/core/scripts/generate-diagrams.ts` — CLI runner
@@ -228,9 +227,9 @@ Output is written to `docs/diagrams/` at the repository root.
 
 ## F. Testing
 
-| Suite                       | Tests | Status |
-| --------------------------- | ----- | ------ |
-| `diagram-generator.test.ts` | 95    | Pass   |
+| Suite | Tests | Status |
+|-------|-------|--------|
+| `diagram-generator.test.ts` | 95 | Pass |
 
 Test coverage: model building, SVG rendering, PNG rendering, `generateDiagram` integration, cross-definition consistency, determinism, invalid definition handling.
 
@@ -248,11 +247,11 @@ All three generated SVGs were inspected as rendered text content:
 
 ### Design issues identified and fixed
 
-| Issue                                                                             | Severity | Resolution                                                                                                       |
-| --------------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------- |
-| **Text overflow**: Description text extended beyond node box boundaries.          | High     | Dynamic node height computed from content via `measureNodeContentHeight()`. All text now fits within node boxes. |
-| **Independent inline styling**: Colors/typography hardcoded in `renderSVG()`.     | Medium   | Extracted to `design-tokens.ts`; `renderSVG()` consumes shared tokens via `generateSvgStyleBlock()`.             |
-| **Level overflow**: Fixed vertical level spacing could collide with taller nodes. | Medium   | Level height now = max node height in level + `NODE_PADDING_Y`.                                                  |
+| Issue | Severity | Resolution |
+|-------|----------|------------|
+| **Text overflow**: Description text extended beyond node box boundaries. | High | Dynamic node height computed from content via `measureNodeContentHeight()`. All text now fits within node boxes. |
+| **Independent inline styling**: Colors/typography hardcoded in `renderSVG()`. | Medium | Extracted to `design-tokens.ts`; `renderSVG()` consumes shared tokens via `generateSvgStyleBlock()`. |
+| **Level overflow**: Fixed vertical level spacing could collide with taller nodes. | Medium | Level height now = max node height in level + `NODE_PADDING_Y`. |
 
 ### Remaining limitations
 

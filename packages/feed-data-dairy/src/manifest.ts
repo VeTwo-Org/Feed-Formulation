@@ -4,6 +4,11 @@ export const manifest = {
   "dataVersion": "1.0.0",
   "datasets": [
     {
+      "file": "display-names.json",
+      "name": "displayNames",
+      "records": 2
+    },
+    {
       "file": "dry-matter-intake.json",
       "name": "dryMatterIntake",
       "records": 1

@@ -1,0 +1,25 @@
+{
+  "name": "@vetwo/optimization-bench",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Development-only benchmark suite for optimization adapters.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "bench": "tsx src/run.ts",
+    "bench:smoke": "tsx src/run.ts --smoke",
+    "test": "vitest run",
+    "check-types": "tsc -p tsconfig.test.json --noEmit"
+  },
+  "dependencies": {
+    "@vetwo/optimization-core": "workspace:*",
+    "@vetwo/optimization-highs": "workspace:*",
+    "@vetwo/optimization-glpk": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

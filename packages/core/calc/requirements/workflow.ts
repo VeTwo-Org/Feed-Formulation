@@ -45,7 +45,8 @@ export interface NutrientWorkflowError {
 
 /** End-to-end workflow output — success or structured error. */
 export type ResolveNutrientRequirementsOutput =
-  NutrientWorkflowSuccess | NutrientWorkflowError;
+  | NutrientWorkflowSuccess
+  | NutrientWorkflowError;
 
 // -----------------------------------------------------------------------------
 // Public entry point

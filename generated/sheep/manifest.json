@@ -1,0 +1,12 @@
+{
+  "species": "sheep",
+  "name": "Sheep",
+  "dataVersion": "1.0.0",
+  "schemaVersion": 1,
+  "package": "@vetwo/feed-data-sheep",
+  "datasets": [
+    "requirements"
+  ],
+  "sourceHash": "f14ec5a3363d8af967d617a93c35be43f9f9aa1ef64b8c25ba1175c2cfc8a911",
+  "generator": "feed-data-build"
+}

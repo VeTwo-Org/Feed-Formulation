@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import * as pkg from "../src/index.js";
 import requirementsJson from "../requirements.json";
+import displayNamesJson from "../displayNames.json";
 import milkProductionJson from "../milkProduction.json";
 import lactationJson from "../lactation.json";
 import dryMatterIntakeJson from "../dryMatterIntake.json";
@@ -27,6 +28,7 @@ describe("@vetwo/feed-data-dairy", () => {
 
   it("exposes every declared dataset", () => {
   expect((pkg as Record<string, unknown>)["requirements"]).toBeDefined();
+  expect((pkg as Record<string, unknown>)["displayNames"]).toBeDefined();
   expect((pkg as Record<string, unknown>)["milkProduction"]).toBeDefined();
   expect((pkg as Record<string, unknown>)["lactation"]).toBeDefined();
   expect((pkg as Record<string, unknown>)["dryMatterIntake"]).toBeDefined();
@@ -39,6 +41,7 @@ describe("@vetwo/feed-data-dairy", () => {
 
   it("publishes raw JSON twins identical to the TS exports", () => {
   expect(requirementsJson).toEqual((pkg as Record<string, unknown>)["requirements"]);
+  expect(displayNamesJson).toEqual((pkg as Record<string, unknown>)["displayNames"]);
   expect(milkProductionJson).toEqual((pkg as Record<string, unknown>)["milkProduction"]);
   expect(lactationJson).toEqual((pkg as Record<string, unknown>)["lactation"]);
   expect(dryMatterIntakeJson).toEqual((pkg as Record<string, unknown>)["dryMatterIntake"]);

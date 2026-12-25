@@ -40,7 +40,9 @@ export interface CalculationRecordOptions {
 }
 
 /** Record a calculation event plus its operand/result values and provenance. */
-export function recordCalculation(options: CalculationRecordOptions): boolean {
+export function recordCalculation(
+  options: CalculationRecordOptions,
+): boolean {
   const { context } = options;
   if (!context.enabled) {
     return false;
@@ -79,39 +81,33 @@ export function recordCalculation(options: CalculationRecordOptions): boolean {
     });
   }
 
-  const intermediateResultsData = options.intermediateResults?.map(
-    (ir, idx) => {
-      const valueId = `calc:${options.formulaId}:intermediate:${idx}`;
-      context.collector.addValue({
-        valueId,
-        actualValue: redactValue(context.recordingPolicy, valueId, ir.result),
-        type: typeof ir.result,
-        unit: ir.unit,
-        provenance: {
-          category: "derived",
-          sourceName: `calculation:${options.formulaId}`,
-          field: ir.label,
-        },
-        producingStepId: options.stepId,
-        consumingStepIds: [options.stepId].filter(Boolean) as string[],
-      });
-      return {
-        label: ir.label,
-        expression: ir.expression,
-        result: redactValue(context.recordingPolicy, valueId, ir.result),
-        unit: ir.unit,
-      };
-    },
-  );
+  const intermediateResultsData = options.intermediateResults?.map((ir, idx) => {
+    const valueId = `calc:${options.formulaId}:intermediate:${idx}`;
+    context.collector.addValue({
+      valueId,
+      actualValue: redactValue(context.recordingPolicy, valueId, ir.result),
+      type: typeof ir.result,
+      unit: ir.unit,
+      provenance: {
+        category: "derived",
+        sourceName: `calculation:${options.formulaId}`,
+        field: ir.label,
+      },
+      producingStepId: options.stepId,
+      consumingStepIds: [options.stepId].filter(Boolean) as string[],
+    });
+    return {
+      label: ir.label,
+      expression: ir.expression,
+      result: redactValue(context.recordingPolicy, valueId, ir.result),
+      unit: ir.unit,
+    };
+  });
 
   const finalValueId = `calc:${options.formulaId}:result`;
   context.collector.addValue({
     valueId: finalValueId,
-    actualValue: redactValue(
-      context.recordingPolicy,
-      finalValueId,
-      options.finalResult,
-    ),
+    actualValue: redactValue(context.recordingPolicy, finalValueId, options.finalResult),
     type: typeof options.finalResult,
     unit: options.outputUnit,
     provenance: {

@@ -4,5 +4,10 @@
   "schemaVersion": 1,
   "dataVersion": "1.0.0",
   "mock": true,
-  "requiredDatasets": ["requirements", "milkProduction", "lactation", "dryMatterIntake"]
+  "requiredDatasets": [
+    "requirements",
+    "milkProduction",
+    "lactation",
+    "dryMatterIntake"
+  ]
 }

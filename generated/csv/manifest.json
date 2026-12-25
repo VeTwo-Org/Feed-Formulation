@@ -162,6 +162,7 @@
             "cf",
             "cp",
             "de",
+            "displayName",
             "dm",
             "ee",
             "lys",
@@ -231,10 +232,8 @@
             "basis",
             "condition",
             "ca",
-            "conc",
             "cp",
             "de",
-            "hay",
             "k",
             "lys",
             "mg",
@@ -333,6 +332,7 @@
             "ca",
             "cf",
             "cp",
+            "displayName",
             "dm",
             "ee",
             "lysine",
@@ -465,15 +465,15 @@
     },
     {
       "path": "horse/dry-matter-basis.csv",
-      "sha256": "f537dcf004654ecb3a4cd8942a17f7289767bc1999d394920e45311e256988ff"
+      "sha256": "cbb6aca7fa45ddfc2ec72b5d467a7d3b18afd47f134a92733c88c824bd25f101"
     },
     {
       "path": "horse/feed-constraints.csv",
-      "sha256": "e4ebca1e9a32fd4e7b90b751e5fcde925980b93f77c2414f7b7ff239478d3de3"
+      "sha256": "eeee1bcb494d8bcd296c63671c965240c31815fcd0f2d9d01df37709c898d86f"
     },
     {
       "path": "horse/feeds.csv",
-      "sha256": "d961857e48eff7b0b981b728f58145857b031c58342a5e7c83234707cbbee3c9"
+      "sha256": "006b43cb5f8f9e690bb47d1d0cb60490026db84e819ede07ac0d11acb628b183"
     },
     {
       "path": "horse/mineral-requirements.csv",
@@ -505,7 +505,7 @@
     },
     {
       "path": "shared/feeds.csv",
-      "sha256": "f898b9d91bc04cad52fcf55f2abec7f72f0835d346a659930d54f6d561407b6a"
+      "sha256": "cf3c36525227ba926bd5a992660f2f1afc4d1f694c4fa50046fb4ada4b705cce"
     },
     {
       "path": "shared/units.csv",
@@ -524,5 +524,5 @@
       "sha256": "f016458d7e6b90a0dbf50644df316a4b6cc6da7c22cb0213c5fd6124fa1d475f"
     }
   ],
-  "overallSha256": "4b91326af314dec8368bc4098700c928beaafcb2715067deecb77c42d742e208"
+  "overallSha256": "1abdb2131f757a0024c1b2af2d5d0bd4720a96878a6aa741a05e8998ecb3abcd"
 }

@@ -3,5 +3,10 @@
   "name": "Sheep",
   "schemaVersion": 1,
   "dataVersion": "1.0.0",
-  "requiredDatasets": ["requirements", "feed-constraints", "sheep-unit"]
+  "requiredDatasets": [
+    "requirements",
+    "feed-constraints",
+    "sheep-unit",
+    "display-names"
+  ]
 }

@@ -2,6 +2,7 @@
 export const species = "dairy" as const;
 export type species = typeof species;
 export * from "./requirements.js";
+export * from "./displayNames.js";
 export * from "./milkProduction.js";
 export * from "./lactation.js";
 export * from "./dryMatterIntake.js";

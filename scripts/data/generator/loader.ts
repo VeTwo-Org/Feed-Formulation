@@ -1,9 +1,13 @@
-import { join } from 'node:path';
-import { readJsonFile } from './discover.js';
-import type { LoadedDataset, SpeciesContext, SpeciesDataDefinition } from './types.js';
+import { join } from "node:path";
+import { readJsonFile } from "./discover.js";
+import type {
+  LoadedDataset,
+  SpeciesContext,
+  SpeciesDataDefinition,
+} from "./types.js";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
-  return value !== null && typeof value === 'object' && !Array.isArray(value);
+  return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
 function recordCount(value: unknown): number {
@@ -19,12 +23,12 @@ function recordCount(value: unknown): number {
  */
 export async function loadSpecies(
   sourceRoot: string,
-  definition: SpeciesDataDefinition
+  definition: SpeciesDataDefinition,
 ): Promise<SpeciesContext> {
   const dir = join(sourceRoot, definition.sourceDirectory);
   const meta = await readJsonFile(
-    join(dir, 'meta.json'),
-    `${definition.sourceDirectory}/meta.json`
+    join(dir, "meta.json"),
+    `${definition.sourceDirectory}/meta.json`,
   );
   const datasets: LoadedDataset[] = [];
   for (const dataset of definition.datasets) {
@@ -48,11 +52,14 @@ export async function loadSpecies(
 export async function loadShared(
   sourceRoot: string,
   dirName: string,
-  files: readonly string[]
+  files: readonly string[],
 ): Promise<{ dir: string; data: Map<string, unknown> }> {
   const data = new Map<string, unknown>();
   for (const file of files) {
-    data.set(file, await readJsonFile(join(sourceRoot, dirName, file), `${dirName}/${file}`));
+    data.set(
+      file,
+      await readJsonFile(join(sourceRoot, dirName, file), `${dirName}/${file}`),
+    );
   }
   return { dir: dirName, data };
 }

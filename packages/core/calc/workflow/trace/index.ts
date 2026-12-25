@@ -80,7 +80,10 @@ export {
 // Value lineage
 // -----------------------------------------------------------------------------
 
-export { recordLineage, recordLineageChain } from "./trace-lineage";
+export {
+  recordLineage,
+  recordLineageChain,
+} from "./trace-lineage";
 
 // -----------------------------------------------------------------------------
 // Trace validation

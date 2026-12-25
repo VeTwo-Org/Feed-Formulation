@@ -1,287 +1,332 @@
 "use client";
 
-import * as React from "react";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
+import Link from "next/link";
 import gsap from "gsap";
-import { List, X } from "@phosphor-icons/react";
+import { Menu, X } from "lucide-react";
+
 import { cn } from "@/lib/utils";
 
 /**
- * Awwwards Nav
+ * Expandable glassmorphic navigation pill.
  *
- * A glassmorphic bottom navigation pill with inline links and a "More" button.
- * Tapping "More" expands the bar upward with a smooth `power4.inOut` motion:
- * the inline links fade out, the button grows to full width, its icon flips to
- * an X, and a multi-column mega-menu reveals inside the expanded panel.
- *
- * Ported from the vanilla "CodeGrid Awwwards Nav" (GSAP) into a single,
- * self-contained, prop-driven React component. Positioning is left to the
- * consumer via `className`, so it works fixed to the viewport or absolutely
- * inside a positioned container.
+ * Adapted from the Awwwards-style floating navigation component for use inside
+ * the site header. The inline links collapse into a compact "More" button and
+ * a token-driven mega-menu reveals below the header with GSAP `power4.inOut`
+ * motion. All surfaces, borders, and ink colours consume VeTwo design tokens.
  */
 
-export interface AwwwardsNavLink {
+export interface NavLinkItem {
   label: string;
   href: string;
+  active?: boolean;
 }
 
-export interface AwwwardsNavColumn {
-  /** Column heading shown above its links. */
+export interface NavColumn {
   title: string;
-  /** Links listed under the heading. */
-  links: AwwwardsNavLink[];
+  links: NavLinkItem[];
 }
 
-export interface AwwwardsNavProps {
-  /** Inline links shown in the collapsed bar. Defaults to a sample set. */
-  items?: AwwwardsNavLink[];
-  /** Columns revealed in the expanded mega-menu. Defaults to a sample set. */
-  columns?: AwwwardsNavColumn[];
-  /** Label on the expand/collapse button. Defaults to "More". */
+export interface NavProps {
+  /** Inline links shown in the collapsed pill. */
+  items?: NavLinkItem[];
+  /** Link columns revealed in the expanded mega-menu. */
+  columns?: NavColumn[];
+  /** Label on the collapse/expand control. Defaults to "More". */
   moreLabel?: string;
-  /** Called whenever the panel opens (true) or closes (false). */
+  /** Called whenever the menu opens (true) or closes (false). */
   onOpenChange?: (open: boolean) => void;
-  /**
-   * Extra class names for the root nav. Use this to position it —
-   * e.g. `fixed bottom-6 left-1/2 -translate-x-1/2` (default) or
-   * `absolute` inside a positioned parent.
-   */
   className?: string;
 }
 
-const DEFAULT_ITEMS: AwwwardsNavLink[] = [
-  { label: "Home", href: "#" },
-  { label: "Nominees", href: "#" },
-  { label: "Directory", href: "#" },
-  { label: "Collections", href: "#" },
+const DEFAULT_ITEMS: NavLinkItem[] = [
+  { label: "Home", href: "/", active: true },
+  { label: "Species", href: "/#species" },
+  { label: "Approach", href: "/#approach" },
+  { label: "Learning hub", href: "/learn" },
 ];
 
-const DEFAULT_COLUMNS: AwwwardsNavColumn[] = [
+const DEFAULT_COLUMNS: NavColumn[] = [
   {
-    title: "Awards",
+    title: "Species",
     links: [
-      { label: "Winners", href: "#" },
-      { label: "Site of the Day", href: "#" },
-      { label: "Nominees", href: "#" },
+      { label: "Horse", href: "/Horse" },
+      { label: "Dairy", href: "/Dairy" },
+      { label: "Beef", href: "/Beef" },
     ],
   },
   {
-    title: "Inspiration",
+    title: "Small stock & poultry",
     links: [
-      { label: "Collections", href: "#" },
-      { label: "Elements", href: "#" },
-      { label: "Resources", href: "#" },
+      { label: "Sheep", href: "/Sheep" },
+      { label: "Goat", href: "/Goat" },
+      { label: "Rabbit", href: "/Rabbit" },
+      { label: "Poultry — Layer", href: "/Poultry-Layer" },
+      { label: "Poultry — Broiler", href: "/Poultry-Broiler" },
     ],
   },
   {
-    title: "Directory",
+    title: "Workflow guides",
     links: [
-      { label: "Professionals", href: "#" },
-      { label: "Agencies", href: "#" },
-      { label: "Freelancers", href: "#" },
-    ],
-  },
-  {
-    title: "Market",
-    links: [
-      { label: "Jobs", href: "#" },
-      { label: "New Events", href: "#" },
-      { label: "Products", href: "#" },
+      { label: "Animal Status", href: "/learn/ANIMAL_STATUS" },
+      { label: "Nutrient Requirements", href: "/learn/NUTRIENT_REQUIREMENTS" },
+      { label: "Horse Daily Feed Intake", href: "/learn/HORSE_DFI" },
     ],
   },
 ];
 
-const COLLAPSED_HEIGHT = 60;
-const EXPANDED_HEIGHT = 370;
+const COLLAPSED_HEIGHT = 44;
+const MENU_HEIGHT = 256;
+const EXPANDED_HEIGHT = COLLAPSED_HEIGHT + MENU_HEIGHT;
 
-export function AwwwardsNav({
+export function Nav({
   items = DEFAULT_ITEMS,
   columns = DEFAULT_COLUMNS,
   moreLabel = "More",
   onOpenChange,
   className,
-}: AwwwardsNavProps) {
+}: NavProps) {
+  const rootRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLElement>(null);
-  const navTopRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const navItemsRef = useRef<HTMLDivElement>(null);
-  const navHomeRef = useRef<HTMLDivElement>(null);
+  const moreRef = useRef<HTMLButtonElement>(null);
 
   const openRef = useRef(false);
   const animatingRef = useRef(false);
+  const [open, setOpen] = useState(false);
   const [showClose, setShowClose] = useState(false);
+  const menuId = useId();
 
   const onOpenChangeRef = useRef(onOpenChange);
   useEffect(() => {
     onOpenChangeRef.current = onOpenChange;
   }, [onOpenChange]);
 
-  // Establish the collapsed baseline imperatively (matches the source's gsap.set).
+  // Establish the collapsed baseline.
   useEffect(() => {
     const nav = navRef.current;
-    const navTop = navTopRef.current;
+    const panel = panelRef.current;
     const navItems = navItemsRef.current;
-    const navHome = navHomeRef.current;
-    if (!nav || !navTop || !navItems || !navHome) return;
+    const more = moreRef.current;
+    if (!nav || !panel || !navItems || !more) return;
 
     gsap.set(nav, { height: COLLAPSED_HEIGHT });
-    gsap.set(navTop, { opacity: 0, scale: 0.9, display: "none" });
+    gsap.set(panel, {
+      opacity: 0,
+      scale: 0.98,
+      transformOrigin: "top center",
+      display: "none",
+    });
     gsap.set(navItems, { opacity: 1, display: "flex" });
-    gsap.set(navHome, { flexGrow: 0 });
+    gsap.set(more, { flexGrow: 0 });
 
     return () => {
-      gsap.killTweensOf([nav, navTop, navItems, navHome]);
+      gsap.killTweensOf([nav, panel, navItems, more]);
     };
   }, []);
 
-  const toggle = () => {
+  const toggle = useCallback(() => {
     const nav = navRef.current;
-    const navTop = navTopRef.current;
+    const panel = panelRef.current;
     const navItems = navItemsRef.current;
-    const navHome = navHomeRef.current;
-    if (!nav || !navTop || !navItems || !navHome || animatingRef.current) return;
+    const more = moreRef.current;
+    if (!nav || !panel || !navItems || !more || animatingRef.current) return;
 
     animatingRef.current = true;
     const opening = !openRef.current;
     openRef.current = opening;
+    setOpen(opening);
     onOpenChangeRef.current?.(opening);
 
+    gsap.killTweensOf([nav, panel, navItems, more]);
+
     if (opening) {
-      gsap.to(nav, { height: EXPANDED_HEIGHT, duration: 0.75, ease: "power4.inOut" });
-      gsap.to(navItems, {
-        opacity: 0,
-        duration: 0.1,
-        onComplete: () => gsap.set(navItems, { display: "none" }),
-      });
-      gsap.to(navHome, {
-        flexGrow: 1,
-        duration: 0.2,
+      gsap.to(nav, {
+        height: EXPANDED_HEIGHT,
+        duration: 0.55,
         ease: "power4.inOut",
-        onComplete: () => setShowClose(true),
-      });
-      gsap.to(navTop, {
-        opacity: 1,
-        scale: 1,
-        duration: 0.3,
-        delay: 0.5,
-        onStart: () => gsap.set(navTop, { display: "block" }),
         onComplete: () => {
           animatingRef.current = false;
         },
       });
-    } else {
-      gsap.to(nav, { height: COLLAPSED_HEIGHT, duration: 0.75, ease: "power4.inOut", delay: 0.2 });
-      gsap.to(navTop, {
+      gsap.to(navItems, {
         opacity: 0,
-        scale: 0.9,
-        duration: 0.2,
-        onComplete: () => gsap.set(navTop, { display: "none" }),
+        duration: 0.12,
+        onComplete: () => gsap.set(navItems, { display: "none" }),
       });
-      gsap.to(navHome, {
+      gsap.to(more, {
+        flexGrow: 1,
+        duration: 0.25,
+        ease: "power4.inOut",
+        onComplete: () => setShowClose(true),
+      });
+      gsap.to(panel, {
+        opacity: 1,
+        scale: 1,
+        duration: 0.3,
+        delay: 0.16,
+        onStart: () => gsap.set(panel, { display: "block" }),
+      });
+    } else {
+      gsap.to(nav, {
+        height: COLLAPSED_HEIGHT,
+        duration: 0.5,
+        ease: "power4.inOut",
+        onComplete: () => {
+          animatingRef.current = false;
+        },
+      });
+      gsap.to(panel, {
+        opacity: 0,
+        scale: 0.98,
+        duration: 0.16,
+        onComplete: () => gsap.set(panel, { display: "none" }),
+      });
+      gsap.to(more, {
         flexGrow: 0,
-        duration: 0.2,
+        duration: 0.25,
         ease: "power4.inOut",
         onComplete: () => setShowClose(false),
       });
       gsap.to(navItems, {
         opacity: 1,
         duration: 0.2,
-        delay: 0.5,
+        delay: 0.25,
         onStart: () => gsap.set(navItems, { display: "flex" }),
-        onComplete: () => {
-          animatingRef.current = false;
-        },
       });
     }
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") toggle();
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      if (
+        rootRef.current &&
+        !rootRef.current.contains(event.target as Node)
+      ) {
+        toggle();
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [open, toggle]);
+
+  const handleLinkClick = () => {
+    if (openRef.current && !animatingRef.current) toggle();
   };
 
   return (
-    <nav
-      ref={navRef}
-      className={cn(
-        "fixed bottom-6 left-1/2 z-50 -translate-x-1/2",
-        "h-[60px] w-[min(680px,92vw)] overflow-hidden rounded-xl border backdrop-blur-xl",
-        "border-black/10 bg-white/70 dark:border-white/25 dark:bg-black/75",
-        className,
-      )}
-    >
-      {/* Expanded mega-menu, fills the space above the bottom row */}
-      <div ref={navTopRef} className="absolute inset-x-0 top-0 bottom-[60px] hidden p-2.5">
-        <div className="flex h-full w-full gap-0 rounded-[10px] border border-black/[0.06] bg-black/[0.03] p-5 dark:border-white/[0.06] dark:bg-white/[0.04]">
-          {columns.map((col, ci) => (
-            <div
-              key={col.title}
-              className={cn(
-                "flex flex-1 flex-col gap-1",
-                ci > 0 && "border-l border-dashed border-black/15 pl-4 dark:border-white/20",
-              )}
-            >
-              <div className="mb-3 flex items-center gap-2">
-                <span className="h-1 w-1 shrink-0 rounded-full bg-black dark:bg-white" />
-                <p className="text-sm text-black/70 dark:text-white/75">{col.title}</p>
-              </div>
-              {col.links.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  className="block py-2 text-sm text-black transition-colors hover:text-black/50 dark:text-white dark:hover:text-white/60"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Collapsed bottom row: More button + inline items */}
-      <div className="absolute inset-x-0 bottom-0 flex h-[60px] gap-1.5 p-2.5">
-        <div
-          ref={navHomeRef}
-          role="button"
-          tabIndex={0}
-          aria-expanded={showClose}
-          aria-label={showClose ? "Close menu" : "Open menu"}
-          onClick={toggle}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              toggle();
-            }
-          }}
-          className={cn(
-            "flex shrink-0 cursor-pointer select-none items-center justify-center gap-2.5 rounded-[10px] border px-5 text-sm transition-colors",
-            "border-black/10 bg-black/[0.04] text-neutral-600 hover:bg-black/[0.08] hover:text-black",
-            "dark:border-white/10 dark:bg-white/[0.06] dark:text-neutral-300 dark:hover:bg-white/[0.12] dark:hover:text-white",
-            showClose && "bg-black/[0.08] text-black dark:bg-white/[0.12] dark:text-white",
-          )}
-        >
-          {showClose ? (
-            <X weight="light" className="h-4 w-4 text-black dark:text-white" />
-          ) : (
-            <List weight="light" className="h-4 w-4 text-black dark:text-white" />
-          )}
-          <span>{moreLabel}</span>
-        </div>
-
-        <div ref={navItemsRef} className="flex min-w-0 flex-[4] items-center gap-1.5">
-          {items.map((item) => (
-            <div
-              key={item.label}
-              className="flex h-full flex-1 items-center justify-center rounded-[10px] border border-black/15 transition-colors hover:border-black/40 dark:border-white/20 dark:hover:border-white/50"
-            >
-              <a
+    <div ref={rootRef} className={cn("relative h-11 w-full", className)}>
+      <nav
+        ref={navRef}
+        aria-label="Main navigation"
+        data-state={open ? "open" : "closed"}
+        className="absolute top-0 right-0 h-11 w-full overflow-hidden rounded-xl border border-border bg-card shadow-[var(--shadow-card)] backdrop-blur-xl"
+      >
+        <div className="flex h-11 items-center gap-1 p-1">
+          <div
+            ref={navItemsRef}
+            className="flex min-w-0 flex-1 items-center justify-center gap-1"
+          >
+            {items.map((item) => (
+              <Link
+                key={item.label}
                 href={item.href}
-                className="px-2 text-center text-sm text-neutral-600 transition-colors hover:text-black dark:text-neutral-400 dark:hover:text-white"
+                aria-current={item.active ? "page" : undefined}
+                onClick={handleLinkClick}
+                className={cn(
+                  "inline-flex h-9 items-center rounded-lg px-3 text-sm whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
+                  item.active
+                    ? "bg-secondary text-foreground"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                )}
               >
                 {item.label}
-              </a>
-            </div>
-          ))}
+              </Link>
+            ))}
+          </div>
+
+          <button
+            ref={moreRef}
+            type="button"
+            onClick={toggle}
+            aria-expanded={open}
+            aria-controls={menuId}
+            className={cn(
+              "inline-flex h-9 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg border border-border bg-muted/60 px-3 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
+              open && "border-foreground/20 bg-secondary text-foreground"
+            )}
+          >
+            {showClose ? (
+              <X className="size-4" aria-hidden />
+            ) : (
+              <Menu className="size-4" aria-hidden />
+            )}
+            <span>{showClose ? "Close" : moreLabel}</span>
+          </button>
         </div>
-      </div>
-    </nav>
+
+        <div
+          ref={panelRef}
+          id={menuId}
+          className="hidden h-[256px] px-1.5 pb-1.5"
+        >
+          <div className="grid h-full grid-cols-3 rounded-lg border border-border bg-muted/70 p-4">
+            {columns.map((column, columnIndex) => (
+              <div
+                key={`${columnIndex}-${column.title}`}
+                className={cn(
+                  "flex min-w-0 flex-col",
+                  columnIndex > 0 &&
+                    "border-l border-dashed border-border pl-4"
+                )}
+              >
+                <div className="mb-2 flex items-center gap-2">
+                  <span
+                    className="size-1 shrink-0 rounded-full bg-foreground"
+                    aria-hidden
+                  />
+                  <p className="editorial-label text-[10px] text-muted-foreground">
+                    {column.title}
+                  </p>
+                </div>
+                <div className="flex flex-col gap-0.5">
+                  {column.links.map((link) => (
+                    <Link
+                      key={`${link.href}-${link.label}`}
+                      href={link.href}
+                      aria-current={link.active ? "page" : undefined}
+                      onClick={handleLinkClick}
+                      className={cn(
+                        "rounded-[2px] px-2 py-1.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
+                        link.active
+                          ? "bg-background font-medium text-foreground"
+                          : "text-muted-foreground hover:bg-background hover:text-foreground"
+                      )}
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </nav>
+    </div>
   );
 }
 
-export default AwwwardsNav;
+export const AwwwardsNav = Nav;
 
+export default Nav;

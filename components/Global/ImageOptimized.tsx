@@ -1,7 +1,13 @@
-import Image from 'next/image';
+import Image from "next/image";
 const ImageOptimized = (src: string, alt: string, w: number, h: number) => {
   return (
-    <Image src={src} alt={alt} width={w} height={h} className={`optimize-gpu object-cover `} />
+    <Image
+      src={src}
+      alt={alt}
+      width={w}
+      height={h}
+      className={`optimize-gpu object-cover `}
+    />
   );
 };
 

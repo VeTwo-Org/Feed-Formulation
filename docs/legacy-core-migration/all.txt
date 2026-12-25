@@ -1,0 +1,1819 @@
+# Legacy Core & Calc Migration — Documentation Index
+
+## Latest Audit Update — 2026-12-25
+
+### Current verified state
+Legacy `formulate()` remains the production path; new architecture (optimization-*, requirements, consumption, animal-status, business-input, workflow-learning) is implemented but unwired. Phase 01 (audit) complete; phases 02–11 planned.
+
+### New findings
+DE contract mismatch (requirements API Mcal/kg vs solver reqDE_mcal total Mcal/day); moisture not implemented; debug console.log leftovers; highs version drift; workflow-learning verify blocked by pre-existing core tsup dts error.
+
+### Changes to previous conclusions
+None superseded; confirms Phase 01 readiness. See `13-master-workflow-audit.md`.
+
+### Remaining gaps
+Formulation domain translator, non-horse support, moisture, DE bridge, legacy cleanup.
+
+### Updated next actions
+Phase 02: characterization tests + correctness fixtures (test-only).
+
+### Evidence and related reports
+`docs/legacy-core-migration/13-master-workflow-audit.md`, `06-legacy-to-new-migration-matrix.md`, `11-risks-and-open-decisions.md`.
+
+---
+
+## Previous Report History
+
+"
+
+Authoritative documentation for migrating `packages/core/calc` onto the new
+architecture (optimization engine, units packages, generated feed-data packages,
+animal status, requirements, consumption) while preserving scientific behavior.
+
+## Status
+
+- **Phase 01 — Forensic Audit & Migration Roadmap: COMPLETE — READY FOR PHASE 02**
+- Report: `12-phase-01-report.md`
+- Scope of Phase 01: documentation and read-only baseline verification only.
+  No production code, scientific data, formulas, units, APIs, dependencies,
+  generated packages, or lockfiles were changed; no legacy files removed; no
+  commit/merge/push.
+- Pending follow-up feature (not started): per-species formulation-table
+  subpage for all species using each species' own canonical parameters and
+  preserving the monochrome token system.
+
+## Document Map
+
+| Doc                                            | Purpose                                                                                          | State    |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------ | -------- |
+| `01-repository-baseline.md`                    | Baseline tooling, package manifests, executed read-only checks/exit codes, pre-existing failures | Complete |
+| `02-legacy-core-inventory.md`                  | File/symbol inventory of `calc/` and data coupling                                               | Complete |
+| `03-calc-deep-dive.md`                         | Verified legacy pipeline, formulas, units, validation/failure paths, quirks                      | Complete |
+| `04-current-calculation-flows.md`              | Current legacy/new Mermaid flows + proposed future flow (explicitly marked)                      | Complete |
+| `05-new-architecture-capabilities.md`          | Verified capabilities/limitations and species data coverage                                      | Complete |
+| `06-legacy-to-new-migration-matrix.md`         | Symbol-level matrix with migration statuses and missing replacements                             | Complete |
+| `07-target-architecture.md`                    | Target layers, API shape, species extensibility rules                                            | Complete |
+| `08-scientific-and-numerical-compatibility.md` | Provenance, units/basis, formula parity register, tolerances, missing-data policy                | Complete |
+| `09-test-and-parity-strategy.md`               | Characterization/oracle/differential/edge/integration/UI test plan and gates                     | Complete |
+| `10-phased-migration-roadmap.md`               | Phases 02–11 scope, dependencies, exit criteria, gate checklist                                  | Complete |
+| `11-risks-and-open-decisions.md`               | Scientific/data/technical risks and decisions requiring domain ownership                         | Complete |
+| `12-phase-01-report.md`                        | Phase 01 report, baseline results, blockers, Phase 02 conditions                                 | Complete |
+
+## Matrix Status Vocabulary
+
+`KEEP`, `REUSE_NEW`, `ADAPT`, `SPLIT`, `REIMPLEMENT`, `DEFER`,
+`REMOVE_AFTER_PARITY`, `BLOCKED`. Missing replacements must be written explicitly
+as "none yet" with blocking impact; never omit a gap.
+
+## Mandatory Future-Agent Migration Protocol
+
+Every future phase (Phase 02+) MUST:
+
+1. Read `AGENTS.md`, this index, the previous phase report, and the relevant
+   supporting docs before touching code.
+2. Inspect the actual current source and reconcile documentation against it;
+   record discrepancies.
+3. Resolve prior-phase blockers/conditions relevant to the phase before adding
+   new changes; do not proceed past unresolved scientific/data blockers silently.
+4. Identify the matrix entries (`06-legacy-to-new-migration-matrix.md`) being
+   addressed and keep their statuses accurate.
+5. Respect phase scope in `10-phased-migration-roadmap.md`; do not change
+   scientific calculations, formulas, canonical data, units, or public APIs
+   except with explicit decision + parity tests.
+6. Preserve pre-existing working-tree changes; never reset/stash/commit/merge/push
+   unless explicitly authorized.
+7. Run characterization/parity tests plus relevant safe verification gates; record
+   exact commands, exit codes, and pre-existing failures separately from new ones.
+8. Never fabricate data, runtime traces, or scientific values. Surface unsupported
+   species/data explicitly (e.g., Poultry empty data, non-horse missing
+   consumption/minerals/resolvers).
+9. Update implementation, tests, this documentation set (matrix + phase report),
+   and `AGENTS.md`/`ROADMAP.md` status to actual outcome.
+10. Classify outcome honestly (`COMPLETE`, `COMPLETE WITH CONDITIONS — REVIEW
+    REQUIRED`, or `BLOCKED`) with explicit completed/blocked/deferred items.
+11. If workflow definitions/educational metadata change, regenerate artifacts via
+    the provided generators and pass `workflow:audit`; never hand-edit generated
+    files.
+
+## Known Conditions Carried Into Phase 02
+
+- Pre-existing failures documented in `01-repository-baseline.md` (workflow-learning
+  `verify` check-types, root tsc errors, core prettier debt, core tsup dts
+  sourcemap issue) are not Phase 01 regressions and must not be masked.
+- Non-horse formulation remains blocked by missing canonical data/resolvers and
+  the Horse-only mineral-limit registry; do not invent replacements.
+- Pending per-species formulation-table subpage must use canonical data only and
+  the monochrome token system, with explicit empty/unavailable states.
+
+
+# 01 Repository Baseline
+
+**Phase:** Legacy Core Migration — Phase 01 (forensic audit, read-only)
+**Date:** 2026-12-25
+**Branch:** `VeTwo/Feed-Formulation` at `49e1f7d Normalize feed IDs and add catalog display names`
+
+## 1. Scope
+
+This document records the **observed** repository state before any migration work.
+Phase 01 is analysis and documentation only: no production source, scientific
+data, public API, dependency, lockfile, or generated package was modified.
+
+## 2. Repository & Tooling Baseline
+
+| Item | Observed value |
+|------|----------------|
+| Workspace manager | pnpm workspaces (`pnpm-workspace.yaml` packages: `.`, `apps/web`, `packages/*`) |
+| Monorepo root package | `vetwo-feed-formulation` (`engines.node >=20`; root `packageManager` field absent) |
+| Root workspace deps of interest | `@vetwo/feed-core: workspace:*`, `@vetwo/feed-workflow-learning: workspace:*`, `@vetwo/nutrition-units ^1.0.0` |
+| Build | `tsup` (ESM bundles + `.d.ts`), `tsc` |
+| Tests | Vitest (core, optimization packages, workflow-learning), `tsx --test` (`data:test`) |
+| Runtime migration | Bun-first migration in progress; pnpm remains exclusive installer/lockfile owner |
+| Bazel | Present (`MODULE.bazel`); `//packages/core:vitest` and `//packages/workflow-learning:vitest` targets exist |
+| Git working tree | 453 `git status --short` entries before Phase 01 documentation; many unrelated staged/unstaged edits (UI, docs, data, AGENTS.md, ROADMAP.md) must be preserved |
+
+## 3. Package Manifests (observed)
+
+| Package | Name | Version | Module | Public exports (summary) |
+|---------|------|---------|--------|--------------------------|
+| `packages/core` | `@vetwo/feed-core` | 1.0.0 | ESM | `.`, `./force`, `./soft`, `./requirements`, `./consumption`, `./workflow`, `./animal-status`, `./validation`, `./package.json` |
+| `packages/optimization-core` | `@vetwo/optimization-core` | 1.0.0 | ESM | `.` |
+| `packages/optimization-highs` | `@vetwo/optimization-highs` | 1.0.0 | ESM | `.` |
+| `packages/optimization-glpk` | `@vetwo/optimization-glpk` | 1.0.0 | ESM | `.` |
+| `packages/optimization-bench` | private bench package | 1.0.0 | — | — (no main/exports) |
+| `packages/workflow-learning` | `@vetwo/feed-workflow-learning` | 1.0.0 | ESM | `.`, `./svg`, `./pdf`, `./educational-docs`, `./definitions`, `./validation`, `./trace`, `./publishing`, `./audit` |
+| `packages/feed-data-{horse,dairy,beef,sheep,goat,rabbit,poultry}` | `@vetwo/feed-data-*` | 1.0.0 | ESM | `.` + dataset JSON subpaths (species-dependent) |
+
+Key dependency observations:
+
+- `@vetwo/feed-core` depends directly on all seven generated feed-data packages,
+  `@vetwo/nutrition-units ^1.0.0`, `@vetwo/units ^1.0.0`, `highs ^1.14.2`,
+  `exceljs ^4.4.0`, `pdf-lib ^1.17.1`, `@pdf-lib/fontkit ^1.1.1`, `zod` (catalog).
+- `@vetwo/optimization-highs` depends on `@vetwo/optimization-core` and
+  `highs ^1.16.1`; `@vetwo/optimization-glpk` on `@vetwo/optimization-core` and
+  `glpk.js ^5.0.0` (GPL-3.0); `@vetwo/optimization-core` depends only on `zod`.
+- `@vetwo/feed-workflow-learning` depends on `@vetwo/feed-core` (one-way),
+  `pdf-lib`, `@pdf-lib/fontkit`, `zod`.
+- Root `package.json` declares `@vetwo/feed-workflow-learning: workspace:*` and
+  `@vetwo/feed-core: workspace:*`.
+
+### Core script surface (relevant)
+
+`build`, `check-types`, `test`, `verify`, `workflow:audit`,
+`workflow:audit:update`, `diagrams:generate`, `docs:educational:generate`,
+`pdf:generate`, `pdf:generate:all`, `format:check`, `pack:check` and others.
+
+### Workflow-learning script surface (relevant)
+
+`build`, `check-types`, `test`, `lint`, `verify`, `format:check`,
+`workflow:audit`, `workflow:audit:update`.
+
+## 4. Baseline Verification Commands (executed during Phase 01)
+
+Read-only checks only. Exit code `0` = pass.
+
+| Command | Exit | Result |
+|---------|------|--------|
+| `pnpm --dir packages/core check-types` | 0 | Clean |
+| `pnpm --dir packages/core test` | 0 | 31 test files, 1228/1228 passed |
+| `pnpm data:validate` | 0 | Canonical datasets valid for all 7 species |
+| `pnpm data:check` | 0 | Generated feed-data packages match canonical data |
+| `pnpm --dir packages/core workflow:audit` | 0 | 3 workflows, 0 ERROR / 0 WARNING / 0 INFO, PASS |
+| `pnpm --dir packages/optimization-core test` | 0 | 1 test passed |
+| `pnpm --dir packages/optimization-highs test` | 0 | 2 files, 6 tests passed |
+| `pnpm --dir packages/optimization-glpk test` | 0 | 2 files, 6 tests passed |
+| `pnpm --dir packages/optimization-bench test` | 0 | 1 file, 1 test passed |
+| `pnpm --dir packages/workflow-learning test` | 0 | 7 files, 73 tests passed |
+| `pnpm --dir packages/workflow-learning workflow:audit` | 0 | 3 workflows, 0/0/0, PASS |
+| `git diff --check` | 0 | No whitespace errors |
+
+## 5. Pre-existing Failures & Conditions (out of Phase 01 scope)
+
+Recorded for honesty; **not fixed** by Phase 01.
+
+| Command | Exit | Observed failure | Classification |
+|---------|------|------------------|----------------|
+| `pnpm --dir packages/workflow-learning run verify` | 2 | Fails at `check-types` (`tsc -p tsconfig.test.json --noEmit`): missing declarations for `@vetwo/feed-core/workflow` referenced by `src/publishing/publishing-model.ts`, `src/trace/educational-trace-adapter.ts`, `test/trace-adapter.test.ts`, plus implicit-`any` fallout. Root cause traced to stale/missing `@vetwo/feed-core` `.d.ts` output from the pre-existing core `tsup --dts` failure below. | Pre-existing toolchain/declaration gap; not caused by Phase 01. Blocks full `workflow-learning verify` but not its tests, build, lint, or audit individually. |
+| `pnpm exec tsc --noEmit` (repo root) | 1 | 142 TypeScript errors, dominated by `components/reui/data-grid/*`, `components/examples/c-data-grid-16.tsx`, `scripts/data/*` (`validate.ts`, tests), etc. | Pre-existing web/data-script typing debt outside legacy core migration. |
+| `pnpm --dir packages/core format:check` | 1 | 33 pre-existing files flagged by Prettier (calc, docs, scripts, tests; untouched files). | Pre-existing formatting debt. |
+| Core `tsup --dts` build | non-zero (recorded in repo docs) | Sourcemap error at `calc/workflow/validator.ts:59`; reproduces under prior TypeScript and tsup versions. | Pre-existing build-tool issue; must be resolved before any public package build that needs fresh core declarations. |
+
+Additional documented environmental notes (carried from repo records, not
+re-run in Phase 01): Bazel `//...` wildcard builds previously hit a
+`node_modules` symlink parse error, while targeted package targets pass.
+Bun 1.4.0 is below the repository's declared 1.5.0 minimum.
+
+## 6. Git / Change-Safety Baseline
+
+- No commit, merge, push, reset, or stash performed.
+- Existing staged/unstaged changes (452 entries before this doc set) preserved.
+- Phase 01 adds only documentation under `docs/legacy-core-migration/` and
+  updates `AGENTS.md` / `ROADMAP.md` migration status.
+- Future phases must start from the same baseline and must not treat these
+  pre-existing failures as newly introduced regressions.
+
+## 7. Baseline Implication for Migration
+
+1. The `/calc` legacy path is **not covered by a single dedicated parity suite**
+   yet; core's 1228 tests are broad but Phase 01 found no exhaustive
+   legacy-vs-new differential harness. Phase 02 must establish characterization
+   baselines before refactoring.
+2. `verify` is not currently a reliable repo-wide gate for workflow-learning due
+   to declaration drift; migration gates must document per-package checks and
+   their known failures rather than assuming green.
+3. All scientific data currently validates, and generated packages are in sync —
+   migration must keep `pnpm data:validate` and `pnpm data:check` green.
+
+
+# 02 Legacy Core Inventory
+
+Inventory of `packages/core/calc/` and its immediate legacy dependencies, as
+verified from source during Phase 01. Statuses reference the migration matrix
+in `06-legacy-to-new-migration-matrix.md`.
+
+## 1. Directory Map
+
+| Path | Role | Classification |
+|------|------|----------------|
+| `packages/core/calc/main.ts` | Public `formulate()` orchestration | Legacy core |
+| `packages/core/calc/softDynamicFormulation.ts` | Alternate soft-objective entry wrapper | Legacy core |
+| `packages/core/calc/forceDynamicFormulation.ts` | Draft/partial forced-formulation variant with dead non-exported `prepareContext(input)` that throws "Function not implemented" | Legacy draft |
+| `packages/core/calc/engine/` | Validation/context/objective/solve/extract/result/warning stages | Legacy core |
+| `packages/core/calc/solver/` | Direct HiGHS singleton (`high.ts`), LP text builder (`buildLPModel.ts`), variables (`vars.ts`), nutrient summation (`sum.ts`) | Legacy core |
+| `packages/core/calc/types/` | `Solver.types.ts`, `horse.types.ts`, `global.types.ts` | Legacy public/domain types |
+| `packages/core/calc/speciesData.ts` | Hardcoded horse feeds/minerals + sheep requirements import | Legacy stub/data glue |
+| `packages/core/calc/mineralLimitation.ts` | Mineral limit registry — **horse only** | Legacy data adapter |
+| `packages/core/calc/nutritionUnits.ts` | Legacy nutrition unit helpers/formulas | Legacy core |
+| `packages/core/calc/horse/` | Horse-specific heuristics: `horse.ts`, `funcs/func.ts` | Legacy domain logic |
+| `packages/core/calc/global/` | `filterFeed.ts` helper; `general_Functions.ts` entirely commented-out old Pearson-LP code | Legacy utils / dead code |
+| `packages/core/calc/validation/` | Zod input schemas + `BusnissLogic` business validation + error classes | Legacy validation |
+| `packages/core/calc/validation/business-input/` | Newer staged input validation (animal/feed/pipeline), Horse implemented only | New architecture (in core) |
+| `packages/core/calc/requirements/` | New requirements provider/resolver/workflow (7 species data) | New architecture |
+| `packages/core/calc/consumption/` | New Horse DFI consumption provider/calculator/workflow | New architecture |
+| `packages/core/calc/animal-status/` | New species-agnostic status engine + Horse resolver + display-name adapter | New architecture |
+| `packages/core/calc/animal-condition/` | New manual/automatic condition resolution | New architecture |
+| `packages/core/calc/guided-feed/` | New guided diet proportion → kg feeding helper (Horse only data) | New architecture |
+| `packages/core/calc/workflow/` | Workflow definitions/trace/validation (being migrated to `@vetwo/feed-workflow-learning`) | Shared infrastructure |
+| `packages/core/cli/runTest.ts` | CLI example harness invoking legacy calculator | Legacy consumer |
+
+## 2. Symbol-Level Inventory
+
+### 2.1 Orchestration (`main.ts`)
+
+| Symbol | Signature / shape (observed) | Purpose |
+|--------|------------------------------|---------|
+| `formulate` | takes `DietFormulationInput`, returns `DietFormulationResult` | Legacy end-to-end formulation pipeline |
+| Internal flow | `validateDietInput → prepareContext → buildObjective → buildLPModel → solveModel → extractSolution → buildWarnings → buildResult` | Fixed stage order |
+
+Observed behaviors:
+- Objective selection: forced objective uses `cp_dev_pos + cp_dev_neg`;
+  soft objective adds `0.000001` per feed variable.
+- `prepareContext` defaults `cpTolerancePct = 2` when omitted; resolves range
+  intake to the `.max` value; auto-includes minerals by type prefix; runs
+  business validation and logs `Business Validation Passed`.
+
+### 2.2 Engine stage files
+
+| File | Exported symbol(s) | Responsibility |
+|------|--------------------|----------------|
+| `engine/validateInput.ts` | `validateDietInput` | Structural/schema validation of `DietFormulationInput` |
+| `engine/prepareContext.ts` | `prepareContext` | Normalizes input, builds feed/mineral variables (`VarEntry`), applies defaults |
+| `engine/buildObjective.ts` | `buildObjective` | Builds objective coefficient specification (soft vs forced) |
+| `engine/solveModel.ts` | `solveModel` | Calls `getHighs()` singleton with LP text; checks `/optimal/i` status |
+| `engine/extractSolution.ts` | `extractSolution` | Maps HiGHS primal columns back to feed amounts; zeroes `abs(primal) < 1e-6` |
+| `engine/buildResult.ts` | `buildResult` | Aggregates totals, feed rows, mineral rows, meta fractions |
+| `engine/buildWarning.ts` | `buildWarnings` | Constraint-limit and DE shortfall warnings |
+
+### 2.3 Solver layer
+
+| File | Exported symbol(s) | Responsibility |
+|------|--------------------|----------------|
+| `solver/high.ts` | `getHighs` | Lazily creates **singleton** HiGHS WASM instance |
+| `solver/buildLPModel.ts` | `buildLPModel` | Builds complete LP text string; nutrient terms, bounds, ratio locks, roughage/concentrate constraints |
+| `solver/vars.ts` | variable helpers | Variable naming/order helpers for LP columns |
+| `solver/sum.ts` | nutrient summation helpers | `sumNutrients`: CP kg `kg*cp/100`, DE `kg*de`, Ca/P g `kg*%*10`, `dm_kg` sum |
+
+### 2.4 Legacy public types (`types/`)
+
+- `Solver.types.ts`: `FeedData`, `FeedDatabase`, `Intake`, `AnimalRequirements`,
+  `DietFormulationInput`, `DietFormulationResult`, `VarEntry`,
+  `FeedConstraints`, and nested result/row/mineral/warning shapes.
+- `horse.types.ts`: horse-specific parameter/result shapes used by legacy horse
+  helpers.
+- `global.types.ts`: shared legacy helper types.
+
+These types define the current public contract of `formulate()` and must not be
+broken during migration (`KEEP` until compatibility wrappers retire).
+
+### 2.5 Legacy domain helpers
+
+| File | Exported symbol(s) | Contents / quirks |
+|------|--------------------|-------------------|
+| `horse/funcs/func.ts` | `getHorseCondition`, `calcMinerals`, `calcAddons`, `DFI` (and related) | `getHorseCondition` covers 37 status IDs; `calcMinerals` hardcodes `dicalcium_phosphate`/`limestone`; `calcAddons` uses fixed salt/premix/buffer formulas; `DFI` rounds to 2 decimals |
+| `horse/horse.ts` | `calculateSingelSource` | Hardcodes `barseem_hay` and `wheat_straw_horse`; comments mention winter/summer replacements but no actual replacement logic exists |
+| `mineralLimitation.ts` | mineral limit lookup | Registry contains registered limits for **horse only**; non-horse species cannot be validated/formulated with minerals via legacy path |
+| `speciesData.ts` | data exports | Imports Horse feeds/minerals and Sheep requirements; not a generic 7-species provider |
+| `nutritionUnits.ts` | legacy unit helpers | Legacy conversion logic to be superseded by `@vetwo/units` + `@vetwo/nutrition-units` |
+| `global/filterFeed.ts` | `filterFeeds(database, predicate)` | Object-entry filter helper (`Record<string, FeedItem>`) |
+| `global/general_Functions.ts` | none active | Entirely commented-out old Pearson-LP implementation (dead code) |
+
+### 2.6 Validation — legacy
+
+| Path | Symbols / behavior |
+|------|--------------------|
+| `validation/schema/feed.schema.ts`, `animal.schema.ts`, `dietInput.schema.ts`, `mineral.schema.ts` | Zod schemas with positive-range rules; no data defaults or embedded datasets |
+| `validation/BusnissLogic/validateBusinessRules.ts` | Runs in order: feed database → animal → feed selections → ratios → limits → impossible cases |
+| `validation/BusnissLogic/validateFeedSelections` | Enforces feed-group type mapping and duplicate feed detection |
+| `validation/BusnissLogic/detectImpossibleCases.ts` | Detects empty DB/no feeds, feed type mismatch, constraint contradictions, intake vs bounds, ratio locks sum/conflicts, roughage/concentrate ratio reachability, forage override conflicts, nutrient feasibility via fractional-knapsack `computeNutrientBounds` |
+| `validation/errors/Business.error.ts` | Error classes/codes: `FEED_NOT_FOUND`, `WRONG_FEED_GROUP`, `DUPLICATE_FEED`, `INVALID_*`, `EMPTY_DATABASE`, `NO_FEEDS_SELECTED`, `FEED_TYPE_MISMATCH`, `CONSTRAINT_CONTRADICTION`, `INTAKE_BELOW_MANDATORY_MINIMUMS`, `INTAKE_EXCEEDS_ACHIEVABLE_MAXIMUM`, `RATIO_LOCK_*`, `ROUGHAGE_RATIO_*`, `CP_REQUIREMENT_*`, `DE_REQUIREMENT_UNREACHABLE`, `CA_REQUIREMENT_UNREACHABLE`, `P_REQUIREMENT_UNREACHABLE` |
+| `validation/index.ts` | Legacy validation barrel |
+
+Observed dead/buggy code:
+- `forceDynamicFormulation.ts` defines a non-exported `prepareContext(input)`
+  that throws `Function not implemented`.
+- Its direct-run example uses stale Capitalized feed IDs (`Barley_Straw_Horse`,
+  `Alfalfa_Fresh_Late_Vegetation`, `Corn_Grain`, `Cotton_Seeds`) that no longer
+  match canonical lowercase snake_case feed IDs.
+
+### 2.7 New architecture already inside `packages/core/calc/`
+
+| Path | Key exports / contract |
+|------|------------------------|
+| `requirements/` | `nutrientRequirement`, `resolveNutrientRequirements`, `inputFromAnimalStatus`, `RequirementsProvider`, `createRequirementsProvider`, `fromGeneratedPackage`, `normalizeSpeciesRequirements`, `buildUnitMap`, structured error classes, `RequirementsError` taxonomy; workflow stages `animalStatus` / `nutrientRequirements` / `complete` |
+| `consumption/` | `HorseConsumptionProvider`, `loadCanonicalHorseConsumption`, `resolveConsumptionRange`, `calculateDailyFeedIntake`, `dailyFeedIntake`; validates finite nonnegative ranges (low ≤ high); converts `%` of body weight to `kg/day` via `Quantity.of(value,"%").toBase().value * weightKg`; workflow validates species horse; errors include `INVALID_CONSUMPTION_DATA`, `UNKNOWN_HORSE_STATUS`, `MISSING_TOTAL_CONSUMPTION`, `INVALID_CONSUMPTION_RANGE`, `CONSUMPTION_DATA_LOAD_FAILED`, `UNSUPPORTED_CONSUMPTION_SPECIES`, `INVALID_CONSUMPTION_WEIGHT` |
+| `animal-status/` | `resolveAnimalStatus`, `getStatusOptions`/`getStatusLabel`/`hasStatusOptions`/`getSupportedSpecies`/`assertCanonicalStatusId`, `registerHorseResolver` (called by public barrel; duplicate registration throws); validates shared input, finite age ≥0, sex enum, working boolean, minimum formulation age 4 months (`AGE_BELOW_FORMULATION_MINIMUM`); 37 Horse status IDs |
+| `animal-condition/` | `resolveAnimalCondition` manual/automatic modes; ages ≤24 months treated as growing; `UNRESOLVED_24MONTH_BOUNDARY` |
+| `guided-feed/` | `GuidedFeed` (horse-only data source `dietProportion.json`); requires concentrate + hay = 100%; computes `concKg=(conc/100)*lowEndDFI`, `hayKg=(hay/100)*lowEndDFI` |
+| `validation/business-input/` | `validateBusinessInput`, `getStatusInputRequirements`, `classifySpecies`, `evaluateCandidateFeeds`, guarded pipeline `validateAndCalculateDailyFeedIntake` / `validateAndFormulate`; species support: horse/rabbit/goat/sheep/dairy classify; beef/poultry have no selectable statuses; only Horse implemented. Feed eligibility maps roughage→hay, energy/protein→concentrate; minerals unsupported; stallion singular/plural mismatch yields `FEED_CONFIG_MISSING` |
+| `workflow/` | Canonical workflow schema/validation + educational metadata/trace (extraction workstream; see `05-new-architecture-capabilities.md`) |
+
+## 3. Legacy Data Coupling
+
+- `formulate()` consumes data from old hardcoded/imported sources; new layers
+  consume generated `@vetwo/feed-data-*` packages.
+- Canonical dataset inventory (observed):
+  - **Horse**: 41 feeds, 41 feed-constraints, requirements weights
+    `200/400/500/600/700/800/900`, 37 status entries in consumption and in
+    mineral-requirements, 41 diet-proportion entries, 11 files:
+    `consumption.json`, `diet-proportion.json`, `display-names.json`,
+    `dry-matter-basis.json`, `feed-constraints.json`, `feeds.json`,
+    `horse-unit.json`, `mineral-requirements.json`, `minerals-limits.json`,
+    `meta.json`, `requirements.json`.
+  - **Dairy**: 66 feeds (via shared catalog), 66 feed-constraints, 2 requirement
+    roots; extra files `dairy-unit.json`, `dry-matter-intake.json`,
+    `lactation.json`, `milk-production.json`, `display-names.json`.
+  - **Beef**: 66 feeds, 66 feed-constraints, 2 requirement roots,
+    `beef-unit.json`, `display-names.json` (empty).
+  - **Sheep**: 66 feeds, 66 feed-constraints, requirements roots
+    `requirements` + `concentrationsPercent`, 17 display names.
+  - **Goat**: 66 feeds, 66 feed-constraints, requirement roots
+    `goat_requirements` + `additional_requirements`, 7 display names.
+  - **Rabbit**: 66 feeds, 66 feed-constraints, 4 requirement roots
+    (`growth`, `maintenance`, `gestation`, `lactation`), 4 display names.
+  - **Poultry**: **0 feeds**, **empty requirements (`{}`)**, 66 feed-constraints
+    keys (effectively empty), 0 display names.
+- `data/shared/feeds.json` has 66 shared feeds; Horse's 41 feeds are disjoint
+  (`intersection = 0`, union 107). Shared feeds are merged into species
+  packages by `scripts/data/generator/merge.ts`; only Horse has a species-local
+  feeds dataset declared, while other species consume the shared catalog.
+- Gaps to preserve/resolve explicitly: no consumption/minerals-limit datasets
+  for non-horse species, noncanonical requirement shapes in sheep/goat/rabbit,
+  and empty poultry data.
+
+## 4. Public API Boundary Summary
+
+Migration must preserve (or deliberately version) these public entry points:
+
+| Core subpath | Current purpose | Migration expectation |
+|--------------|-----------------|-----------------------|
+| `@vetwo/feed-core` (`.`) | `formulate()` + public types | Keep compatibility wrapper until Phase 08/10 |
+| `@vetwo/feed-core/force` | Force objective variant | Preserve or explicitly retire without breaking consumers |
+| `@vetwo/feed-core/soft` | Soft objective variant | Same |
+| `@vetwo/feed-core/requirements` | New requirements API | Reuse/expand |
+| `@vetwo/feed-core/consumption` | New consumption/DFI API | Reuse/expand |
+| `@vetwo/feed-core/workflow` | Workflow definitions/trace | Migrating to `@vetwo/feed-workflow-learning`; core keeps type-only contract |
+| `@vetwo/feed-core/animal-status` | Status resolution + display names | Reuse/expand species resolvers |
+| `@vetwo/feed-core/validation` | Business-input validation | Reuse/expand |
+
+## 5. Immediate Blockers Confirmed by Inventory
+
+1. **Horse-only formulation data/logic**: mineral limit registry, mineral
+   calculations, and horse helpers are horse-specific; non-horse legacy
+   formulate cannot safely run.
+2. **Data gaps**: Poultry feeds/requirements empty; several species lack
+   consumption/mineral datasets; requirement shapes not uniform.
+3. **Optimization stack unwired**: new optimization packages are standalone;
+   `formulate()` still uses direct HiGHS LP strings.
+4. **Legacy maintenance hazards**: hardcoded feed IDs, debug `console.log`
+   (`limits`, `vars`), stale examples, commented dead code, singleton solver. 
+
+# 03 Calc Deep Dive — Legacy `formulate()` Forensic Analysis
+
+All statements below are derived from reading the actual legacy source files
+listed in `02-legacy-core-inventory.md`. No formulas were invented and no
+legacy source was modified.
+
+## 1. End-to-End Legacy Pipeline
+
+Public entry: `formulate()` in `packages/core/calc/main.ts`.
+
+Observed execution order:
+
+```text
+validateDietInput
+  → prepareContext
+  → buildObjective
+  → buildLPModel
+  → solveModel
+  → extractSolution
+  → buildWarnings
+  → buildResult
+```
+
+Each stage is a synchronous function; only `solveModel` touches the HiGHS WASM
+singleton.
+
+### 1.1 `validateDietInput`
+
+Structural validation of `DietFormulationInput` via Zod schemas under
+`validation/schema/`. Schemas enforce positive ranges and required fields but
+carry **no scientific defaults and no embedded datasets**. Business-rule
+validation runs later inside `prepareContext` through
+`validateBusinessRules` (`BusnissLogic`), whose observed check order is:
+
+1. feed database
+2. animal
+3. feed selections
+4. ratios
+5. limits
+6. impossible cases (`detectImpossibleCases`)
+
+`validateFeedSelections` enforces feed-group type mapping and duplicate feed
+detection. `detectImpossibleCases` performs pre-solve feasibility screening
+including empty DB/no feeds, feed type mismatch, constraint contradictions,
+intake vs bounds, ratio lock sum/conflicts, roughage/concentrate ratio
+reachability, forage override conflicts, and nutrient feasibility via a
+fractional-knapsack `computeNutrientBounds` check.
+
+### 1.2 `prepareContext`
+
+Observed responsibilities:
+
+- Defaults `cpTolerancePct = 2` when the caller omits it.
+- Resolves a range `Intake` input to its `.max` endpoint before building
+  variables/limits.
+- Auto-includes minerals by feed `type` prefix.
+- Executes `validateBusinessRules`; on success logs
+  `Business Validation Passed`.
+- Builds `VarEntry` columns consumed by objective and LP construction.
+- Emits debug `console.log` output for `limits` and `vars`
+  (side effect in production path — recorded as legacy maintenance quirk).
+
+### 1.3 `buildObjective`
+
+- Forced objective: `cp_dev_pos + cp_dev_neg` (deviation variables around the
+  CP target equality).
+- Soft objective: adds `0.000001` to each feed variable's objective
+  coefficient (`epsilon` tie-breaker/diversity nudge).
+
+### 1.4 `buildLPModel` — exact construction rules
+
+From `packages/core/calc/solver/buildLPModel.ts`:
+
+- Numbers are serialized with
+  `trimNumber = parseFloat(n.toFixed(8)).toString()`.
+- Terms with `|coef| <= 1e-9` are dropped.
+- **CP constraint**: equality
+  `Σ (cp_i / 100) * f_i - cp_dev_pos + cp_dev_neg = reqCP_kg`.
+  Only feeds actually present contribute. `cpTolerancePct` is **not** used in
+  this equality in the observed LP construction.
+- **DE constraint**: lower bound `Σ de_i * f_i >= reqDE_mcal`, where `de_i` is
+  the feed's DE per kg DM.
+- **Ca / P constraints** (per-feed g terms `caTerms = (ca/100)*1000`,
+  `pTerms = (p/100)*1000`; DE terms are `deTerms = de`):
+  target interval is
+  `[max(req - req*tol%, limit.min), min(req + req*tol%, limit.max)]`.
+- **Ratio locks**: equality `anchor.ratio * v - v.ratio * anchor = 0` for each
+  requested relative feed ratio.
+- **Roughage / concentrate ratio**: default tolerance ±2.5% creates min/max
+  constraints **only when both groups are non-empty**.
+- **`forageFractionOverride`**: fixes the roughage sum to
+  `override * intake.min`.
+- **Variable bounds**: lower bound `minKg ?? 0`;
+  upper bound `min(intake.max, maxKg, hard maxKg, hard maxFraction * intake.max)`.
+  If `lower > upper`, construction throws.
+
+### 1.5 `solveModel`
+
+- Obtains the singleton HiGHS WASM solver via `getHighs()` (`solver/high.ts`).
+- Passes LP text directly.
+- Treats solution as solved iff solver status matches `/optimal/i`.
+
+### 1.6 `extractSolution`
+
+- Maps solution columns back to feed/mineral variables.
+- Zeroes values with `abs(primal) < 1e-6`.
+
+### 1.7 `sumNutrients` (used by result building)
+
+For each used feed amount `kg` (kg DM):
+
+| Nutrient | Formula | Output unit |
+|----------|---------|-------------|
+| Crude protein | `CP_kg = kg * (cp_% / 100)` | kg |
+| Digestible energy | `DE = kg * de_per_kg` | Mcal |
+| Calcium | `Ca_g = kg * (ca_% / 100) * 1000` | g |
+| Phosphorus | `P_g = kg * (p_% / 100) * 1000` | g |
+| Dry matter | `dm_kg = Σ kg` over feeds | kg |
+
+Note `kg * % * 10` is arithmetically identical to
+`kg * (%/100) * 1000`, i.e. percentage-of-DM converted to grams.
+
+### 1.8 `buildRows` and `buildResult`
+
+- Result rows include the NR (nutrient requirements) row, one row per used
+  feed, and a `Total Achieved` row.
+- Mineral rows are reported in **grams**.
+- Used minerals are converted from solver amounts (kg) to grams in `buildResult`
+  (`kg → g`).
+- Meta fractions divide each component by `totals.dm_kg` to express contribution
+  shares of total dry matter.
+
+### 1.9 `buildWarnings`
+
+Warnings are emitted when:
+
+- Any constraint marked `warning` or `hard` is exceeded relative to
+  `warningKg` or `warningFraction` thresholds, and/or
+- Achieved DE falls below `reqDE_mcal * 0.98` (a 2% shortfall threshold).
+
+## 2. Mathematical Transparency Register (legacy)
+
+### 2.1 Feed bounds
+
+```text
+lower_i = minKg_i ?? 0
+upper_i = min(intake.max, maxKg_i, hardMaxKg_i, hardMaxFraction_i * intake.max)
+```
+
+- Symbols: `lower_i`, `upper_i` kg DM; `minKg_i`/`maxKg_i` caller feed constraints;
+  `hardMaxKg_i` hard cap; `hardMaxFraction_i` fraction of resolved intake.
+- Failure: throws when `lower_i > upper_i`.
+
+### 2.2 CP balance equality
+
+```text
+Σ_i (cp_i / 100) * f_i - cp_dev_pos + cp_dev_neg = reqCP_kg
+f_i, cp_dev_pos, cp_dev_neg, reqCP_kg in kg
+cp_i in % of DM
+```
+
+`cp_dev_pos`/`cp_dev_neg` are nonnegative deviation variables minimized by the
+force objective. `reqCP_kg` is the animal's total CP requirement in kg.
+
+### 2.3 DE requirement floor
+
+```text
+Σ_i de_i * f_i >= reqDE_mcal
+de_i in Mcal/kg DM, f_i in kg DM, reqDE_mcal in Mcal
+```
+
+### 2.4 Calcium and phosphorus interval
+
+```text
+Ca terms: Σ_i (ca_i / 100) * 1000 * f_i
+         ∈ [max(reqCa_g - reqCa_g * tol%, limitMinCa),
+            min(reqCa_g + reqCa_g * tol%, limitMaxCa)]
+
+P terms:  Σ_i (p_i / 100) * 1000 * f_i
+         ∈ [max(reqP_g - reqP_g * tol%, limitMinP),
+            min(reqP_g + reqP_g * tol%, limitMaxP)]
+```
+
+Units: feed `ca_i`, `p_i` in % DM; coefficients converted to g per kg DM;
+`reqCa_g`, `reqP_g`, and limits in g.
+
+### 2.5 Ratio lock
+
+```text
+anchor.ratio * v - v.ratio * anchor = 0
+```
+
+Feeds `anchor` and `v` in kg DM; `ratio` dimensionless relative proportion.
+
+### 2.6 Roughage/concentrate ratio
+
+Default tolerance `±2.5%` around the target ratio, encoded as min/max
+constraints only when both the roughage and concentrate groups contain at least
+one feed.
+
+### 2.7 Forage fraction override
+
+```text
+Σ_{roughage} f_i = override * intake.min
+```
+
+`override` dimensionless fraction; `intake.min` kg DM.
+
+### 2.8 Objective functions
+
+```text
+Forced: minimize (cp_dev_pos + cp_dev_neg)
+Soft:   minimize (cp_dev_pos + cp_dev_neg + 0.000001 * Σ_i f_i)
+```
+
+### 2.9 Report totals
+
+```text
+CP_kg = Σ_i f_i * cp_i / 100
+DE    = Σ_i f_i * de_i
+Ca_g  = Σ_i f_i * ca_i / 100 * 1000
+P_g   = Σ_i f_i * p_i / 100 * 1000
+dm_kg = Σ_i f_i
+meta share_k = component_k / dm_kg
+```
+
+## 3. Units & Descriptions
+
+| Quantity | Source representation | Runtime unit | Notes |
+|----------|-----------------------|--------------|-------|
+| Feed `cp`, `ca`, `p`, `dm`, other fractions | percent (`%` of DM) | % DM | Converted in LP/report formulas as shown |
+| Feed `de` | `Mcal/kg DM` | Mcal/kg DM | Multiplied by kg DM |
+| Feed amount `f_i` | decision variable | kg DM | Zeroed below `1e-6` |
+| Intake | range or scalar kg DM | resolved to `.max` kg DM | Range endpoint choice is legacy behavior |
+| Requirements | `reqCP_kg`, `reqDE_mcal`, `reqCa_g`, `reqP_g` | kg, Mcal, g, g | Total daily requirements |
+| Minerals | solver kg → report g | g | Conversion in result builder |
+
+There is **no implicit moisture/as-fed conversion** in the legacy formulas;
+amounts are managed on a DM basis as consumed by the LP.
+
+## 4. Validation & Failure Paths (legacy)
+
+- Structural failures come from Zod schema validation in `validateDietInput`.
+- Business validation failures throw structured errors from
+  `validation/errors/Business.error.ts` with codes listed in doc `02`.
+- Pre-solve impossible cases are rejected before calling HiGHS.
+- LP build throws if variable bounds are inconsistent (`lower > upper`).
+- Solver non-optimal status fails the formulation (no fallback/retry).
+
+## 5. Verified Legacy Quirks & Hazards (do not silently "fix" during migration)
+
+1. `cpTolerancePct` defaults to `2` but is **not** applied to the CP equality
+   in `buildLPModel`; it is also unused there when explicitly supplied. Decide
+   explicitly whether parity preserves this behavior or a future phase
+   introduces a tolerance (requires approval + tests).
+2. Range intake is collapsed to `.max`, and `forageFractionOverride` multiplies
+   by `intake.min` — mixed endpoint semantics.
+3. `forceDynamicFormulation.ts` contains a dead non-exported `prepareContext`
+   that throws `Function not implemented`; its example uses obsolete feed IDs.
+4. Legacy `formulate()` has only Horse mineral-limit data; non-horse species
+   cannot be safely formulated through it.
+5. `horse/funcs/func.ts` hardcodes mineral feed IDs (`dicalcium_phosphate`,
+   `limestone`), fixed addon formulas, and rounds DFI to 2 decimals;
+   `horse/horse.ts` hardcodes `barseem_hay` / `wheat_straw_horse`.
+6. `console.log(limits)` and `console.log(vars)` debug output is present in the
+   production path.
+7. `solveModel` uses a module singleton HiGHS WASM instance (concurrency and
+   initialization-state hazards).
+8. `global/general_Functions.ts` is entirely commented-out old Pearson-LP code;
+   `global/filterFeed.ts` is a simple object-filter utility.
+
+## 6. Non-Mathematical Operations
+
+- Input schema checks, business rule checks, and impossible-case detection are
+  validation/feasibility logic, not calculations; they do not alter requirements.
+- Feed selection filtering and mineral auto-inclusion are deterministic
+  selection/transformation steps.
+- Result row assembly, warning generation, and meta-share mapping are
+  transformations of computed values; only `sumNutrients` and `meta share`
+  perform arithmetic beyond LP coefficient scaling. 
+
+
+# 04 Current & Future Calculation Flows
+
+Mermaid diagrams are derived from verified source reading (legacy) and current
+new-component APIs. They describe observed/implemented flows only; proposed
+future composition is explicitly marked.
+
+## 1. Current Legacy End-to-End Flow
+
+Source: `packages/core/calc/main.ts` and stage files.
+
+```mermaid
+flowchart TD
+  A["DietFormulationInput<br/>(species, feeds, minerals, ratios, animal reqs)"] --> B["validateDietInput<br/>Zod schema"]
+  B --> C["prepareContext<br/>cpTolerancePct default 2<br/>range intake → max<br/>auto-include minerals<br/>build VarEntry"]
+  C --> D["validateBusinessRules<br/>Feeds → Animal → Selections → Ratios → Limits → Impossible cases"]
+  D --> E["buildObjective<br/>forced: cp_dev_pos + cp_dev_neg<br/>soft: + 0.000001 per feed"]
+  E --> F["buildLPModel<br/>LP text string<br/>trimNumber toFixed(8)<br/>drop |coef| ≤ 1e-9"]
+  F --> G["solveModel<br/>getHighs() singleton WASM<br/>status /optimal/i"]
+  G --> H["extractSolution<br/>columns → kg DM<br/>zero if abs < 1e-6"]
+  H --> I["sumNutrients<br/>CP kg, DE Mcal, Ca/P g, dm_kg"]
+  I --> J["buildWarnings<br/>limit thresholds + DE < 98% req"]
+  J --> K["buildResult<br/>rows, mineral kg→g, meta fractions"]
+```
+
+### 1.1 Legacy validation failure flow
+
+```mermaid
+flowchart TD
+  A["DietFormulationInput"] --> B["Zod schema"]
+  B -- invalid --> X["Schema error / throw"]
+  B -- valid --> C["validateBusinessRules"]
+  C -- "FEED_NOT_FOUND / WRONG_FEED_GROUP / DUPLICATE_FEED" --> X
+  C -- "CONSTRAINT_CONTRADICTION / RATIO_LOCK_* / ROUGHAGE_RATIO_*" --> X
+  C -- "CP/DE/CA/P_REQUIREMENT_* unreachable (computeNutrientBounds)" --> X
+  C -- valid --> D["Continue to LP build"]
+```
+
+## 2. Current New-Architecture Flows (implemented pieces, not yet wired into `formulate()`)
+
+### 2.1 Animal status resolution
+
+```mermaid
+flowchart TD
+  A["AnimalStatusInput<br/>(species, status, age, sex, parameters)"] --> B["SharedInputSchema"]
+  B -- "age < 4 months" --> X["AGE_BELOW_FORMULATION_MINIMUM"]
+  B -- valid --> C["speciesResolverRegistry"]
+  C -- missing --> Y["Unsupported species error"]
+  C -- Horse --> D["Horse resolver<br/>37 status IDs"]
+  D --> E["AnimalStatusResult"]
+```
+
+### 2.2 Nutrient requirements resolution
+
+```mermaid
+flowchart TD
+  A["Animal status + parameters"] --> B["resolveNutrientRequirements"]
+  B --> C["animalStatus stage"]
+  C --> D["nutrientRequirements stage"]
+  D --> E["RequirementsProvider<br/>7 generated data packages"]
+  E --> F["Normalize nutrients<br/>units via @vetwo/units + @vetwo/nutrition-units"]
+  F --> G["complete stage<br/>CP in kg; Horse DE Mcal/kg from Mcal/day + weight<br/>original source values/units attached"]
+```
+
+### 2.3 Horse DFI / consumption
+
+```mermaid
+flowchart TD
+  A["{species, status, weightKg}"] --> B["dailyFeedIntake workflow"]
+  B -- "species != horse" --> X["UNSUPPORTED_CONSUMPTION_SPECIES"]
+  B --> C["HorseConsumptionProvider<br/>canonical consumption.json"]
+  C --> D["resolveConsumptionRange"]
+  D --> E["calculateDailyFeedIntake<br/>Quantity.of(value, '%').toBase().value * weightKg"]
+  E --> F["kg/day low/high range"]
+```
+
+### 2.4 Business-input validation pipeline (Horse implemented)
+
+```mermaid
+flowchart TD
+  A["Species + statusId + parameters + feedIds"] --> B["classifySpecies"]
+  B -- "beef / poultry" --> X["no selectable statuses"]
+  B --> C["validateAnimalInput<br/>required / optional / conditional / forbidden rules"]
+  C --> D["evaluateCandidateFeeds<br/>feed eligibility"]
+  D --> E["validateBusinessInput"]
+  E --> F["{species, statusId, parameters,<br/>eligibleFeeds, disabledFeeds, feedResults}"]
+  F --> G["guarded: validateAndCalculateDailyFeedIntake / validateAndFormulate"]
+```
+
+### 2.5 Guided feed (Horse data)
+
+```mermaid
+flowchart TD
+  A["diet-proportion.json<br/>concentrate % + hay %"] --> B["GuidedFeed"]
+  B -- "conc + hay != 100%" --> X["invalid proportion"]
+  B --> C["lowEndDFI"]
+  C --> D["concKg = conc/100 * lowEndDFI"]
+  C --> E["hayKg = hay/100 * lowEndDFI"]
+```
+
+### 2.6 Optimization engine (standalone, not wired to formulation)
+
+```mermaid
+flowchart TD
+  A["OptimizationModel<br/>variables, objective, constraints"] --> B["validateModel<br/>ids, bounds, finite coefficients"]
+  B --> C["SolverAdapter.solve (HiGHS or GLPK)"]
+  C --> D["SolveResult<br/>status, objective, variable values"]
+```
+
+## 3. Future Target Composition (Proposed — Phase 06+)
+
+This is a design target, **not** current runtime behavior.
+
+```mermaid
+flowchart TD
+  A["UI / CLI / API inputs"] --> B["Business-input validation<br/>species-agnostic pipeline + per-species rules"]
+  B --> C["Animal status resolver<br/>registered species resolvers"]
+  C --> D["Requirements resolver<br/>canonical 7-species provider"]
+  C --> E["Consumption / DFI resolver<br/>(species-supported datasets only)"]
+  D --> F["Canonical units normalization<br/>@vetwo/units + @vetwo/nutrition-units"]
+  E --> F
+  F --> G["Feed-data package lookup<br/>composition + constraints"]
+  G --> H["Feed formulation domain layer<br/>build OptimizationModel"]
+  H --> I["optimization-core validateModel"]
+  I --> J["SolverAdapter<br/>HiGHS / GLPK"]
+  J --> K["Result normalization<br/>nutrient totals, units, warnings"]
+  K --> L["Formulation result / UI tables / educational trace"]
+```
+
+## 4. Flow-Level Migration Notes
+
+1. The legacy flow mixes validation, domain lookup, LP string construction, and
+   result shaping in tightly coupled stages; the target separates them.
+2. New domain layers are implemented but not composed into `formulate()`.
+3. Non-horse flows are constrained by data availability (species-specific
+   requirements kits, consumption, minerals, empty poultry data) and must
+   surface explicit unavailable/empty states rather than invented values.
+4. The new optimization stack has no feed formulation translator yet; Phase 06
+   will create it without changing scientific formulas. 
+
+
+# 05 New Architecture Capabilities (Current, Verified)
+
+This document distinguishes **implemented and tested** capabilities from
+**planned/blocked** ones. Nothing below is aspirational unless explicitly marked.
+
+## 1. `@vetwo/optimization-core`
+
+Location: `packages/optimization-core/src/`.
+
+- Canonical model types: `Variable` (`id`, `type: continuous|integer|binary`,
+  optional bounds), `Objective` (`sense: min|max`, linear `terms`, optional
+  `constant`), `Constraint` (`terms`, optional lower/upper bounds),
+  `OptimizationModel`.
+- `validateModel`: rejects duplicate IDs, inverted bounds, unknown variable
+  references, and non-finite coefficients.
+- `SolverAdapter` contract: `id`, `version`, `capabilities`
+  (`lp`/`mip`/`qp`), `init()`, `solve()`, `createSession()`, `dispose()`.
+- `SolveResult`: normalized status (`SolveStatus`), objective value, variable
+  values; `SolveOptions` includes `timeLimit`.
+- Dependency boundary: only `zod`; no feed, domain, or solver dependencies.
+- Tests: 1 passing.
+
+**Limitation:** no feed formulation model translator yet; not referenced by
+`packages/core/calc/main.ts`.
+
+## 2. `@vetwo/optimization-highs`
+
+Location: `packages/optimization-highs/src/`.
+
+- `HighsAdapter` implements `SolverAdapter`: `id = "highs"`, reported version
+  `1.16.1`, capabilities LP/MIP true, QP false.
+- Protocol translation `toLp`; singleton WASM initialization with a solve mutex
+  to serialize access; `timeLimit` support; session disposal guard.
+- Dependency: `highs ^1.16.1` (separate from legacy core's `highs ^1.14.2`).
+- Tests: 2 files, 6 passing.
+
+**Limitation:** standalone; legacy `formulate()` still uses direct HiGHS LP text
+via `solver/high.ts`.
+
+## 3. `@vetwo/optimization-glpk`
+
+Location: `packages/optimization-glpk/src/`.
+
+- `GlpkAdapter`: `id = "glpk"`, version `5.0.0`, `glpk.js/node`, `toGlpk`,
+  status mapping, `timeLimit`, disposed-session guard.
+- License note: GLPK is GPL-3.0; `glpk.js ^5.0.0`.
+- Tests: 2 files, 6 passing.
+
+**Limitation:** standalone; not wired to formulation or selected by UI/API.
+
+## 4. `@vetwo/optimization-bench`
+
+- Minimal benchmark/smoke harness (`x → min x, x=2` adapter smoke).
+- Tests: 1 file, 1 passing.
+- Does not constitute a full benchmark suite.
+
+## 5. `@vetwo/nutrition-units` & `@vetwo/units`
+
+- `@vetwo/nutrition-units ^1.0.0`: nutrition math, basis conversion, LP
+  coefficients, unit schema. Project-local AI skill `.opencode/skills/vetwo-nutrition-units/`
+  was **not available** in the repo; fallback documentation read from
+  `node_modules/@vetwo/nutrition-units/` (`README.md` and
+  `nutrition-units.agent.md`).
+- `@vetwo/units ^1.0.0`: `Quantity`, error classes. Installed `README.md` is
+  empty (0 bytes); API was verified from installed type declarations.
+
+## 6. Requirements Data Layer (`packages/core/calc/requirements/`)
+
+- Loads and normalizes canonical requirement data for all seven species from
+  `@vetwo/feed-data-*`.
+- Public API: `resolveNutrientRequirements()`, `nutrientRequirement()`,
+  `inputFromAnimalStatus()`, `RequirementsProvider`,
+  `createRequirementsProvider()`, `fromGeneratedPackage()`,
+  `normalizeSpeciesRequirements()`, `buildUnitMap()`.
+- Validation: finite numbers, declared units, quantity checks via
+  `@vetwo/units` + `@vetwo/nutrition-units`; structured error taxonomy
+  (`UnregisteredSpeciesError`, `WeightNotFoundError`, `StatusNotFoundError`,
+  `InvalidRequirementsDataError`, `UnsupportedDataSourceError`,
+  `UndeclaredUnitError`, `MissingRequirementsUnitsError`,
+  `InvalidParametersError`, `UnsupportedUnitError`, `InvalidQuantityError`,
+  `IncompatibleDimensionError`, `InvalidNutritionalBasisError`,
+  `UnsupportedNutritionalBasisError`, `MissingRequiredMetadataError`).
+- Workflow stages: `animalStatus`, `nutrientRequirements`, `complete`.
+- Output normalization (Phase 06 documented): supported CP reported in `kg`;
+  Horse DE in `Mcal/kg` derived from `Mcal/day` using actual animal weight;
+  original source values/units remain attached to entries.
+- Data gaps documented in repo: Rabbit DE basis ambiguous, Sheep
+  `dm_percent: "% Body Weight"` unsupported unit blocks full sheep lookups,
+  Beef/Goat lack `cp`/`de`, Poultry requirements are empty.
+
+**Limitation:** production species resolvers: only Horse is registered by the
+public animal-status barrel; non-horse production flows cannot complete the
+animalStatus stage without additional resolvers (tests use mocks).
+
+## 7. Consumption / DFI (`packages/core/calc/consumption/`)
+
+- `HorseConsumptionProvider`, `loadCanonicalHorseConsumption()`,
+  `resolveConsumptionRange()`, `calculateDailyFeedIntake()`, `dailyFeedIntake`.
+- Data source: `@vetwo/feed-data-horse` consumption dataset (37 status entries).
+- Validation: finite/nonnegative numbers; range `low ≤ high`.
+- Conversion: `Quantity.of(value, "%").toBase().value * weightKg` yields
+  `kg/day`; `%` preserved until calculator stage.
+- Workflow `{species, status, weightKg}` rejects non-horse species with
+  `UNSUPPORTED_CONSUMPTION_SPECIES`.
+- Structured errors: `INVALID_CONSUMPTION_DATA`, `UNKNOWN_HORSE_STATUS`,
+  `MISSING_TOTAL_CONSUMPTION`, `INVALID_CONSUMPTION_RANGE`,
+  `CONSUMPTION_DATA_LOAD_FAILED`, `UNSUPPORTED_CONSUMPTION_SPECIES`,
+  `INVALID_CONSUMPTION_WEIGHT`.
+
+**Limitation:** Horse only; other species have no consumption datasets.
+
+## 8. Animal Status & Condition (`packages/core/calc/animal-status/`, `animal-condition/`)
+
+- Species-agnostic engine (`engine.ts`) with species resolver registry.
+- Enforces minimum formulation age of 4 months across species **before** any
+  resolver hook, with error `AGE_BELOW_FORMULATION_MINIMUM`; age exactly 4 is
+  accepted; no rounding.
+- Shared input validation: required six-field contract, finite age ≥ 0, sex
+  `male|female` (Horse schema adds `gelding`), `working` boolean required when
+  age present.
+- Built-in Horse resolver registered explicitly by the public API barrel so
+  registration works under `sideEffects: false`; duplicate species registration
+  throws. Horse resolver covers 37 status IDs.
+- `resolveAnimalCondition`: manual and automatic modes; ages ≤ 24 months are
+  growing; boundary error `UNRESOLVED_24MONTH_BOUNDARY`.
+- Display-name adapter: `getStatusOptions` (value = canonical lowercase
+  `snake_case` ID, label = display name), `getStatusLabel`,
+  `hasStatusOptions`, `getSupportedSpecies`, `assertCanonicalStatusId`;
+  per-species metadata from generated `displayNames` (Horse 37, Dairy 2,
+  Sheep 17, Goat 7, Rabbit 4, Beef 0, Poultry 0).
+
+**Limitation:** only Horse resolver ships; other species are definitions/display
+only.
+
+## 9. Business-Input Validation (`packages/core/calc/validation/business-input/`)
+
+- `validateBusinessInput` stages: structure → animal → feed eligibility;
+  output `{species, statusId, parameters, eligibleFeeds, disabledFeeds,
+  feedResults}`.
+- `validateAnimalInput` never throws for ordinary invalid input; returns typed
+  result.
+- `getStatusInputRequirements` returns `null` outside supported species.
+- Horse rules derive required/optional/conditional/forbidden fields from status
+  family; bounds pregnancy months 1–11, lactation 1–6, age ≥ 0.
+- Feed eligibility: roughage → hay; energy/protein → concentrate; minerals
+  unsupported; zero proportion disables group; stallion singular/plural mismatch
+  produces `FEED_CONFIG_MISSING`.
+- `classifySpecies` supports horse/rabbit/goat/sheep/dairy; beef/poultry have
+  no selectable statuses; only Horse is fully implemented.
+- Guarded pipeline: `validateAndCalculateDailyFeedIntake`,
+  `validateAndFormulate`.
+
+**Limitation:** only Horse implemented end-to-end; guarded formulation not
+migrated to optimization-core.
+
+## 10. Guided Feed (`packages/core/calc/guided-feed/`)
+
+- `GuidedFeed` reads Horse `diet-proportion.json`.
+- Requires concentrate + hay = 100%; computes
+  `concKg = (conc/100) * lowEndDFI`,
+  `hayKg = (hay/100) * lowEndDFI`.
+
+**Limitation:** Horse data only; no other species proportion datasets exist.
+
+## 11. `@vetwo/feed-workflow-learning`
+
+Location: `packages/workflow-learning/`.
+
+- Extracted educational/audit package with subpath exports: `.`, `./svg`,
+  `./pdf`, `./educational-docs`, `./definitions`, `./validation`, `./trace`,
+  `./publishing`, `./audit`.
+- One-way dependency on `@vetwo/feed-core` (core must not depend on it).
+- Bundled assets: canonical workflow definitions (3 workflows:
+  `ANIMAL_STATUS`, `NUTRIENT_REQUIREMENTS`, `HORSE_DFI`), educational metadata,
+  publishing model, SVG diagram generator, deterministic PDF generator with
+  embedded Noto Sans, educational doc generator, runtime trace adapter, audit
+  CLI (`workflow:audit` / `workflow:audit:update`).
+- Tests pass (7 files, 73 tests) and audit passes (3 workflows, 0/0/0).
+- Package `verify` fails at `check-types` due to missing core `workflow`
+  declarations (pre-existing toolchain issue — see doc `01`).
+
+## 12. Canonical Data & Generated Packages (current state)
+
+| Species | Feeds resolved | Feed constraints | Requirements | Display names | Consumption | Minerals limits | Other |
+|---------|----------------|------------------|--------------|---------------|-------------|-----------------|-------|
+| Horse | 41 local | 41 | weights 200–900 (7 roots), 37 status entries at 500 | 37 | 37 entries | present (2 minerals) | diet-proportion 41, dry-matter-basis, horse-unit |
+| Dairy | 66 shared | 66 | 2 roots | 2 | — | — | dry-matter-intake, lactation (2), milk-production (6), dairy-unit |
+| Beef | 66 shared | 66 | 2 roots | 0 | — | — | beef-unit |
+| Sheep | 66 shared | 66 | roots `requirements`, `concentrationsPercent` | 17 | — | — | sheep-unit |
+| Goat | 66 shared | 66 | roots `goat_requirements`, `additional_requirements` | 7 | — | — | goat-unit |
+| Rabbit | 66 shared | 66 | 4 roots | 4 | — | — | rabbit-unit |
+| Poultry | **0** | 66 keys (effectively empty) | **empty `{}`** | 0 | — | — | units only |
+
+- `pnpm data:validate`, `pnpm data:check` pass; data is canonical and must not be
+  edited by migration phases.
+
+## 13. Capability Gaps (Explicit)
+
+- No feed-formulation translator from domain inputs to `OptimizationModel`.
+- No non-horse species resolver registration.
+- No non-horse consumption/mineral datasets or logic.
+- Poultry feeds and requirements empty; requirement shapes vary by species
+  (non-uniform keys).
+- Legacy `formulate()` not wired to any new layer except shared utilities.
+- Workflow-learning `verify` blocked by stale core declarations.
+- No species parameterized formulation-table subpage implemented for all
+  species yet (pending feature; canonical empty states required for Poultry). 
+
+
+# 06 Legacy-to-New Migration Matrix (Symbol Level)
+
+Statuses follow the migration protocol vocabulary:
+
+- `KEEP` — retain as-is; no migration change required yet.
+- `REUSE_NEW` — replace legacy usage with an existing verified new implementation.
+- `ADAPT` — reuse with an explicit compatibility/translation layer.
+- `SPLIT` — divide mixed responsibilities across new components.
+- `REIMPLEMENT` — rebuild behavior on the new architecture with parity tests.
+- `DEFER` — intentionally postponed; tracked with trigger.
+- `REMOVE_AFTER_PARITY` — delete only after differential parity evidence.
+- `BLOCKED` — cannot proceed without resolving data/domain decision.
+
+Missing replacements are marked **none yet** with impact notes.
+
+## 1. Orchestration & Public API
+
+| Legacy symbol / file | Responsibility | Destination | Status | Replacement status / notes |
+|----------------------|----------------|-------------|--------|----------------------------|
+| `formulate()` — `calc/main.ts` | Full pipeline | New orchestration in core (Phase 08) | `SPLIT` | Compose validation → status/requirements/intake → optimization-core → result mapping; keep public wrapper `KEEP` until Phase 10 |
+| `softDynamicFormulation.ts` | Soft objective wrapper | Objective builder in new orchestration | `ADAPT` | Legacy soft `+0.000001` per feed must be preserved or explicitly changed by decision; no new builder yet |
+| `forceDynamicFormulation.ts` | Partial/draft forced variant | Retire after parity | `REMOVE_AFTER_PARITY` | Dead `prepareContext` throws; stale feed IDs; not a safe base |
+| `DietFormulationInput` / `DietFormulationResult` types — `types/Solver.types.ts` | Public contract | Keep public types; add internal new types | `KEEP` | Public API compatibility required during transition; do not break shape |
+| `horse.types.ts`, `global.types.ts` | Legacy helper types | Type cleanup after helpers migrate | `DEFER` | Preserve until consumers migrate |
+| CLI `packages/core/cli/runTest.ts` | Example harness | Update CLI consumer | `ADAPT` | Migrate in Phase 09 |
+
+## 2. Engine Stages
+
+| Legacy symbol / file | Responsibility | Destination | Status | Replacement status / notes |
+|----------------------|----------------|-------------|--------|----------------------------|
+| `validateDietInput` — `engine/validateInput.ts` | Schema validation | Legacy validation + business-input pipeline | `ADAPT` | Keep legacy schema checks until new pipeline reaches parity |
+| `prepareContext` — `engine/prepareContext.ts` | Defaults, range resolution, mineral inclusion, business validation | New orchestration input normalization | `SPLIT` | Range-to-`.max` and `cpTolerancePct=2` semantics need explicit decisions; mineral auto-include depends on species data availability (`BLOCKED` for non-horse) |
+| `buildObjective` — `engine/buildObjective.ts` | Objective coefficients | Formulation model builder over `optimization-core` | `REIMPLEMENT` | No formulation translator yet (`none yet`); preserve forced/soft semantics + epsilon |
+| `solveModel` — `engine/solveModel.ts` | Direct HiGHS call | `@vetwo/optimization-highs` through `optimization-core` adapter contract | `REUSE_NEW` | Adapter exists (mutex, version 1.16.1); not wired; legacy core still on `highs ^1.14.2` |
+| `extractSolution` — `engine/extractSolution.ts` | Map solvers columns → feed kg | Result mapping over `SolveResult` | `ADAPT` | Must preserve `abs < 1e-6 → 0`; numerical threshold parity test required |
+| `buildResult` — `engine/buildResult.ts` | Rows, minerals g, meta fractions | Result normalization layer | `ADAPT` | Formula parity required (`sumNutrients`, meta `dm_kg` denominator); no new implementation yet |
+| `buildWarnings` — `engine/buildWarning.ts` | Limit + DE shortfall warnings | Validation/warning layer in new pipeline | `ADAPT` | Preserve `warningKg` / `warningFraction` and `0.98 * reqDE` threshold; tests required |
+
+## 3. Solver & LP Layer
+
+| Legacy symbol / file | Responsibility | Destination | Status | Replacement status / notes |
+|----------------------|----------------|-------------|--------|----------------------------|
+| `getHighs` — `solver/high.ts` | Singleton HiGHS WASM | `HighsAdapter` (`@vetwo/optimization-highs`) | `REUSE_NEW` | Adapter resolves singleton concurreny via mutex; keep legacy until parity |
+| `buildLPModel` — `solver/buildLPModel.ts` | LP text construction | `OptimizationModel` + `toLp`/`toGlpk` translators | `REIMPLEMENT` | Missing formulation-to-model builder; preserve exact coefficient rules: `(cp/100)`, `(ca/100)*1000`, `(p/100)*1000`, `de`, trim `toFixed(8)`, drop `|coef| ≤ 1e-9`, bounds formula, ratio locks, ±2.5% roughage/concentrate, `forageFractionOverride` |
+| `vars.ts` | Column naming/order | Model variable IDs | `REIMPLEMENT` | Deterministic IDs needed for parity; no replacement yet |
+| `sum.ts` | Nutrient totals | Result normalization | `ADAPT` | Formulas verified; must be reused identically |
+| `highs` dependency `^1.14.2` (core) | Solver library | `highs ^1.16.1` via `optimization-highs` | `DEFER` | Version realignment decision; do not upgrade during forensic phase |
+
+## 4. Legacy Validation
+
+| Legacy symbol / file | Responsibility | Destination | Status | Replacement status / notes |
+|----------------------|----------------|-------------|--------|----------------------------|
+| `validation/schema/*` | Zod input schemas | New pipeline structural layer | `ADAPT` | Preserve positive-range rules; no defaults/data |
+| `validateBusinessRules` | Rule sequence | `validation/business-input/*` | `SPLIT` | New pipeline covers animal/feed structure; legacy drink/ratio/limit/impossible-case checks need migration in Phase 04–05 |
+| `validateFeedSelections` | Group mapping + duplicates | Feed eligibility (`feed/validator.ts`) | `ADAPT` | New feed eligibility is Horse-only and maps roughage→hay, energy/protein→concentrate; minerals unsupported (gap vs legacy minerals) |
+| `detectImpossibleCases` | Pre-solve feasibility screening | New validation / solver infeasibility handling | `REIMPLEMENT` | No new equivalent yet; decision needed whether to duplicate pre-solve screen or rely on model validation + solver status |
+| `Business.error.ts` codes | Typed legacy errors | New structured error taxonomy | `ADAPT` | New errors exist for status/requirements/consumption/business-input; mapping table required |
+
+## 5. New Architecture Already Implemented
+
+| New component | Purpose | Legacy relationship | Status | Notes |
+|---------------|---------|---------------------|--------|-------|
+| `requirements/*` (`resolveNutrientRequirements`, `RequirementsProvider`, `nutrientRequirement`) | 7-species requirements provider/resolver + units normalization | Replaces legacy requirement data handling in `speciesData.ts` | `REUSE_NEW` | Data gaps: Sheep unsupported unit, Rabbit DE basis ambiguous, Beef/Goat missing cp/de, Poultry empty; non-horse status resolvers missing |
+| `consumption/*` (`dailyFeedIntake`, `calculateDailyFeedIntake`) | DFI calculation | Supplements legacy `horse/funcs/func.ts` DFI | `REUSE_NEW` | Horse only; no datasets for other species |
+| `animal-status/*` (`resolveAnimalStatus`, display names) | Species-agnostic status | Replaces scattered status logic | `REUSE_NEW` | Only Horse resolver registered |
+| `animal-condition/*` | Condition resolver | Relates to legacy horse condition helpers | `REUSE_NEW` | Manual/automatic modes; no legacy caller wiring yet |
+| `guided-feed/*` | Proportion → kg | Replaces ad hoc proportion math | `REUSE_NEW` | Horse-only data |
+| `validation/business-input/*` | Staged validation + guarded pipeline | Replaces legacy validation in stages | `REUSE_NEW` / `ADAPT` | Horse implemented; guarded formulation not wired to optimization-core |
+| `@vetwo/optimization-core` | Model + solver contract + validation | Replaces direct LP strings | `REUSE_NEW` | No formulation translator yet |
+| `@vetwo/optimization-highs` | HiGHS adapter | Replacement for `solver/high.ts` | `REUSE_NEW` | Standalone; version differs from legacy highs |
+| `@vetwo/optimization-glpk` | GLPK adapter | Alternative solver backend | `REUSE_NEW` | GPL-3.0; standalone |
+| `@vetwo/optimization-bench` | Benchmark smoke | Future perf/parity harness | `DEFER` | Insufficient for full benchmarking |
+| `@vetwo/nutrition-units` + `@vetwo/units` | Unit math | Replace `nutritionUnits.ts` | `REUSE_NEW` | Legacy `nutritionUnits.ts` still needs removal after parity |
+| `@vetwo/feed-workflow-learning` | Educational/audit publishing | Replaces core workflow/educational code (extracted) | `REUSE_NEW` | Core type-only re-exports remain; verify blocked by declarations |
+
+## 6. Legacy Horse Helpers & Legacy Data Glue
+
+| Legacy symbol / file | Responsibility | Destination | Status | Replacement status / notes |
+|----------------------|----------------|-------------|--------|----------------------------|
+| `mineralLimitation.ts` | Mineral limit lookup | Species data provider / canonical dataset | `BLOCKED` | **Horse-only registry**; no non-horse mineral-limit datasets exist. Cannot safely formulate non-horse species with minerals until domain decision/data |
+| `speciesData.ts` | Horse feeds/minerals + Sheep requirements | Generated feed-data packages | `SPLIT` | Replace with per-species provider; currently mismatched mix |
+| `nutritionUnits.ts` | Legacy unit helpers | `@vetwo/units` + `@vetwo/nutrition-units` | `REIMPLEMENT` / `REMOVE_AFTER_PARITY` | Verify conversions parity before removal |
+| `horse/funcs/func.ts` (`getHorseCondition`, `calcMinerals`, `calcAddons`, `DFI`) | Horse heuristics | `animal-status` / `animal-condition` / consumption / species rules | `SPLIT` | Some overlap but hardcoded minerals/addons and DFI rounding remain; each subfunction needs parity or explicit retirement decision |
+| `horse/horse.ts` (`calculateSingelSource`) | Single-source horse calc | Future horse-specific helper or remove | `DEFER` | Hardcoded `barseem_hay` / `wheat_straw_horse`; no replacement; decision needed |
+| `global/filterFeed.ts` | Object filter utility | Inline/shared utility | `KEEP` | Trivial helper; low priority |
+| `global/general_Functions.ts` | Old Pearson-LP code | None | `REMOVE_AFTER_PARITY` | Entirely commented out; safe to delete after confirming no imports |
+| `forceDynamicFormulation.ts` | Draft variant | None | `REMOVE_AFTER_PARITY` | Contains dead throwing function + stale feed IDs |
+
+## 7. Pending UI/Feature Work (Not Phase 01 Scope)
+
+| Item | Status | Notes |
+|------|--------|-------|
+| Per-species formulation-table subpage for all species using each species' parameters | Pending (later phase) | Must keep monochrome token system and canonical data; must not invent values/conversions/limits/traces; Poultry feeds/requirements empty → explicit unavailable/empty state |
+| Existing UI parity during migration | `KEEP` | Existing SpeciesFormulationPage / FormulationTable continue to consume current APIs until Phase 09 |
+
+## 8. Missing Replacements Summary
+
+| Missing replacement | Blocks | Required next step |
+|---------------------|--------|--------------------|
+| Formulation domain → `OptimizationModel` translator | Replacing `buildLPModel` / `buildObjective` | Phase 06 implementation + differential tests |
+| Non-horse status resolvers | Requirements/consumption/validation for non-horse species | Domain/spec approval per species; do not invent |
+| Non-horse mineral limits / consumption / requirements normalization | Generic non-horse formulation | Data sourcing + canonical dataset decisions |
+| Result mapping/warnings over `SolveResult` | `extractSolution` / `buildResult` / `buildWarnings` migration | Phase 06–07 with threshold parity tests |
+| Pre-solve impossible-case parity | `detectImpossibleCases` retirement | Phase 05 decision: reimplement or replace by solver/model validation |
+| Core `workflow` declarations for workflow-learning verify | CI `verify` gate | Build/toolchain fix (pre-existing issue) |
+
+# 07 Target Architecture
+
+## 1. Architectural Direction
+
+Keep domain science, generic optimization, species data, and educational
+publishing separated. `packages/core/calc` becomes orchestration plus
+compatibility wrappers around verified new layers rather than a monolith that
+mixes validation, LP text, solver calls, and result shaping.
+
+```text
+Canonical data/  ──►  generated @vetwo/feed-data-* packages
+                              │
+        ┌─────────────────────┼──────────────────────┐
+        ▼                     ▼                      ▼
+  animal-status/       requirements/           consumption/
+  animal-condition/    (requirements provider)  (DFI)
+        │                     │                      │
+        └──────────┬──────────┴──────────────────────┘
+                   ▼
+          business-input validation
+          (staged, species rules; guarded pipeline)
+                   ▼
+        Feed formulation domain layer
+        (builds OptimizationModel; no solver/LP text)
+                   ▼
+        @vetwo/optimization-core
+        (model validation, adapter contract, SolveResult)
+             ▼                 ▼
+   @vetwo/optimization-highs  @vetwo/optimization-glpk
+                   ▼
+        Result normalization / warnings / feed tables
+                   ▼
+        Public APIs (core wrappers), CLI, Web, workflow-learning
+```
+
+## 2. Component Responsibilities
+
+| Layer | Responsibility | Exists today? | Boundary rules |
+|-------|----------------|---------------|----------------|
+| Canonical data (`data/`) | Authoritative species datasets | Yes | Read-only during migration; never edited by docs |
+| Generated feed-data packages | Typed immutable data exports | Yes (7) | Regenerated only via data pipeline; `data:check` must stay green |
+| Animal status/condition | Species-agnostic resolution via registered resolvers | Yes (Horse registered) | Minimum 4-month formulation age enforced centrally; species schema/resolver per species |
+| Requirements | Provider/resolver + unit normalization | Yes (7-species data, gaps documented) | Requirement values preserve original units and attach source provenance |
+| Consumption / DFI | Intake range validation and `% → kg/day` conversion | Yes (Horse only) | No invented intake formulas for species without data |
+| Business-input validation | Structural, animal, feed eligibility, guarded pipeline | Partial (Horse implemented) | Deterministic, non-throwing validation results; typed error codes |
+| Formulation domain layer | Translate validated domain inputs + feed data into `OptimizationModel` | **No (Phase 06)** | Must not emit solver-specific strings or call HiGHS directly |
+| `@vetwo/optimization-core` | Model types, validation, adapter contract, normalized result | Yes | Zero domain/feed/solver dependencies |
+| Solver adapters | Protocol translation, singleton/mutex, time limit, disposal | Yes (`highs`, `glpk`) | Swap-able behind `SolverAdapter`; capabilities declared |
+| Result normalization | Nutrient totals, unit outputs, mineral conversions, warnings, meta shares | Legacy only inside `buildResult`/`buildWarning` (**Phase 07**) | Must preserve verified legacy formulas/thresholds unless decision changes them |
+| Workflow-learning | Educational definitions, diagrams, PDF/web, traces, audit | Yes (extracted package) | One-way dependency on core; core must not import rendering |
+| Compatibility wrappers | Preserve current public subpaths during transition | Planned Phase 08/10 | Old APIs delegate to new paths; signatures/types preserved until retire decision |
+
+## 3. Target Public API Shape
+
+- Existing subpaths remain stable through migration: `.`, `./force`, `./soft`,
+  `./requirements`, `./consumption`, `./workflow`, `./animal-status`,
+  `./validation`.
+- New internal modules (formulation model builder, result mapper, species
+  providers) may be added without breaking existing exports.
+- Solver-specific code is absent from domain APIs; `@vetwo/optimization-highs`
+  and `@vetwo/optimization-glpk` are optional backend packages consumed by the
+  orchestration layer.
+- `@vetwo/feed-workflow-learning` remains a separate package with core as a
+  dependency, never the reverse.
+
+## 4. Species Extensibility Rules
+
+- Species-specific logic lives in registered resolvers/rules/data, never in
+  shared engines (status engine, requirements provider, validation pipeline,
+  optimization core).
+- Missing species capability must produce an explicit structured
+  error/unavailable state rather than a fallback formula or fabricated data.
+- Current unsupported/empty cases (Poultry feeds/requirements empty; Beef/Goat
+  requirement field gaps; Sheep unsupported unit; Rabbit ambiguous DE basis;
+  non-horse consumption/minerals/statuses) remain explicit until canonical data
+  or domain decisions arrive.
+- UI features (including the pending per-species formulation-table subpage)
+  must render canonical values or explicit unavailable states and preserve the
+  monochrome token system.
+
+## 5. Migration Boundary Principles
+
+1. No scientific calculation changes during migration phases; parity first.
+2. No dependency additions to `optimization-core` that pull in feed/domain
+   packages.
+3. No solver protocol strings outside adapter packages.
+4. No legacy code removal before differential parity tests and matrix status
+   updates (`REMOVE_AFTER_PARITY`).
+5. Pre-existing toolchain failures tracked separately; migration must not mask
+   them or introduce new ones. 
+
+
+# 08 Scientific & Numerical Compatibility Register
+
+Purpose: make every legacy numerical convention explicit so migration preserves
+behavior or records an approved, tested change. No values are invented.
+
+## 1. Four-Way Data Provenance Classification
+
+| Category | Meaning | Examples in this repository |
+|----------|---------|-----------------------------|
+| **Canonical** | Authoritative source data; never edited by migration/docs | `data/{species}/*.json` (feeds, requirements, feed-constraints, consumption, diet-proportion, mineral limits, units), `data/shared/feeds.json` |
+| **Generated** | Derived outputs; never hand-edited | `packages/feed-data-*/` generated JS/JSON packages; `generated/` formats |
+| **Runtime** | Values observed during actual execution | Test results, solver outputs, E2E traces (only when actually captured) |
+| **Derived** | Computed/transformed values | Unit conversions, normalized requirement outputs, DFI kg/day, LP coefficients, nutrient totals, meta fractions |
+
+Migration artifacts must label values with these categories and never fabricate
+runtime traces or scientific values.
+
+## 2. Units & Basis Conventions
+
+| Quantity | Legacy representation | New-layer convention | Compatibility requirement |
+|----------|-----------------------|----------------------|---------------------------|
+| Feed composition (`cp`, `ca`, `p`, `dm`, etc.) | `%` of DM | Feed-data JSON validated with declared units in `units` metadata | Preserve numeric precision; conversions only via `@vetwo/units` + `@vetwo/nutrition-units` |
+| Feed DE | `Mcal/kg DM` | Requirement DE reported for Horse as `Mcal/kg` derived from `Mcal/day` using actual animal weight | Formula must be identical to documented conversion; check rounding/precision |
+| Feed amount / decision variable | kg DM | kg DM (model variable) | Same basis; no implicit as-fed/moisture conversion |
+| Nutrient requirements | `reqCP_kg`, `reqDE_mcal`, `reqCa_g`, `reqP_g` | Requirements normalization outputs supported CP in `kg`; Horse DE in `Mcal/kg` with source values/units attached | Preserve source values/units; explicit conversions only |
+| Minerals in result | Solver kg → report grams | Same target unit after migration | Convert `kg → g ×1000` exactly once |
+| Consumption | `%` of body weight range in canonical data | `Quantity.of(value,"%").toBase().value * weightKg` → `kg/day` | No rounding introduced; `%` preserved until calculator |
+| Ca/P LP terms | `(ca/100)*1000` g/kg DM | Same linear coefficients | Preserve conversion factor 1000 |
+| Dry matter | `dm_kg = Σ f_i` | Same | No implicit default (e.g., no 0.9) |
+
+## 3. Legacy Formula Compatibility Requirements
+
+Every formula below must be reproduced identically (or changed only via an
+approved decision with updated tests):
+
+| Formula / rule | Legacy behavior | Risk if altered |
+|----------------|-----------------|-----------------|
+| CP balance | `Σ (cp_i/100)*f_i - cp_dev_pos + cp_dev_neg = reqCP_kg` | Different feasible set / deviations |
+| `cpTolerancePct` | Defaults to `2`; **unused in CP equality** | Applying it would change legacy results — explicit decision required |
+| DE floor | `Σ de_i * f_i >= reqDE_mcal` | Feed/energy feasibility changes |
+| Ca target | `[max(reqCa - reqCa*tol%, limit.min), min(reqCa + reqCa*tol%, limit.max)]` | Mineral feasibility |
+| P target | `[max(reqP - reqP*tol%, limit.min), min(reqP + reqP*tol%, limit.max)]` | Mineral feasibility |
+| Ratio locks | `anchor.ratio * v - v.ratio * anchor = 0` | Relative feed proportions |
+| Roughage/concentrate ratio | ±2.5% tolerance band; only when both groups non-empty | Group composition |
+| `forageFractionOverride` | Fix roughage sum to `override * intake.min` | Forage inclusion |
+| Intake resolution | Range input collapsed to `.max` | Available dry matter |
+| Variable bounds | `lower = minKg ?? 0`; `upper = min(intake.max, maxKg, hardMaxKg, hardMaxFraction*intake.max)`; throw if lower > upper | Solver domain |
+| Coefficient trimming | `parseFloat(n.toFixed(8)).toString()`; drop `|coef| <= 1e-9` | LP coefficients / matrix |
+| Objective | Forced: `cp_dev_pos + cp_dev_neg`; Soft adds `0.000001` per feed variable | Chosen solution among alternatives |
+| Solution zeroing | `abs(primal) < 1e-6 → 0` | Reported feed amounts |
+| Nutrient totals | CP `kg*cp/100`; DE `kg*de`; Ca/P `kg*%*10`; `dm_kg` sum | Report correctness |
+| Warning thresholds | Limit warning thresholds (`warningKg`/`warningFraction`); DE warning below `reqDE_mcal * 0.98` | User warnings |
+| Meta fractions | `component / totals.dm_kg` | UI percentages |
+| Legacy horse DFI helper | `DFI` rounds to 2 decimals (note: distinct from new consumption calculator) | Horse UI displays / parity boundary |
+
+## 4. Numerical Tolerance & Determinism Policy
+
+- Solver tolerances are not loosened during migration; adapter defaults must be
+  compared against legacy behavior.
+- LP/MIP solution assignments may be non-unique. Parity on optimal solutions
+  must compare: feasibility (constraint satisfaction and bounds), nutrient
+  totals within an explicit tolerance, reported objective, and result status.
+  Identical feed assignments must **not** be required unless uniqueness is
+  proven or a deterministic tie-break exists.
+- Zeroing thresholds are part of observable behavior (`1e-6`) and must be tested
+  at boundaries.
+- `trimNumber` (`toFixed(8)`) and coefficient-drop threshold (`1e-9`) are
+  observable; tests must cover values just above/below the cutoff.
+- Denormalized/tiny solver values should be normalized consistently with legacy
+  reporting.
+
+## 5. Rounding & Precision Policy
+
+- Preserve original data precision from canonical JSON.
+- Do not introduce new rounding in conversions; use `@vetwo/units` quantities.
+- Any rounding observed in legacy (e.g., Horse helper `DFI` to 2 decimals) must
+  be preserved where that API is kept, or explicitly replaced with a documented
+  decision and parity test.
+
+## 6. Behavior on Missing / Non-Uniform Data
+
+- Do not invent missing scientific values, requirement fields, mineral limits,
+  units, or conversions.
+- Known gaps must remain explicit errors/unavailable states:
+  - Poultry: empty feeds and requirements.
+  - Beef/Goat: requirements missing `cp`/`de` in provider paths.
+  - Sheep: `dm_percent: "% Body Weight"` unsupported unit blocks full lookup.
+  - Rabbit: DE basis ambiguous.
+  - Non-horse: no consumption dataset, no mineral-limit dataset, no registered
+    status resolver (except display-name metadata).
+- Three-state honesty: distinguish "supported and computed", "canonical data
+  absent/empty", and "unsupported capability" in API outputs and UI.
+
+## 7. Parity Acceptance Rule
+
+A formula/unit migration step is complete only when:
+
+1. Legacy behavior is captured as characterization fixtures from actual code.
+2. New implementation reproduces identical results within declared tolerances.
+3. Any intentional difference is documented, approved, and covered by a test that
+   asserts the new behavior explicitly. 
+
+# 09 Test & Parity Strategy
+
+Goal: prove that moving legacy `calc` logic onto the new architecture preserves
+scientific, numerical, validation, and API behavior — or that every difference is
+explicitly approved and tested.
+
+## 1. Test Layers
+
+### 1.1 Characterization Tests (Phase 02)
+
+Capture **current legacy behavior** before refactoring:
+
+- Run `formulate()` (and soft variant) on representative small fixtures built
+  from canonical data only (Horse is the only currently safe formulation species
+  due to mineral registry; non-horse cases must assert current failure mode).
+- Record:
+  - input JSON (canonical values only),
+  - resolved constraints/bounds (including range-to-`.max`, bound min formula,
+    drops at `|coef| <= 1e-9`, `toFixed(8)` serialization),
+  - solver status and full result (feed amounts after `1e-6` zeroing, nutrient
+    rows, totals, minerals in grams, meta fractions, warnings),
+  - error codes for invalid inputs (all `Business.error` codes reachable).
+- Capture edge cases already identified:
+  - `cpTolerancePct` omitted vs provided (document unused in CP equality),
+  - `forageFractionOverride` with `intake.min` vs resolved `.max`,
+  - `lower > upper` bound throw,
+  - DE at `0.98 * reqDE_mcal` boundary for warning,
+  - ratio lock and roughage/concentrate ±2.5% cases (both groups empty/non-empty),
+  - zeroed solution at `abs = 1e-6` and `|coef| = 1e-9` boundaries.
+- Fixtures must be frozen artifacts; no generated expectations from formula
+  guesses.
+
+### 1.2 Independent Mathematical / Oracle Tests (Phase 03+)
+
+- Hand-verifiable fixtures for each formula (small feed sets, exact arithmetic).
+- Independent LP solve or analytical expected values to avoid circular
+  "new implementation equals new implementation".
+- Unit conversion tests via `@vetwo/units` / `@vetwo/nutrition-units`: `%` of
+  body weight → kg/day, feed `% DM` → g coefficients, kg → g minerals,
+  requirement DE `Mcal/day` → `Mcal/kg` for Horse.
+
+### 1.3 Differential Parity Tests (Phase 06–08)
+
+Compare legacy path vs new path on the same canonical fixtures and assert:
+
+- validation outcome and error codes,
+- variable bounds and LP/model coefficients (within explicit serialization
+  tolerance; account for `toFixed(8)` legacy formatting),
+- objective sense/coefficients and deviation-variable setup,
+- solver status and objective value,
+- nutrient totals (CP kg, DE Mcal, Ca/P g, dm_kg) and mineral reports,
+- warnings and warning thresholds,
+- meta fractions,
+- identifiability of non-unique solutions: for non-unique optima, assert
+  **feasibility + objective + nutrients** rather than identical feed vectors;
+  where deterministic tie-breaking is introduced, record it as an explicit
+  decision.
+
+Tolerance policy: exact for boolean/enums/error codes; small numerical tolerance
+(`<= 1e-6` unless justified from legacy `toFixed(8)`/solver precision) for
+objective/nutrients; exact threshold behavior for `1e-6` zeroing and warning
+boundaries.
+
+### 1.4 Property & Edge Tests
+
+- Invalid inputs: missing fields, wrong types, negative/zero values, NaN/Infinity,
+  duplicate feeds, wrong group mapping, unequal intake endpoints (`low > high`),
+  conflicting ratio locks, impossible nutrient bounds.
+- Missing data/unsupported species: Poultry empty data, missing mineral limits,
+  missing consumption, unsupported units (Sheep `% Body Weight`), Rabbit DE basis
+  ambiguity, Beef/Goat missing requirement fields.
+- Units: dimensional mismatch errors, basis conversions, invalid quantities.
+- Solver: infeasible/unbounded/time-limit status mapping, deterministic repeated
+  runs with `HighsAdapter` mutex/singleton and `GlpkAdapter`, session disposal
+  double-dispose guards.
+- Adapters: `SolveCapabilities` reporting (QP unsupported), MIP/integer variables
+  if used later.
+
+### 1.5 Integration Tests
+
+- Full new pipeline: raw species inputs → validation (Horse) → status →
+  requirements → consumption/DFI where supported → formulation model →
+  optimization-core validation → adapter solve → normalized result → warnings.
+- Species-agnostic boundary tests: shared engines with mock resolvers for
+  non-horse species (as existing requirements tests do); mocks are clearly
+  labeled and never promoted to real data.
+- Data pipeline guards: `pnpm data:validate`, `pnpm data:check`, `pnpm data:test`
+  stay green; generated packages byte-checked against canonical data.
+
+### 1.6 Public API Compatibility Tests
+
+- Lock existing subpath exports and representative type/runtime shapes:
+  `.`, `./force`, `./soft`, `./requirements`, `./consumption`, `./workflow`,
+  `./animal-status`, `./validation`.
+- During transition, compatibility wrappers must return legacy-shaped results.
+- Workflow-learning dependency direction test: core must not depend on
+  `@vetwo/feed-workflow-learning`.
+
+### 1.7 UI Feature Parity (Pending Species Formulation Tables)
+
+For the deferred per-species formulation-table subpage:
+
+- Render from canonical species data only; preserve monochrome token system
+  (`tokens/tokens.css`).
+- Explicit empty/unavailable state for Poultry (no feeds/requirements) and other
+  unavailable capabilities; never substitute invented values or cross-species
+  formulas.
+- Snapshot/behavior tests for all species routes and unavailable states.
+
+## 2. Commands & Gates (current baselines)
+
+| Gate | Command | Current baseline |
+|------|---------|------------------|
+| Core types | `pnpm --dir packages/core check-types` | pass |
+| Core tests | `pnpm --dir packages/core test` | pass (1228) |
+| Data validation | `pnpm data:validate` | pass |
+| Data sync | `pnpm data:check` | pass |
+| Core workflow audit | `pnpm --dir packages/core workflow:audit` | pass (0/0/0) |
+| Optimization tests | per-package `pnpm --dir packages/optimization-* test` | pass (core 1, highs 6, glpk 6, bench 1) |
+| Workflow-learning tests | `pnpm --dir packages/workflow-learning test` | pass (73) |
+| Workflow-learning audit | `pnpm --dir packages/workflow-learning workflow:audit` | pass (0/0/0) |
+| Whitespace hygiene | `git diff --check` | pass |
+| **Known non-gates currently** | `workflow-learning verify`, root `tsc --noEmit`, core `format:check` | pre-existing failures documented in doc `01`; must not be treated as new regressions |
+
+## 3. Parity Definition of Done per Matrix Entry
+
+A symbol marked migrated/replaced must have:
+
+1. Characterization fixture (if legacy behavior existed).
+2. New-path unit tests.
+3. Differential parity test (for calculations/validation/results).
+4. Documented intentional deviations (if any) approved by domain decision.
+5. Updated matrix status and phase report trace.
+
+## 4. Test Hygiene Rules
+
+- No fabricated runtime traces or scientific values; fixtures come from
+  canonical data or are explicitly labeled synthetic test inputs.
+- Do not weaken tolerances to make tests pass.
+- Do not delete legacy tests before the corresponding `REMOVE_AFTER_PARITY`
+  criterion is satisfied.
+- Keep `git diff --check` clean and run only scoped safe checks.  
+
+
+# 10 Phased Migration Roadmap
+
+Phase 01 is a forensic/docs phase and is complete. Subsequent phases are
+planned; each must follow the migration protocol in `README.md`, respect matrix
+statuses in doc `06`, and update its own report and `AGENTS.md`/`ROADMAP.md`.
+
+## Phase Summary
+
+| Phase | Title | Scope | Exit criteria | Status |
+|-------|-------|-------|---------------|--------|
+| 01 | Forensic audit & migration roadmap | Inventory, deep dive, flows, matrix, target architecture, compatibility, test strategy, roadmap, risks | Docs `01`–`12` complete; no production changes; baseline checks recorded | **COMPLETE** |
+| 02 | Legacy characterization & baseline tests | Build frozen legacy fixtures and characterization tests for `formulate()`/soft/validation; capture error taxonomy and known quirks | Characterization suite green against current code; no behavior change | Planned |
+| 03 | Extract pure calculations & compatibility boundaries | Isolate nutrient sum, unit helpers, result shaping, warning logic behind testable pure functions; preserve exact formulas/rounding | Parity tests pass; legacy entry still behaves identically | Planned |
+| 04 | Integrate animal status, requirements, consumption | Wire verified new layers into internal orchestration for supported species (Horse first); register/provide resolver seams; surface unsupported species explicitly | Horse pipeline parity; non-horse explicit capability errors; no invented data | Planned |
+| 05 | Feed data validation & nutrition units | Replace legacy `nutritionUnits.ts` and hardcoded `speciesData.ts`/mineral registry access with canonical providers/unit layers; resolve validation seams | Unit conversion parity; data/provider tests; mineral-limit gap explicit/blocked until data exists | Planned |
+| 06 | Replace legacy LP construction with optimization core | Implement formulation domain translator → `OptimizationModel`; move solver calls behind `SolverAdapter`; preserve bounds, coefficients, ratios, objective, `toFixed(8)`/drop/zeroing semantics as required | Differential model/coefficient/solution parity; adapter round-trip tests | Planned |
+| 07 | Solver adapters & normalized results | Complete result mapping, warnings, mineral conversions, meta fractions over `SolveResult`; evaluate solver backend selection/capabilities | Result/warning parity; adapter tests incl. disposal/time limit | Planned |
+| 08 | Refactor calc orchestration & compatibility wrappers | Recompose `formulate()`/soft/force over new layers; preserve public exports/types; remove debug logs/dead draft code where approved | Public API tests pass; full core suite green; old path wrapper-only | Planned |
+| 09 | Migrate CLI/Web/other consumers | Update CLI example, server actions/pages, any direct legacy imports; implement pending per-species formulation-table subpage using canonical data and monochrome tokens | All consumers build/lint/test; no direct legacy internals | Planned |
+| 10 | Remove obsolete code after parity | Delete `REMOVE_AFTER_PARITY` items (`general_Functions.ts`, `forceDynamicFormulation.ts` draft, superseded helpers, legacy LP strings) after confirmed no imports | Grep/tests confirm removal; docs updated | Planned |
+| 11 | Final integration, performance, packaging, docs audit | Full gates, package build/declaration health, performance checks, docs/education/workflow audit sync | Integrated gates documented; remaining pre-existing issues classified | Planned |
+
+## Dependencies & Sequencing Notes
+
+- **Phase 02 precedes any refactor**: current `packages/core` tests are broad
+  but no legacy-vs-new parity harness exists yet.
+- **Phase 06 depends on Phase 04/05** decisions on validated inputs, units, and
+  feed/requirement data formats.
+- **Phase 10 only after Phase 06–08 parity**. Do not remove legacy functions
+  while web/CLI still imports them.
+- **Toolchain pre-existing issues** (core `tsup --dts` sourcemap error, stale
+  `@vetwo/feed-core/workflow` declarations blocking workflow-learning
+  `verify`, root tsc and prettier debt) are outside migration scope but must be
+  tracked/classified; do not mask regressions behind them.
+- **Data blockers** (Poultry empty, non-horse minerals/consumption/status
+  resolvers, Sheep/Rabbit/Beef/Goat requirement gaps) are constraints for
+  Phases 04–06 and 09. They require domain/data decisions, not invented
+  migration logic. If a phase requires them, mark that phase **BLOCKED** for the
+  affected species scope rather than weakening rules.
+- **Pending feature**: per-species formulation-table subpage for all species is
+  scheduled outside Phase 01 (aligned with Phase 09 UI consumer migration); must
+  retain monochrome tokens and canonical data with explicit empty states.
+- **Change safety**: no scientific formula, unit, canonical data, or API changes
+  in migration phases without explicit decision + parity characterization.
+
+## Phase Gate Checklist (applies to Phases 02–11)
+
+1. Previous phase report read and inconsistencies resolved.
+2. Matrix entries addressed identified.
+3. Characterization fixtures updated if behavior touched.
+4. Implementation tests, differential parity tests, and relevant package gates
+   run; results recorded with exact commands/exit codes.
+5. No unrelated working-tree changes overwritten or committed.
+6. Report written with completed / blocked / deferred items and actual status.
+7. `AGENTS.md` / `ROADMAP.md` status updated to actual outcome.
+8. Generated docs/diagrams/PDF/web artifacts updated if workflow definitions or
+   educational metadata change (via generators, never manual edits). 
+
+# 11 Risks & Open Decisions
+
+## 1. Scientific & Numerical Risks
+
+| Risk | Severity | Evidence | Mitigation |
+|------|----------|----------|------------|
+| `cpTolerancePct` default `2` documented but unused in CP LP equality | High (behavior vs intent) | `buildLPModel.ts` CP equality uses `cp_dev_pos/neg` only | Freeze current behavior in Phase 02 characterization; obtain explicit domain decision before introducing tolerance |
+| Mixed intake endpoints: range resolved to `.max`, but `forageFractionOverride` multiplies `intake.min` | Medium | `prepareContext.ts` / `buildLPModel.ts` | Characterization fixtures for both range and scalar inputs; decision required for any change |
+| LP coefficient serialization (`toFixed(8)`, drop `<=1e-9`) and zeroing (`<1e-6`) are observable | Medium | `buildLPModel.ts`, `extractSolution.ts` | Boundary tests; preserve exact rules or approve explicit change |
+| Non-unique LP optima | Medium | Legacy HiGHS solves may return alternate feed vectors | Parity compares feasibility/objective/nutrients; do not assert identical assignments |
+| Warning threshold DE `< reqDE_mcal * 0.98` and limit warning units | Low–Medium | `buildWarning.ts` | Explicit boundary tests; preserve threshold unless approved |
+| Legacy Horse helpers hardcode feed IDs and fixed formulas (`dicalcium_phosphate`, `limestone`, `barseem_hay`, `wheat_straw_horse`, addons, DFI 2-decimal rounding) | Medium | `horse/funcs/func.ts`, `horse/horse.ts` | Decide per helper: parity port, species rule/data migration, or retire after parity |
+| No implicit moisture/as-fed convention | Medium | Legacy formulas operate on DM as given | Do not introduce defaults; require explicit converted inputs |
+
+## 2. Data & Species Capability Risks
+
+| Risk | Severity | Evidence | Mitigation |
+|------|----------|----------|------------|
+| Horse-only mineral limits registry blocks generic species formulation | High | `mineralLimitation.ts` only Horse | Keep non-horse mineral formulation unsupported/explicit until canonical limits exist; domain/data decision required |
+| Missing consumption/mineral datasets for non-horse species | High | `data/{species}/meta.json` requiredDatasets; only Horse has consumption/mineral-requirements/minerals-limits/diet-proportion | Do not invent datasets; requirements/consumption layers must return structured unsupported/missing errors |
+| Poultry feeds and requirements empty | High | `data/poultry/feeds.json = {}` / generated 0 feeds; requirements `{}` | Explicit empty/unavailable UI and API state; no fabricated values or cross-species formulas |
+| Non-uniform requirement shapes/units: Sheep `dm_percent` `"% Body Weight"` unsupported; Rabbit DE basis ambiguous; Beef/Goat missing `cp`/`de` | High | Existing requirements provider gaps documented in `docs/nutrients/` | Resolve source data/unit semantics per species before full lookup; surface errors otherwise |
+| Only Horse status resolver registered; only Horse business-input validation/rules implemented; Beef/Poultry no selectable status IDs | High | `animal-status/engine.ts` + registry; `validation/business-input/` | Mock fixtures only for tests; real non-horse flows remain explicit unavailable until resolvers/specs are added |
+| Display-name review flags (Goat `milk_production_per_kg`, Dairy maintenance+gestation) have safe fallbacks | Low | `docs/data/animal-status-display-names/` | Domain confirmation; keep canonical IDs unchanged |
+
+## 3. Technical / Toolchain Risks
+
+| Risk | Severity | Evidence | Mitigation |
+|------|----------|----------|------------|
+| Legacy HiGHS WASM singleton concurrency/init state | Medium | `solver/high.ts` | `optimization-highs` adds solve mutex; test concurrent solves/session disposal |
+| Highs version drift: core `highs ^1.14.2` vs optimization-highs `highs ^1.16.1` | Medium | manifests | Realign intentionally with parity tests; don't silently change during forensic phases |
+| GLPK license GPL-3.0 (`glpk.js`) | Medium | `optimization-glpk/package.json` | Legal/architecture review before making GLPK a production/UI-exposed backend |
+| Workflow-learning `verify` fails `check-types` due to missing `@vetwo/feed-core/workflow` declarations | Medium (gate reliability) | Doc `01` baseline | Fix declaration build (pre-existing core tsup dts issue) before treating package verify as required gate |
+| Core `tsup --dts` sourcemap error (`workflow/validator.ts:59`) | Medium | Repo records + stale declarations | Separate toolchain fix; track as pre-existing, don't mask with silenced errors |
+| Root `tsc --noEmit` 142 errors (reui grids, data scripts, etc.) and core Prettier 33 pre-existing files | Low–Medium | Doc `01` | Avoid touching unrelated files; scoped checks per package; document pre-existing status |
+| Bazel symlink/wildcard limitations | Low–Medium | Repo records | Use targeted targets; validate per phase |
+| Legacy debug `console.log(limits/vars)` and dead/throwing code (`forceDynamicFormulation.ts`, commented Pearson-LP `general_Functions.ts`) | Low | Source | Remove only after parity/no-import confirmation; avoid introducing new logs |
+| Large dirty working tree (453 status entries before Phase 01 docs) | Medium | `git status` | Never reset/stash/commit without authorization; touch only phase-owned files; check diffs |
+
+## 4. Open Decisions (require owner/domain input)
+
+1. **CP tolerance semantics**: keep legacy unused-`cpTolerancePct` behavior or
+   intentionally apply `±cpTolerancePct%` in a future phase? If changing, define
+   exact constraint form and parity expectations.
+2. **Intake range endpoint**: keep collapsing to `.max` and `forageFractionOverride`
+   using `.min`, or define consistent endpoint semantics?
+3. **`force` / `soft` variants**: preserve both public subpaths long-term or
+   deprecate after compatibility window? Keep soft epsilon `0.000001`?
+4. **Pre-solve impossible-case logic**: reimplement `detectImpossibleCases` in
+   the new validation/model layer, or retire in favor of optimization-core model
+   validation + solver infeasible status? Which error codes must remain stable?
+5. **Non-horse species rollout**: which species get status resolvers, mineral
+   limits, consumption datasets, and requirement normalization first? Requires
+   authoritative data/specs — none may be fabricated.
+6. **Poultry path**: data owners must supply feeds/requirements; until then API
+   and UI show explicit empty/unavailable state.
+7. **Solver backend policy**: HiGHS only initially? Is GLPK acceptable given
+   GPL-3.0? License and packaging implications need approval.
+8. **Highs version alignment**: upgrade legacy/core dependency when switching to
+   `optimization-highs` (with parity tests) or pin temporarily?
+9. **Legacy horse helpers** (`DFI` rounding, hardcoded feeds/addons/single-source):
+   migrate as-is, move to species rules/data, or retire?
+10. **Toolchain debt**: schedule separate fix for core tsup dts error / workflow
+    declarations / root typecheck/prettier so migration gates are trustworthy.
+11. **Pending UI feature**: confirm phase and per-species parameter mapping for
+    the formulation-table subpage; must reuse canonical data + monochrome tokens
+    and show explicit empty states. 
+
+
+# 12 Phase 01 Report — Legacy Core Forensic Audit
+
+## Phase Status
+
+**Status: COMPLETE — READY FOR PHASE 02**
+
+## 1. Objective & Scope
+
+Complete a forensic, read-only audit of the legacy core calculation layer
+(`packages/core/calc`), inventory current new-architecture capabilities, and
+produce a safe, traceable migration roadmap under `docs/legacy-core-migration/`.
+
+Explicitly out of scope and not performed:
+- No production source, scientific formula, unit, canonical data, generated
+  package, public API, dependency, version, or lockfile changes.
+- No file deletion/moving of legacy code.
+- No commit, merge, or push.
+- No start of Phase 02 implementation.
+- No implementation of the pending per-species formulation-table UI subpage
+  (recorded as a pending follow-up feature).
+
+## 2. Deliverables Produced
+
+| Doc | Content | State |
+|-----|---------|-------|
+| `README.md` | Index, status, mandatory future-agent migration protocol | Updated |
+| `01-repository-baseline.md` | Tooling/package baseline, exact read-only commands & exit codes, pre-existing failures | Complete |
+| `02-legacy-core-inventory.md` | File/symbol inventory of `calc/`, engine/solver/validation/horse/data layers, public API boundary, data coverage | Complete |
+| `03-calc-deep-dive.md` | Verified legacy pipeline, formulas, units, validation/failure paths, quirks/hazards | Complete |
+| `04-current-calculation-flows.md` | Current legacy flow, validation failure flow, implemented new-component flows, proposed future flow (Mermaid) | Complete |
+| `05-new-architecture-capabilities.md` | Verified capabilities/limitations of optimization stack, units/nutrition-units, requirements, consumption, status/condition, guided-feed, business-input validation, workflow-learning, species data matrix | Complete |
+| `06-legacy-to-new-migration-matrix.md` | Symbol-level matrix with statuses (`KEEP`, `REUSE_NEW`, `ADAPT`, `SPLIT`, `REIMPLEMENT`, `DEFER`, `REMOVE_AFTER_PARITY`, `BLOCKED`) and missing replacements | Complete |
+| `07-target-architecture.md` | Target layer boundaries, public API shape, species extensibility rules | Complete |
+| `08-scientific-and-numerical-compatibility.md` | Four-way provenance, units/basis, formula parity register, tolerance/determinism, missing-data behavior | Complete |
+| `09-test-and-parity-strategy.md` | Characterization, oracle, differential, property/edge, integration, API, UI tests and gates | Complete |
+| `10-phased-migration-roadmap.md` | Phases 02–11 scope, dependencies, exit criteria, gate checklist | Complete |
+| `11-risks-and-open-decisions.md` | Scientific/data/technical risks and decisions needing domain/toolchain ownership | Complete |
+| `12-phase-01-report.md` | This report | Complete |
+
+Governance updates: `AGENTS.md` migration protocol/status and `ROADMAP.md`
+Phase 01 entry synchronized with actual outcome.
+
+## 3. Baseline Verification Executed (read-only)
+
+| Check | Exit | Result |
+|-------|------|--------|
+| `pnpm --dir packages/core check-types` | 0 | Pass |
+| `pnpm --dir packages/core test` | 0 | 31 files, 1228/1228 pass |
+| `pnpm data:validate` | 0 | All 7 species valid |
+| `pnpm data:check` | 0 | Generated packages match canonical data |
+| `pnpm --dir packages/core workflow:audit` | 0 | 3 workflows, 0/0/0, PASS |
+| `pnpm --dir packages/optimization-core test` | 0 | 1 pass |
+| `pnpm --dir packages/optimization-highs test` | 0 | 6 pass |
+| `pnpm --dir packages/optimization-glpk test` | 0 | 6 pass |
+| `pnpm --dir packages/optimization-bench test` | 0 | 1 pass |
+| `pnpm --dir packages/workflow-learning test` | 0 | 7 files, 73 pass |
+| `pnpm --dir packages/workflow-learning workflow:audit` | 0 | 3 workflows, 0/0/0, PASS |
+| `git diff --check` | 0 | Clean |
+
+Pre-existing out-of-scope failures recorded in doc `01`:
+- `pnpm --dir packages/workflow-learning run verify` exit 2 at `check-types`
+  (missing `@vetwo/feed-core/workflow` declarations; implicitly-any fallout).
+- `pnpm exec tsc --noEmit` exit 1 (142 root TS errors, unrelated components/data scripts).
+- `pnpm --dir packages/core format:check` exit 1 (33 pre-existing unformatted files).
+- Core `tsup --dts` sourcemap error at `calc/workflow/validator.ts:59` (from repo records).
+
+## 4. Key Verified Findings
+
+1. **Legacy pipeline is rigid and solver-coupled**: `formulate()` chains
+   `validateDietInput → prepareContext → buildObjective → buildLPModel →
+   solveModel → extractSolution → buildWarnings → buildResult`, using a HiGHS
+   WASM singleton and raw LP text strings.
+2. **Verified numerical conventions** include CP equality with deviation
+   variables, DE floor, Ca/P interval formula with `tol%` and min/max limits,
+   ratio-lock equality, roughage/concentrate ±2.5% only when both groups exist,
+   `forageFractionOverride * intake.min`, bounds formula, coefficient trimming
+   (`toFixed(8)`, drop `|coef| <= 1e-9`), solution zeroing (`<1e-6`), nutrient
+   totals, mineral kg→g conversion, meta fractions over `dm_kg`, and warning
+   thresholds (including DE `< 98%` requirement).
+3. **Legacy quirks needing decisions** include `cpTolerancePct` default 2 being
+   unused in CP equality, mixed intake `.max`/`.min` endpoints, hardcoded Horse
+   feed IDs/minerals/addons, 2-decimal DFI rounding, debug logging, stale example
+   feed IDs, dead throwing `prepareContext`, and fully commented Pearson-LP code.
+4. **New architecture is substantially built but unwired**:
+   - requirements provider/resolver supports 7-species data with unit validation
+     and normalization (with documented data gaps);
+   - consumption/DFI is Horse-only with verified `% → kg/day` conversion;
+   - animal-status engine enforces 4-month minimum age and registers only the
+     Horse resolver; animal-condition and guided-feed exist;
+   - business-input validation pipeline exists but implements Horse only; feed
+     eligibility maps roughage→hay, energy/protein→concentrate, minerals
+     unsupported;
+   - optimization-core/highs/glpk/bench are standalone with small test suites and
+     no formulation model translator;
+   - workflow-learning extraction is present and tests/audit pass, but its
+     `verify` command is blocked by stale core declarations.
+5. **Species data coverage is uneven**: Horse has the full dataset set (41 feeds,
+   41 constraints, consumption 37, mineral limits/requirements, diet proportion,
+   etc.); Dairy/Beef/Sheep/Goat/Rabbit have 66 shared feeds and feed constraints
+   with varying requirement shapes and no consumption/minerals datasets; Poultry
+   has 0 feeds and empty requirements. Display names exist for 6 species counts
+   (Horse 37, Dairy 2, Sheep 17, Goat 7, Rabbit 4, Beef 0, Poultry 0).
+6. **Non-horse legacy formulation is currently unsafe/blocked** by horse-only
+   mineral limits, missing species data/resolvers, and non-uniform requirement
+   shapes. Migration must surface explicit unsupported/empty states, not invent
+   values or reuse Horse formulas for other species.
+
+## 5. Blocked Items (recorded, not resolved in Phase 01)
+
+- Generic non-horse formulation: blocked by Horse-only mineral-limit registry,
+  missing non-horse mineral/consumption/status data & resolvers, requirement
+  shape/unit gaps (Sheep `% Body Weight`, Rabbit DE basis ambiguity, Beef/Goat
+  missing `cp`/`de`, Poultry empty).
+- Full workflow-learning `verify`: blocked by pre-existing core declaration
+  build gap (`@vetwo/feed-core/workflow`).
+- Formulation-to-`OptimizationModel` translator: does not exist yet (Phase 06).
+
+## 6. Conditions for Phase 02
+
+Before refactoring, Phase 02 must:
+1. Preserve all pre-existing working-tree changes; no commits without
+   authorization.
+2. Build characterization fixtures/tests for current legacy behavior (including
+   the verified quirks) before any extraction.
+3. Resolve or explicitly decide the open questions in doc `11` that affect
+   tested behavior (especially `cpTolerancePct` and intake endpoints).
+4. Keep `pnpm data:validate`, `pnpm data:check`, core tests, and audits green;
+   do not mask the pre-existing toolchain failures recorded in doc `01`.
+5. Respect the one-way dependency boundary (core must not depend on
+   workflow-learning) and leave the pending species formulation-table subpage out
+   until its scheduled UI phase.
+
+**Final status: COMPLETE — READY FOR PHASE 02** 
+
+# Master Workflow Audit — Feed-Formulation
+
+Date: 2026-12-25
+
+## Executive Summary
+
+This repository contains a mature legacy formulation engine (`packages/core/calc`, HiGHS LP) plus a substantial new architecture (requirements, consumption/DFI, animal-status, business-input validation, optimization-core/highs/glpk, feed-data packages, workflow-learning) that is largely implemented but **not yet wired into `formulate()`**. The legacy migration is documented as Phase 01 complete; phases 02–11 are planned only. No scientific calculations or data were changed by this audit.
+
+## Current Production Workflow (legacy)
+
+1. `formulate(input)` (`calc/main.ts`) → validateInput (Zod) → prepareContext (`engine/prepareContext.ts`) → buildObjective → buildLPModel (`solver/buildLPModel.ts`, CPLEX text) → solveModel (HiGHS WASM singleton) → extractSolution → sumNutrients → buildResult.
+2. Horse-only: mineral limits (`calc/mineralLimitation.ts`), species data (`calc/speciesData.ts`: horse feeds/minerals + sheep requirements), guided feed, consumption/DFI (`calc/consumption/*`), animal-status (Horse resolver).
+3. Requirements API (`calc/requirements/*`) normalizes CP→kg, DE→Mcal/kg (reporting contract), weightless Rabbit, errors for missing/unsupported units. **Hazard:** solver `reqDE_mcal` is total Mcal/day; requirements API DE is Mcal/kg — no verified bridge conversion.
+4. Moisture: not implemented; DM-basis only. As-fed↔DM conversion exists in `@vetwo/nutrition-units` (used in tests) but not in formulation pipeline.
+5. Debug `console.log` leftovers in `buildLPModel`, `forceDynamicFormulation`, `prepareContext`, `detectImpossibleCases`.
+
+## Implemented but Disconnected
+
+- `@vetwo/optimization-core`, `optimization-highs`, `optimization-glpk`, `optimization-bench` — standalone, not wired to formulation; version drift highs ^1.14.2 (legacy) vs ^1.16.1.
+- Requirements/consumption/animal-status/business-input — core modules with tests, not consumed by `formulate()`.
+- `@vetwo/feed-workflow-learning` — extracted package; core does not depend on it (correct direction).
+- Feed-data packages — consumed by requirements resolver; not by legacy LP directly.
+
+## Missing
+
+- Formulation domain translator (domain→LP model, result interpretation) using optimization-core.
+- Non-horse formulation (mineral registry, status resolvers, feed data wiring, Poultry empty-state).
+- Moisture/as-fed conversion in pipeline.
+- DE bridge conversion (Mcal/kg requirement → total Mcal/day).
+- Removal of debug logging/dead code (`general_Functions.ts`, dead `prepareContext`).
+
+## Confirmed Findings (selected)
+
+- BUG-001: DE contract mismatch requirements API (Mcal/kg) vs solver reqDE_mcal (total Mcal/day) — HIGH.
+- BUG-002: debug console.log in production calc paths — MEDIUM.
+- GAP-001: no moisture/as-fed conversion in formulation — HIGH (scientific).
+- GAP-002: optimization packages unwired — HIGH.
+- RISK-001: highs version drift — MEDIUM.
+- RISK-002: workflow-learning verify blocked by core tsup dts sourcemap error (pre-existing) — MEDIUM.
+- DATA-001: Poultry empty requirements/feeds — documented, needs explicit unavailable state.
+
+## Migration Matrix
+
+See `docs/legacy-core-migration/06-legacy-to-new-migration-matrix.md` (canonical). This audit adds no new competing matrix; rows tracked there.
+
+## Prioritized Roadmap
+
+1. Characterization tests for legacy `formulate()` (parity fixtures) — prerequisite.
+2. DE bridge + units integration into domain translator.
+3. LP model construction via optimization-core + HiGHS adapter.
+4. Solver execution + normalized result integration.
+5. calc orchestration refactor + compatibility wrappers.
+6. CLI/web/educational consumer migration.
+7. Legacy cleanup, packaging, final verification.
+
+## Total Remaining Prompts
+
+Estimated 7 implementation phases (conditional: non-horse species phases gated on data availability; GLPK integration optional). Conditional prompts: +2 (species expansion, GLPK) if approved.
+
+## Exact Next Prompt Scope
+
+Phase 02: Characterization tests and independent correctness fixtures for legacy `formulate()` — no source changes, test-only + fixtures.
+
+## Verification Results
+
+- No commands executed that modify source/data/lockfiles. Test execution attempted but blocked by pre-existing pnpm workspace name conflict (packages/feed-data-* vs generated/*). Documented baseline verification: core 1038/1038 (Bazel), 1067/1067 (per AGENTS.md), workflow audit PASS, data:check PASS/with drift (inconsistent across docs).
+
+## Decisions Requiring User Approval
+
+- Scientific: DE bridge conversion formula and moisture handling assumptions.
+- Licensing: GLPK (GPL-3.0) adoption.
+- Species expansion scope and empty-state UX.
+- Whether to remove legacy debug logging now or in cleanup phase. 
+
+

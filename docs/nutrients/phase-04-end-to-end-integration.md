@@ -51,7 +51,7 @@ discriminated union result that identifies which stage produced each outcome.
 ```typescript
 interface AnimalStatusInput {
   readonly species: string; // "horse", "dairy", "beef", "goat", "sheep", "rabbit", "poultry"
-  readonly season: 'summer' | 'winter';
+  readonly season: "summer" | "winter";
   readonly weightKg: number; // > 0, in kilograms
   // Species-specific parameters (e.g. ageInMonths, productionCategory for horse)
   readonly [key: string]: unknown;
@@ -103,7 +103,7 @@ Calls `nutrientRequirement({ species, status, weightKg })` from the requirements
 ```typescript
 interface NutrientWorkflowSuccess {
   readonly ok: true;
-  readonly stage: 'complete';
+  readonly stage: "complete";
   readonly species: string;
   readonly status: string;
   readonly weightKg: number | undefined;
@@ -132,7 +132,7 @@ interface NutrientWorkflowSuccess {
 ```typescript
 interface NutrientWorkflowError {
   readonly ok: false;
-  readonly stage: 'animalStatus' | 'nutrientRequirements';
+  readonly stage: "animalStatus" | "nutrientRequirements";
   readonly code: string;
   readonly message: string;
   readonly details: Record<string, unknown>;
@@ -221,30 +221,30 @@ Test file: `packages/core/test/requirements-workflow.test.ts` (21 tests)
 ## 10. Example Usage
 
 ```typescript
-import { resolveNutrientRequirements } from '@vetwo/feed-core/requirements';
+import { resolveNutrientRequirements } from "@vetwo/feed-core/requirements";
 
 // Example: 200 kg adult horse, maintained, average maintenance level
 const result = resolveNutrientRequirements({
-  species: 'horse',
-  season: 'summer',
+  species: "horse",
+  season: "summer",
   weightKg: 200,
   ageInMonths: 36,
-  productionCategory: 'maintained',
-  maintenanceLevel: 'average',
+  productionCategory: "maintained",
+  maintenanceLevel: "average",
 });
 
-if (result.ok && result.stage === 'complete') {
+if (result.ok && result.stage === "complete") {
   console.log(`Species: ${result.species}`);
   console.log(`Status: ${result.status}`);
   console.log(`Weight: ${result.weightKg} kg`);
 
-  const cp = result.requirements.get('cp');
+  const cp = result.requirements.get("cp");
   if (cp) {
     console.log(`Crude protein: ${cp.value} ${cp.unit}`);
     // Output: Crude protein: 252 g/day
   }
 
-  const de = result.requirements.get('de');
+  const de = result.requirements.get("de");
   if (de) {
     console.log(`Digestible energy: ${de.value} ${de.unit}`);
     // Output: Digestible energy: 6.7 Mcal/day

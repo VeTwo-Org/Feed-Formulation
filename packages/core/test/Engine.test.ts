@@ -18,19 +18,19 @@ describe("formulation engine (force mode)", () => {
 
       roughages: [
         {
-          name: "Barley_Straw_Horse",
+          name: "barley_straw_horse",
         },
         {
-          name: "Alfalfa_Fresh_Late_Vegetation",
+          name: "alfalfa_fresh_late_vegetation",
         },
       ],
 
       concentrates: [
         {
-          name: "Corn_Grain",
+          name: "corn_grain",
         },
         {
-          name: "Cotton_Seeds",
+          name: "cotton_seeds",
         },
       ],
 
@@ -53,6 +53,6 @@ describe("formulation engine (force mode)", () => {
     expect(result.rows.length).toBeGreaterThan(0);
     expect(result.totals.dm_kg).toBeCloseTo(12, 1);
     expect(result.totals.de_mcal).toBeCloseTo(17.5, 1);
-    expect(result.feedAmounts["Barley_Straw_Horse"] ?? 0).toBeGreaterThan(0);
+    expect(result.feedAmounts["barley_straw_horse"] ?? 0).toBeGreaterThan(0);
   }, 60_000);
 });

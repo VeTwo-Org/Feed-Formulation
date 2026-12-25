@@ -71,3 +71,22 @@ export {
   ValidationErrorSchema,
   ValidationResultSchema,
 } from "./schema";
+
+// -----------------------------------------------------------------------------
+// Runtime trace types (re-exported for educational package consumption)
+// Core domain functions use these types; the educational package imports them
+// from Core. Core never imports from the educational package.
+// -----------------------------------------------------------------------------
+
+export type {
+  ExecutionTrace,
+  TraceEvent,
+  TraceValue,
+  LineageLink,
+  TraceEventCategory,
+  TraceEventType,
+  TraceStatus,
+  ProvenanceRef,
+  ErrorInfo,
+  TraceStatusResult,
+} from "./trace/trace-event";

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import * as pkg from "../src/index.js";
 import requirementsJson from "../requirements.json";
+import displayNamesJson from "../displayNames.json";
 import feedConstraintsJson from "../feedConstraints.json";
 import unitsJson from "../units.json";
 import feedsJson from "../feeds.json";
@@ -24,6 +25,7 @@ describe("@vetwo/feed-data-sheep", () => {
 
   it("exposes every declared dataset", () => {
   expect((pkg as Record<string, unknown>)["requirements"]).toBeDefined();
+  expect((pkg as Record<string, unknown>)["displayNames"]).toBeDefined();
   expect((pkg as Record<string, unknown>)["feedConstraints"]).toBeDefined();
   expect((pkg as Record<string, unknown>)["units"]).toBeDefined();
   expect((pkg as Record<string, unknown>)["feeds"]).toBeDefined();
@@ -33,6 +35,7 @@ describe("@vetwo/feed-data-sheep", () => {
 
   it("publishes raw JSON twins identical to the TS exports", () => {
   expect(requirementsJson).toEqual((pkg as Record<string, unknown>)["requirements"]);
+  expect(displayNamesJson).toEqual((pkg as Record<string, unknown>)["displayNames"]);
   expect(feedConstraintsJson).toEqual((pkg as Record<string, unknown>)["feedConstraints"]);
   expect(unitsJson).toEqual((pkg as Record<string, unknown>)["units"]);
   expect(feedsJson).toEqual((pkg as Record<string, unknown>)["feeds"]);

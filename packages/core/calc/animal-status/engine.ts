@@ -160,11 +160,7 @@ export function resolveAnimalStatus(
       data: {
         stepId: "ANIMAL_STATUS-01",
         output: "validated input",
-        validatedInput: {
-          species: vSpecies,
-          season: vSeason,
-          weightKg: vWeightKg,
-        },
+        validatedInput: { species: vSpecies, season: vSeason, weightKg: vWeightKg },
       },
     });
 
@@ -183,11 +179,7 @@ export function resolveAnimalStatus(
       data: {
         stepId: "ANIMAL_STATUS-02",
         title: "Validate six-field contract fields",
-        input: {
-          age: rawInput.age,
-          sex: rawInput.sex,
-          working: rawInput.working,
-        },
+        input: { age: rawInput.age, sex: rawInput.sex, working: rawInput.working },
       },
     });
   }
@@ -456,8 +448,7 @@ export function resolveAnimalStatus(
           stepId: "ANIMAL_STATUS-04",
           receivedAgeInMonths: ageInMonths,
           minimumAgeInMonths: MINIMUM_FORMULATION_AGE_MONTHS,
-          reason:
-            "Animals younger than 4 months are not eligible for feed formulation.",
+          reason: "Animals younger than 4 months are not eligible for feed formulation.",
         },
         error: {
           category: "validation",
@@ -469,8 +460,7 @@ export function resolveAnimalStatus(
           parameterDetails: {
             receivedAgeInMonths: ageInMonths,
             minimumAgeInMonths: MINIMUM_FORMULATION_AGE_MONTHS,
-            reason:
-              "Animals younger than 4 months are not eligible for feed formulation.",
+            reason: "Animals younger than 4 months are not eligible for feed formulation.",
           },
         },
       });
@@ -486,8 +476,7 @@ export function resolveAnimalStatus(
       parameterDetails: {
         receivedAgeInMonths: ageInMonths,
         minimumAgeInMonths: MINIMUM_FORMULATION_AGE_MONTHS,
-        reason:
-          "Animals younger than 4 months are not eligible for feed formulation.",
+        reason: "Animals younger than 4 months are not eligible for feed formulation.",
       },
     });
   }

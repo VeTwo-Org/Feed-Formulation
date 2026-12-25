@@ -12,6 +12,7 @@ optimization — those live in `@vetwo/feed-core` and friends.
 | Export | Records |
 | --- | --- |
 | `requirements` | 2 |
+| `displayNames` | 2 |
 | `milkProduction` | 6 |
 | `lactation` | 2 |
 | `dryMatterIntake` | 1 |
@@ -35,6 +36,7 @@ Every dataset is also published as raw JSON with byte-identical content
 (for consumers written against file-based access):
 
 - `./requirements.json`
+- `./displayNames.json`
 - `./milkProduction.json`
 - `./lactation.json`
 - `./dryMatterIntake.json`

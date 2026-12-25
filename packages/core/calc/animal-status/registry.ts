@@ -47,25 +47,6 @@ export class SpeciesResolverRegistry {
   listSpecies(): readonly string[] {
     return Array.from(this.resolvers.keys());
   }
-
-  /**
-   * Clear all registered resolvers.
-   * Primarily intended for test cleanup so mock registrations do not leak
-   * across test files that share module state.
-   */
-  clear(): void {
-    this.resolvers.clear();
-  }
-
-  /**
-   * Unregister a single species resolver.
-   * No-op when the species is not registered.
-   * Used for targeted test cleanup that must preserve other registrations
-   * (e.g. the built-in Horse resolver).
-   */
-  unregister(species: string): void {
-    this.resolvers.delete(species);
-  }
 }
 
 // -----------------------------------------------------------------------------

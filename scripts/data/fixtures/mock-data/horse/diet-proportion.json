@@ -1,0 +1,7 @@
+{
+  "adult_minimum": { "conc": 0, "hay": 100 },
+  "adult_average": { "conc": 0, "hay": 100 },
+  "working_moderate": { "conc": 50, "hay": 50 },
+  "lactating_1m": { "conc": 50, "hay": 50 },
+  "growing_6m": { "conc": 70, "hay": 30 }
+}

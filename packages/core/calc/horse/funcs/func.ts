@@ -116,8 +116,8 @@ export function calcMinerals(
 
   if (deficit_P > 0) {
     dcp_P = deficit_P;
-    dcp_Amount = (dcp_P * 100) / feed.Dicalcium_Phosphate.p;
-    dcp_Ca = (dcp_Amount * feed.Dicalcium_Phosphate.ca) / 100;
+    dcp_Amount = (dcp_P * 100) / feed.dicalcium_phosphate.p;
+    dcp_Ca = (dcp_Amount * feed.dicalcium_phosphate.ca) / 100;
   }
 
   const currentCa = providedCa + dcp_Ca;
@@ -127,7 +127,7 @@ export function calcMinerals(
 
   if (deficit_Ca > 0) {
     limeStone_Ca = deficit_Ca;
-    limeStoneAmount = (limeStone_Ca * 100) / feed.Limestone.ca;
+    limeStoneAmount = (limeStone_Ca * 100) / feed.limestone.ca;
   }
 
   return { dcp_Amount, dcp_Ca, dcp_P, limeStoneAmount, limeStone_Ca };

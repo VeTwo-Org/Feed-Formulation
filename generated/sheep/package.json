@@ -1,0 +1,16 @@
+{
+  "name": "@vetwo/feed-data-sheep",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sheep feed formulation datasets (generated — do not edit)",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./*.json": "./*.json",
+    "./package.json": "./package.json"
+  }
+}

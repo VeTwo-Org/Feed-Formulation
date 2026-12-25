@@ -4,12 +4,7 @@
 //  application state; non-serializable values are replaced with safe placeholders.         //
 //==========================================================================================//
 
-import type {
-  TraceEvent,
-  ExecutionTrace,
-  ErrorInfo,
-  TraceValue,
-} from "./trace-event";
+import type { TraceEvent, ExecutionTrace, ErrorInfo, TraceValue } from "./trace-event";
 
 // Placeholder used for values that cannot be safely serialized.
 const SERIALIZATION_PLACEHOLDER = "[SERIALIZATION_PLACEHOLDER]";
@@ -25,11 +20,7 @@ function safeSerialize(value: unknown, depth: number): unknown {
   if (value === null || value === undefined) {
     return value;
   }
-  if (
-    typeof value === "string" ||
-    typeof value === "number" ||
-    typeof value === "boolean"
-  ) {
+  if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") {
     return value;
   }
   if (Array.isArray(value)) {
@@ -57,10 +48,7 @@ function safeSerialize(value: unknown, depth: number): unknown {
   // toJSON fallback (e.g. Quantity, ConsumptionError) when it produces plain data.
   if (typeof (value as { toJSON?: () => unknown }).toJSON === "function") {
     try {
-      return safeSerialize(
-        (value as { toJSON: () => unknown }).toJSON(),
-        depth + 1,
-      );
+      return safeSerialize((value as { toJSON: () => unknown }).toJSON(), depth + 1);
     } catch {
       return SERIALIZATION_PLACEHOLDER;
     }
@@ -86,9 +74,7 @@ export function serializeTrace(trace: ExecutionTrace): unknown {
     lineage: trace.lineage,
     truncated: trace.truncated,
     truncationDiagnostic: trace.truncationDiagnostic,
-    instrumentationErrors: trace.instrumentationErrors.map((e) =>
-      serializeError(e),
-    ),
+    instrumentationErrors: trace.instrumentationErrors.map((e) => serializeError(e)),
   };
 }
 

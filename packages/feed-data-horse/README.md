@@ -14,11 +14,13 @@ optimization — those live in `@vetwo/feed-core` and friends.
 | `feeds` | 41 |
 | `feedConstraints` | 41 |
 | `requirements` | 7 |
+| `displayNames` | 37 |
 | `mineralRequirements` | 37 |
 | `mineralsLimits` | 2 |
 | `units` | 10 |
 | `consumption` | 37 |
 | `dryMatterBasis` | 2 |
+| `dietProportion` | 41 |
 | `feedUnits` | 2 |
 | `feedCatalog` | 41 |
 
@@ -38,11 +40,13 @@ Every dataset is also published as raw JSON with byte-identical content
 - `./feeds.json`
 - `./feedConstraints.json`
 - `./requirements.json`
+- `./displayNames.json`
 - `./mineralRequirements.json`
 - `./mineralsLimits.json`
 - `./units.json`
 - `./consumption.json`
 - `./dryMatterBasis.json`
+- `./dietProportion.json`
 - `./feedUnits.json`
 - `./feedCatalog.json`
 - `./minerals.json`

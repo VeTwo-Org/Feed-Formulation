@@ -40,13 +40,20 @@ type E2EExpectedOutcome =
     };
 
 type E2EOutcomeClassification =
-  "passed" | "rejected" | "insufficient_information" | "unexpected_failure";
+  | "passed"
+  | "rejected"
+  | "insufficient_information"
+  | "unexpected_failure";
 
 interface E2ETestCase {
   readonly id: string;
   readonly input: Record<string, unknown>;
   readonly category:
-    "growing" | "worker" | "maintained" | "breeder" | "invalid";
+    | "growing"
+    | "worker"
+    | "maintained"
+    | "breeder"
+    | "invalid";
   readonly expectedStatusId?: string;
   readonly expected?: E2EExpectedOutcome;
 }

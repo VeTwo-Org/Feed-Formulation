@@ -38,11 +38,7 @@ function enabledContext(
 ): TraceContext {
   return createTraceContext({
     workflowId: "TEST_WF",
-    recordingPolicy: {
-      ...DEFAULT_RECORDING_POLICY,
-      enabled: true,
-      ...overrides,
-    },
+    recordingPolicy: { ...DEFAULT_RECORDING_POLICY, enabled: true, ...overrides },
   });
 }
 
@@ -152,9 +148,7 @@ describe("TraceCollector", () => {
   it("adds events and retrieves them in order", () => {
     const c = ctx.collector;
     expect(c.add(makeEvent({ sequence: 0, type: "step.started" }))).toBe(true);
-    expect(c.add(makeEvent({ sequence: 1, type: "step.completed" }))).toBe(
-      true,
-    );
+    expect(c.add(makeEvent({ sequence: 1, type: "step.completed" }))).toBe(true);
     const events = c.getEvents();
     expect(events).toHaveLength(2);
     expect(events[0].type).toBe("step.started");
@@ -302,7 +296,9 @@ describe("TraceValidator", () => {
       status: "partial",
     } as never);
     expect(result.valid).toBe(false);
-    expect(result.errors.some((e) => e.code === "INVALID_TRACE_ID")).toBe(true);
+    expect(result.errors.some((e) => e.code === "INVALID_TRACE_ID")).toBe(
+      true,
+    );
   });
 
   it("reports warnings for truncated traces but remains valid", () => {
@@ -441,10 +437,7 @@ describe("provenance helpers", () => {
   });
 
   it("generatedProvenance", () => {
-    const p = generatedProvenance({
-      sourceName: "generated-json",
-      field: "value",
-    });
+    const p = generatedProvenance({ sourceName: "generated-json", field: "value" });
     expect(p.category).toBe("generated");
   });
 
@@ -454,10 +447,7 @@ describe("provenance helpers", () => {
   });
 
   it("derivedProvenance", () => {
-    const p = derivedProvenance({
-      sourceName: "calculation:formula",
-      field: "result",
-    });
+    const p = derivedProvenance({ sourceName: "calculation:formula", field: "result" });
     expect(p.category).toBe("derived");
     expect(p.field).toBe("result");
   });
