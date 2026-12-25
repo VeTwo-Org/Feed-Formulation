@@ -18,6 +18,9 @@
 /.next/
 /out/
 
+#Vite Cache
+**/.vite/
+
 # production
 /build
 
