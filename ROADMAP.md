@@ -432,6 +432,7 @@ Report: `docs/migrations/bun-first/phase-01-repository-audit-and-migration-archi
 - Baseline: all 1038 tests pass, typecheck clean, workflow audit PASS, Bazel build/test pass
 
 Supporting documents:
+
 - `docs/migrations/bun-first/compatibility-matrix.md`
 - `docs/migrations/bun-first/node-dependency-inventory.md`
 - `docs/migrations/bun-first/typescript-7-readiness.md`
@@ -520,6 +521,7 @@ Added human-readable display names to 107 canonical feed materials (66 shared + 
 **Reports:** `docs/data/feed-display-names/task-01-mapping.md`, `task-01-specification.md`, `task-01-report.md`, `task-02-report.md`
 
 **Key changes:**
+
 - `data/shared/feeds.json` (66 feeds) and `data/horse/feeds.json` (41 feeds) gain `displayName`
 - `data/horse/meta.json`: added `"diet-proportion"` to `requiredDatasets`
 - All constraint keys in `data/{species}/feed-constraints.json` migrated to lowercase `snake_case`
@@ -533,16 +535,16 @@ Added human-readable display names to 107 canonical feed materials (66 shared + 
 
 ### Task status
 
-| # | Task | Status |
-|---|------|--------|
-| 1 | Architecture Audit & Extraction Boundary | SUCCESS |
-| 2 | Standalone Package Foundation | SUCCESS |
-| 3 | Workflow Definitions & Publishing Model | SUCCESS |
-| 4 | Runtime Trace & Core Integration | SUCCESS |
-| 5 | SVG, Diagrams & Web Rendering Extraction | SUCCESS |
-| 6 | PDF & Educational Documents Extraction | SUCCESS |
-| 7 | Testing, Build & Package Independence (incl. Workflow Audit CLI) | SUCCESS |
-| 8 | Final Integration | Pending |
+| #   | Task                                                             | Status  |
+| --- | ---------------------------------------------------------------- | ------- |
+| 1   | Architecture Audit & Extraction Boundary                         | SUCCESS |
+| 2   | Standalone Package Foundation                                    | SUCCESS |
+| 3   | Workflow Definitions & Publishing Model                          | SUCCESS |
+| 4   | Runtime Trace & Core Integration                                 | SUCCESS |
+| 5   | SVG, Diagrams & Web Rendering Extraction                         | SUCCESS |
+| 6   | PDF & Educational Documents Extraction                           | SUCCESS |
+| 7   | Testing, Build & Package Independence (incl. Workflow Audit CLI) | SUCCESS |
+| 8   | Final Integration                                                | Pending |
 
 **Not done:** Task 08 is pending. Do not mark the extraction complete until all eight tasks are implemented and verified. Task 07 added: `verify` = `check-types && test && build && lint` (all pass: 73 tests across 7 files, 0 lint errors, format-clean), Bazel `build` + `test` //packages/workflow-learning:vitest (size "large", `forceExit: true`), isolated consumer test (all entrypoints resolve; TS typecheck clean; PDF/SVG/educational-doc generation + audit pass at runtime), `workflow:audit`/`workflow:audit:update` scripts wired (audit PASS 0/0/0), Core regression 1038/1038 pass (pre-existing tsup DTS error unchanged).
 
@@ -588,6 +590,7 @@ scope), Dairy `maintenance_plus_last_2_months_gestation` (2-month window).
 `docs/business-input-validation/phase-02-report.md`
 
 **Key changes:**
+
 - New validation layer at `packages/core/calc/validation/business-input/`
 - Species-discriminated dispatch: `validateAnimalInput(species, statusId, input)`
 - Horse-only parameter validation: `validateHorseInput(species, statusId, input)`
@@ -617,10 +620,11 @@ scope), Dairy `maintenance_plus_last_2_months_gestation` (2-month window).
 `docs/business-input-validation/phase-03-report.md`
 
 **Key changes:**
+
 - New feed eligibility module at `packages/core/calc/validation/business-input/feed/`
 - `validateFeedEligibility(species, statusId, feedId)` — single-feed eligibility validation
 - `evaluateCandidateFeeds(species, statusId, feedIds)` — multi-feed candidate evaluation
-- Feed error codes: `FeedValidationErrorCode` (SPECIES_*, FEED_* codes)
+- Feed error codes: `FeedValidationErrorCode` (SPECIES__, FEED__ codes)
 - Classification-to-group mapping: roughage→hay, energy→conc, protein→conc
 - Zero proportion disables entire group (conc=0 rejects energy+protein; hay=0 rejects roughage)
 - Covers all Horse statuses via canonical dietProportion data
@@ -644,6 +648,7 @@ scope), Dairy `maintenance_plus_last_2_months_gestation` (2-month window).
 `docs/business-input-validation/phase-04-report.md`
 
 **Key changes:**
+
 - New pipeline module at `packages/core/calc/validation/business-input/pipeline/`
 - `validateBusinessInput(input)` — staged pipeline: A (input structure) → B (animal status, short-circuits) → C (feed eligibility, non-blocking per-feed) → D (validated output)
 - `validateAndCalculateDailyFeedIntake(pipelineInput, weightKg, traceContext?)` — guarded DFI adapter
@@ -672,6 +677,7 @@ scope), Dairy `maintenance_plus_last_2_months_gestation` (2-month window).
 `docs/business-input-validation/phase-05-report.md`
 
 **Key changes:**
+
 - Added `@vetwo/feed-core: workspace:*` dependency to root `package.json`
 - Added `./validation` subpath export to `packages/core/package.json` (+ tsup entry)
 - Created `packages/core/calc/validation/index.ts` re-export barrel
@@ -727,6 +733,7 @@ and DE, intake DFI. Legacy formulation code is not reused, imported, wrapped,
 or executed.
 
 **Implemented:**
+
 - Contract types (`types.ts`): presence model, dry matter, feed reference,
   feed analysis, requirement semantics, horse requirement snapshot,
   raw/validated/normalized input, optimization model/solver result handoffs,
@@ -767,6 +774,7 @@ nutrients CP and DE, intake DFI. Legacy formulation code is not reused, imported
 wrapped, or executed.
 
 **Implemented:**
+
 - Classification types (`types.ts`): discriminated unions
   `ClassificationStatus` (`known`/`unknown`/`missing`/`conflicting`),
   `NutrientSourceStatus` (`present`/`missing`/`invalid`/`ambiguous`),
@@ -802,7 +810,62 @@ source data.
 
 **Next phase:** Phase 03 — Horse requirements and daily feed intake:
 `nutrientRequirement()` and `dailyFeedIntake()` APIs producing
-`HorseRequirementSnapshot`.
+`HorseRequirementSnapshot`. (Phase 03 is now COMPLETE; next is Phase 04.)
 
 **Verification:** core `check-types` PASS, core `test` 1407/1407 pass
 (1335 Phase 01 + 72 Phase 02), Prettier clean on new files.
+
+## Formulation Engine — Phase 03
+
+**Status:** COMPLETE (implementation + tests + documentation).
+
+Integrates the new, independent formulation domain inside `@vetwo/feed-core` at
+`packages/core/calc/formulation/` with the authoritative horse APIs
+(`resolveAnimalStatus()`, `nutrientRequirement()`, `dailyFeedIntake()`),
+producing a `HorseRequirementSnapshot` plus a discriminated adapter result.
+Horse-only; CP and DE; DFI lower/upper. Legacy formulation code is not reused,
+imported, wrapped, or executed.
+
+**Implemented:**
+
+- New `horseRequirements.ts` (pure adapter, optional raw-input wrapper resolving
+  status once, dependency injection, structured diagnostics, pure helpers).
+- Extended `types.ts` with observations, adapter result states, optional
+  snapshot `state`/`diagnostics`/`observations`, and
+  `Requirement<number> | Missing` bounds (missing is explicit, never zero).
+- Added error codes for ambiguous selection, non-canonical keys, unknown
+  semantics, invalid requirement values, unsupported horse scenarios, unresolved
+  measurement basis, upstream failures, and missing DFI upper bounds.
+- Barrel/tsup/`"./formulation"` export.
+- 134 new tests across 6 files in `test/formulation/horse-requirements/`; full
+  formulation suite 294/294 (15 files); full core suite 1522/1522 (46 files);
+  source/test typecheck clean.
+
+**Documentation:** `docs/engine/horse-requirements.md`,
+`docs/engine/horse-requirements-source-mapping.md`,
+`docs/engine/phases/phase-03-horse-requirements.md`; updated
+`docs/engine/README.md`, `architecture.md`, `pipeline.md`, `contracts.md`,
+`units-and-bases.md`, `horse-capabilities.md`,
+`validation-and-errors.md`, `testing-strategy.md`, `decisions/decisions.md`,
+`phases/phase-reports.md`, root `AGENTS.md`, and `ROADMAP.md`.
+
+**Real-data verification:** 500 kg `adult_average` → CP 630 g/day (reported
+0.63 kg, source 630 g), DE 16.7 Mcal/day (reported 0.0334 Mcal/kg, source
+16.7 Mcal/day), DFI 1.5–2 % → 7.5–10 kg/day; 9 statuses x 3 weights (27 cases)
+match direct upstream outputs, including 400 kg `adult_high` DFI lower
+`7.000000000000001` (no rounding).
+
+**Verification:** core `check-types` PASS, `test:types` PASS, core `test`
+1522/1522 pass, formulation suite 294/294, workflow:audit PASS (0/0/0),
+`git diff --check` clean, Prettier clean on changed/new files, data:check/
+data:validate PASS. Build: ESM includes the formulation entry; targeted
+formulation DTS succeeds (57.33 KB declarations). Repo-wide build still exits 1
+at the pre-existing `calc/workflow/validator.ts:59` DTS error (unrelated).
+
+**Blockers carried forward:** Q7 (objective policy) remains a product decision
+required before Phase 04 constraint construction. No Phase 03 blockers.
+
+**Next phase:** Phase 04 — formulation request assembly / constraint handoff,
+consuming Phase 02 classified feeds and Phase 03 snapshot, declaring quantity
+basis and minimum/target/range/maximum encoding, carrying diagnostics, and
+treating partial/failed as not usable.

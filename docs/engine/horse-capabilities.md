@@ -1,0 +1,77 @@
+# Formulation Engine — Horse Capabilities
+
+## Species scope
+
+Horse only for Phase 01–03. Future species (dairy, beef, goat, sheep, rabbit,
+poultry) require explicit per-species resolver support and must not share horse
+assumptions.
+
+## Nutrients
+
+| Nutrient          | `NutrientKey` | Unit (daily total) | Unit (concentration)    | Basis  |
+| ----------------- | ------------- | ------------------ | ----------------------- | ------ |
+| Crude protein     | `cp`          | `g/day`            | `g/kg`, `g/kg DM`       | mass   |
+| Digestible energy | `de`          | `Mcal/day`         | `Mcal/kg`, `Mcal/kg DM` | energy |
+
+## Intake constraints
+
+| Constraint      | Symbol     | Unit                                        | Semantics |
+| --------------- | ---------- | ------------------------------------------- | --------- |
+| DFI lower bound | `dfiLower` | source-dependent (`%` then `kg/day` as-fed) | minimum   |
+| DFI upper bound | `dfiUpper` | source-dependent (`%` then `kg/day` as-fed) | maximum   |
+
+The Phase 03 adapter preserves the original `%` body-weight consumption range
+and the `kg/day` as-fed bounds; it does not relabel as DM or convert
+independently. Equal bounds are allowed; zero is structurally allowed by the
+calculator but is not physiologically validated without evidence.
+
+## Horse requirements/DFI adapter (Phase 03)
+
+- CP/DE are daily totals with minimum semantics (Q2); normalized reported units
+  (`kg`, `Mcal/kg`) are preserved separately from original source values/units
+  (`g`, `Mcal/day`).
+- `HorseRequirementSnapshot` CP/DE/DFI bounds are `Requirement<number>` when
+  available and explicit `Missing` otherwise; missing data is never zero-filled.
+- Adapter result states: `complete`, `partial` (some data + blocking diagnostic;
+  not usable), `failed` (no usable data; no snapshot).
+- `target`/`range`/`maximum` are supported only by explicit synthetic overrides,
+  never inferred for real data.
+- No duplicate status resolution in the default path; the raw wrapper resolves
+  once and delegates.
+
+## Capability profile
+
+- CP: supported (shared nutrient).
+- DE: supported (horse energy system).
+- ME/NE: not supported in Phase 01; future species may select their energy
+  system explicitly.
+- Minerals, vitamins, amino acids: not supported in Phase 01.
+- Cost objective: undecided (Phase 04 decision).
+- Multi-objective / blending constraints: not supported in Phase 01.
+
+## Objective policy decision
+
+Policy is **undecided** (not implemented). Options:
+
+- `feasibility`: find any mix meeting requirements within DFI bounds.
+- `cost`: minimize cost subject to requirements/DFI.
+
+No silent zero-cost objective. The decision must be explicit before Phase 04
+constraint construction.
+
+## Deferred features
+
+- Future species support.
+- Alternative energy systems (ME, NE).
+- Minerals, vitamins, amino acids.
+- Cost-based objective.
+- Multi-objective blending.
+- UI rendering, PDF/SVG, educational documents.
+- Solver invocation (HiGHS/GLPK referenced, not invoked in Phase 01–03).
+
+## Legacy exclusion
+
+Legacy horse formulation code (`calc/horse/`, `calc/engine/`,
+`calc/solver/`, `calc/forceDynamicFormulation.ts`,
+`calc/softDynamicFormulation.ts`, `calc/mineralLimitation.ts`) is not reused,
+imported, wrapped, or executed.

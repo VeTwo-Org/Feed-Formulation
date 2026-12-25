@@ -59,6 +59,11 @@
       "import": "./dist/validation/index.js",
       "default": "./dist/validation/index.js"
     },
+    "./formulation": {
+      "types": "./dist/formulation/index.d.ts",
+      "import": "./dist/formulation/index.js",
+      "default": "./dist/formulation/index.js"
+    },
     "./package.json": "./package.json"
   },
   "scripts": {

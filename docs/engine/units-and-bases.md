@@ -2,14 +2,14 @@
 
 ## Verified facts (resolved Q1–Q6)
 
-| Source field         | Unit                       | Basis                | Source                                |
-| -------------------- | -------------------------- | -------------------- | ------------------------------------- |
-| Horse CP requirement | `g/day`                    | daily total, minimum | `data/shared/units.json` requirements |
-| Horse DE requirement | `Mcal/day`                 | daily total, minimum | `data/shared/units.json` requirements |
-| DFI lower/upper      | `% body weight` → `kg/day` | intake quantity      | `data/horse/consumption.json`         |
-| Feed CP analysis     | `%`                        | as-fed               | `data/shared/units.json` feed.asFed   |
-| Feed DE analysis     | `Mcal/kg`                  | as-fed               | `data/shared/units.json` feed.asFed   |
-| Feed dry matter      | `%`                        | % of as-fed weight   | `data/shared/units.json` feed.asFed   |
+| Source field         | Unit                                                           | Basis                | Source                                |
+| -------------------- | -------------------------------------------------------------- | -------------------- | ------------------------------------- |
+| Horse CP requirement | `g/day` daily total (reported `kg`; source `g`)                | daily total, minimum | `data/shared/units.json` requirements |
+| Horse DE requirement | `Mcal/day` daily total (reported `Mcal/kg`; source `Mcal/day`) | daily total, minimum | `data/shared/units.json` requirements |
+| DFI lower/upper      | `% body weight` → `kg/day`                                     | intake quantity      | `data/horse/consumption.json`         |
+| Feed CP analysis     | `%`                                                            | as-fed               | `data/shared/units.json` feed.asFed   |
+| Feed DE analysis     | `Mcal/kg`                                                      | as-fed               | `data/shared/units.json` feed.asFed   |
+| Feed dry matter      | `%`                                                            | % of as-fed weight   | `data/shared/units.json` feed.asFed   |
 
 **Resolution summary:**
 
@@ -54,6 +54,26 @@ available as optional metadata for future DM-basis reporting.
 
 Existing repo conventions: `@vetwo/units` `Quantity` type, `Unit.basis` for
 measurement basis; `@vetwo/nutrition-units` `NutrientKey` (`cp`, `de`, …).
+
+## Phase 03 — source vs normalized requirement values
+
+The horse adapter preserves both the original daily total and the resolver-reported normalized value:
+
+| Nutrient | Original daily total (snapshot)      | Source value/unit   | Reported normalized value/unit    |
+| -------- | ------------------------------------ | ------------------- | --------------------------------- |
+| CP       | `630 g/day` (500 kg `adult_average`) | `630` / `g`         | `0.63` / `kg`                     |
+| DE       | `16.7 Mcal/day`                      | `16.7` / `Mcal/day` | `0.0334` / `Mcal/kg` (16.7 / 500) |
+
+- The snapshot CP/DE are daily totals, not concentrations.
+- The adapter records reported/source fields separately and never treats the
+  normalized CP (`kg`) or DE (`Mcal/kg`) as the original daily total.
+- CP source unit `g` is mapped to `g/day` using the Q2 daily-total contract; DE
+  source `Mcal/day` is already daily. Concentration source units (`g/kg`,
+  `Mcal/kg`) are rejected as `INCOMPATIBLE_UNIT_CONVERSION`.
+- Real data is `minimum` only (Q2); `target`/`range`/`maximum` require an
+  explicit synthetic override.
+- DFI: percent body-weight source is preserved unconverted; the `kg/day` bounds
+  are as-fed per Q1, with no DM conversion and no independent recomputation.
 
 ## Unit compatibility matrix
 
@@ -115,6 +135,8 @@ objective policy).
 - Units and bases documented in `guards.ts` (`SUPPORTED_UNITS`, `SUPPORTED_BASES`).
 - Contract representation complete in `types.ts`.
 - Feed source mapping documented in `feed-source-mapping.md` (Phase 02).
+- Phase 03 adapter source/normalized preservation documented in
+  `horse-requirements-source-mapping.md` and this file.
 - Unit conversion algorithms NOT implemented in Phase 01 (referenced only);
   Phase 02 uses as-fed basis directly, avoiding DM conversion.
 - Q1–Q6 resolved against source data; Q7 pending product decision.

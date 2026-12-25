@@ -63,12 +63,55 @@ Q1–Q6 are resolved against source data.
 
 ## Phase 03 — Horse requirements and daily feed intake
 
-**Status:** PLANNED (not started).
+**Status:** COMPLETE (implementation + tests + documentation).
 
-**Planned scope:**
+**Scope completed:**
 
-- Resolve CP/DE/DFI requirements via `nutrientRequirement()` and
-  `dailyFeedIntake()` APIs.
-- Produce `HorseRequirementSnapshot` with CP/DE/dfiLower/dfiUpper.
-- Dependent on Phase 02 classified feed catalog for feed reference resolution.
-- Q7 (objective policy) remains a product decision for Phase 04+.
+- Adapter (`horseRequirements.ts`): `adaptHorseRequirements()` (pre-resolved
+  status + weight, default path does not re-resolve status) and
+  `adaptHorseRequirementsFromStatusInput()` (resolves status once, delegates),
+  plus pure helpers `adaptRequirements`, `adaptRequirementEntry`, `adaptDfi`,
+  `selectRequirement`, `classifyRequirement`, `validateDfiBounds`.
+- Types (`types.ts`): extended `HorseRequirementSnapshot` with optional
+  `state`/`diagnostics`/`observations`; CP/DE/DFI bounds are
+  `Requirement<number> | Missing`; added
+  `RequirementsAdapterState`, `RequirementObservation`, `DfiObservation`,
+  `HorseRequirementsObservations`, and discriminated
+  `HorseRequirementsAdapterComplete/Partial/Failed/Result`.
+- Errors (`errors.ts`): added ambiguous selection, non-canonical key, unknown
+  semantics, invalid requirement value, unsupported horse scenario, unresolved
+  measurement basis, upstream domain/status failure, and missing DFI upper codes.
+- Barrel/tsup/package export: Phase 03 types/functions via
+  `calc/formulation/index.ts`, tsup entry, and `"./formulation"` subpath.
+- Tests: 133 new tests across 6 files in
+  `packages/core/test/formulation/horse-requirements/`, all passing; full
+  formulation suite 293/293 (15 files); full core suite 1521/1521 (46 files);
+  source/test typecheck clean.
+- Documentation: `horse-requirements.md`,
+  `horse-requirements-source-mapping.md`, this phase report; updated README,
+  architecture, pipeline, contracts, units-and-bases, horse-capabilities,
+  validation-and-errors, testing-strategy, decisions, phase-reports, root
+  `AGENTS.md`, and `ROADMAP.md`.
+
+**Real-data verification:** 500 kg `adult_average` → CP 630 g/day (reported
+0.63 kg, source 630 g), DE 16.7 Mcal/day (reported 0.0334 Mcal/kg, source
+16.7 Mcal/day), DFI 1.5–2 % → 7.5–10 kg/day as-fed; complete. A 9-status x
+3-weight matrix (27 cases) matches direct upstream outputs exactly, including
+floating-point artifacts, with no rounding/clamping/DM conversion. Missing/
+ambiguous/incompatible/negative/non-finite/no-source cases produce specific
+diagnostics and partial/failed results with no zero fill.
+
+**Build note:** ESM build includes `dist/formulation/index.js`; targeted
+formulation DTS build succeeds (57.33 KB declarations). Repo-wide `pnpm build`
+still exits 1 at the pre-existing `calc/workflow/validator.ts:59` DTS error
+(unrelated; documented in AGENTS.md).
+
+**Blockers carried forward:** Q7 (objective policy: feasibility vs cost) —
+product decision required before Phase 04 constraint construction. No Phase 03
+blockers.
+
+**Next phase:** Phase 04 — formulation request assembly / constraint handoff,
+consuming Phase 02 classified feeds and Phase 03 snapshot, declaring quantity
+basis and minimum/target/range/maximum encoding, carrying diagnostics, and
+treating partial/failed as not usable. Q7 remains required before constraint
+construction.

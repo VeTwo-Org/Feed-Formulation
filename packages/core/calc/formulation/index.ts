@@ -44,6 +44,21 @@ export type {
   PresentationModel,
 } from "./types";
 
+// -----------------------------------------------------------------------------
+// Phase 03 — Horse requirements / DFI adapter (type-only)
+// -----------------------------------------------------------------------------
+
+export type {
+  RequirementsAdapterState,
+  RequirementObservation,
+  DfiObservation,
+  HorseRequirementsObservations,
+  HorseRequirementsAdapterComplete,
+  HorseRequirementsAdapterPartial,
+  HorseRequirementsAdapterFailed,
+  HorseRequirementsAdapterResult,
+} from "./types";
+
 // Type guards are runtime functions, not types.
 export {
   isPresent,
@@ -111,3 +126,29 @@ export {
   getFeedById,
   FEED_UNITS,
 } from "./classification";
+
+// -----------------------------------------------------------------------------
+// Phase 03 — Horse requirements / DFI adapter (runtime)
+// -----------------------------------------------------------------------------
+
+export type {
+  HorseRequirementsAdapterInput,
+  HorseStatusInput,
+  HorseRequirementsAdapterOptions,
+  AdaptRequirementOptions,
+  AdaptRequirementResult,
+  AdaptRequirementsResult,
+  RequirementSelectionResult,
+  ClassifiedSemantics,
+} from "./horseRequirements";
+
+export {
+  adaptHorseRequirements,
+  adaptHorseRequirementsFromStatusInput,
+  adaptRequirements,
+  adaptRequirementEntry,
+  adaptDfi,
+  selectRequirement,
+  classifyRequirement,
+  validateDfiBounds,
+} from "./horseRequirements";

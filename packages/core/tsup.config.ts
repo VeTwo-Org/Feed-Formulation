@@ -10,6 +10,7 @@ export default defineConfig({
     "calc/workflow/index.ts",
     "calc/animal-status/index.ts",
     "calc/validation/index.ts",
+    "calc/formulation/index.ts",
   ],
   format: ["esm"],
   target: "node20",
