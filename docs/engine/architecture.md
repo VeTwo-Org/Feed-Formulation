@@ -1,0 +1,92 @@
+# Formulation Engine — Architecture
+
+## Logical layers
+
+| Layer | Owns | Must NOT depend on | Lives in |
+|---|---|---|---|
+| **Source domain** | Animal status, scientific nutrient requirements, daily feed intake, feed catalog data, feed analysis/classifications, existing unit definitions | Duplicate/reimplement scientific calculations | `calc/animal-status`, `calc/requirements`, `calc/consumption`, `data/`, `@vetwo/units`, `@vetwo/nutrition-units` |
+| **Formulation domain (NEW)** | Request assembly, input validation, normalization to consistent basis, feed decision variables, intake constraints, nutrient constraints, objective selection & model assembly, solver-result mapping, verification | A particular solver, UI framework, or legacy formulation code | `calc/formulation/` (Phase 01) |
+| **Optimization model** | Solver-independent math representation (variables, bounds, linear constraints, objective, stable IDs, provenance) | Horse physiology, feed names, React components, presentation formatting | `calc/types/Solver.types.ts` (reused) |
+| **Solver adapter** | Translate model → solver input; call solver; translate status/values → typed result; report diagnostics | Calculate animal requirements, classify feeds, invent constraints | `calc/solver/` + `highs` (referenced, not invoked in Phase 01) |
+| **Presentation model** | Table rows, labels, display units, formatted quantities, totals, constraint status, warnings | Independently recompute nutrients or silently change the solution | Future phase |
+
+## Dependency direction (Mermaid)
+
+```mermaid
+flowchart LR
+    subgraph SD ["Source domain (scientific data & APIs)"]
+      AS[Animal status<br/>resolveAnimalStatus()]
+      NR[Nutrient requirements<br/>nutrientRequirement()]
+      DFI[Daily feed intake<br/>dailyFeedIntake()]
+      FC[Feed catalog & analysis<br/>data/*/feeds.json]
+      UN[Unit definitions<br/>@vetwo/units, @vetwo/nutrition-units]
+    end
+
+    subgraph FD ["Formulation domain (NEW — Phase 01)"]
+      RA[Request assembly<br/>RawFormulationRequest]
+      VA[Validation<br/>guards + error taxonomy]
+      NO[Normalization<br/>NormalizedFormulationInput]
+      VC[Variables & constraints<br/>contract handoffs]
+    end
+
+    subgraph OM ["Optimization model (solver-independent)"]
+      OM1[Variables, bounds,<br/>linear constraints, objective<br/>Solver.types.ts]
+    end
+
+    subgraph SA ["Solver adapter"]
+      SA1[Model → solver input<br/>Solver result → typed result<br/>calc/solver/ + highs]
+    end
+
+    subgraph PR ["Presentation model"]
+      PR1[Table rows, labels,<br/>display units, warnings<br/>future phase]
+    end
+
+    SD --> RA
+    RA --> VA
+    VA --> NO
+    NO --> VC
+    VC --> OM1
+    OM1 --> SA1
+    SA1 --> PR1
+```
+
+## Ownership boundaries
+
+- The formulation domain **consumes** source-domain outputs. It does not
+  duplicate or reimplement animal status, nutrient requirements, or DFI
+  calculations.
+- The optimization model must not require knowledge of horse physiology,
+  feed names, React components, or presentation formatting.
+- The solver adapter must not calculate animal requirements, classify feeds,
+  or invent nutritional constraints.
+- Presentation must consume verified formulation results. It must not
+  independently reimplement nutrient calculations.
+
+## Dependency rules
+
+- No new imports from legacy formulation code.
+- No solver-specific imports in domain contracts.
+- No UI, CLI, PDF, SVG, or educational workflow imports in the domain.
+- No circular dependencies.
+- Orchestration to call a solver is kept separate from pure domain
+  transformations.
+
+## Phase 01 contract surface
+
+`packages/core/calc/formulation/` exposes:
+
+- Types: `FeedReference`, `FeedAnalysis`, `HorseRequirementSnapshot`,
+  `RawFormulationRequest`, `ValidatedFormulationInput`,
+  `NormalizedFormulationInput`, `OptimizationModelHandoff`,
+  `SolverResultHandoff`, `FormulationResult`, `PresentationModel`, …
+- Errors: `FormulationError`, `FormulationErrorCode`, `fatalError`,
+  `warningError`, `ValidationOutcome`.
+- Guards: `assertPresent`, `assertFiniteNumber`, `assertNonNegative`,
+  `assertValidDryMatterFraction`, `assertUnitSupported`, `assertBasisSupported`,
+  `assertDfiBounds`, `SUPPORTED_UNITS`, `SUPPORTED_BASES`.
+
+## Legacy isolation
+
+The legacy formulation path is excluded entirely. No legacy code is executed,
+imported, wrapped, or copied. See `docs/legacy-core-migration/` for the
+forensic rationale.

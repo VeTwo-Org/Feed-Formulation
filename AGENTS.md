@@ -946,6 +946,33 @@ Prettier clean on changed files. Pre-existing out-of-scope: 33 core `format:chec
 files (unmodified), Bazel `//...` node_modules symlink parse error, core tsup `--dts`
 sourcemap build error at `calc/workflow/validator.ts:59`.
 
+## Formulation Engine — Phase 01 (2026-12-25)
+
+**Status:** COMPLETE (implementation + tests).
+
+A NEW, independent formulation domain inside `@vetwo/feed-core` at
+`packages/core/calc/formulation/` (no new package). Horse-only, nutrients CP and
+DE, intake DFI. Legacy formulation code is not reused, imported, wrapped, or
+executed.
+
+**Implemented:** contract types (`types.ts`); error taxonomy (`errors.ts`);
+contract guards (`guards.ts`); barrel export (`index.ts`); 107 tests across 5
+files in `packages/core/test/formulation/`, all passing; typecheck clean.
+
+**Documentation:** `docs/engine/` (README.md, architecture.md, pipeline.md,
+contracts.md, units-and-bases.md, horse-capabilities.md,
+validation-and-errors.md, testing-strategy.md,
+decisions/decisions.md, phases/phase-reports.md, phases/template.md).
+
+**Blockers carried forward:** Q1–Q7 (`docs/engine/units-and-bases.md`) block
+Phase 02 constraint construction.
+
+**Next phase:** Phase 02 — Feed catalog identification and classification
+(dependent on Q1–Q7 resolution).
+
+**Verification:** core `check-types` PASS, core `test` 1335/1335 pass,
+Prettier clean on new files.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

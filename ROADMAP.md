@@ -716,3 +716,40 @@ scope), Dairy `maintenance_plus_last_2_months_gestation` (2-month window).
 - Verified blockers carried to later phases: Horse-only mineral-limit registry; missing non-horse consumption/mineral datasets & status resolvers; Poultry empty feeds/requirements; requirement-shape/unit gaps (Sheep unsupported `% Body Weight`, Rabbit DE basis ambiguous, Beef/Goat missing `cp`/`de`); no formulation-to-`OptimizationModel` translator yet.
 - Pending feature (not started): per-species formulation-table subpage for all species (canonical data, monochrome tokens, explicit empty/unavailable states).
 - Next: Phase 02 — Legacy characterization & baseline tests (see `docs/legacy-core-migration/10-phased-migration-roadmap.md`, `09-test-and-parity-strategy.md`).
+
+## Formulation Engine — Phase 01
+
+**Status:** COMPLETE (implementation + tests).
+
+A NEW, independent formulation domain inside `@vetwo/feed-core` at
+`packages/core/calc/formulation/` (no new package). Horse-only, nutrients CP
+and DE, intake DFI. Legacy formulation code is not reused, imported, wrapped,
+or executed.
+
+**Implemented:**
+- Contract types (`types.ts`): presence model, dry matter, feed reference,
+  feed analysis, requirement semantics, horse requirement snapshot,
+  raw/validated/normalized input, optimization model/solver result handoffs,
+  formulation result, presentation model.
+- Error taxonomy (`errors.ts`): `FormulationErrorCode`, `FormulationError`,
+  `ValidationOutcome`, `fatalError`/`warningError` helpers.
+- Guards (`guards.ts`): `assertPresent`, `assertFiniteNumber`,
+  `assertNonNegative`, `assertValidDryMatterFraction`, `assertUnitSupported`,
+  `assertBasisSupported`, `assertDfiBounds`; `SUPPORTED_UNITS`,
+  `SUPPORTED_BASES`.
+- Barrel export (`index.ts`).
+- Tests: 107 tests across 5 files, all passing; typecheck clean.
+
+**Documentation:** `docs/engine/` (README.md, architecture.md, pipeline.md,
+contracts.md, units-and-bases.md, horse-capabilities.md, validation-and-errors.md,
+testing-strategy.md, decisions/decisions.md, phases/phase-reports.md,
+phases/template.md).
+
+**Blockers carried forward:** Q1–Q7 (units-and-bases.md) block Phase 02
+constraint construction.
+
+**Verification:** core `check-types` PASS, core `test` 1335/1335 pass
+(includes 107 new formulation tests), Prettier clean on new files.
+
+**Next phase:** Phase 02 — Feed catalog identification and classification
+(dependent on Q1–Q7 resolution).
