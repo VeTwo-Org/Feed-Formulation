@@ -946,6 +946,73 @@ Prettier clean on changed files. Pre-existing out-of-scope: 33 core `format:chec
 files (unmodified), Bazel `//...` node_modules symlink parse error, core tsup `--dts`
 sourcemap build error at `calc/workflow/validator.ts:59`.
 
+## Formulation Engine — Phase 01 (2026-12-25)
+
+**Status:** COMPLETE (implementation + tests).
+
+A NEW, independent formulation domain inside `@vetwo/feed-core` at
+`packages/core/calc/formulation/` (no new package). Horse-only, nutrients CP and
+DE, intake DFI. Legacy formulation code is not reused, imported, wrapped, or
+executed.
+
+**Implemented:** contract types (`types.ts`); error taxonomy (`errors.ts`);
+contract guards (`guards.ts`); barrel export (`index.ts`); 107 tests across 5
+files in `packages/core/test/formulation/`, all passing; typecheck clean.
+
+**Documentation:** `docs/engine/` (README.md, architecture.md, pipeline.md,
+contracts.md, units-and-bases.md, horse-capabilities.md,
+validation-and-errors.md, testing-strategy.md,
+decisions/decisions.md, phases/phase-reports.md, phases/template.md).
+
+**Blockers carried forward:** Q7 (`docs/engine/units-and-bases.md`) — product
+decision on objective policy (feasibility vs cost). Q1–Q6 resolved against
+source data (DFI: % body weight → kg/day as-fed; CP/DE: daily totals g/day &
+Mcal/day, minimum semantics; feed CP/DE: as-fed basis; DM: % of as-fed weight;
+unit conversion: supported by `@vetwo/units` and `@vetwo/nutrition-units`).
+
+**Next phase:** Phase 02 — Feed catalog identification and classification
+(dependent on Q7 resolution for objective policy).
+
+**Verification:** core `check-types` PASS, core `test` 1335/1335 pass,
+Prettier clean on new files.
+
+## Formulation Engine — Phase 02 (2026-12-25)
+
+**Status:** COMPLETE (implementation + tests).
+
+A NEW, independent feed catalog classification layer inside `@vetwo/feed-core`
+at `packages/core/calc/formulation/classification/` (no new package). Horse-only,
+nutrients CP and DE, intake DFI. Legacy formulation code is not reused, imported,
+wrapped, or executed.
+
+**Implemented:** classification types (`types.ts`); classifier functions
+(`classifier.ts`); feed data adapter over `@vetwo/feed-data-horse`
+(`feedDataAdapter.ts`); barrel export (`index.ts`); formulation `index.ts`
+re-export; 72 tests across 4 files in
+`packages/core/test/formulation/classification/`, all passing; typecheck clean.
+
+**Documentation:** `docs/engine/feed-classification.md`,
+`docs/engine/feed-source-mapping.md`,
+`docs/engine/phases/phase-02-feed-classification.md`; updated
+`docs/engine/architecture.md`, `docs/engine/contracts.md`,
+`docs/engine/testing-strategy.md`, `docs/engine/phases/phase-reports.md`.
+
+**Classification states:** `known`, `unknown`, `missing`, `conflicting` — from
+structured `type` field only, never from feed names. Nutrient source statuses:
+`present`, `missing`, `invalid`, `ambiguous` — CP `%` as-fed, DE `Mcal/kg`
+as-fed, DM `%` as-fed. Zero values are `present`, never replaced with default.
+
+**Blockers carried forward:** Q7 (`docs/engine/units-and-bases.md`) — product
+decision on objective policy (feasibility vs cost). Q1–Q6 resolved against
+source data.
+
+**Next phase:** Phase 03 — Horse requirements and daily feed intake:
+`nutrientRequirement()` and `dailyFeedIntake()` APIs producing
+`HorseRequirementSnapshot`.
+
+**Verification:** core `check-types` PASS, core `test` 1407/1407 pass
+(1335 Phase 01 + 72 Phase 02), Prettier clean on new files.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

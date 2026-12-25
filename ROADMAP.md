@@ -716,3 +716,93 @@ scope), Dairy `maintenance_plus_last_2_months_gestation` (2-month window).
 - Verified blockers carried to later phases: Horse-only mineral-limit registry; missing non-horse consumption/mineral datasets & status resolvers; Poultry empty feeds/requirements; requirement-shape/unit gaps (Sheep unsupported `% Body Weight`, Rabbit DE basis ambiguous, Beef/Goat missing `cp`/`de`); no formulation-to-`OptimizationModel` translator yet.
 - Pending feature (not started): per-species formulation-table subpage for all species (canonical data, monochrome tokens, explicit empty/unavailable states).
 - Next: Phase 02 — Legacy characterization & baseline tests (see `docs/legacy-core-migration/10-phased-migration-roadmap.md`, `09-test-and-parity-strategy.md`).
+
+## Formulation Engine — Phase 01
+
+**Status:** COMPLETE (implementation + tests).
+
+A NEW, independent formulation domain inside `@vetwo/feed-core` at
+`packages/core/calc/formulation/` (no new package). Horse-only, nutrients CP
+and DE, intake DFI. Legacy formulation code is not reused, imported, wrapped,
+or executed.
+
+**Implemented:**
+- Contract types (`types.ts`): presence model, dry matter, feed reference,
+  feed analysis, requirement semantics, horse requirement snapshot,
+  raw/validated/normalized input, optimization model/solver result handoffs,
+  formulation result, presentation model.
+- Error taxonomy (`errors.ts`): `FormulationErrorCode`, `FormulationError`,
+  `ValidationOutcome`, `fatalError`/`warningError` helpers.
+- Guards (`guards.ts`): `assertPresent`, `assertFiniteNumber`,
+  `assertNonNegative`, `assertValidDryMatterFraction`, `assertUnitSupported`,
+  `assertBasisSupported`, `assertDfiBounds`; `SUPPORTED_UNITS`,
+  `SUPPORTED_BASES`.
+- Barrel export (`index.ts`).
+- Tests: 107 tests across 5 files, all passing; typecheck clean.
+
+**Documentation:** `docs/engine/` (README.md, architecture.md, pipeline.md,
+contracts.md, units-and-bases.md, horse-capabilities.md, validation-and-errors.md,
+testing-strategy.md, decisions/decisions.md, phases/phase-reports.md,
+phases/template.md).
+
+**Blockers carried forward:** Q7 (`docs/engine/units-and-bases.md`) — product
+decision on objective policy (feasibility vs cost). Q1–Q6 resolved against
+source data (DFI: % body weight → kg/day as-fed; CP/DE: daily totals g/day &
+Mcal/day, minimum semantics; feed CP/DE: as-fed basis; DM: % of as-fed weight;
+unit conversion: supported by `@vetwo/units` and `@vetwo/nutrition-units`).
+
+**Verification:** core `check-types` PASS, core `test` 1335/1335 pass
+(includes 107 new formulation tests), Prettier clean on new files.
+
+**Next phase:** Phase 02 — Feed catalog identification and classification
+(dependent on Q7 resolution for objective policy).
+
+## Formulation Engine — Phase 02
+
+**Status:** COMPLETE (implementation + tests).
+
+A NEW, independent feed catalog classification layer inside `@vetwo/feed-core`
+at `packages/core/calc/formulation/classification/` (no new package). Horse-only,
+nutrients CP and DE, intake DFI. Legacy formulation code is not reused, imported,
+wrapped, or executed.
+
+**Implemented:**
+- Classification types (`types.ts`): discriminated unions
+  `ClassificationStatus` (`known`/`unknown`/`missing`/`conflicting`),
+  `NutrientSourceStatus` (`present`/`missing`/`invalid`/`ambiguous`),
+  `ClassifiedFeedRecord`, `NutrientSourceDescriptor`,
+  `FeedClassificationResult`, `SourceFeedRecord`.
+- Classifier functions (`classifier.ts`): pure functions
+  `classifyFeedRecord()`, `classifyFeedCatalog()`; no input mutation.
+- Feed data adapter (`feedDataAdapter.ts`): thin adapter over
+  `@vetwo/feed-data-horse` (`loadFeeds()`, `loadFeedUnits()`,
+  `getFeedCatalog()`, `getFeedById()`, `FEED_UNITS`).
+- Barrel export (`index.ts`) + re-export from formulation `index.ts`.
+- Tests: 72 tests across 4 files, all passing; typecheck clean.
+
+**Documentation:** `docs/engine/feed-classification.md`,
+`docs/engine/feed-source-mapping.md`,
+`docs/engine/phases/phase-02-feed-classification.md`; updated
+`docs/engine/architecture.md`, `docs/engine/contracts.md`,
+`docs/engine/testing-strategy.md`, `docs/engine/phases/phase-reports.md`.
+
+**Classification states:** `known`, `unknown`, `missing`, `conflicting` — from
+structured `type` field only, never from feed names. Nutrient source statuses:
+`present`, `missing`, `invalid`, `ambiguous` — CP `%` as-fed, DE `Mcal/kg`
+as-fed, DM `%` as-fed. Zero values are `present`, never replaced with default.
+
+**Real-data verification:** All 41 horse feed records from
+`@vetwo/feed-data-horse` loaded and classified. `dicalcium_phosphate`
+classified as `conflicting` (`["mineral_phosphorus", "mineral_calcium"]`).
+All records preserve identity with `inputUnmutated: true`.
+
+**Blockers carried forward:** Q7 (`docs/engine/units-and-bases.md`) — product
+decision on objective policy (feasibility vs cost). Q1–Q6 resolved against
+source data.
+
+**Next phase:** Phase 03 — Horse requirements and daily feed intake:
+`nutrientRequirement()` and `dailyFeedIntake()` APIs producing
+`HorseRequirementSnapshot`.
+
+**Verification:** core `check-types` PASS, core `test` 1407/1407 pass
+(1335 Phase 01 + 72 Phase 02), Prettier clean on new files.

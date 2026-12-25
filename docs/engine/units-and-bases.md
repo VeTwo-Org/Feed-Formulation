@@ -1,0 +1,120 @@
+# Formulation Engine — Units and Bases
+
+## Verified facts (resolved Q1–Q6)
+
+| Source field         | Unit                       | Basis                | Source                                |
+| -------------------- | -------------------------- | -------------------- | ------------------------------------- |
+| Horse CP requirement | `g/day`                    | daily total, minimum | `data/shared/units.json` requirements |
+| Horse DE requirement | `Mcal/day`                 | daily total, minimum | `data/shared/units.json` requirements |
+| DFI lower/upper      | `% body weight` → `kg/day` | intake quantity      | `data/horse/consumption.json`         |
+| Feed CP analysis     | `%`                        | as-fed               | `data/shared/units.json` feed.asFed   |
+| Feed DE analysis     | `Mcal/kg`                  | as-fed               | `data/shared/units.json` feed.asFed   |
+| Feed dry matter      | `%`                        | % of as-fed weight   | `data/shared/units.json` feed.asFed   |
+
+**Resolution summary:**
+
+- **Q1 — DFI basis:** RESOLVED. Source values are `% body weight` (confirmed by
+  `packages/core/calc/consumption/types.ts` and `ConsumptionRange.unit: "%"`).
+  `calculateDailyFeedIntake()` converts to `kg/day` via
+  `(consumption / 100) * Weight`. No DM basis involved.
+- **Q2 — Requirement semantics:** RESOLVED. CP and DE are **daily totals**
+  (`g/day` and `Mcal/day` per `data/shared/units.json` requirements), scaled
+  linearly with body weight in `data/horse/requirements.json`. Semantics are
+  **minimum** (requirements that must be met at minimum).
+- **Q3 — Feed CP/DE basis:** RESOLVED. Feeds.json CP/DE are **as-fed basis**
+  (`%` for CP, `Mcal/kg` for DE per `data/shared/units.json` feed.asFed).
+  Verified against data: fresh alfalfa `cp=5.1` at `dm=23.2%` = 22% CP on DM
+  (as-fed interpretation); 5.1% on DM would be implausibly low.
+- **Q4 — Dry matter meaning:** RESOLVED. `dm` is a **percentage (%)** of
+  as-fed weight that is dry matter (per `data/shared/units.json` feed.asFed:
+  `"dm": "%"`).
+- **Q5 — Unit conversion support:** RESOLVED. Yes. `@vetwo/units` provides
+  `Quantity` with dimensional analysis, `toBase()`, and unit parsing (used by
+  `calculateDailyFeedIntake()` via `Quantity.of(x, "%").toBase().value`).
+- **Q6 — Nutrition-units conversion support:** RESOLVED. Yes.
+  `@vetwo/nutrition-units` provides `BasisConverter.toDryMatterBasis()` /
+  `toAsFed()`, `NutritionMath.calculate()`, `CoefficientResolver.getCoefficient()`,
+  and `TargetUnitRegistry` (confirmed by type declarations).
+
+## Recommended normalized basis for Phase 02
+
+| Quantity                   | Unit       | Basis       | Rationale                                                              |
+| -------------------------- | ---------- | ----------- | ---------------------------------------------------------------------- |
+| Decision variable quantity | `kg/day`   | as-fed      | DFI source converts directly to kg/day as-fed; no DM conversion needed |
+| CP coefficient             | `g/kg`     | as-fed      | Feed CP is `%` as-fed (= 10 g/kg as-fed per 1% CP)                     |
+| DE coefficient             | `Mcal/kg`  | as-fed      | Feed DE is `Mcal/kg` as-fed directly                                   |
+| DFI bounds                 | `kg/day`   | as-fed      | Direct output of `calculateDailyFeedIntake()`                          |
+| CP requirement             | `g/day`    | daily total | Minimum, from `nutrientRequirement()`                                  |
+| DE requirement             | `Mcal/day` | daily total | Minimum, from `nutrientRequirement()`                                  |
+
+**Why kg/day as-fed (not kg DM/day):** The source data already expresses
+everything on an as-fed or daily-total basis. Using kg/day as-fed avoids
+DM-basis conversion entirely, eliminating Q3–Q4 as blockers. DM% remains
+available as optional metadata for future DM-basis reporting.
+
+Existing repo conventions: `@vetwo/units` `Quantity` type, `Unit.basis` for
+measurement basis; `@vetwo/nutrition-units` `NutrientKey` (`cp`, `de`, …).
+
+## Unit compatibility matrix
+
+| Symbol       | Supported | Basis         | Notes                                          |
+| ------------ | --------- | ------------- | ---------------------------------------------- |
+| `kg`         | yes       | mass          |                                                |
+| `kg/day`     | yes       | rate          | intake (decision variable, DFI bounds)         |
+| `kg DM/day`  | yes       | rate          | DM intake (not used in Phase 02)               |
+| `g`          | yes       | mass          |                                                |
+| `g/day`      | yes       | rate          | CP daily total (requirement)                   |
+| `g/kg`       | yes       | concentration | CP per kg as-fed (coefficient)                 |
+| `g/kg DM`    | yes       | concentration | CP per kg DM (not used in Phase 02)            |
+| `Mcal`       | yes       | energy        |                                                |
+| `Mcal/day`   | yes       | rate          | DE daily total (requirement)                   |
+| `Mcal/kg`    | yes       | concentration | DE per kg as-fed (coefficient)                 |
+| `Mcal/kg DM` | yes       | concentration | DE per kg DM (not used in Phase 02)            |
+| `%`          | yes       | fraction      | dry matter (feed `dm` field, CP concentration) |
+
+## Dimensional rules
+
+- Mass and energy are distinct dimensions; never equate without explicit conversion.
+- A daily-total value (`g/day`, `Mcal/day`) is not interchangeable with a
+  concentration value (`g/kg`, `Mcal/kg`, `g/kg DM`, `Mcal/kg DM`).
+- Concentration values require a quantity basis to combine into daily totals.
+- CP (`g` mass) and DE (`Mcal` energy) are distinct nutrient identities; same
+  unit symbol does not imply interoperability across energy systems.
+- `%` concentration means per-100 (e.g. 18% CP = 180 g CP per kg as-fed).
+
+## Prohibited assumptions (must NOT do)
+
+- Do not assume unlabeled percentage is a fraction (verify against source).
+- Do not assume all feed analyses are DM basis (feeds.json is as-fed).
+- Do not treat missing analysis as zero.
+- Do not assume CP and DE share unit/basis.
+- Do not infer DFI basis without checking source (it is % body weight).
+- Do not infer daily energy from a per-kilogram value without a quantity.
+- Do not convert `target` requirement semantics to `minimum`/`equality` without
+  an explicit policy decision.
+- Do not round source values during normalization.
+
+## Unresolved questions
+
+| Id  | Question                                                                | Owner/Source                   | Blocks                  | Status                                                                           |
+| --- | ----------------------------------------------------------------------- | ------------------------------ | ----------------------- | -------------------------------------------------------------------------------- |
+| Q1  | Is horse DFI expressed as kg DM/day or kg as-fed/day in source?         | `data/horse/consumption.json`  | constraint construction | **RESOLVED** (% body weight → kg/day)                                            |
+| Q2  | Are horse CP/DE requirements daily totals or per-body-weight densities? | `data/horse/requirements.json` | constraint construction | **RESOLVED** (daily totals, g/day and Mcal/day)                                  |
+| Q3  | Are feed CP/DE values DM or as-fed basis?                               | `data/horse/feeds.json`        | normalization           | **RESOLVED** (as-fed)                                                            |
+| Q4  | Is feed dry matter a fraction (%) or absolute?                          | `data/horse/feeds.json`        | DM conversion           | **RESOLVED** (% of as-fed weight)                                                |
+| Q5  | Can Unit.basis (`@vetwo/units`) convert across the needed bases?        | `@vetwo/units` docs            | conversion support      | **RESOLVED** (yes, via `Quantity`)                                               |
+| Q6  | Does `@vetwo/nutrition-units` supply CP/DE/DFI conversion coefficients? | `@vetwo/nutrition-units` docs  | conversion support      | **RESOLVED** (yes, via `BasisConverter`, `NutritionMath`, `CoefficientResolver`) |
+| Q7  | What objective policy (feasibility vs cost) applies to Phase 02?        | product decision               | constraint/objective    | **PENDING** (product decision required)                                          |
+
+Contract definitions proceed regardless. Q1–Q6 are resolved; Q7 remains the
+only blocker for Phase 02 constraint construction (product decision on
+objective policy).
+
+## Implementation status
+
+- Units and bases documented in `guards.ts` (`SUPPORTED_UNITS`, `SUPPORTED_BASES`).
+- Contract representation complete in `types.ts`.
+- Feed source mapping documented in `feed-source-mapping.md` (Phase 02).
+- Unit conversion algorithms NOT implemented in Phase 01 (referenced only);
+  Phase 02 uses as-fed basis directly, avoiding DM conversion.
+- Q1–Q6 resolved against source data; Q7 pending product decision.
