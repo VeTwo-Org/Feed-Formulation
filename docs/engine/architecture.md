@@ -100,11 +100,6 @@ flowchart LR
   `FeedClassificationResult`, `classifyFeedRecord()`,
   `classifyFeedCatalog()`, `loadFeeds()`, `loadFeedUnits()`,
   `getFeedCatalog()`, `getFeedById()`, `FEED_UNITS`.
-- Phase 04 — Request assembly: `FormulationRequestIdentity`,
-  `FormulationSelectedFeed`, `FormulationRequest`,
-  `FormulationRequestCompleteness`, `FormulationRequestAssemblyInput`,
-  `FormulationRequestAssemblyResult`, `FORMULATION_REQUEST_SCHEMA_VERSION`,
-  `assembleFormulationRequest()`, `getScopedFeedIdentity()`.
 - Phase 03 — Horse requirements/DFI adapter: `HorseRequirementSnapshot`
   (with optional `state`/`diagnostics`/`observations`), `RequirementObservation`,
   `DfiObservation`, `HorseRequirementsObservations`,
@@ -113,6 +108,31 @@ flowchart LR
   `adaptHorseRequirementsFromStatusInput()`, `adaptRequirements()`,
   `adaptRequirementEntry()`, `adaptDfi()`, `selectRequirement()`,
   `classifyRequirement()`, `validateDfiBounds()`.
+- Phase 04 — Request assembly: `FormulationRequestIdentity`,
+  `FormulationSelectedFeed`, `FormulationRequest`,
+  `FormulationRequestCompleteness`, `FormulationRequestAssemblyInput`,
+  `FormulationRequestAssemblyResult`, `FORMULATION_REQUEST_SCHEMA_VERSION`,
+  `assembleFormulationRequest()`, `getScopedFeedIdentity()`.
+- Phase 05 — Request validation: `FormulationValidationMetadata`,
+  `FormulationValidationResult`, `FORMULATION_VALIDATOR_VERSION`,
+  `validateFormulationRequest()`, `collectDiagnostics()`,
+  `mergeDiagnostic()`, `entryKey()`, and `BLOCKING_CODES`; validation checks,
+  diagnostics policy, and unit/basis validation live in `validation/`.
+- Phase 06 — As-fed normalization: `NormalizationMetadata`,
+  `FormulationNormalizationSuccess/Failure/Result`,
+  `FORMULATION_NORMALIZER_VERSION`, `normalizeFormulationRequest()`,
+  `NORMALIZED_UNITS`, and the `policy.ts` quantity-basis helpers
+  (`effectiveQuantityBasis()`, `requiresDmForNormalization()`,
+  `dmIsRequiredForNormalization()`, `PHASE_06_QUANTITY_BASIS`).
+- Phase 07 — Nutrient coefficient generation: `NutrientCoefficient`,
+  `FeedNutrientCoefficients`, `NutrientCoefficientGeneration*`,
+  `generateNutrientCoefficients()`.
+- Phase 08 — Decision variable generation: `DecisionVariable`,
+  `DecisionVariableBound`, `DecisionVariableGeneration*`,
+  `generateDecisionVariables()`.
+- Phase 09 — Daily Feed Intake constraint: `DailyFeedIntakeConstraint`,
+  `DfiConstraintGeneration*`, `DfiConstraintTerm`,
+  `buildDailyFeedIntakeConstraint()`.
 - Phase 10 — CP/DE nutrient constraints: `NutrientConstraint`,
   `NutrientConstraintBounds`, `NutrientConstraintBuildMetadata`,
   `NutrientConstraintBuildSuccess/Failure/Result`,
@@ -124,6 +144,12 @@ flowchart LR
   `NutrientExpressionUnit`, `BoundMappingResult`; `mapRequirementToBounds()`,
   `buildCrudeProteinConstraint()`, `buildDigestibleEnergyConstraint()`,
   `buildHorseNutrientConstraints()`.
+- Phase 11 — solver-independent model assembly: `FormulationModel`,
+  `ModelMetadata`, `LinearObjective`, `LinearObjectiveTerm`,
+  `FeasibilityObjectiveApproval`, `CostObjectivePolicy`,
+  `CostObjectiveContract`, `ObjectiveInput`, `ModelAssemblyInput`,
+  `ModelAssemblySuccess/Failure/Result`; `resolveObjective()` and
+  `assembleFormulationModel()`.
 
 ## Phase 10 constraint layer
 
@@ -134,6 +160,19 @@ and Phase 08 variable result; cross-checks counts/ID sets; associates by
 nullable bounds; emits dense terms in deterministic variable order; and returns an
 atomic CP/DE set. It never mutates inputs, builds an objective, calls a solver, or
 alters the Phase 09 DFI or variable bounds.
+
+## Phase 11 model assembly layer
+
+`calc/formulation/model/` is a pure, deterministic, atomic assembler. It consumes
+the Phase 08 variable result, Phase 09 DFI result, and Phase 10 CP/DE set, validates
+identities/bounds/units/bases/dense coverage, resolves an explicit fail-closed
+objective, and returns a deep-cloned, deeply frozen `FormulationModel` or a fully
+diagnostic failure with `model: null`. It never invokes a solver, builds
+solver-specific matrices, produces solution values, claims feasibility/optimality,
+converts to DM, or mutates inputs. Fixed constraint order is
+`[dfi-total, cp-daily-total, de-daily-total]`; objective terms follow variable order.
+The objective policy remains a product decision (Q7/D6): missing/undecided and
+cost-without-contract are blocked, and feasibility-only requires explicit approval.
 
 ## Legacy isolation
 

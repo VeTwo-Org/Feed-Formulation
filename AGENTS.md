@@ -1228,24 +1228,27 @@ descriptors, units, bases, settings, and completeness consistency. Merges
 upstream diagnostics with dedupe/escalation/ordering. Does not mutate inputs.
 
 **Implemented:** `validation/types.ts`, `diagnostics.ts`, `units.ts`, `checks.ts`,
-`validate.ts`, `validation/index.ts`; 6 new error codes in `errors.ts`
+`validate.ts`, `validation/index.ts`; 7 new error codes in `errors.ts`
 (`INVALID_REQUEST_STRUCTURE`, `INCONSISTENT_REQUEST_COMPLETENESS`,
 `INCONSISTENT_HORSE_REFERENCE`, `INCONSISTENT_REQUIREMENT_OBSERVATION`,
 `FEED_INPUT_MUTATED`, `INVALID_FEED_DM_VALUE`,
 `MISSING_REQUIREMENT_OBSERVATIONS`); barrel export from `calc/formulation/index.ts`
-and the existing `"./formulation"` subpath. 89 new tests across 7 files in
+and the existing `"./formulation"` subpath. 91 new tests across 7 files in
 `packages/core/test/formulation/validation/` (API, request structure/identity,
-horse, feeds, units, diagnostics, real data). Full formulation suite 481/481
-(29 files). `ok === true` only when computed completeness is "complete" and there
+horse, feeds, units, diagnostics, real data). Full formulation suite at the
+Phase 05/06 commit: 559/559 (37 files); current full suite: 731/731 (51 files).
+Standalone report: `phase-05-request-validation.md`. `ok === true` only when computed completeness is "complete" and there
 are no blocking diagnostics; a partial request is never ready. Missing values are
 never zero-filled; missing units/bases are never invented. Units validated via
 `@vetwo/units`; bases via `@vetwo/nutrition-units`; no parallel unit registry.
-Missing DM is blocking for readiness despite docs warning (reconciled).
+Missing/invalid/ambiguous DM is warning-only for as-fed and blocking for DM
+basis; `MISSING_FEED_DM_ANALYSIS` is removed from `BLOCKING_CODES`.
 `objectivePolicy` remains metadata only; Q7 remains a product decision required
 before Phase 07+.
 
 **Verification:** core `check-types` PASS (formulation validation clean),
-`test:types` PASS (formulation validation clean), formulation suite 481/481,
+`test:types` PASS (formulation validation clean), formulation suite at the
+Phase 05/06 commit 559/559 (37 files), current full suite 731/731 (51 files),
 workflow:audit PASS (0/0/0), data:check/data:validate PASS, targeted formulation
 DTS build succeeds (66.81 KB declarations), `git diff --check` clean, Prettier
 clean on changed/new files.
@@ -1266,15 +1269,18 @@ and is never bypassed. 4 new error codes
 (`QUANTITY_BASIS_NOT_DECLARED`, `UNSUPPORTED_QUANTITY_BASIS`,
 `MISSING_DM_FOR_NORMALIZATION`, `NORMALIZATION_BASIS_CONFLICT`); shared
 quantity-basis policy in `calc/formulation/policy.ts`. Output types updated to
-as-fed (`g/kg`, `Mcal/kg`, `kg/day`) with `NormalizationTraceability`. Full
-formulation suite 559/559 (37 files). `ok === true` only when Phase 05 passes,
+as-fed (`g/kg`, `Mcal/kg`, `kg/day`) with `NormalizationTraceability`. 8 files,
+76 tests. Full formulation suite 559/559 (37 files). Standalone report:
+`phase-06-as-fed-normalization.md`. `ok === true` only when Phase 05 passes,
 completeness is "complete", `quantityBasis` is not `kgDMPerDay`, and there are
 no blocking normalization diagnostics. Explicit `kgDMPerDay` is rejected;
-omitted basis defaults to as-fed with `QUANTITY_BASIS_NOT_DECLARED`. Missing DM
-is warning-only for as-fed; blocking for DM basis. CP percent → g/kg as-fed via
-`@vetwo/units` with no hard-coded factor. No rounding/clamping. Output deeply
-frozen, independent of input nested references, deterministic, no new ids or
-timestamps.
+omitted basis defaults to as-fed with `QUANTITY_BASIS_NOT_DECLARED`. Missing
+request-basis DM is warning-only for as-fed; explicit `kgDMPerDay` is rejected
+with `UNSUPPORTED_QUANTITY_BASIS`. A DM-basis feed nutrient is
+rejected (`MISSING_DM_FOR_NORMALIZATION` or `NORMALIZATION_BASIS_CONFLICT`)
+rather than converted. CP percent → g/kg as-fed via `@vetwo/units` with no
+hard-coded factor. No rounding/clamping. Output deeply frozen, independent of
+input nested references, deterministic, no new ids or timestamps.
 
 **Verification:** core `check-types` clean for `calc/formulation`,
 `test:types` clean, formulation suite 559/559, targeted formulation DTS build
@@ -1282,8 +1288,104 @@ succeeds (~71 KB declarations), workflow:audit PASS (0/0/0),
 data:check/data:validate PASS, `git diff --check` clean, Prettier clean on
 changed/new files. Pre-existing out-of-scope unchanged.
 
-**Next phase:** Phase 07+ objective/constraint construction remains blocked on
-Q7 product decision (objective policy: feasibility vs cost).
+**Next phase:** Phases 05–09 are implemented and documented (validation,
+as-fed normalization, coefficient generation, decision variables, and DFI
+constraint construction); Phase 10 is complete; Phase 11 remains BLOCKED on Q7
+(objective policy).
+
+## Formulation Engine — Phase 07 (2026-12-26)
+
+**Status:** COMPLETE (implementation + tests + documentation).
+
+Generates per-feed CP (`g/kg` as-fed) and DE (`Mcal/kg` as-fed) coefficients from
+the Phase 06 normalized input in `calc/formulation/coefficients/` (no new package,
+no solver, no objective/unit conversion/DM conversion/rounding/clamping). One
+coefficient pair per selected feed in normalized order; explicit zeros preserved;
+source normalized values/units/bases preserved; metadata counts fixed. Reuses
+Phase 05/06 error codes; no new codes. 14 new tests in
+`test/formulation/coefficients/coefficients.test.ts`; full formulation suite
+573/573 (38 files) at the time. The phase barrel exports the generator and types;
+the main `calc/formulation/index.ts` re-exports the Phase 07 types, and the
+generator is imported directly by the pipeline/tests.
+
+**Real-data verification:** 500 kg `adult_average` with alfalfa + oats +
+limestone → 3 records / 6 coefficients; alfalfa CP `180 g/kg`, DE `2.24 Mcal/kg`,
+limestone `0/0`; a 12%-DM alfalfa request still yields `180 g/kg`.
+
+**Verification:** targeted 14/14; full formulation 573/573 (38 files); typecheck
+clean for formulation (only pre-existing legacy missing-module errors); targeted
+DTS build succeeds; Prettier clean; `git diff --check` clean; workflow audit
+PASS (0/0/0); data:check/data:validate PASS.
+
+**Limitations:** The main formulation barrel does not re-export
+`generateNutrientCoefficients`; a top-level re-export is a one-line follow-up if
+the function must be public through `./formulation`. No solver/objective metadata.
+Q7 remains pending.
+
+**Next phase:** Phase 08 consumes the coefficient result and creates one
+continuous `feedQty:<selectedItemId>` variable per selected feed.
+
+## Formulation Engine — Phase 08 (2026-12-26)
+
+**Status:** COMPLETE (implementation + tests + documentation).
+
+Creates one continuous, non-negative feed-quantity variable per selected feed
+from the Phase 07 coefficient result in
+`calc/formulation/decisionVariables/` (no new package, no solver, no objective,
+no variable-bound mutation). Variables are `kg/day` as-fed, lower `0`, upper
+explicitly unbounded (`null`), with `coefficientSelectedItemId`; no DFI bound
+copying; no solver metadata. 15 new tests in
+`test/formulation/decisionVariables/decisionVariables.test.ts`; full formulation
+suite 588/588 (39 files) at the time. The phase barrel exports the generator and
+types; the main barrel exports both.
+
+**Real-data verification:** 500 kg `adult_average` with 3 selected feeds →
+3 variables `feedQty:item-0..2`, all lower `0` / upper `null`, metadata
+`variableCount: 3`, `unboundedUpperCount: 3`; reordering preserves the ID set;
+same display names do not merge; DFI bounds are not copied.
+
+**Verification:** targeted 15/15; full formulation 588/588 (39 files); typecheck
+clean for formulation (only pre-existing legacy missing-module errors); targeted
+DTS build succeeds; Prettier clean; `git diff --check` clean; workflow audit
+PASS (0/0/0); data:check/data:validate PASS.
+
+**Limitations:** Variables remain explicitly unbounded; no upper bounds are
+inferred from DFI/requirements (Phase 12/global feasibility, not started). No
+solver matrices/objective coefficients/solution values. Q7 remains pending.
+
+**Next phase:** Phase 09 builds one aggregate `dfi-total` / `daily-feed-intake`
+constraint from these variables and the normalized DFI bounds.
+
+## Formulation Engine — Phase 09 (2026-12-26)
+
+**Status:** COMPLETE (implementation + tests + documentation).
+
+Builds one aggregate `dfi-total` / `daily-feed-intake` constraint from the Phase
+08 variables and normalized DFI bounds in
+`calc/formulation/dfiConstraint/` (no new package, no solver, no objective, no
+DM conversion, no variable-bound mutation). One coefficient-1 term per variable
+in deterministic order; DFI bounds copied exactly; variable bounds remain
+`0`/`null`; no solver metadata. Reuses Phase 03/05/06 error codes, including
+`DFI_LOWER_GT_UPPER`; no new codes. 21 new tests in
+`test/formulation/dfiConstraint/dfiConstraint.test.ts`; full formulation suite
+609/609 (40 files) at the time. The phase barrel exports the builder and types;
+the main barrel exports both.
+
+**Real-data verification:** 500 kg `adult_average` DFI `1.5–2 %` → `7.5–10 kg/day`
+as-fed; constraint `dfi-total` with lower `7.5`, upper `10`, 3 coefficient-1
+terms; variable bounds remain `0`/`null`; DFI bounds are not copied.
+
+**Verification:** targeted 21/21; full formulation 609/609 (40 files); typecheck
+clean for formulation (only pre-existing legacy missing-module errors); targeted
+DTS build succeeds; Prettier clean; `git diff --check` clean; workflow audit
+PASS (0/0/0); data:check/data:validate PASS.
+
+**Limitations:** Structural aggregate only; no global feasibility, optimality, or
+solver execution. No changes to CP/DE constraints or the model. Q7 remains
+pending.
+
+**Next phase:** Phase 10 builds CP/DE daily-total constraints and leaves this DFI
+constraint unchanged.
 
 ## Formulation Engine — Phase 10 (2026-12-26)
 
@@ -1331,9 +1433,56 @@ legacy missing-module errors); targeted formulation build succeeds (256.01 KB ES
 legacy modules, unrelated. Prettier clean on Phase 10 files; `git diff --check`
 clean; workflow audit PASS (0/0/0); `data:check`/`data:validate` PASS.
 
-**Next phase:** Stop after Phase 10. Phase 11 requires the Q7 product decision,
-any range/equality upstream contract extension, and explicit authorization. Do not
-start it in this phase.
+**Next phase:** Phase 11 — structural model assembly is implemented and tested,
+but the phase is BLOCKED on Q7 for an executable objective. Complete Phase 11 only
+after an explicit feasibility approval or approved cost contract/source; start
+Phase 12 only with explicit authorization.
 
-**Documentation gap:** Phases 07–09 have implementation commits but no phase
-reports; this gap remains open. Phase 10 does not restate their contracts.
+## Formulation Engine — Phase 11 (2026-12-26)
+
+**Status: BLOCKED on Q7 (objective policy).** Structural solver-independent model
+assembly is implemented and tested; the phase is not COMPLETE because no executable
+objective policy is approved and no cost/price/currency contract exists.
+
+**Implemented:** `calc/formulation/model/{types,objective,assembly,index}.ts`;
+exports from `calc/formulation/index.ts` (no new public subpath); 19 new blocking
+error codes; tests in `test/formulation/model/` (4 files, 41 tests). The assembler
+accepts successful Phase 08–10 components, validates
+identities/bounds/units/bases/dense coverage, resolves a fail-closed objective
+(missing/undecided blocked; explicit feasibility-only zero objective allowed; cost
+requires a contract), and returns a deep-cloned, deeply frozen model with fixed
+`[DFI, CP, DE]` order and objective terms in variable order — or `model: null` with
+all diagnostics. No solver, solver matrices, solution values, feasibility claims,
+DM conversion, or Phase 12.
+
+**Real-data evidence:** the 500 kg `adult_average` pipeline reaches complete through
+Phase 10 (DFI `7.5–10 kg/day`, CP `630 g/day`, DE `16.7 Mcal/day`). With no
+objective, assembly blocks with `MISSING_OBJECTIVE_POLICY` and no model; with a
+test-only explicit feasibility approval it assembles a 3-variable/3-constraint
+model. A test-only cost contract (`1/2/3` per TEST/kg) evaluates to `6` at
+`(1,1,1)`. The 10/10 as-fed fixture (`4 + 6 kg/day`, CP `120/80 g/kg`,
+DE `3/2 Mcal/kg`) evaluates to DFI `10`, CP `960 g/day`, DE `24 Mcal/day`; a
+test-only `2/3` currency/kg cost evaluates to `26`. Test fixtures, not
+recommendations.
+
+**Verification:** targeted 41/41; full formulation 731/731 (51 files); full core
+1795 passed with 5 pre-existing legacy test-file failures from pre-existing
+working-tree deletions; typecheck clean for formulation/Phase 11 (only pre-existing
+legacy missing-module errors); targeted formulation build succeeds (424.44 KB ESM /
+90.14 KB declarations); Prettier clean; `git diff --check` clean; workflow audit
+PASS (0/0/0); `data:check`/`data:validate` PASS.
+
+**Limitations:** Q7/D6 undecided; no production cost/price/currency contract;
+`MISSING_PRICE_CONVERSION`/`UNSUPPORTED_OBJECTIVE_TYPE` registered but not emitted
+by the current fail-closed path; no solver/Phase 12/global feasibility.
+
+**Next phase:** Stop after Phase 11. Mark COMPLETE only after an explicit objective
+decision, passing gates, and documentation synchronization. Phase 12 requires that
+plus explicit authorization and is not started. The Phases 05–09 documentation gap
+is closed by the five new reports.
+
+**Documentation gap:** Phases 05–09 now have reports
+(`phase-05-request-validation.md`, `phase-06-as-fed-normalization.md`,
+`phase-07-nutrient-coefficient-generation.md`,
+`phase-08-decision-variables.md`, `phase-09-dfi-constraint.md`); this gap is
+closed. Phase 10/11 reports no longer leave it open.

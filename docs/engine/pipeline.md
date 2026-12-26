@@ -241,6 +241,178 @@ must not do, next consumer, and planned test coverage.
 - **Next consumer:** Optimization model assembly.
 - **Planned test coverage:** Contract representation tests (no solver).
 
+## Phase 05 — Request validation
+
+The legacy Step 5/6 descriptions above predate Phases 05–06; these sections are
+the current contracts.
+
+- **Responsibility:** Read-only validation and readiness gating of the canonical
+  Phase 04 `FormulationRequest`, including structure/identity, horse reference/
+  snapshot/observations, selected feeds/descriptors, units/bases, settings, and
+  completeness. Merges upstream diagnostics deterministically.
+- **Input contract:** `FormulationRequest` from Phase 04, with explicit
+  `identity`, horse adapter result, ordered selected feeds, settings, and
+  completeness/diagnostics.
+- **Output contract:** `FormulationValidationResult` (`ok`, `completeness`, the
+  original request reference, ordered `diagnostics`, `blocking`, `warnings`,
+  safe `metadata`, `stoppedEarly`, optional `stoppedAtCode`). `ok` is true only
+  when complete and blocking is empty; partial requests are never ready.
+- **Preconditions:** Phase 04 output exists; identity/schema/feeds/horse are
+  structurally inspectable; no conversion or calculation is assumed.
+- **Postconditions:** No input mutation/freeze/clone; missing values/units/bases
+  are not invented; `objectivePolicy` remains metadata only; DM is warning-only
+  for as-fed and blocking for DM basis; all failures retain diagnostics and the
+  original request reference.
+- **Errors:** `INVALID_REQUEST_STRUCTURE`, `INCONSISTENT_REQUEST_COMPLETENESS`,
+  `INCONSISTENT_HORSE_REFERENCE`, `INCONSISTENT_REQUIREMENT_OBSERVATION`,
+  `FEED_INPUT_MUTATED`, `INVALID_FEED_DM_VALUE`,
+  `MISSING_REQUIREMENT_OBSERVATIONS`, plus reused Phase 03/04 codes. All are
+  blocking; warnings are non-blocking.
+- **Dependencies:** `validation/`, shared `errors.ts`/`diagnostics.ts`, and
+  `@vetwo/units`/`@vetwo/nutrition-units`; `policy.ts` for the DM decision.
+- **Must not do:** Convert units/bases, calculate/normalize, build a model, invoke
+  a solver, zero-fill/default, interpret or execute `objectivePolicy`, or treat
+  partial as ready.
+- **Next consumer:** Phase 06 normalization.
+- **Test coverage:** `test/formulation/validation/` (91 tests across 7 files),
+  including API, request identity/structure, horse/observations, feeds/units,
+  diagnostics/blocking/order, immutability, real 9×3 matrices, and pipeline
+  integration.
+
+## Phase 06 — As-fed normalization
+
+- **Responsibility:** Convert a Phase 05-ready request to the canonical
+  `kgAsFedPerDay` basis: CP/DE feed coefficients in `g/kg`/`Mcal/kg` as-fed, DFI
+  bounds in `kg/day`, daily CP/DE requirements in `g/day`/`Mcal/day`, and full
+  traceability. Calls Phase 05 as the single readiness gate.
+- **Input contract:** Successful Phase 04 request with complete horse snapshot,
+  selected feeds, and explicit settings; no explicit `kgDMPerDay`.
+- **Output contract:** Frozen `NormalizedFormulationInput` with horse reference,
+  canonical quantity basis, ordered feeds, aligned CP/DE coefficients, DFI
+  lower/upper, CP/DE requirements, and `NormalizationTraceability[]`; plus
+  `diagnostics`, empty `blocking`, warnings, metadata, and
+  `stoppedEarly: false`. Failures return `normalized: null` and all diagnostics.
+- **Preconditions:** Phase 05 `ok`, complete, and no blocking; basis is
+  `kgAsFedPerDay` or omitted; feed CP/DE are as-fed or compatible convertible
+  units; feed nutrient bases are as-fed; DM-basis feed nutrients are not
+  converted; requirements/DFI are daily totals with the required semantics/units.
+- **Postconditions:** CP percent → `g/kg` as-fed; DE compatible units →
+  `Mcal/kg` as-fed; explicit zeros preserved; DFI bounds/requirements copied
+  without rounding/clamping; no new ids/timestamps; deeply frozen and independent
+  of input nested references; no DM conversion; no solver/objective metadata.
+- **Errors:** `QUANTITY_BASIS_NOT_DECLARED` (warning),
+  `UNSUPPORTED_QUANTITY_BASIS` (explicit `kgDMPerDay`),
+  `MISSING_DM_FOR_NORMALIZATION`, `NORMALIZATION_BASIS_CONFLICT`, plus reused
+  Phase 03/05 codes. All are blocking for the normalization result.
+- **Dependencies:** `validation/`, `policy.ts`, `normalization/units.ts`,
+  `@vetwo/units`/`@vetwo/nutrition-units`, and shared formulation types/errors.
+- **Must not do:** DM-convert, support `kgDMPerDay`, round/clamp, zero-fill,
+  interpret/execute an objective, build a model, or invoke a solver.
+- **Next consumer:** Phase 07 coefficient generation; later Phases 08–11.
+- **Test coverage:** `test/formulation/normalization/` (76 tests across 8 files),
+  including API, as-fed conversion, basis/DM rules, feed units, real 9×3
+  matrices, immutability, diagnostics, and pipeline integration.
+
+## Phase 07 — Nutrient coefficient generation
+
+- **Responsibility:** Generate per-feed CP (`g/kg` as-fed) and DE (`Mcal/kg`
+  as-fed) coefficients from the Phase 06 normalized input, preserving source
+  normalized values and explicit zeros.
+- **Input contract:** `NormalizedFormulationInput` with aligned `feeds`,
+  `cpCoefficients`, and `deCoefficients` arrays on `kgAsFedPerDay` / `asFed`.
+- **Output contract:** `NutrientCoefficientGenerationResult` with one
+  `FeedNutrientCoefficients` per feed, `NutrientCoefficient` values/units/bases,
+  source-normalized value/unit/basis, metadata counts, and diagnostics. Failures
+  return `feeds: null`.
+- **Preconditions:** Phase 06 succeeded; the normalized feed list is non-empty;
+  selected item ids are unique; CP/DE arrays match the feed count; units/bases
+  are canonical.
+- **Postconditions:** One coefficient pair per feed in normalized order; CP is
+  `g/kg` and DE is `Mcal/kg` as-fed; explicit zeros are retained; metadata is
+  `feedCount = n`, `coefficientCount = 2n`; no input mutation; deterministic.
+- **Errors:** Reuses Phase 05/06 codes only (`EMPTY_FEED_LIST`,
+  `DUPLICATE_SELECTED_ITEM_ID`, `INCONSISTENT_REQUEST_COMPLETENESS`,
+  `INVALID_FEED_NUTRIENT_ANALYSIS`, `INCOMPATIBLE_UNIT_CONVERSION`,
+  `NORMALIZATION_BASIS_CONFLICT`, `INVALID_REQUEST_STRUCTURE`,
+  `INVALID_SELECTED_ITEM_ID`, `INVALID_SOURCE_FEED_IDENTITY`). All are blocking;
+  no new codes were added.
+- **Dependencies:** Phase 06 normalization, shared formulation errors/diagnostics.
+- **Must not do:** Build an objective/LP, invoke a solver, convert units, DM
+  convert, round/clamp, zero-fill missing data, use display names as keys, or
+  mutate input.
+- **Next consumer:** Phase 08 variable generation; later Phase 10/11 constraint
+  construction and model assembly.
+- **Test coverage:** `test/formulation/coefficients/coefficients.test.ts` (14
+  tests), including canonical coefficients, 12%-DM integration, multi-feed
+  identities/totals, explicit zeros, precision, failure modes, purity, determinism,
+  provenance, and metadata.
+
+## Phase 08 — Decision variable generation
+
+- **Responsibility:** Create one continuous, non-negative feed-quantity variable
+  per selected feed from the Phase 07 coefficient result.
+- **Input contract:** Successful `NutrientCoefficientGenerationResult` with
+  `quantityBasis: kgAsFedPerDay`.
+- **Output contract:** `DecisionVariableGenerationResult` with
+  `DecisionVariable[]` (`variableId` `feedQty:<selectedItemId>`, kind
+  `feedQuantity`, domain `continuous`, quantity unit `kg/day`, quantity basis
+  `kgAsFedPerDay`, lowerBound `0`, upperBound `null`, coefficientSelectedItemId)
+  and metadata (`variableCount`, `unboundedUpperCount`). Failures return
+  `variables: null`.
+- **Preconditions:** Phase 07 succeeded; feeds are non-empty; selected item ids
+  are unique; CP/DE units/bases/denominators are canonical.
+- **Postconditions:** One variable per feed in coefficient order; IDs are stable
+  and unique; upper bound is explicitly unbounded (`null`), not missing; no DFI
+  or requirement bounds are copied; no solver metadata; deterministic.
+- **Errors:** Reuses Phase 05/06 codes only (`EMPTY_FEED_LIST`,
+  `DUPLICATE_SELECTED_ITEM_ID`, `INCONSISTENT_REQUEST_COMPLETENESS`,
+  `INCOMPATIBLE_UNIT_CONVERSION`, `NORMALIZATION_BASIS_CONFLICT`,
+  `INVALID_REQUEST_STRUCTURE`, `INVALID_SELECTED_ITEM_ID`,
+  `INVALID_SOURCE_FEED_IDENTITY`). All are blocking; no new codes.
+- **Dependencies:** Phase 07 coefficients, shared formulation errors/diagnostics.
+- **Must not do:** Add upper bounds from DFI/requirements, build an objective/LP,
+  invoke a solver, emit solver matrices/objective coefficients, mutate input, or
+  merge feeds by display name.
+- **Next consumer:** Phase 09 DFI constraint construction; later Phase 10/11.
+- **Test coverage:** `test/formulation/decisionVariables/decisionVariables.test.ts`
+  (15 tests), including single/multiple feeds, stable IDs, reordered inputs,
+  duplicate display names, no DFI copying, basis/coefficient failures, empty/
+  duplicate IDs, mathematical association, purity, determinism, and no solver
+  metadata.
+
+## Phase 09 — Daily Feed Intake constraint construction
+
+- **Responsibility:** Build one aggregate `daily-feed-intake` constraint
+  (`dfi-total`) from Phase 08 variables and the normalized DFI lower/upper bounds.
+- **Input contract:** `DfiConstraintGenerationInput` with `variables`,
+  `dfiLower`, and `dfiUpper` on `kgAsFedPerDay` / `asFed`.
+- **Output contract:** `DailyFeedIntakeConstraint` with id `dfi-total`, kind
+  `daily-feed-intake`, copied bounds, quantity unit `kg/day`, quantity basis
+  `kgAsFedPerDay`, and one coefficient-1 term per variable (variableId,
+  selectedItemId); metadata `termCount`/bounds. Failures return `constraint: null`.
+- **Preconditions:** Phase 08 succeeded; variables are non-empty with unique IDs;
+  DFI bounds are finite, non-negative, `kg/day`, as-fed, and `lower <= upper`.
+- **Postconditions:** One term per variable in order with coefficient `1`; DFI
+  bounds are copied exactly; variable bounds remain `0`/`null` and are not
+  mutated; no solver metadata; deterministic.
+- **Errors:** Reuses Phase 03/05/06 codes only, including `EMPTY_FEED_LIST`,
+  `INVALID_REQUEST_STRUCTURE`, `DUPLICATE_SELECTED_ITEM_ID`,
+  `INCOMPATIBLE_UNIT_CONVERSION`, `NORMALIZATION_BASIS_CONFLICT`,
+  `NON_FINITE_NUMERIC_VALUE`, `NEGATIVE_QUANTITY_OR_ANALYSIS`, and
+  `DFI_LOWER_GT_UPPER`. All are blocking; no new codes.
+- **Dependencies:** Phase 08 variables, Phase 06 DFI bounds, shared formulation
+  errors/diagnostics.
+- **Must not do:** Build an objective/LP, invoke a solver, convert to DM,
+  round/clamp/zero-fill, mutate variables, add per-feed DFI variables, or change
+  CP/DE constraints.
+- **Next consumer:** Phase 10 CP/DE constraint construction; later Phase 11 model
+  assembly.
+- **Test coverage:** `test/formulation/dfiConstraint/dfiConstraint.test.ts` (21
+  tests), including aggregate construction, term/variable references, equal/zero
+  bounds, reversed/non-finite bounds, wrong units/bases, duplicates/missing IDs,
+  DFI lower > upper, mathematical evaluation, purity, determinism, no solver
+  metadata, and real-pipeline integration.
+
 ## Phase 10 — CP/DE nutrient constraint construction (solver-independent)
 
 - **Responsibility:** Build CP and DE daily-total nutrient constraints from the
@@ -266,38 +438,67 @@ must not do, next consumer, and planned test coverage.
 - **Must not do:** Build an LP/objective, invoke HiGHS/GLPK, convert to DM, change
   variable bounds or the Phase 09 DFI constraint, mutate inputs, or fabricate
   range/target/equality bounds.
-- **Next consumer:** Phase 11 optimization model (not implemented; requires Q7 and
-  explicit authorization).
+- **Next consumer:** Phase 11 optimization model (structural assembly implemented;
+  BLOCKED on Q7 for the executable objective).
 - **Test coverage:** `test/formulation/nutrientConstraints/` (81 tests), including
   real 500 kg integration and the Phase 09 DFI regression.
 
-## Step 8 — Optimization model
+## Phase 11 — Objective and solver-independent model assembly
 
-- **Responsibility:** Solver-independent mathematical representation.
-- **Input contract:** `OptimizationModelHandoff`.
-- **Output contract:** Existing `Solver.types.ts` model representation
-  (variables, bounds, constraints, objective).
-- **Preconditions:** Handoff complete.
-- **Postconditions:** No solver-specific knowledge in the model.
-- **Dependencies:** `calc/types/Solver.types.ts`.
-- **Must not do:** Invoke HiGHS/GLPK/solver; know animal physiology.
-- **Next consumer:** Solver adapter.
-- **Planned test coverage:** None in Phase 01 (model not built here).
+- **Responsibility:** Merge validated Phase 08 variables, Phase 09 DFI, and Phase
+  10 CP/DE constraints with an explicit objective into one deterministic,
+  immutable, solver-independent model.
+- **Input contract:** `ModelAssemblyInput` (`variables`, `dfi`, `nutrients`,
+  `objective`); upstream results must be successful, non-empty, and free of
+  blocking diagnostics.
+- **Output contract:** `FormulationModel` with variables in upstream order, fixed
+  `[dfi-total, cp-daily-total, de-daily-total]` constraints, an explicit
+  `LinearObjective` (feasibility-only zero-term `minimize`/`none`, or cost with an
+  explicit contract), and `ModelMetadata`; or a structured failure with
+  `model: null`/`metadata: null` and all diagnostics.
+- **Preconditions:** Phase 05–10 components valid; canonical
+  `kgAsFedPerDay` basis; objective policy explicit — feasibility-only requires
+  `approved: true` and a non-empty `approvalSource`, cost requires a contract with
+  currency/basis/direction/one finite price term per variable. Q7/D6 remain
+  undecided, so the phase is BLOCKED for an executable production objective.
+- **Postconditions:** Deterministic ordering and immutable deep-cloned model; no
+  solver indices/matrix/solution values; no feasibility/optimality claim; no DM
+  conversion; no partial model.
+- **Errors:** Missing/blocked upstream components, duplicate/unknown IDs, invalid
+  bounds, identity/basis/unit/nutrient mismatches, missing/undecided objective,
+  missing cost contract, non-finite/invalid objective coefficients, and currency/
+  basis incompatibilities; all blocking. See `validation-and-errors.md`.
+- **Dependencies:** Phase 06–10; shared formulation errors/diagnostics;
+  `calc/formulation/model/`.
+- **Must not do:** Invoke HiGHS/GLPK/solver; build solver-specific matrices;
+  produce solution values; select a default objective; invent price/currency/
+  conversion/missing-price policy; convert to DM; implement Phase 12 global
+  feasibility; mutate inputs.
+- **Next consumer:** Phase 12 global pre-solve analysis/solver adapter (not
+  implemented; requires Q7 resolution and explicit authorization).
+- **Test coverage:** `test/formulation/model/` (41 tests), including structural
+  assembly, reordered inputs, immutability/determinism, failure atomicity, the
+  objective gate, cost-contract validation, and real 500 kg integration.
 
 ## Step 9 — Solver adapter
 
 - **Responsibility:** Translate model to solver input; call solver; translate
   status/values to typed result; report diagnostics.
-- **Input contract:** Optimization model.
+- **Input contract:** Phase 11 `FormulationModel` when a solver is authorized
+  (not implemented here); the legacy `OptimizationModelHandoff`/`Solver.types.ts`
+  path is not used by the new engine.
 - **Output contract:** `SolverResultHandoff` with `SolverStatus`
   (optimal/feasibleNotOptimal/infeasible/unbounded/interrupted/solverError/
   invalidOutput), variable values, diagnostics, mapping gaps.
-- **Preconditions:** Model assembled; solver configured.
+- **Preconditions:** Model assembled; solver configured; Q7 resolved and explicit
+  authorization for solver execution.
 - **Postconditions:** Solver statuses mapped to domain distinctions; mapping
   gaps documented where adapter doesn't support a status.
 - **Errors:** `UNSUPPORTED_CAPABILITY` for statuses/fields not supported by
   adapter.
-- **Dependencies:** `calc/solver/` + `highs` (referenced, not invoked).
+- **Dependencies:** `calc/solver/` + `highs` (legacy, referenced not invoked);
+  Phase 11 model is the current representation. Phase 12 owns global pre-solve
+  feasibility, not this adapter.
 - **Must not do:** Calculate requirements, classify feeds, invent constraints.
 - **Next consumer:** Verified result construction.
 - **Planned test coverage:** None in Phase 01 (solver not invoked).

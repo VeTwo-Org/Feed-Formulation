@@ -286,3 +286,32 @@ or bounds are valid. Do not emit solver/objective metadata or invented ids/times
 
 **Rationale:** Makes the constraint matrix explicit and deterministic while
 preserving the distinction between a valid zero and a missing value.
+
+## D24 — Phase 11 structural assembly and fail-closed objective gate
+
+**Decision:** Phase 11 assembles Phase 08 variables, Phase 09 DFI, and Phase 10
+CP/DE constraints with an explicit objective into one atomic, deterministic,
+deeply frozen `FormulationModel` (fixed constraint order `[DFI, CP, DE]`,
+objective terms in variable order). It validates identities, bounds, units/bases,
+dense coverage, and objective references; returns `model: null` with all diagnostics
+on any blocking issue; and never invokes a solver, builds solver matrices, or
+produces solution values. Feasibility-only requires explicit approval
+(`approved: true` + non-empty `approvalSource`) and produces a zero-term
+`minimize` objective with `expressionUnit: "none"`. Cost requires an explicit
+contract; missing/undecided objectives are blocked. Q7/D6 remain undecided.
+
+**Rationale:** Keeps Phase 11 structurally useful while preventing an implicit
+zero-cost objective or an unapproved cost model from reaching a solver.
+
+## D25 — No production cost contract and no Phase 12 without authorization
+
+**Decision:** There is no production cost/price/currency/conversion/missing-price
+contract in the engine or `data/horse`. A cost objective without an explicit
+contract is blocked with `MISSING_COST_CONTRACT`; no default price, exchange rate,
+universal moisture assumption, or missing-price policy is invented. Solver
+execution, solver-specific matrices, solution values, global pre-solve feasibility,
+and Phase 12 are not implemented and require Q7 resolution plus explicit
+authorization.
+
+**Rationale:** Avoids fabricating economics or feasibility/optimality claims and
+keeps Phase 11 structural and auditable.

@@ -1,0 +1,248 @@
+# Formulation Engine — Phase 11 Objective and Solver-Independent Model Assembly
+
+**Status: BLOCKED on the objective policy (Q7).** Structural model assembly is
+implemented and tested. The phase is not COMPLETE because no executable objective
+policy has been approved and no cost/price/currency contract exists.
+
+**Plan:** `.kilo/plans/1798299582816-phase-11-objective-model-assembly.md`
+(Phase 11/16 — objective contract and solver-independent model assembly).
+
+## 1. Scope and decision gate
+
+Phase 11 merges the Phase 08 decision variables, Phase 09 DFI constraint, Phase 10
+CP/DE constraints, and an explicitly approved objective into one deterministic,
+immutable, solver-independent model. It does not invoke HiGHS/GLPK or any other
+solver, does not build solver-specific matrices, and does not claim feasibility,
+optimality, or a solution.
+
+The objective policy remains a product decision:
+
+- **Q7** is `PENDING` in `docs/engine/units-and-bases.md`.
+- **D6** is `undecided` in `docs/engine/decisions/decisions.md`.
+- The options are in `docs/engine/horse-capabilities.md`.
+
+The phase therefore implements the safe structural subset plus a fail-closed
+objective gate:
+
+| Objective input                                                      | Result                                                                                    |
+| -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| missing (`undefined`)                                                | blocked `MISSING_OBJECTIVE_POLICY`; no model                                              |
+| `{ policy: "undecided" }`                                            | blocked `OBJECTIVE_POLICY_UNRESOLVED`; no model                                           |
+| `{ policy: "cost", approvalSource }` with no contract                | blocked `MISSING_COST_CONTRACT`; no model                                                 |
+| `{ policy: "cost", ..., contract }` with an explicit, valid contract | assembles a cost objective (test/synthetic contracts only; no production contract exists) |
+| `{ policy: "feasibility", approved: true, approvalSource }`          | assembles an explicit zero-term `minimize` objective with `expressionUnit: "none"`        |
+| any other/unrecognized policy                                        | blocked `UNSUPPORTED_OBJECTIVE_TYPE`; no model                                            |
+
+A zero objective is never an implicit fallback. Missing prices never trigger a
+feasibility-only objective. Feasibility-only requires an explicit approval and a
+non-empty `approvalSource`. Cost requires an explicit contract with currency,
+quantity basis, direction, and exactly one finite price term per selected variable.
+No default price, exchange rate, universal moisture assumption, or missing-price
+policy is invented.
+
+## 2. Model contract
+
+```text
+FormulationModel
+├── variables: readonly DecisionVariable[]              // Phase 08, upstream order
+├── constraints: readonly LinearConstraint[]            // fixed [dfi-total, cp-daily-total, de-daily-total]
+├── objective: LinearObjective                          // explicit policy/direction/terms/provenance
+└── metadata: ModelMetadata
+```
+
+`LinearConstraint` is the narrow common view of `DailyFeedIntakeConstraint` and
+`NutrientConstraint`: stable `id`, `kind`, nutrient (for CP/DE), expression unit,
+`kgAsFedPerDay` basis, nullable or numeric bounds, and dense
+`LinearConstraintTermRef` entries (`variableId`, `coefficient`). The full upstream
+constraint objects are preserved in the model (including DFI terms and CP/DE
+provenance); the narrow view is used for structural validation and the public
+contract.
+
+`LinearObjective`:
+
+- **Feasibility-only:** `policy: "feasibility"`, `direction: "minimize"`,
+  `terms: []`, `expressionUnit: "none"`, provenance
+  `{ policy: "feasibility", approvalSource }`.
+- **Cost:** `policy: "cost"`, explicit `minimize`/`maximize`, terms in variable
+  order, `expressionUnit` = contract currency, provenance
+  `{ policy: "cost", approvalSource }`. Each term carries
+  `{ variableId, coefficient, unit: currency, provenance: approvalSource }`.
+
+`ModelMetadata` is `assemblyVersion: "1.0"`, `canonicalQuantityBasis:
+"kgAsFedPerDay"`, `variableCount`, `constraintCount: 3`, `objectivePolicy`, and
+provenance for variables (`phase-08-decision-variables`), DFI
+(`phase-09-daily-feed-intake`), nutrients (`phase-10-cp-de`), and the objective.
+
+Assembly is atomic: success returns a deep-cloned, deeply frozen model and metadata;
+failure returns `model: null` and `metadata: null` with all diagnostics, blocking
+entries, and warnings. There is no partial successful model.
+
+## 3. Assembly procedure
+
+1. **Accept upstream results.** Require successful, non-empty variable/DFI/nutrient
+   sets with no blocking diagnostics. Reject failed or partial upstream state and
+   carry all upstream diagnostics. Missing pieces map to
+   `MISSING_VARIABLE_SET`, `MISSING_DFI_CONSTRAINT`, `MISSING_CP_CONSTRAINT`, or
+   `MISSING_DE_CONSTRAINT`.
+2. **Validate variables.** Non-empty; unique `variableId`/`selectedItemId`;
+   `kind: "feedQuantity"`, `domain: "continuous"`, `kg/day`,
+   `kgAsFedPerDay`; `coefficientSelectedItemId === selectedItemId`; finite,
+   non-negative lower bound; `null` or finite upper bound with
+   `upperBound >= lowerBound`.
+3. **Validate constraints.**
+   - DFI: id `dfi-total`, kind `daily-feed-intake`, `kg/day`,
+     `kgAsFedPerDay`, finite non-negative bounds with `lower <= upper`, term
+     coefficient `1`, dense coverage of every variable exactly once, and matching
+     `selectedItemId` identities.
+   - CP/DE: exact ids (`cp-daily-total`/`de-daily-total`), kind `nutrient`,
+     nutrient identity, expression units `g/day`/`Mcal/day`, basis
+     `kgAsFedPerDay` (including provenance basis), nullable/finite non-negative
+     bounds with `lower <= upper` and explicit inclusivity, dense coverage, finite
+     non-negative coefficients, and matching `selectedItemId`/`sourceFeedId`
+     identities.
+4. **Resolve the objective** with the fail-closed matrix in section 1. Cost terms
+   are associated by stable `variableId`; duplicates/unknown/missing references are
+   rejected, coefficients must be finite (zero is explicit and valid; negative
+   values are not clamped), currency/quantity basis must match, and terms are
+   reordered into variable order.
+5. **Build the model deterministically.** Variables in upstream order; constraints
+   fixed `[DFI, CP, DE]`; objective terms in variable order. Deep-clone data (no
+   upstream nested references), copy provenance/units, add no timestamps,
+   randomness, generated ids, solver indices, or solution values, then deep-freeze.
+6. **Return atomically.** Success only when all checks pass; otherwise `model: null`
+   and every diagnostic. Diagnostics are deduplicated/sorted by the shared
+   `collectDiagnostics` helper; blocking entries drive readiness.
+
+The assembly is pure and deterministic: repeated calls produce equivalent models,
+inputs are not mutated, and reordered upstream arrays are accepted as long as the
+component identities remain consistent. The canonical basis is
+`kgAsFedPerDay`; variables are `kg/day as-fed`; coefficients are `g/kg` or
+`Mcal/kg` as-fed; expressions are `g/day` or `Mcal/day`. No DM conversion or unit
+conversion is performed.
+
+## 4. Worked model example (as-fed, test-only)
+
+Two synthetic feeds (not recommendations):
+
+| Feed | Quantity (kg/day as-fed) | CP (g/kg as-fed) | DE (Mcal/kg as-fed) |
+| ---- | -----------------------: | ---------------: | ------------------: |
+| A    |                        4 |              120 |                   3 |
+| B    |                        6 |               80 |                   2 |
+
+Variables `x_A`, `x_B` (kg/day as-fed):
+
+```text
+DFI:  1*x_A + 1*x_B        in [10, 10] kg/day
+CP:  120*x_A + 80*x_B      >= 960 g/day
+DE:  3*x_A + 2*x_B         >= 24 Mcal/day
+```
+
+At `(x_A, x_B) = (4, 6)`:
+
+```text
+DFI = 4 + 6               = 10 kg/day
+CP  = 480 + 480           = 960 g/day
+DE  = 12 + 12             = 24 Mcal/day
+```
+
+These values are test fixtures, not feed recommendations. The prompt example labels
+quantities `kg DM/day`; this engine is `kgAsFedPerDay`, so the example uses as-fed
+units/basis. A DM model would require an explicit approved DM conversion contract
+and is out of scope.
+
+A test-only cost contract `2`/`3` currency per kg as-fed gives
+`2*4 + 3*6 = 26` currency. No production cost/price/currency contract exists; the
+default cost input is blocked with `MISSING_COST_CONTRACT`.
+
+## 5. Errors and diagnostics
+
+Phase 11 adds the following codes to `errors.ts` and `BLOCKING_CODES` in
+`validation/diagnostics.ts`:
+
+| Code                                    | Trigger                                                                                                                                                                 |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `INVALID_MODEL_INPUT`                   | Malformed/unknown structure, wrong DFI/nutrient id or kind, non-unit DFI coefficient, missing dense coverage, invalid CP/DE coefficient, or other structural violation. |
+| `MISSING_DFI_CONSTRAINT`                | DFI result/constraint is missing, unsuccessful, or null.                                                                                                                |
+| `MISSING_CP_CONSTRAINT`                 | CP constraint is missing from a successful set or the set is unsuccessful.                                                                                              |
+| `MISSING_DE_CONSTRAINT`                 | DE constraint is missing from a successful set or the set is unsuccessful.                                                                                              |
+| `DUPLICATE_MODEL_ID`                    | Duplicate variable/selected-item/constraint term/objective term ids.                                                                                                    |
+| `UNKNOWN_MODEL_VARIABLE`                | A constraint or objective term references an unknown variable.                                                                                                          |
+| `MISSING_OBJECTIVE_POLICY`              | Objective input is missing, feasibility approval is absent/empty, or a cost contract lacks an approval source.                                                          |
+| `OBJECTIVE_POLICY_UNRESOLVED`           | Objective policy is `undecided`.                                                                                                                                        |
+| `UNSUPPORTED_OBJECTIVE_TYPE`            | Runtime-unrecognized objective policy.                                                                                                                                  |
+| `UNSUPPORTED_OBJECTIVE_DIRECTION`       | Cost contract direction is not `minimize`/`maximize`.                                                                                                                   |
+| `MISSING_OBJECTIVE_COEFFICIENT`         | Cost contract has no terms, a missing/invalid term, or a missing price for a selected variable.                                                                         |
+| `NON_FINITE_OBJECTIVE_COEFFICIENT`      | Objective coefficient is not finite.                                                                                                                                    |
+| `INCOMPATIBLE_OBJECTIVE_CURRENCY`       | Objective/term currency differs from the contract or is empty.                                                                                                          |
+| `INCOMPATIBLE_OBJECTIVE_QUANTITY_BASIS` | Objective/term basis is not `kgAsFedPerDay`.                                                                                                                            |
+| `MISSING_PRICE_CONVERSION`              | Reserved for a future approved contract requiring a currency/basis conversion; not emitted by the current fail-closed path.                                             |
+| `MISSING_COST_CONTRACT`                 | Cost objective has no explicit contract.                                                                                                                                |
+| `INVALID_MODEL_BOUNDS`                  | Variable/constraint bounds are non-finite, negative where invalid, or have `lower > upper`.                                                                             |
+| `INCONSISTENT_MODEL_IDENTITY`           | `coefficientSelectedItemId`, DFI/term `selectedItemId`, or CP/DE `selectedItemId`/`sourceFeedId` mismatches.                                                            |
+| `UNSUPPORTED_UNIT_OR_NUTRIENT_IDENTITY` | Wrong nutrient identity, expression unit, quantity basis, or provenance basis.                                                                                          |
+
+Reused codes include `MISSING_VARIABLE_SET`, `UNSUPPORTED_VARIABLE_QUANTITY`,
+`NON_FINITE_NUMERIC_VALUE`, and `INVALID_REQUEST_STRUCTURE` from earlier phases.
+All Phase 11 codes are blocking. Missing values are never zero-filled; explicit
+zero coefficients/bounds are valid where the contract permits.
+
+## 6. Phase 11 versus Phase 12 ownership
+
+**Phase 11 (this phase):** structural model assembly only — variable/constraint
+identity, bounds, units/bases, dense coverage, objective terms, provenance,
+determinism, immutability, and structured failures. It does not determine whether
+the model is globally feasible or bounded.
+
+**Phase 12 (not implemented):** global pre-solve feasibility/boundedness analysis,
+solver execution, solution extraction, and any solver-specific representation.
+Phase 11 must not claim feasibility or optimality or invoke a solver.
+
+## 7. Verification and limitations
+
+**Implemented:** `model/types.ts`, `model/objective.ts`,
+`model/assembly.ts`, `model/index.ts`; exports from
+`calc/formulation/index.ts` and the `"./formulation"` subpath; tests in
+`test/formulation/model/` (4 files, 41 tests). No solver, no new public subpath,
+no changes to scientific calculations, data, or upstream phase contracts.
+
+**Verification (actual runs):**
+
+- `pnpm --dir packages/core exec vitest run test/formulation/model` → 4 files,
+  41/41 passed.
+- `pnpm --dir packages/core exec vitest run test/formulation` → 51 files,
+  731/731 passed (Phases 01–11 regressions).
+- `pnpm --dir packages/core exec vitest run` → 1795 passed; 5 test files fail
+  because pre-existing working-tree deletions remove legacy modules
+  (`calc/speciesData`, legacy `calc/engine`, `calc/solver`,
+  `calc/validation/business-input`). These failures are unrelated to Phase 11.
+- `pnpm --dir packages/core run check-types` → only the 14 pre-existing legacy
+  missing-module errors; no `calc/formulation/model` errors.
+- `pnpm --dir packages/core run test:types` → same pre-existing legacy errors;
+  no new test-file errors.
+- Targeted formulation build (`tsup calc/formulation/index.ts --format esm --dts`)
+  → 424.44 KB ESM / 90.14 KB declarations, success.
+- `pnpm --dir packages/core workflow:audit` → PASS (0/0/0).
+- `pnpm data:check` / `pnpm data:validate` → PASS.
+- Bazel: `bazel build //packages/core:vitest //packages/core:pkg` → success.
+  `bazel test //packages/core:vitest` → 1795 passed; the target fails only on the
+  same 5 pre-existing legacy test files with missing modules (unrelated to
+  Phase 11).
+- Prettier clean on changed/new files; `git diff --check` clean.
+
+**Limitations / blockers:**
+
+- Q7/D6 remain undecided; no production objective policy is approved. The phase
+  stays BLOCKED until an explicit feasibility approval or a cost contract/source
+  is provided.
+- No cost/price/currency contract exists in the engine or `data/horse`; a cost
+  objective without an explicit contract is blocked.
+- `MISSING_PRICE_CONVERSION` and `UNSUPPORTED_OBJECTIVE_TYPE` are registered for
+  future/runtime cases but are not emitted by the current fail-closed path.
+- No solver, no solver-specific matrices, no solution values, no global feasibility
+  analysis, and no Phase 12 work.
+
+**Phase 12 handoff:** the assembled model contract, objective policy/units, stable
+IDs, explicit bounds, provenance/diagnostics, and the unresolved Q7/cost-contract
+status are provided above and in
+`docs/engine/phases/phase-11-objective-model-assembly.md`. Phase 12 owns global
+pre-solve feasibility, not structural validity.

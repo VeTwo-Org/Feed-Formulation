@@ -203,27 +203,30 @@ feed descriptors, units, bases, settings, and completeness consistency. Merges
 upstream diagnostics with dedupe/escalation/ordering. Does not mutate inputs.
 
 **Implemented:** `validation/types.ts`, `diagnostics.ts`, `units.ts`, `checks.ts`,
-`validate.ts`, `validation/index.ts`; 6 new error codes in `errors.ts`
+`validate.ts`, `validation/index.ts`; 7 new error codes in `errors.ts`
 (`INVALID_REQUEST_STRUCTURE`, `INCONSISTENT_REQUEST_COMPLETENESS`,
 `INCONSISTENT_HORSE_REFERENCE`, `INCONSISTENT_REQUIREMENT_OBSERVATION`,
 `FEED_INPUT_MUTATED`, `INVALID_FEED_DM_VALUE`,
 `MISSING_REQUIREMENT_OBSERVATIONS`); barrel export from `calc/formulation/index.ts`
-and the existing `"./formulation"` subpath. 89 new tests across 7 files in
+and the existing `"./formulation"` subpath. 91 new tests across 7 files in
 `packages/core/test/formulation/validation/` (API, request structure/identity,
-horse, feeds, units, diagnostics, real data). Full formulation suite 481/481
-(29 files).
+horse, feeds, units, diagnostics, real data). Full formulation suite at the
+Phase 05/06 commit: 559/559 (37 files); current full suite: 731/731 (51 files).
+Standalone report: `phase-05-request-validation.md`.
 
 **Behavior contracts:** `ok === true` only when computed completeness is
 "complete" and there are no blocking diagnostics; a partial request is never
 ready. Missing values are never zero-filled; missing units/bases are never
 invented. Units are validated via `@vetwo/units` (`parseUnit`/`unitsCompatible`);
 bases via `@vetwo/nutrition-units` (`defaultBasisRegistry`); no parallel unit
-registry. Missing DM is blocking for readiness despite docs warning (reconciled).
+registry. Missing/invalid/ambiguous DM is warning-only for as-fed and blocking
+for DM basis; `MISSING_FEED_DM_ANALYSIS` is removed from `BLOCKING_CODES`.
 `objectivePolicy` remains metadata only; no Q7 objective/constraint construction.
 Q7 remains a product decision required before Phase 07+.
 
 **Verification:** core `check-types` PASS (formulation validation clean),
-`test:types` PASS (formulation validation clean), formulation suite 481/481,
+`test:types` PASS (formulation validation clean), formulation suite at the
+Phase 05/06 commit 559/559 (37 files), current full suite 731/731 (51 files),
 workflow:audit PASS (0/0/0), data:check/data:validate PASS,
 targeted formulation DTS build succeeds (66.81 KB declarations),
 `git diff --check` clean, Prettier clean on changed/new files.
@@ -238,7 +241,7 @@ objective/constraint construction (Phase 07+).
 
 ## Formulation Engine — Phase 06 (2026-12-26)
 
-**Status:** COMPLETE (implementation + tests).
+**Status:** COMPLETE (implementation + tests + documentation).
 
 Adds deterministic, immutable as-fed unit/basis normalization inside
 `packages/core/calc/formulation/normalization/` (no new package, no solver, no
@@ -257,9 +260,9 @@ readiness decision); `calc/formulation/normalization/types.ts`,
 `NORMALIZATION_BASIS_CONFLICT`); updated `calc/formulation/types.ts` (as-fed
 output types + `NormalizationTraceability`) and
 `calc/formulation/index.ts` (Phase 06 exports). New tests in
-`packages/core/test/formulation/normalization/` (8 files, API, as-fed
+`packages/core/test/formulation/normalization/` (8 files, 76 tests: API, as-fed
 conversion, basis/DM, feed units, real-data 9×3 matrix, immutability,
-diagnostics).
+diagnostics). Standalone report: `phase-06-as-fed-normalization.md`.
 
 **Behavior contracts:** `ok === true` only when Phase 05 passes, completeness
 is "complete", `quantityBasis` is not `kgDMPerDay`, and there are no blocking
@@ -292,8 +295,9 @@ error at `calc/workflow/validator.ts:59`, 12 root tsc zod errors, 33 pre-existin
 core `format:check` files, Bazel `//...` node_modules symlink parse error, and
 legacy tests broken by pre-existing working-tree deletions.
 
-**Next phase:** Phase 07+ objective/constraint construction remains blocked on
-Q7 product decision (objective policy: feasibility vs cost).
+**Next phase:** Phase 07–09 are implemented (coefficient generation, decision
+variables, and DFI constraint construction); Phase 10 is complete; Phase 11
+remains BLOCKED on Q7 (objective policy: feasibility vs cost).
 
 ## Formulation Engine — Phase 10 (2026-12-26)
 
@@ -347,14 +351,76 @@ legacy modules (`calc/speciesData`, legacy `calc/engine`, `calc/solver`), unrela
 to Phase 10. Prettier clean; `git diff --check` clean; workflow audit PASS
 (0/0/0); `data:check`/`data:validate` PASS.
 
-**Next phase:** Stop after Phase 10. Phase 11 requires the Q7 product decision,
-any range/equality upstream contract extension, and explicit authorization. Do not
-start it in this phase.
+**Next phase:** Phase 11 — structural model assembly is implemented and tested,
+but the phase is BLOCKED on Q7 for an executable objective. Complete Phase 11
+only after an explicit feasibility approval or approved cost contract/source, then
+start Phase 12 only with explicit authorization.
 
-### Documentation gap: Phases 07–09
+### Phases 05–09 documentation backfilled
 
-Phases 07–09 have implementation commits but no phase reports in
-`docs/engine/phases/`. This Phase 10 report does not restate their contracts. The
-07–09 documentation gap remains open and should be backfilled from
-implementation/commit evidence before the next phase report; no implementation
-changes are made here.
+Phase reports now exist for all five implementation phases:
+
+- `phase-05-request-validation.md` — COMPLETE; 91 targeted tests; read-only
+  validation of the canonical Phase 04 request; 7 new error codes; Phase 05 is
+  the single readiness gate; partial requests never ready.
+- `phase-06-as-fed-normalization.md` — COMPLETE; 76 targeted tests; canonical
+  `kgAsFedPerDay` normalization; 4 new error codes; Phase 05 gate never bypassed;
+  no DM conversion/rounding/clamping.
+- `phase-07-nutrient-coefficient-generation.md` — COMPLETE; 14 targeted tests;
+  per-feed CP/DE coefficients on the `kgAsFedPerDay` / `asFed` basis; explicit
+  zeros preserved; no new error codes.
+- `phase-08-decision-variables.md` — COMPLETE; 15 targeted tests; one continuous
+  `feedQty:<selectedItemId>` variable per selected feed with lower `0` / upper
+  `null` (explicitly unbounded); no DFI bound copying; no solver metadata.
+- `phase-09-dfi-constraint.md` — COMPLETE; 21 targeted tests; one aggregate
+  `dfi-total` / `daily-feed-intake` constraint with coefficient-1 terms; DFI
+  bounds copied exactly; variable bounds unchanged.
+
+Phases 05–09 are implemented and documented; Phase 10 (690/690 at the time) and
+Phase 11 (BLOCKED on Q7) build on them. The full formulation suite is 731/731
+(51 files) after later phases. The previous documentation gap is closed.
+
+## Formulation Engine — Phase 11 (2026-12-26)
+
+**Status: BLOCKED on the objective policy (Q7).** Structural solver-independent
+model assembly is implemented and tested; the phase is not COMPLETE because no
+executable objective policy has been approved and no cost/price/currency contract
+exists.
+
+**Implemented:** `calc/formulation/model/{types,objective,assembly,index}.ts`;
+exports from `calc/formulation/index.ts` (no new public subpath); 19 new blocking
+error codes in `errors.ts`/`validation/diagnostics.ts`; tests in
+`test/formulation/model/` (4 files, 41 tests). The assembler accepts successful
+Phase 08–10 components, validates identities/bounds/units/bases/dense coverage,
+resolves a fail-closed objective (missing/undecided blocked; explicit
+feasibility-only zero objective allowed; cost requires a contract), and returns a
+deep-cloned, deeply frozen model with fixed `[DFI, CP, DE]` order and objective
+terms in variable order — or `model: null` with all diagnostics. No solver,
+solver matrices, solution values, feasibility claims, DM conversion, or Phase 12.
+
+**Real-data evidence:** the 500 kg `adult_average` pipeline reaches complete
+through Phase 10 (DFI `7.5–10 kg/day`, CP `630 g/day`, DE `16.7 Mcal/day`). With
+no objective, assembly blocks with `MISSING_OBJECTIVE_POLICY` and no model. With a
+test-only explicit feasibility approval, it assembles a 3-variable/3-constraint
+model with preserved bounds/units/expressions. A test-only cost contract
+(`1/2/3` per TEST/kg) evaluates to `6` at `(1,1,1)`. The 10/10 as-fed fixture
+(`4 + 6 kg/day`, CP `120/80 g/kg`, DE `3/2 Mcal/kg`) evaluates to DFI `10`,
+CP `960 g/day`, DE `24 Mcal/day`; a test-only `2/3` currency/kg cost evaluates to
+`26`. These are test fixtures, not recommendations.
+
+**Verification:** targeted 41/41; full formulation 731/731 (51 files); full core
+1795 passed with 5 pre-existing legacy test-file failures from pre-existing
+working-tree deletions; typecheck clean for formulation/Phase 11 (only pre-existing
+legacy missing-module errors); targeted formulation build succeeds (424.44 KB ESM /
+90.14 KB declarations); Prettier clean; `git diff --check` clean; workflow audit
+PASS (0/0/0); `data:check`/`data:validate` PASS.
+
+**Limitations:** Q7/D6 undecided; no production cost/price/currency contract;
+`MISSING_PRICE_CONVERSION`/`UNSUPPORTED_OBJECTIVE_TYPE` are registered but not
+emitted by the current fail-closed path; no solver/Phase 12/global feasibility.
+
+**Next phase:** Stop after Phase 11. Mark COMPLETE only after an explicit objective
+decision (feasibility approval or approved cost contract/source), passing gates,
+and documentation synchronization. Phase 12 requires that plus explicit
+authorization and is not started. The Phases 05–09 documentation gap is closed
+by the five new reports.

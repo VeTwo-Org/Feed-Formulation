@@ -9,8 +9,8 @@ solver-independent optimization model.
 
 ## Current implementation status
 
-Phases 01–04 — Contracts, Boundaries, Units, Feed Classification, Horse
-Requirements/DFI Integration, and Formulation Request Assembly.
+Phases 01–10 are complete; Phase 11 is implemented and tested but BLOCKED on
+Q7 (objective policy).
 
 - Phase 01: architectural layers and dependency boundaries; pipeline contracts
   for every step; unit/basis specification (Q1–Q6 resolved; Q7 pending product
@@ -34,6 +34,29 @@ Requirements/DFI Integration, and Formulation Request Assembly.
   identities, duplicate/conflict policies, `complete`/`partial` completeness, and
   fully diagnostic `ok: false` results. No upstream calls, reclassification,
   normalization, calculations, LP model, or solver.
+- Phase 05: deterministic, read-only validation of the canonical Phase 04 request
+  (structure/identity, horse snapshot/observations, feeds/descriptors, units,
+  bases, settings, completeness), with merged/deduped diagnostics and no input
+  mutation.
+- Phase 06: deterministic, immutable as-fed unit/basis normalization to the
+  canonical `kgAsFedPerDay` basis (`g/kg`, `Mcal/kg`, `kg/day`) with
+  traceability; no DM conversion, rounding, or clamping; Phase 05 is the single
+  readiness gate.
+- Phase 07: per-feed CP/DE coefficient generation (`g/kg` / `Mcal/kg` as-fed)
+  with source-value preservation, explicit zeros, deterministic metadata, and
+  atomic failures; no new error codes.
+- Phase 08: one continuous, non-negative `feedQty:<selectedItemId>` variable per
+  selected feed (`kg/day` as-fed), lower `0` / upper explicitly unbounded (`null`),
+  no DFI bound copying and no solver metadata.
+- Phase 09: one aggregate `dfi-total` / `daily-feed-intake` constraint with
+  coefficient-1 terms for every variable, exact DFI bounds, and unchanged
+  variable bounds; no solver metadata.
+- Phase 10: solver-independent CP (`g/day`) and DE (`Mcal/day`) daily-total
+  nutrient constraints with `minimum`/`maximum` only, dense explicit zeros,
+  `selectedItemId` association, atomic aggregate, and no solver metadata.
+- Phase 11: fail-closed objective gate and atomic solver-independent model
+  assembly (`[DFI, CP, DE]` order, terms in variable order, deep clone/freeze);
+  structural assembly implemented and tested, BLOCKED on Q7.
 
 ## Initial scope
 
@@ -86,28 +109,35 @@ See `architecture.md` for the dependency-direction Mermaid diagram and
 - `horse-capabilities.md` — capability profile, deferred features, objective
   policy decision.
 - `validation-and-errors.md` — error taxonomy, validation strategy, Phase 03/04
-  assembly diagnostics, and Phase 10 nutrient-constraint diagnostics.
+  assembly diagnostics, Phase 05 request-validation diagnostics, Phase 06
+  normalization diagnostics, Phase 07–09 reused diagnostics, Phase 10
+  nutrient-constraint diagnostics, and Phase 11 model-assembly diagnostics.
 - `nutrient-constraints.md` — Phase 10 CP/DE constraint contract, semantics,
   units, identity/provenance, and failure behavior.
+- `model-assembly.md` — Phase 11 objective contract and solver-independent model
+  assembly (BLOCKED on Q7; structural assembly implemented).
 - `testing-strategy.md` — test inventory, fixture categories, future examples.
-- `decisions/` — recorded phase decisions (D1–D23).
+- `decisions/` — recorded phase decisions (D1–D25).
 - `phases/` — phase reports and reusable phase-report template; includes the
-  Phase 10 report.
+  Phase 05, 06, 07, 08, 09, 10, and 11 reports.
 
 ## Current phase and next phase
 
-- Current: Phase 10 — CP/DE nutrient constraint construction (COMPLETE).
-- Next: Phase 11 (optimization model/solver handoff) only after the Q7 product
-  decision, any range/equality upstream contract extension, and explicit
-  authorization. The approved Phase 10 plan stops at Phase 10.
+- Current: Phase 11 — objective contract and solver-independent model assembly
+  (BLOCKED on Q7; structural assembly implemented and tested, not COMPLETE).
+- Next: resolve Q7/D6 (explicit feasibility approval or an approved cost
+  contract/source), then complete Phase 11 and, only with explicit authorization,
+  start Phase 12 global pre-solve analysis. Phases 05–09 are complete;
+  Phase 10 is complete.
 
 ## Known blockers
 
 Q7 (`docs/engine/units-and-bases.md`) — product decision on objective policy
-(feasibility vs cost) — remains pending and blocks Phase 11 objective/model work;
-Phase 10 constraint construction does not require it. Q1–Q6 are resolved against
-source data. The Phases 07–09 documentation gap remains open (implementation
-commits exist, no phase reports). Phase 10 has no new blockers.
+(feasibility vs cost) — remains pending and blocks Phase 11 objective selection;
+Phase 11 structural assembly is implemented but the phase is not COMPLETE. Phase
+10 constraint construction does not require Q7. Q1–Q6 are resolved against source
+data. Phases 05–09 are complete and documented; Phase 11 has no new blockers
+beyond Q7.
 
 ## License
 

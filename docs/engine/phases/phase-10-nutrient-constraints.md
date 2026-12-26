@@ -34,7 +34,7 @@ No solver, objective, DFI/variable-bound mutation, DM conversion, or legacy path
 ## Contracts
 
 - Canonical basis: variables `kg/day as-fed`; coefficients `g/kg as-fed` / `Mcal/kg
-  as-fed`; expressions `g/day` / `Mcal/day`.
+as-fed`; expressions `g/day` / `Mcal/day`.
 - `minimum` → `[value, null]`; `maximum` → `[null, value]`. `range`, `target`,
   equality-like, and unknown semantics are rejected because the approved
   `Requirement<number>` contract has one value and no bound pair.
@@ -87,8 +87,9 @@ authorization. Do not start it in this phase.
 
 ## Documentation gap reconciliation
 
-Phases 07–09 have implementation commits but no phase reports in
-`docs/engine/phases/`. This Phase 10 report does not restate their contracts. The
-07–09 documentation gap remains open and should be backfilled from their
-implementation/commit evidence before the next phase report; no implementation
-changes are made here.
+Phases 07–09 had implementation commits but no phase reports in
+`docs/engine/phases/`. The gap has been backfilled with
+`phase-07-nutrient-coefficient-generation.md`,
+`phase-08-decision-variables.md`, and
+`phase-09-dfi-constraint.md`; this report now links to them rather than leaving
+the gap open. No implementation changes are made here.

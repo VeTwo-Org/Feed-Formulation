@@ -137,34 +137,129 @@ or a complete request. `DUPLICATE_SOURCE_FEED_IDENTITY` and
 completeness; incomplete horse snapshots or unresolved feed classifications/analyses
 do. `objectivePolicy` is metadata only and is never interpreted or executed.
 
+## Phase 05 request-validation diagnostics
+
+Phase 05 is the single readiness gate before normalization. `validateFormulationRequest`
+is read-only: it does not clone, freeze, mutate, convert, calculate, or invoke a
+solver. `ok === true` only when completeness is `"complete"` and `blocking` is
+empty; a partial request is never ready, even with warnings only. Missing values
+are never zero-filled; missing units/bases are never invented. DM policy:
+missing/invalid/ambiguous DM is a warning when the effective basis is as-fed and
+blocking when the basis consumes DM (`kgDMPerDay`); `MISSING_FEED_DM_ANALYSIS`
+is removed from `BLOCKING_CODES` so as-fed completeness is not forced by DM
+absence. `objectivePolicy` remains metadata only. Phase 05 does not perform DM→as-fed
+conversion or reject DM-basis feed nutrients; Phase 06 does.
+
+| Code                                   | Severity | Trigger / behavior                                                               |
+| -------------------------------------- | -------- | -------------------------------------------------------------------------------- |
+| `INVALID_REQUEST_STRUCTURE`            | fatal    | Malformed request, selected feed, horse reference/snapshot, settings, or counts. |
+| `INCONSISTENT_REQUEST_COMPLETENESS`    | fatal    | Count/array mismatch or incomplete upstream data.                                |
+| `INCONSISTENT_HORSE_REFERENCE`         | fatal    | Horse reference/snapshot/species/weight/status inconsistencies.                  |
+| `INCONSISTENT_REQUIREMENT_OBSERVATION` | fatal    | Requirement/observation identity or value inconsistency.                         |
+| `FEED_INPUT_MUTATED`                   | fatal    | Input mutation/freeze detected by purity checks.                                 |
+| `INVALID_FEED_DM_VALUE`                | fatal    | Invalid/ambiguous/out-of-range DM analysis.                                      |
+| `MISSING_REQUIREMENT_OBSERVATIONS`     | fatal    | Missing requirement observations required for completeness.                      |
+
+All Phase 05 failures are blocking; warnings are preserved for complete, otherwise
+valid requests. See `phase-05-request-validation.md`.
+
+## Phase 06 normalization diagnostics
+
+Phase 06 calls Phase 05 as its only readiness gate and then applies the quantity-basis
+policy. Explicit `kgDMPerDay` is rejected; omitted basis defaults to as-fed with a
+warning. Missing request-basis DM is warning-only for as-fed and blocking for DM basis.
+A DM-basis feed nutrient is rejected rather than converted. Unit conversions use
+`@vetwo/units`; no hard-coded factors. All failures return `normalized: null` with all
+diagnostics; success has empty `blocking`.
+
+| Code                           | Severity | Trigger / behavior                                                                                                     |
+| ------------------------------ | -------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `QUANTITY_BASIS_NOT_DECLARED`  | warning  | `quantityBasis` omitted; as-fed used for normalization.                                                                |
+| `UNSUPPORTED_QUANTITY_BASIS`   | fatal    | Explicit `kgDMPerDay`; DM-basis/ration-DM normalization deferred.                                                      |
+| `MISSING_DM_FOR_NORMALIZATION` | fatal    | Missing request-basis DM for a DM basis, or DM-basis feed nutrient with missing/zero/unusable DM.                      |
+| `NORMALIZATION_BASIS_CONFLICT` | fatal    | DM-basis feed nutrient with usable DM but deferred conversion, or CP/DE/DFI/requirement unit/semantics/basis conflict. |
+
+See `phase-06-as-fed-normalization.md`.
+
+## Phases 07–09 (reused error codes)
+
+Phases 07–09 add no new error codes; they reuse the Phase 03/05/06 taxonomy and
+blocking registration. Representative codes:
+
+- `EMPTY_FEED_LIST` — empty feed/variable list.
+- `DUPLICATE_SELECTED_ITEM_ID` / `DUPLICATE_MODEL_ID` — duplicate identities.
+- `INCONSISTENT_REQUEST_COMPLETENESS` — count/array mismatch.
+- `INVALID_REQUEST_STRUCTURE` — malformed normalized/coefficient/variable input.
+- `INVALID_FEED_NUTRIENT_ANALYSIS` — non-finite/negative/invalid feed analysis.
+- `INCOMPATIBLE_UNIT_CONVERSION` — wrong coefficient/constraint unit.
+- `NORMALIZATION_BASIS_CONFLICT` — non-`kgAsFedPerDay` basis.
+- `NON_FINITE_NUMERIC_VALUE` / `NEGATIVE_QUANTITY_OR_ANALYSIS` — non-finite or
+  negative numeric values.
+- `DFI_LOWER_GT_UPPER` — reversed DFI bounds.
+
+All Phase 07–09 failures are blocking and return `null` result collections with
+all diagnostics; no partial successful result is produced.
+
 ## Phase 10 nutrient-constraint errors
 
 All Phase 10 constraint failures are blocking for the aggregate. Individual
 builders report the same codes for their nutrient; the aggregate returns
 `constraints: null` and all diagnostics when either fails.
 
-| Code | Severity | Trigger / behavior |
-| --- | --- | --- |
-| `UNSUPPORTED_REQUIREMENT_SEMANTICS` | fatal | `range`, `target`, or equality-like semantics on a single-value requirement; no bounds are fabricated. |
-| `UNKNOWN_REQUIREMENT_SEMANTICS` | fatal | Unrecognised semantics value. |
-| `UNRESOLVED_REQUIREMENT_TIME_BASIS` | fatal | Requirement unit is not a daily total (including concentration units such as `Mcal/kg` or `g/kg`). |
-| `UNRESOLVED_MEASUREMENT_BASIS` | fatal | Requirement basis is not `asFed`/undefined. |
-| `MISSING_COEFFICIENT_SET` | fatal | Coefficient result is missing, unsuccessful, or lacks a basis. |
-| `MISSING_VARIABLE_SET` | fatal | Variable result is missing, unsuccessful, or lacks a basis. |
-| `MISSING_NUTRIENT_COEFFICIENT` | fatal | A selected feed has no CP or DE coefficient. |
-| `UNKNOWN_NUTRIENT_ID` | fatal | Coefficient nutrient id is not `cp` or `de`. |
-| `UNKNOWN_COEFFICIENT_ITEM_ID` | fatal | A coefficient references an unknown selected item. |
-| `MISSING_COEFFICIENT_VARIABLE_ASSOCIATION` | fatal | A selected item/variable lacks a coefficient or variable association. |
-| `INCONSISTENT_SELECTED_ITEM_IDENTITY` | fatal | Coefficient/variable `sourceFeedId` does not match the normalized feed. |
-| `UNSUPPORTED_VARIABLE_QUANTITY` | fatal | Variable quantity basis/kind/domain is outside the approved as-fed `kg/day` set. |
-| `INVALID_REQUEST_STRUCTURE` | fatal | Malformed normalized/coefficient/variable structures or non-finite values. |
-| `EMPTY_FEED_LIST` | fatal | Empty coefficient or variable list. |
-| `DUPLICATE_SELECTED_ITEM_ID` | fatal | Duplicate item/variable/selected-item IDs. |
-| `INCONSISTENT_REQUEST_COMPLETENESS` | fatal | Count mismatch or incomplete upstream set; arrays are not joined by position. |
-| `NORMALIZATION_BASIS_CONFLICT` | fatal | Coefficient/variable/normalized basis is not `kgAsFedPerDay`. |
+| Code                                       | Severity | Trigger / behavior                                                                                     |
+| ------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------ |
+| `UNSUPPORTED_REQUIREMENT_SEMANTICS`        | fatal    | `range`, `target`, or equality-like semantics on a single-value requirement; no bounds are fabricated. |
+| `UNKNOWN_REQUIREMENT_SEMANTICS`            | fatal    | Unrecognised semantics value.                                                                          |
+| `UNRESOLVED_REQUIREMENT_TIME_BASIS`        | fatal    | Requirement unit is not a daily total (including concentration units such as `Mcal/kg` or `g/kg`).     |
+| `UNRESOLVED_MEASUREMENT_BASIS`             | fatal    | Requirement basis is not `asFed`/undefined.                                                            |
+| `MISSING_COEFFICIENT_SET`                  | fatal    | Coefficient result is missing, unsuccessful, or lacks a basis.                                         |
+| `MISSING_VARIABLE_SET`                     | fatal    | Variable result is missing, unsuccessful, or lacks a basis.                                            |
+| `MISSING_NUTRIENT_COEFFICIENT`             | fatal    | A selected feed has no CP or DE coefficient.                                                           |
+| `UNKNOWN_NUTRIENT_ID`                      | fatal    | Coefficient nutrient id is not `cp` or `de`.                                                           |
+| `UNKNOWN_COEFFICIENT_ITEM_ID`              | fatal    | A coefficient references an unknown selected item.                                                     |
+| `MISSING_COEFFICIENT_VARIABLE_ASSOCIATION` | fatal    | A selected item/variable lacks a coefficient or variable association.                                  |
+| `INCONSISTENT_SELECTED_ITEM_IDENTITY`      | fatal    | Coefficient/variable `sourceFeedId` does not match the normalized feed.                                |
+| `UNSUPPORTED_VARIABLE_QUANTITY`            | fatal    | Variable quantity basis/kind/domain is outside the approved as-fed `kg/day` set.                       |
+| `INVALID_REQUEST_STRUCTURE`                | fatal    | Malformed normalized/coefficient/variable structures or non-finite values.                             |
+| `EMPTY_FEED_LIST`                          | fatal    | Empty coefficient or variable list.                                                                    |
+| `DUPLICATE_SELECTED_ITEM_ID`               | fatal    | Duplicate item/variable/selected-item IDs.                                                             |
+| `INCONSISTENT_REQUEST_COMPLETENESS`        | fatal    | Count mismatch or incomplete upstream set; arrays are not joined by position.                          |
+| `NORMALIZATION_BASIS_CONFLICT`             | fatal    | Coefficient/variable/normalized basis is not `kgAsFedPerDay`.                                          |
 
 Missing values are never zero-filled; zero coefficients/bounds are valid.
 Aggregate atomicity means a single nutrient failure invalidates the whole result.
+
+## Phase 11 model-assembly errors
+
+All Phase 11 assembly failures are blocking and produce `ok: false` with
+`model: null`, `metadata: null`, and all diagnostics; no partial successful model
+is returned. The assembler validates upstream success, variable identities/bounds,
+DFI/CP/DE identities/units/bases/dense coverage, and the explicit objective. Full
+triggers are in `model-assembly.md` section 5.
+
+| Code                                    | Severity | Trigger / behavior                                                                                                                  |
+| --------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `MISSING_VARIABLE_SET`                  | fatal    | Variable result is missing, unsuccessful, empty, or has blocking diagnostics.                                                       |
+| `MISSING_DFI_CONSTRAINT`                | fatal    | DFI result/constraint is missing, unsuccessful, or null.                                                                            |
+| `MISSING_CP_CONSTRAINT`                 | fatal    | CP constraint is missing from a successful set or the set is unsuccessful.                                                          |
+| `MISSING_DE_CONSTRAINT`                 | fatal    | DE constraint is missing from a successful set or the set is unsuccessful.                                                          |
+| `INVALID_MODEL_INPUT`                   | fatal    | Wrong DFI/nutrient id or kind, non-unit DFI coefficient, missing dense coverage, invalid CP/DE coefficient, or malformed structure. |
+| `DUPLICATE_MODEL_ID`                    | fatal    | Duplicate variable/selected-item/constraint-term/objective-term ids.                                                                |
+| `UNKNOWN_MODEL_VARIABLE`                | fatal    | A constraint or objective term references an unknown variable.                                                                      |
+| `INVALID_MODEL_BOUNDS`                  | fatal    | Variable/constraint bounds are non-finite, negative where invalid, or have `lower > upper`.                                         |
+| `INCONSISTENT_MODEL_IDENTITY`           | fatal    | `coefficientSelectedItemId`, DFI/term `selectedItemId`, or CP/DE `selectedItemId`/`sourceFeedId` mismatches.                        |
+| `UNSUPPORTED_UNIT_OR_NUTRIENT_IDENTITY` | fatal    | Wrong nutrient identity, expression unit, quantity basis, or provenance basis.                                                      |
+| `UNSUPPORTED_VARIABLE_QUANTITY`         | fatal    | Variable quantity unit/basis or kind/domain is outside the approved as-fed `kg/day` set.                                            |
+| `MISSING_OBJECTIVE_POLICY`              | fatal    | Objective input is missing, feasibility approval is absent/empty, or a cost contract lacks an approval source.                      |
+| `OBJECTIVE_POLICY_UNRESOLVED`           | fatal    | Objective policy is `undecided`.                                                                                                    |
+| `UNSUPPORTED_OBJECTIVE_TYPE`            | fatal    | Runtime-unrecognized objective policy.                                                                                              |
+| `UNSUPPORTED_OBJECTIVE_DIRECTION`       | fatal    | Cost contract direction is not `minimize`/`maximize`.                                                                               |
+| `MISSING_OBJECTIVE_COEFFICIENT`         | fatal    | Cost contract has no terms, a missing/invalid term, or a missing price for a selected variable.                                     |
+| `NON_FINITE_OBJECTIVE_COEFFICIENT`      | fatal    | Objective coefficient is not finite.                                                                                                |
+| `INCOMPATIBLE_OBJECTIVE_CURRENCY`       | fatal    | Objective/term currency differs from the contract or is empty.                                                                      |
+| `INCOMPATIBLE_OBJECTIVE_QUANTITY_BASIS` | fatal    | Objective/term basis is not `kgAsFedPerDay`.                                                                                        |
+| `MISSING_COST_CONTRACT`                 | fatal    | Cost objective has no explicit contract.                                                                                            |
+| `MISSING_PRICE_CONVERSION`              | fatal    | Reserved for a future approved contract requiring a currency/basis conversion; not emitted by the current fail-closed path.         |
 
 ## Implementation location
 
@@ -174,11 +269,31 @@ Aggregate atomicity means a single nutrient failure invalidates the whole result
   `packages/core/calc/formulation/horseRequirements.ts`.
 - Phase 04 request assembly and its diagnostics:
   `packages/core/calc/formulation/requestAssembly.ts`.
+- Phase 05 read-only validation, checks, diagnostics policy, and unit/basis
+  validation: `packages/core/calc/formulation/validation/` plus the Phase 05
+  entries in `calc/formulation/errors.ts`.
+- Phase 06 as-fed normalization, quantity-basis policy, and conversions:
+  `packages/core/calc/formulation/policy.ts` and
+  `packages/core/calc/formulation/normalization/` plus the Phase 06 entries in
+  `calc/formulation/errors.ts`.
+- Phase 07 coefficient generator, Phase 08 variable generator, and Phase 09 DFI
+  constraint builder (reused Phase 03/05/06 codes; no new codes):
+  `packages/core/calc/formulation/coefficients/`, `decisionVariables/`, and
+  `dfiConstraint/`.
 - Phase 10 CP/DE constraint builders, bound mapping, and blocking codes:
   `packages/core/calc/formulation/nutrientConstraints/` and the Phase 10 entries in
+  `calc/formulation/errors.ts` / `validation/diagnostics.ts`.
+- Phase 11 model contracts, fail-closed objective resolution, and atomic assembly:
+  `packages/core/calc/formulation/model/` and the Phase 11 entries in
   `calc/formulation/errors.ts` / `validation/diagnostics.ts`.
 - Barrel: `packages/core/calc/formulation/index.ts`.
 - Tests: `packages/core/test/formulation/errors-guards.test.ts`,
   `packages/core/test/formulation/horse-requirements/`,
-  `packages/core/test/formulation/request-assembly/`, and
-  `packages/core/test/formulation/nutrientConstraints/`.
+  `packages/core/test/formulation/request-assembly/`,
+  `packages/core/test/formulation/validation/`,
+  `packages/core/test/formulation/normalization/`,
+  `packages/core/test/formulation/coefficients/`,
+  `packages/core/test/formulation/decisionVariables/`,
+  `packages/core/test/formulation/dfiConstraint/`,
+  `packages/core/test/formulation/nutrientConstraints/`, and
+  `packages/core/test/formulation/model/`.

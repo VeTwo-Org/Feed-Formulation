@@ -50,8 +50,9 @@ calculator but is not physiologically validated without evidence.
 - ME/NE: not supported in Phase 01; future species may select their energy
   system explicitly.
 - Minerals, vitamins, amino acids: not supported in Phase 01.
-- Cost objective: undecided (Phase 07+); Phase 04 preserves it only as
-  non-executable settings metadata.
+- Cost objective: undecided (executable objective / Phase 11); Phase 04 preserves
+  it only as non-executable settings metadata. Phases 07–09 construct coefficients,
+  variables, and the structural DFI constraint without choosing an objective.
 - Multi-objective / blending constraints: not supported in Phase 01.
 
 ## Objective policy decision
@@ -61,9 +62,10 @@ Policy is **undecided** (not implemented). Options:
 - `feasibility`: find any mix meeting requirements within DFI bounds.
 - `cost`: minimize cost subject to requirements/DFI.
 
-No silent zero-cost objective. The decision must be explicit before
-objective/constraint construction (Phase 07+). Phase 04 preserves `objectivePolicy`
-as metadata only and never interprets or executes it.
+No silent zero-cost objective. The decision must be explicit before the
+executable objective / Phase 11 model assembly; Phases 07–09 do not choose an
+objective. Phase 04 preserves `objectivePolicy` as metadata only and never
+interprets or executes it.
 
 ## Deferred features
 
