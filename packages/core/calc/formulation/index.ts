@@ -216,4 +216,15 @@ export type {
   NutrientId,
 } from "./coefficients";
 
-export { generateNutrientCoefficients } from "./coefficients";
+export type {
+  DecisionVariable,
+  DecisionVariableBound,
+  DecisionVariableGenerationFailure,
+  DecisionVariableGenerationMetadata,
+  DecisionVariableGenerationResult,
+  DecisionVariableGenerationSuccess,
+  VariableDomain,
+  VariableQuantityBasis,
+} from "./decisionVariables";
+
+export { generateDecisionVariables } from "./decisionVariables";
