@@ -53,19 +53,25 @@ calculator but is not physiologically validated without evidence.
 - Cost objective: undecided (executable objective / Phase 11); Phase 04 preserves
   it only as non-executable settings metadata. Phases 07–09 construct coefficients,
   variables, and the structural DFI constraint without choosing an objective.
+- Solver adapter: Phase 13 adapter/result contract and real HiGHS integration are
+  COMPLETE for validated/test-only models; production default execution remains
+  blocked on Q7/D6.
 - Multi-objective / blending constraints: not supported in Phase 01.
 
 ## Objective policy decision
 
-Policy is **undecided** (not implemented). Options:
+Policy is **undecided** (not implemented for production). Options:
 
 - `feasibility`: find any mix meeting requirements within DFI bounds.
 - `cost`: minimize cost subject to requirements/DFI.
 
 No silent zero-cost objective. The decision must be explicit before the
-executable objective / Phase 11 model assembly; Phases 07–09 do not choose an
-objective. Phase 04 preserves `objectivePolicy` as metadata only and never
-interprets or executes it.
+executable production objective / Phase 11 model assembly; Phases 07–09 do not
+choose an objective. Phase 04 preserves `objectivePolicy` as metadata only and
+never interprets or executes it. Phase 13 implements a solver adapter/result
+contract and real HiGHS integration for validated/test-only models, but it does
+not choose or default a production objective, resolve Q7/D6, or execute a
+production default.
 
 ## Deferred features
 
@@ -75,7 +81,10 @@ interprets or executes it.
 - Cost-based objective.
 - Multi-objective blending.
 - UI rendering, PDF/SVG, educational documents.
-- Solver invocation (HiGHS/GLPK referenced, not invoked in Phase 01–06).
+- Production default solver execution: Phase 13 adapter/contract and real HiGHS
+  integration are complete for validated/test-only models; production default
+  execution remains blocked on Q7/D6 (feasibility approval or approved cost
+  contract/source). Legacy solver invocation remains not reused/executed.
 
 ## Legacy exclusion
 

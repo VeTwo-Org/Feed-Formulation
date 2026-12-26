@@ -271,15 +271,40 @@ exists; unknown feasibility with no blocking diagnostic remains success.
 is not. Full contracts are in
 `docs/engine/phases/phase-12-pre-solve-validation.md`.
 
-| Code | Severity | Trigger / behavior |
-| ---- | -------- | ------------------ |
-| `MODEL_INFEASIBLE_PROVEN` | fatal | Exact interval analysis proves a contradiction from tightened bounds/constraints; `model` is `null` and analysis is returned. |
-| `OBJECTIVE_UNBOUNDED` | warning | Objective analysis proves an unbounded direction; validation still succeeds, but the warning is returned. |
+| Code                      | Severity | Trigger / behavior                                                                                                            |
+| ------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `MODEL_INFEASIBLE_PROVEN` | fatal    | Exact interval analysis proves a contradiction from tightened bounds/constraints; `model` is `null` and analysis is returned. |
+| `OBJECTIVE_UNBOUNDED`     | warning  | Objective analysis proves an unbounded direction; validation still succeeds, but the warning is returned.                     |
 
 Structural Phase 11 errors remain blocking and are returned before analysis.
 Non-finite or malformed input, duplicate/unknown IDs, invalid bounds, identity
 mismatches, unsupported units/nutrient identities, and invalid/missing objective
 coefficients are structural blocking errors.
+
+## Phase 13 solver adapter errors
+
+Phase 13 adds the solver adapter/result contract after the Phase 12 gate. The
+adapter does not invent solver outcomes: gate failures, translation failures,
+backend failures, malformed results, and verification failures all return a
+diagnostic result with no accepted solution. Proven infeasibility reuses
+`MODEL_INFEASIBLE_PROVEN` and returns `infeasible` without a backend call. Phase
+13 does not emit `SOLVER_GATE_NOT_READY` or `SOLVER_STATUS_UNSUPPORTED` in the
+current fail-closed path; they remain registered taxonomy entries.
+
+| Code                         | Severity       | Trigger / behavior                                                                                                                                                                                                                                            |
+| ---------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SOLVER_INVALID_OPTIONS`     | fatal/error    | `timeLimitSeconds` is non-finite, non-positive, or otherwise invalid; returns `error` with `failureStage: "options"` and no backend call.                                                                                                                     |
+| `SOLVER_GATE_NOT_READY`      | fatal/reserved | Registered for a future explicit gate wrapper; not emitted by the current adapter path.                                                                                                                                                                       |
+| `SOLVER_TRANSLATION_FAILED`  | fatal          | Model snapshot/translation fails: unsupported/non-LP structure, empty variable/constraint set, unknown/duplicate IDs, duplicate terms, invalid/non-finite bounds/coefficients, invalid objective direction/dense-coverage/identity problems; no backend call. |
+| `SOLVER_BACKEND_UNAVAILABLE` | fatal          | Backend throws or returns a load/model/presolve/solve/postsolve/error status; no accepted/candidate solution.                                                                                                                                                 |
+| `SOLVER_RESULT_MALFORMED`    | fatal          | Backend returns not set/empty, or an optimal/non-optimal result lacks a complete finite primal/objective; no accepted/candidate.                                                                                                                              |
+| `SOLVER_VERIFICATION_FAILED` | fatal          | An optimal primal violates a variable bound, constraint, or objective recompute tolerance; keeps the candidate, returns `verificationFailed`, no accepted, and names the first failure.                                                                       |
+| `SOLVER_STATUS_UNSUPPORTED`  | fatal/reserved | Registered for an unmapped status; the current backend mapping falls back to `unknown`; this code is not emitted.                                                                                                                                             |
+
+`OBJECTIVE_UNBOUNDED` remains a Phase 12 non-blocking warning and is not a
+solver-acceptance failure. `MODEL_INFEASIBLE_PROVEN` remains blocking and may
+produce a solver-level `infeasible` outcome without a backend call. Missing
+values are never zero-filled, and no unverified primal is accepted.
 
 ## Implementation location
 
@@ -311,6 +336,12 @@ coefficients are structural blocking errors.
   `packages/core/calc/formulation/model/validation/`; `MODEL_INFEASIBLE_PROVEN`
   and `OBJECTIVE_UNBOUNDED` in `calc/formulation/errors.ts` and
   `validation/diagnostics.ts`.
+- Phase 13 solver adapter/result contract:
+  `packages/core/calc/formulation/solver/{types,translator,highsBackend,
+verification,solve,index}.ts`; Phase 13 solver codes in
+  `calc/formulation/errors.ts` / `validation/diagnostics.ts`; the public
+  barrel exports `solveFormulationModel` and solver types through the existing
+  `"./formulation"` subpath.
 - Barrel: `packages/core/calc/formulation/index.ts`.
 - Tests: `packages/core/test/formulation/errors-guards.test.ts`,
   `packages/core/test/formulation/horse-requirements/`,
@@ -321,5 +352,6 @@ coefficients are structural blocking errors.
   `packages/core/test/formulation/decisionVariables/`,
   `packages/core/test/formulation/dfiConstraint/`,
   `packages/core/test/formulation/nutrientConstraints/`,
-  `packages/core/test/formulation/model/`, and
-  `packages/core/test/formulation/model-validation/`.
+  `packages/core/test/formulation/model/`,
+  `packages/core/test/formulation/model-validation/`, and
+  `packages/core/test/formulation/solver/`.

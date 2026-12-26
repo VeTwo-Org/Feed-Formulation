@@ -1109,9 +1109,9 @@ objective, DFI/variable-bound mutation, DM conversion, or legacy path.
 
 **Next phase:** Phase 11 — structural model assembly is implemented and tested,
 but the phase is BLOCKED on Q7 for an executable objective. Phase 12 pre-solve
-validation is COMPLETE. Stop after Phase 12; no Phase 13/solver integration. Complete
-Phase 11 only after an explicit feasibility approval or approved cost
-contract/source.
+validation and Phase 13 adapter/contract/real-backend integration are COMPLETE
+for their scopes. Stop after Phase 13; no Phase 14/15. Complete Phase 11 only
+after an explicit feasibility approval or approved cost contract/source.
 
 ## Formulation Engine — Phase 11
 
@@ -1132,11 +1132,12 @@ objective policy is approved and no cost/price/currency contract exists.
 - Docs: `docs/engine/model-assembly.md` and
   `docs/engine/phases/phase-11-objective-model-assembly.md`.
 
-**Next phase:** Phase 12 is COMPLETE; stop after Phase 12. No Phase 13/solver
-integration. Phase 11 remains BLOCKED on Q7/D6; complete it only after an explicit
-objective decision, passing gates, and documentation synchronization. The Phases
-05–09 documentation gap is closed by the five new reports.
-
+**Next phase:** Phase 12 is COMPLETE; Phase 13 is COMPLETE for adapter/contract/
+real-backend integration. Production default execution remains BLOCKED on Q7/D6.
+Stop after Phase 13; no Phase 14/15. Phase 11 remains BLOCKED on Q7/D6; complete
+it only after an explicit objective decision, passing gates, and documentation
+synchronization. The Phases 05–09 documentation gap is closed by the five new
+reports.
 
 ## Formulation Engine — Phase 12
 
@@ -1176,6 +1177,50 @@ conversion, rounding, clamping, or zero-filling. Bazel was not rerun for this
 increment; new files are covered by existing globs and the full Vitest suite passes,
 with the same pre-existing legacy test failures.
 
-**Next phase:** Stop after Phase 12. No Phase 13/solver integration. Phase 11
-remains BLOCKED on Q7/D6; complete it only after an explicit objective decision,
-passing gates, and documentation synchronization.
+**Next phase:** Phase 13 is COMPLETE for the HiGHS adapter/result contract and
+real-backend integration; production default execution remains BLOCKED on Q7/D6.
+Stop after Phase 13; no Phase 14/15. Phase 11 remains BLOCKED on Q7/D6; complete
+it only after an explicit objective decision, passing gates, and documentation
+synchronization.
+
+## Formulation Engine — Phase 13
+
+**Status:** COMPLETE for the adapter, result contract, translation/execution/
+verification, real HiGHS integration, and tests/documentation. Production
+default execution remains BLOCKED on Q7/D6; Phase 11 remains BLOCKED for an
+executable production objective; Phase 14/15 are not implemented.
+
+Adds `calc/formulation/solver/{types,translator,highsBackend,verification,solve,index}.ts`
+and public exports through the existing `"./formulation"` subpath. It enforces
+the Phase 12 gate on a frozen snapshot, translates to neutral/HiGHS input, runs
+the persistent HiGHS backend, maps statuses, extracts/verifies a primal, separates
+`candidate` from `accepted`, and returns deeply frozen diagnostic results. It
+adds 7 solver error codes (`SOLVER_INVALID_OPTIONS`,
+`SOLVER_GATE_NOT_READY`, `SOLVER_TRANSLATION_FAILED`,
+`SOLVER_BACKEND_UNAVAILABLE`, `SOLVER_RESULT_MALFORMED`,
+`SOLVER_VERIFICATION_FAILED`, `SOLVER_STATUS_UNSUPPORTED`); the latter two are
+registered/reserved but not emitted by the current path. It updates the existing
+`highs` range from `^1.14.2` to `^1.16.1` (no new dependency). 41 new tests
+across 4 files in `test/formulation/solver/`; real 500 kg feasibility and a
+test-only cost optimum (`8` at `(8,0)`, deterministic) are covered.
+
+**Verification:** targeted 41/41; full formulation 795/795 (58 files); full core
+1859 passed with the same 5 pre-existing legacy suite failures from pre-existing
+working-tree deletions; typecheck/test:types only pre-existing legacy
+missing-module errors; targeted formulation build succeeds (515.53 KB ESM /
+519.84 KB CJS / 98.61 KB declarations, ESM+CJS+DTS); circular check PASS
+(116 files, 12 pre-existing warnings); workflow audit PASS (0/0/0);
+`data:check` PASS; Prettier clean; `git diff --check` clean. Bazel build PASS;
+Bazel test runs the full suite with 1859 passes and only the same 5 pre-existing
+legacy suite failures; new files are covered by existing globs.
+
+**Limitations:** no solution reconstruction/feed quantities/nutrient totals/
+presentation or Phase 14/15; no production default objective/execution until
+Q7/D6; alternate optima not asserted by quantity; no DM conversion/rounding/
+clamping/zero-filling; no solver metadata in the model; no feasibility/optimality
+proof beyond the verified optimal result and Phase 12 infeasibility-only analysis.
+
+**Next phase:** Stop after Phase 13. Phase 14 is not implemented. Phase 11 remains
+BLOCKED on Q7/D6; Phase 14/15 require that decision plus a separate plan. The
+Phase 12 report's "stop after Phase 12" is superseded for Phase 13's scope;
+Phase 12 behavior is unchanged.

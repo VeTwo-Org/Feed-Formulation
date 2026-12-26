@@ -196,18 +196,18 @@ The brand distinguishes validated input from raw input at the type level.
 
 Single canonical quantity basis: `kg/day as-fed`; traceable to originals.
 
-| Field            | Type                                                      |
-| ---------------- | --------------------------------------------------------- |
-| `horse`          | `HorseReference`                                          |
-| `quantityBasis`  | `"kgAsFedPerDay"`                                         |
-| `feeds`          | `{ itemId, feedId, displayName? }[]` in request order     |
-| `cpCoefficients` | `NormalizedCPCoefficient[]` (`g/kg as-fed`, basis `asFed`) |
+| Field            | Type                                                          |
+| ---------------- | ------------------------------------------------------------- |
+| `horse`          | `HorseReference`                                              |
+| `quantityBasis`  | `"kgAsFedPerDay"`                                             |
+| `feeds`          | `{ itemId, feedId, displayName? }[]` in request order         |
+| `cpCoefficients` | `NormalizedCPCoefficient[]` (`g/kg as-fed`, basis `asFed`)    |
 | `deCoefficients` | `NormalizedDECoefficient[]` (`Mcal/kg as-fed`, basis `asFed`) |
-| `dfiLower`       | `NormalizedDFIBound` (`kg/day as-fed`, minimum)           |
-| `dfiUpper`       | `NormalizedDFIBound` (`kg/day as-fed`, maximum)           |
-| `cpRequirement`  | `Requirement<number>` (`g/day`, minimum)                  |
-| `deRequirement`  | `Requirement<number>` (`Mcal/day`, minimum)               |
-| `traceability`   | `NormalizationTraceability[]`                             |
+| `dfiLower`       | `NormalizedDFIBound` (`kg/day as-fed`, minimum)               |
+| `dfiUpper`       | `NormalizedDFIBound` (`kg/day as-fed`, maximum)               |
+| `cpRequirement`  | `Requirement<number>` (`g/day`, minimum)                      |
+| `deRequirement`  | `Requirement<number>` (`Mcal/day`, minimum)                   |
+| `traceability`   | `NormalizationTraceability[]`                                 |
 
 CP percent is converted to `g/kg as-fed` via `@vetwo/units` (no hard-coded
 factor); DE passes through compatible units; DFI bounds and daily-total
@@ -304,11 +304,11 @@ Zero values are `present`, not missing or invalid.
 Caller-supplied identity; the assembler never generates ids, timestamps, or
 random values.
 
-| Field           | Type        | Rationale                                                                 |
-| --------------- | ---------- | ------------------------------------------------------------------------- |
-| `id`            | `string`    | Stable caller-supplied request id; non-empty, no control characters.       |
-| `schemaVersion` | `string`    | Contract schema version; must equal `"1.0"`.                               |
-| `correlationId` | `string?`   | Optional caller correlation/reference metadata, copied verbatim.           |
+| Field           | Type      | Rationale                                                            |
+| --------------- | --------- | -------------------------------------------------------------------- |
+| `id`            | `string`  | Stable caller-supplied request id; non-empty, no control characters. |
+| `schemaVersion` | `string`  | Contract schema version; must equal `"1.0"`.                         |
+| `correlationId` | `string?` | Optional caller correlation/reference metadata, copied verbatim.     |
 
 `FORMULATION_REQUEST_SCHEMA_VERSION` is `"1.0"`. A missing/invalid id, unsupported
 schema version, or control characters in `id` are fatal assembly errors. Identity
@@ -319,10 +319,10 @@ is preserved in the request; no generated or index-based ids are introduced.
 One explicit selected feed: a caller-chosen item id plus the authoritative
 Phase 02 classified source record.
 
-| Field    | Type                          | Rationale                                                        |
-| -------- | ----------------------------- | ---------------------------------------------------------------- |
-| `itemId` | `string`                      | Stable selection id within the request; unique and non-empty.     |
-| `feed`   | `ClassifiedFeedRecord`        | Full Phase 02 record (identity, classification, CP/DE/DM descriptors, provenance). |
+| Field    | Type                   | Rationale                                                                          |
+| -------- | ---------------------- | ---------------------------------------------------------------------------------- |
+| `itemId` | `string`               | Stable selection id within the request; unique and non-empty.                      |
+| `feed`   | `ClassifiedFeedRecord` | Full Phase 02 record (identity, classification, CP/DE/DM descriptors, provenance). |
 
 The `itemId` is distinct from the source feed id; the same source feed may be
 selected repeatedly under different `itemId`s with a warning. Same `itemId`
@@ -332,16 +332,16 @@ twice is fatal. The source feed id is never slugified, indexed, or replaced.
 
 Canonical assembled request.
 
-| Field             | Type                            | Rationale                                                                |
-| ---------------- | ------------------------------- | ------------------------------------------------------------------------ |
-| `id`              | `string`                        | Caller-supplied request id.                                             |
-| `schemaVersion`   | `"1.0"`                         | Contract schema version.                                                |
-| `correlationId`   | `string?`                       | Optional caller metadata.                                               |
-| `horse`           | `HorseRequirementsAdapterResult` | Canonical Phase 03 result, content-identical clone (state, horse, snapshot, observations, diagnostics). |
-| `selectedFeeds`   | `ReadonlyArray<FormulationSelectedFeed>` | Caller order preserved; each item has an explicit unique item id. |
-| `settings`        | `Readonly<FormulationSettings>?` | Explicit settings only; omitted when not supplied.                        |
-| `completeness`    | `"complete" \| "partial"`       | Readiness of the assembled inputs; not formulation feasibility.         |
-| `diagnostics`     | `ReadonlyArray<FormulationErrorEntry>` | Assembler diagnostics (warnings and unresolved-upstream notes).     |
+| Field           | Type                                     | Rationale                                                                                               |
+| --------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `id`            | `string`                                 | Caller-supplied request id.                                                                             |
+| `schemaVersion` | `"1.0"`                                  | Contract schema version.                                                                                |
+| `correlationId` | `string?`                                | Optional caller metadata.                                                                               |
+| `horse`         | `HorseRequirementsAdapterResult`         | Canonical Phase 03 result, content-identical clone (state, horse, snapshot, observations, diagnostics). |
+| `selectedFeeds` | `ReadonlyArray<FormulationSelectedFeed>` | Caller order preserved; each item has an explicit unique item id.                                       |
+| `settings`      | `Readonly<FormulationSettings>?`         | Explicit settings only; omitted when not supplied.                                                      |
+| `completeness`  | `"complete" \| "partial"`                | Readiness of the assembled inputs; not formulation feasibility.                                         |
+| `diagnostics`   | `ReadonlyArray<FormulationErrorEntry>`   | Assembler diagnostics (warnings and unresolved-upstream notes).                                         |
 
 `complete` means the horse snapshot is complete and all selected feed
 classifications/nutrients are resolved; unresolved upstream data yields `partial`
@@ -353,12 +353,12 @@ is not normalized or solved.
 
 Input:
 
-| Field          | Type                            | Rationale                                        |
-| -------------- | ------------------------------- | ------------------------------------------------ |
-| `identity`     | `FormulationRequestIdentity`    | Caller-supplied identity.                        |
-| `horse`        | `HorseRequirementsAdapterResult` | Phase 03 adapter result (complete/partial/failed). |
-| `selectedFeeds` | `ReadonlyArray<FormulationSelectedFeed>` | Phase 02 selections in preserved order.    |
-| `settings`     | `FormulationSettings?`          | Explicit settings; omission means omission.       |
+| Field           | Type                                     | Rationale                                          |
+| --------------- | ---------------------------------------- | -------------------------------------------------- |
+| `identity`      | `FormulationRequestIdentity`             | Caller-supplied identity.                          |
+| `horse`         | `HorseRequirementsAdapterResult`         | Phase 03 adapter result (complete/partial/failed). |
+| `selectedFeeds` | `ReadonlyArray<FormulationSelectedFeed>` | Phase 02 selections in preserved order.            |
+| `settings`      | `FormulationSettings?`                   | Explicit settings; omission means omission.        |
 
 `FormulationRequestAssemblyResult` is `{ ok: true; request }` or
 `{ ok: false; diagnostics }`; a failed result has no partial request. Fatal
@@ -400,3 +400,82 @@ requirements/DFI, build an LP model, solve, or generate ids.
 
 Must not add defaults, hidden enrichment, generated ids, timestamps, or
 randomness; must not validate feasibility or normalize units/bases (Phase 05/06).
+
+## 6.27 — SolverResultContract (Phase 13)
+
+Phase 13 adds `solveFormulationModel(model, options?, backend?)` and the
+`SolverResult` contract. It is additive through the existing
+`calc/formulation/index.ts` / `"./formulation"` subpath; there is no new public
+subpath or package. The adapter validates a deep-frozen snapshot with the
+existing Phase 12 gate before any backend call.
+
+Public/supporting types:
+
+- `SolveFormulationModelOptions` — optional `timeLimitSeconds` (finite positive;
+  no default).
+- `SolverInput` — neutral variables/constraints/objective with stable IDs,
+  nullable bounds, indexed terms, and an explicit minimize/maximize direction.
+- `SolverBackend` / `SolverBackendResult` / `SolverBackendStatus` — injectable
+  backend boundary and neutral backend statuses.
+- `SolverOutcome` — `optimal`, `infeasible`, `unbounded`,
+  `infeasibleOrUnbounded`, `limitReached`, `interrupted`, `unknown`,
+  `verificationFailed`, `gateFailed`, `translationFailed`,
+  `backendUnavailable`, `malformedResult`, `error`.
+- `SolverCandidateSolution` — unverified primal (`status: "candidate"`).
+- `SolutionVerification` — verification evidence (counts, recomputed/reported
+  objective, bounds/constraints status, tolerances).
+- `SolverAcceptedSolution` — verified optimal primal with verification evidence.
+- `SolverResult` — the public result.
+
+`SolverResult` fields:
+
+| Field          | Type / meaning                                                                                                                                |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ok`           | True iff `outcome === "optimal"` and `accepted` is present.                                                                                   |
+| `outcome`      | Definitive domain outcome.                                                                                                                    |
+| `accepted`     | Verified optimal solution only; `null` otherwise.                                                                                             |
+| `candidate`    | Unverified primal when safely mappable; never accepted; `null` when no usable primal.                                                         |
+| `model`        | Deep-frozen validated snapshot when the gate passed; `null` on gate rejection.                                                                |
+| `validation`   | Internal Phase 12 `PreSolveValidationResult` (including gate diagnostics); `null` when the model could not be snapshotted.                    |
+| `diagnostics`  | Deduplicated/sorted `FormulationErrorEntry[]`; empty on successful optimal/infeasible/unbounded results unless a specific diagnostic applies. |
+| `backend`      | `{ id, version }` when a backend ran; `null` when not invoked.                                                                                |
+| `options`      | `{ timeLimitSeconds: number                                                                                                                   | null }`; `null` when omitted. |
+| `failureStage` | `options` / `gate` / `translation` / `backend` / `result` / `verification` / `null`.                                                          |
+
+Outcome/acceptance/candidate rules: `optimal` requires `accepted` and full
+verification; `verificationFailed` keeps a candidate but never accepts;
+`gateFailed`/`translationFailed`/`backendUnavailable`/`malformedResult`/`error`
+return no accepted solution; proven infeasibility returns `infeasible` without
+a fabricated candidate; other non-optimal statuses may expose a mappable primal
+as `candidate` only. `SOLVER_GATE_NOT_READY` and `SOLVER_STATUS_UNSUPPORTED`
+are registered taxonomy entries not emitted by the current fail-closed path.
+
+Phase 12 codes and the Phase 13 solver codes gate or fail closed:
+
+- Gate: `MODEL_INFEASIBLE_PROVEN` and structural Phase 11 errors return
+  `infeasible`/`gateFailed` with no backend call.
+- Translation: `SOLVER_TRANSLATION_FAILED` for unsupported/invalid structures,
+  IDs/order, bounds, duplicates, or dense/identity problems.
+- Backend: `SOLVER_BACKEND_UNAVAILABLE` for exceptions/error statuses.
+- Result: `SOLVER_RESULT_MALFORMED` for not set/empty/malformed primal or
+  non-finite/missing objective.
+- Verification: `SOLVER_VERIFICATION_FAILED` for bound/constraint/objective
+  mismatches, keeping the candidate.
+- Options: `SOLVER_INVALID_OPTIONS` for non-finite/non-positive time limits.
+
+Verification uses the backend's primal feasibility tolerance for variable and
+constraint checks and a documented epsilon-scaled objective recompute tolerance
+(`max(Number.EPSILON, Number.EPSILON * max(64, termCount + 2) * scale)`).
+Missing/non-finite primitives are malformed, not candidates; no relaxation,
+retry, zero-fill, or value adjustment is performed.
+
+Status mapping is documented in `docs/engine/solver-adapter.md`; HiGHS native
+statuses map to neutral backend statuses and then to `SolverOutcome`. The adapter
+is LP/continuous-only, uses the existing `highs` dependency (range
+`^1.16.1`), adds no new dependency or public subpath, and never reuses legacy
+solver/engine code.
+
+**Phase 14 handoff:** the verified result is the input to later solution
+reconstruction/presentation work; Phase 13 does not provide feed quantities,
+nutrient totals, requirement comparisons, presentation, or a production default
+objective. Phase 14/15 require Q7/D6 plus a separate plan.

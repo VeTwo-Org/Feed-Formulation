@@ -224,12 +224,15 @@ no changes to scientific calculations, data, or upstream phase contracts.
 - `pnpm --dir packages/core run test:types` → same pre-existing legacy errors;
   no new test-file errors.
 - Targeted formulation build (`tsup calc/formulation/index.ts --format esm,cjs
-  --dts`) → 485.89 KB ESM / 93.33 KB declarations, success.
+--dts`) → 485.89 KB ESM / 93.33 KB declarations, success.
 - `pnpm --dir packages/core workflow:audit` → PASS (0/0/0).
 - `pnpm data:check` / `pnpm data:validate` → PASS.
-- Bazel: not rerun for this increment; new files are covered by the existing
-  `calc/**/*.ts` and `test/**/*.test.ts` globs, and the full Vitest suite passes.
-  The pre-existing legacy test-module failures remain.
+- Bazel: `bazel build //packages/core:vitest` PASS. `bazel test
+//packages/core:vitest` runs the full suite (1859 tests passed); the target
+  still exits 1 only because 5 pre-existing legacy suites fail to load missing
+  modules (`calc/speciesData`, legacy `calc/engine`/`calc/solver`, and
+  `calc/validation/business-input`), with no new Phase 13 failures. New files are
+  covered by existing `calc/**/*.ts` and `test/**/*.test.ts` globs.
 - Prettier clean on changed/new files; `git diff --check` clean.
 
 **Limitations / blockers:**
@@ -276,3 +279,69 @@ Q7/cost-contract status are provided above and in
 `docs/engine/phases/phase-11-objective-model-assembly.md`. Phase 12 owns global
 pre-solve feasibility analysis, not structural validity. Phase 11 remains BLOCKED
 on Q7/D6 for an executable production objective; Phase 12 is COMPLETE.
+
+## 9. Phase 13 — HiGHS solver adapter and result contract (implemented)
+
+Phase 13 consumes a Phase 12-validated `FormulationModel` and adds the solver
+adapter/result contract in `calc/formulation/solver/`:
+`solveFormulationModel(model, options?, backend?)` is exported through
+`calc/formulation/index.ts` / the existing `"./formulation"` subpath. It
+validates a deep-frozen snapshot, enforces the Phase 12 gate (no backend call on
+gate failure/proven infeasibility), translates to neutral `SolverInput` and sparse
+CSC HiGHS `ModelData`, executes HiGHS through its persistent lifecycle, maps
+native statuses to domain outcomes, extracts/verifies a primal, separates
+`candidate` from `accepted`, and returns a deeply frozen diagnostic result.
+
+Key contracts:
+
+- `ok` is true iff `outcome === "optimal"` and `accepted` is present; callers
+  must branch on `outcome`.
+- `candidate` is an unverified primal and is never accepted; `accepted` exists
+  only for a verified optimal solution.
+- Gate failure/proven infeasibility returns no backend call; translation,
+  backend, malformed-result, and verification failures return diagnostic results
+  with no accepted solution.
+- Verification uses the backend primal feasibility tolerance for bounds and
+  constraints and a documented epsilon-scaled objective recompute tolerance;
+  missing/non-finite primitives are malformed, not candidates; no relaxation,
+  retry, zero-fill, or value adjustment.
+- The adapter is LP/continuous-only, uses the existing `highs` dependency
+  (`^1.16.1`), adds no new dependency/public subpath, and does not choose/default
+  an objective, resolve Q7/D6, or perform solution reconstruction/presentation.
+- The adapter never reuses/import/wraps/executes legacy `calc/solver/` or legacy
+  `calc/engine` code.
+
+Real-data evidence: the 500 kg `adult_average` feasibility model (3 variables/3
+constraints; CP 630 g/day, DE 16.7 Mcal/day, DFI 7.5–10 kg/day) solves to
+`optimal` with objective 0 and verified constraints; a test-only cost contract
+(`1/2` per TEST/kg) solves to objective 8 at `(feedQty:item-a=8,
+feedQty:item-b=0)` deterministically. Fake-backend tests cover gate refusal,
+status mapping, malformed/non-finite results, verification failure with
+candidate/no accepted, option validation, backend exceptions, snapshot/freeze,
+and no solver metadata.
+
+Verification: targeted 41/41; full formulation 795/795 (58 files); full core
+1859 passed with the same 5 pre-existing legacy suite failures from pre-existing
+working-tree deletions; typecheck/test:types only pre-existing legacy
+missing-module errors; targeted formulation build succeeds (515.53 KB ESM /
+519.84 KB CJS / 98.61 KB declarations, ESM+CJS+DTS); circular check PASS
+(116 files, 12 pre-existing warnings); workflow audit PASS (0/0/0);
+`data:check` PASS; Prettier clean; `git diff --check` clean. Bazel build PASS;
+Bazel test runs the full suite with 1859 passes and only the same 5 pre-existing
+legacy suite failures; new files are covered by existing globs.
+
+Limitations: no solution reconstruction/feed quantities/nutrient totals/presentation
+or Phase 14/15; no production default objective or execution until Q7/D6;
+alternate optima not asserted by quantity; no DM conversion/rounding/clamping/
+zero-filling; no solver metadata in the model; no feasibility/optimality proof
+beyond the verified optimal result and Phase 12 infeasibility-only analysis.
+`SOLVER_GATE_NOT_READY`/`SOLVER_STATUS_UNSUPPORTED` are registered but not emitted.
+
+**Phase 11/13 handoff:** Phase 13 provides the executed/verified solver result
+for later solution reconstruction/presentation work. It does not provide feed
+quantities, nutrient totals, requirement comparisons, presentation, or a
+production default objective. Phase 11 remains BLOCKED on Q7/D6 for an executable
+production objective; Phase 14/15 require that decision plus a separate plan.
+Full contract/examples/limitations/Phase 14 handoff:
+`docs/engine/solver-adapter.md` and
+`docs/engine/phases/phase-13-solver-adapter.md`.

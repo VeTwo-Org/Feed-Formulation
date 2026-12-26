@@ -123,13 +123,15 @@ evaluates to DFI `10`, CP `960 g/day`, DE `24 Mcal/day`; a test-only
 
 ## Next phase
 
-Stop after Phase 12; no Phase 13/solver integration. Phase 11 can be marked
-COMPLETE only after an explicit objective decision (feasibility approval or
-approved cost contract/source), a passing full gate set, and documentation
-synchronization. Phase 12 pre-solve validation is COMPLETE; it validates assembled
-models and proves infeasibility only. It does not require Q7 for structural or
-feasibility analysis, but Phase 11 still requires Q7/D6 for an executable
-production objective.
+Phase 12 pre-solve validation and Phase 13 adapter/contract/real-backend
+integration are COMPLETE. Stop after Phase 13; no Phase 14/15. Phase 11 can be
+marked COMPLETE only after an explicit objective decision (feasibility approval
+or approved cost contract/source), a passing full gate set, and documentation
+synchronization. Phase 12 validates assembled models and proves infeasibility
+only; it does not require Q7 for structural or feasibility analysis, but Phase 11
+still requires Q7/D6 for an executable production objective. Phase 13 does not
+choose/default a production objective and remains blocked on Q7/D6 for
+production default execution.
 
 **Documentation gap:** Phases 07–09 now have reports
 (`phase-07-nutrient-coefficient-generation.md`,

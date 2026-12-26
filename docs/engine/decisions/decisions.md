@@ -330,3 +330,32 @@ objective policy.
 **Rationale:** Makes infeasibility detectable before any solver invocation while
 preserving the no-claim/no-fabrication boundaries and keeping Phase 11 blocked on
 Q7/D6 for executable production objectives.
+
+## D27 — Phase 13 HiGHS solver adapter and result contract
+
+**Decision:** Phase 13 implements `solveFormulationModel(model, options?, backend?)`
+over the Phase 12-validated `FormulationModel` with a real HiGHS persistent
+backend. It snapshots/clones/freezes the input, enforces Phase 12 gate readiness
+before any backend call, translates to neutral `SolverInput` and sparse CSC HiGHS
+`ModelData`, executes with explicit optional time limits, maps statuses, extracts
+and verifies a primal, separates `candidate` from `accepted`, and returns a deeply
+frozen diagnostic result. `ok` is true only for an accepted optimal solution.
+Gate/proven infeasibility, translation/backend/malformed-result/verification
+failures return no accepted solution; proven infeasibility returns `infeasible`
+without a backend call. The adapter is LP/continuous-only, adds no public
+subpath/new dependency (the existing `highs` range is updated to `^1.16.1`), and
+does not choose/default an objective, resolve Q7/D6, reconstruct solutions, or
+reuse/execute legacy solver/engine code. `SOLVER_GATE_NOT_READY` and
+`SOLVER_STATUS_UNSUPPORTED` are registered/reserved but not emitted.
+
+**Rationale:** Provides a production-shaped, auditable solver boundary and an
+explicit result contract while preserving the Phase 12 gate, the no-claim/no-
+fabrication boundaries, and the Q7/D6 blocker on production default execution.
+Verified optimal results are distinct from unverified candidates and from
+infeasibility/limit/malformed outcomes.
+
+**Consequences:** Phase 13 is COMPLETE for adapter/contract/real-backend
+integration; Phase 11 remains BLOCKED on Q7/D6; Phase 14/15 are not implemented
+and require the objective decision plus a separate plan. No solver metadata,
+generated IDs, timestamps, solution values in the model, zero-filling, relaxation,
+or legacy-code reuse are permitted.

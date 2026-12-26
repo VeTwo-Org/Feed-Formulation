@@ -108,7 +108,7 @@ validate assembled models without one.
   `regionBounded: true`, and zero blocking entries. The analysis does not prove
   feasibility.
 - The real 500 kg cost model (test-only `1/2/3` per TEST/kg) validates `ok:
-  true`; bound tightening via the finite DFI upper makes the objective bounded
+true`; bound tightening via the finite DFI upper makes the objective bounded
   and the region bounded. A maximized real cost model is also bounded by the
   DFI upper.
 - A synthetic infeasible model (DFI `0–2 kg/day`, CP minimum `500 g/day`,
@@ -168,11 +168,14 @@ validate assembled models without one.
 
 ## Next phase
 
-Stop after Phase 12. No Phase 13/solver integration is started. Phase 11 remains
-BLOCKED on Q7/D6 until an explicit feasibility approval or approved cost
-contract/source is provided and gates pass. If a later solver phase is authorized,
-it must consume the validated `FormulationModel` and must not treat validation
-success as feasibility/optimality proof.
+Phase 13 supersedes this stop note for its own scope: Phase 13 is COMPLETE for
+the HiGHS adapter/result contract and real-backend integration. It consumes the
+validated `FormulationModel` and never treats Phase 12 validation success as
+feasibility/optimality proof. Phase 11 remains BLOCKED on Q7/D6 until an explicit
+feasibility approval or approved cost contract/source is provided and gates pass.
+Phase 14/15 are not implemented and require a separate plan. See
+`docs/engine/solver-adapter.md` and
+`docs/engine/phases/phase-13-solver-adapter.md`.
 
 ## Documentation gap reconciliation
 
@@ -180,3 +183,16 @@ This phase adds the Phase 12 report and updates the Phase 11 handoff, engine
 status pages, architecture/pipeline descriptions, error taxonomy, decision D25,
 root `AGENTS.md`, and `ROADMAP.md`. No implementation or scientific/data changes
 are made in this documentation update.
+
+## Phase 13 supersession and handoff
+
+The original "stop after Phase 12; no Phase 13/solver integration" was the
+historical Phase 12 stop. Phase 13 is now COMPLETE for the adapter, result
+contract, translation/execution/verification, real HiGHS integration, and
+tests/documentation; it consumes the Phase 12-validated `FormulationModel` and
+does not change Phase 12 validation behavior. Production default execution
+remains BLOCKED on Q7/D6; Phase 11 remains BLOCKED for an executable production
+objective; Phase 14/15 are not implemented. See
+`docs/engine/solver-adapter.md` and
+`docs/engine/phases/phase-13-solver-adapter.md` for the contract, status mapping,
+verification, evidence, limitations, and Phase 14 handoff.

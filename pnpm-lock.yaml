@@ -229,7 +229,7 @@ importers:
         specifier: ^4.4.0
         version: 4.4.0
       highs:
-        specifier: ^1.14.2
+        specifier: ^1.16.1
         version: 1.16.1
       pdf-lib:
         specifier: ^1.17.1
@@ -311,24 +311,6 @@ importers:
         specifier: 'catalog:'
         version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
 
-  packages/design-tokens:
-    devDependencies:
-      '@types/node':
-        specifier: 'catalog:'
-        version: 26.6.12
-      prettier:
-        specifier: 'catalog:'
-        version: 3.10.3
-      tsx:
-        specifier: 'catalog:'
-        version: 4.23.16
-      typescript:
-        specifier: 'catalog:'
-        version: 6.0.3
-      zod:
-        specifier: 'catalog:'
-        version: 4.6.7
-
   packages/feed-data-beef:
     devDependencies:
       publint:
@@ -342,7 +324,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^4.1.10
-        version: 4.1.12(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2(vitest@5.1.2))(@vitest/ui@5.1.2(vitest@5.1.2))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.27.7)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+        version: 4.1.12(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.27.7)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
 
   packages/feed-data-dairy:
     devDependencies:
@@ -357,7 +339,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^4.1.10
-        version: 4.1.12(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2(vitest@5.1.2))(@vitest/ui@5.1.2(vitest@5.1.2))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+        version: 4.1.12(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
 
   packages/feed-data-goat:
     devDependencies:
@@ -372,7 +354,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^4.1.10
-        version: 4.1.12(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2(vitest@5.1.2))(@vitest/ui@5.1.2(vitest@5.1.2))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+        version: 4.1.12(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
 
   packages/feed-data-horse:
     devDependencies:
@@ -387,7 +369,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^4.1.10
-        version: 4.1.12(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2(vitest@5.1.2))(@vitest/ui@5.1.2(vitest@5.1.2))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+        version: 4.1.12(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
 
   packages/feed-data-poultry:
     devDependencies:
@@ -402,7 +384,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^4.1.10
-        version: 4.1.12(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2(vitest@5.1.2))(@vitest/ui@5.1.2(vitest@5.1.2))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+        version: 4.1.12(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
 
   packages/feed-data-rabbit:
     devDependencies:
@@ -417,7 +399,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^4.1.10
-        version: 4.1.12(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2(vitest@5.1.2))(@vitest/ui@5.1.2(vitest@5.1.2))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+        version: 4.1.12(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
 
   packages/feed-data-sheep:
     devDependencies:
@@ -432,7 +414,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^4.1.10
-        version: 4.1.12(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2(vitest@5.1.2))(@vitest/ui@5.1.2(vitest@5.1.2))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+        version: 4.1.12(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
 
   packages/optimization-bench:
     dependencies:
@@ -6748,10 +6730,10 @@ snapshots:
   '@colors/colors@1.5.0':
     optional: true
 
-  '@cyclonedx/cyclonedx-library@10.5.1(ajv-formats-draft2019@1.6.1(ajv@8.20.0))(ajv-formats@3.0.1(ajv@8.20.0))(ajv@8.20.0)(libxmljs2@0.37.0(supports-color@10.2.2))(packageurl-js@2.0.1)(spdx-expression-parse@4.0.0)(xmlbuilder2@4.1.0)':
+  '@cyclonedx/cyclonedx-library@10.5.1(ajv-formats-draft2019@1.6.1(ajv@8.20.0))(ajv-formats@3.0.1)(ajv@8.20.0)(libxmljs2@0.37.0(supports-color@10.2.2))(packageurl-js@2.0.1)(spdx-expression-parse@4.0.0)(xmlbuilder2@4.1.0)':
     optionalDependencies:
       ajv: 8.20.0
-      ajv-formats: 3.0.1(ajv@8.20.0)
+      ajv-formats: 3.0.1
       ajv-formats-draft2019: 1.6.1(ajv@8.20.0)
       libxmljs2: 0.37.0(supports-color@10.2.2)
       packageurl-js: 2.0.1
@@ -6760,7 +6742,7 @@ snapshots:
 
   '@cyclonedx/cyclonedx-npm@6.0.1(supports-color@10.2.2)':
     dependencies:
-      '@cyclonedx/cyclonedx-library': 10.5.1(ajv-formats-draft2019@1.6.1(ajv@8.20.0))(ajv-formats@3.0.1(ajv@8.20.0))(ajv@8.20.0)(libxmljs2@0.37.0(supports-color@10.2.2))(packageurl-js@2.0.1)(spdx-expression-parse@4.0.0)(xmlbuilder2@4.1.0)
+      '@cyclonedx/cyclonedx-library': 10.5.1(ajv-formats-draft2019@1.6.1(ajv@8.20.0))(ajv-formats@3.0.1)(ajv@8.20.0)(libxmljs2@0.37.0(supports-color@10.2.2))(packageurl-js@2.0.1)(spdx-expression-parse@4.0.0)(xmlbuilder2@4.1.0)
       commander: 14.0.3
       normalize-package-data: 8.0.0
       packageurl-js: 2.0.1
@@ -6768,7 +6750,7 @@ snapshots:
       xmlbuilder2: 4.1.0
     optionalDependencies:
       ajv: 8.20.0
-      ajv-formats: 3.0.1(ajv@8.20.0)
+      ajv-formats: 3.0.1
       ajv-formats-draft2019: 1.6.1(ajv@8.20.0)
       libxmljs2: 0.37.0(supports-color@10.2.2)
     transitivePeerDependencies:
@@ -8808,8 +8790,8 @@ snapshots:
       uri-js: 4.4.1
     optional: true
 
-  ajv-formats@3.0.1(ajv@8.20.0):
-    optionalDependencies:
+  ajv-formats@3.0.1:
+    dependencies:
       ajv: 8.20.0
     optional: true
 
@@ -12641,7 +12623,7 @@ snapshots:
       tsx: 4.23.16
       yaml: 2.9.1
 
-  vitest@4.1.12(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2(vitest@5.1.2))(@vitest/ui@5.1.2(vitest@5.1.2))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.27.7)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)):
+  vitest@4.1.12(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.27.7)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)):
     dependencies:
       '@vitest/expect': 4.1.12
       '@vitest/mocker': 4.1.12(vite@8.4.4(@types/node@26.6.12)(esbuild@0.27.7)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
@@ -12670,7 +12652,7 @@ snapshots:
     transitivePeerDependencies:
       - msw
 
-  vitest@4.1.12(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2(vitest@5.1.2))(@vitest/ui@5.1.2(vitest@5.1.2))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)):
+  vitest@4.1.12(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)):
     dependencies:
       '@vitest/expect': 4.1.12
       '@vitest/mocker': 4.1.12(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))

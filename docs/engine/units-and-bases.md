@@ -128,11 +128,15 @@ The horse adapter preserves both the original daily total and the resolver-repor
 | Q7  | What objective policy (feasibility vs cost) applies to the executable objective/Phase 11 model? | product decision               | executable objective / Phase 11 model assembly | **PENDING** (product decision required)                                          |
 
 Contract definitions proceed regardless. Q1–Q6 are resolved; Q7 remains pending
-and blocks the executable objective and Phase 11 model assembly. Phases 07–09
-construct coefficients, decision variables, and the structural DFI constraint
-without choosing an objective; Phase 04 request assembly does not interpret or
-execute an objective. Phase 11 implements structural model assembly plus a
-fail-closed objective gate; it does not choose an objective.
+and blocks the executable production objective and Phase 11 model assembly.
+Phases 07–09 construct coefficients, decision variables, and the structural DFI
+constraint without choosing an objective; Phase 04 request assembly does not
+interpret or execute an objective. Phase 11 implements structural model assembly
+plus a fail-closed objective gate; it does not choose an objective. Phase 13
+implements the HiGHS adapter/result contract and real HiGHS integration for
+validated/test-only models, but does not choose/default a production objective;
+Q7/D6 still block production default execution and an executable production
+objective for Phase 11.
 
 ## Phase 04 — request assembly does not convert or assign units/bases
 
@@ -161,7 +165,9 @@ Settings are metadata only:
 - Unit conversion algorithms NOT implemented in Phase 01 (referenced only);
   Phase 02 uses as-fed basis directly, avoiding DM conversion.
 - Q1–Q6 resolved against source data; Q7 pending product decision for the
-  executable objective/Phase 11 model assembly; Phases 07–09 artifact construction
-  does not require Q7.
+  executable production objective/Phase 11 model assembly; Phases 07–09 artifact
+  construction does not require Q7. Phase 13 adapter/contract/real-backend
+  integration is complete for validated/test-only models; production default
+  execution remains blocked on Q7/D6.
 - Phase 04 preserves units/bases and treats settings/objective metadata as
   non-executable metadata; see `request-contract.md`.

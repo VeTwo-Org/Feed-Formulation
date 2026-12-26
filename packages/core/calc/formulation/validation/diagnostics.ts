@@ -84,6 +84,14 @@ export const BLOCKING_CODES: ReadonlySet<FormulationErrorCode> = new Set([
   "UNSUPPORTED_UNIT_OR_NUTRIENT_IDENTITY",
   // Phase 12 — solver-independent pre-solve validation
   "MODEL_INFEASIBLE_PROVEN",
+  // Phase 13 — HiGHS solver adapter and result contract
+  "SOLVER_INVALID_OPTIONS",
+  "SOLVER_GATE_NOT_READY",
+  "SOLVER_TRANSLATION_FAILED",
+  "SOLVER_BACKEND_UNAVAILABLE",
+  "SOLVER_RESULT_MALFORMED",
+  "SOLVER_VERIFICATION_FAILED",
+  "SOLVER_STATUS_UNSUPPORTED",
 ]);
 
 // -----------------------------------------------------------------------------

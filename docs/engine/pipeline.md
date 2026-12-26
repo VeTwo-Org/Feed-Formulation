@@ -483,29 +483,66 @@ the current contracts.
   assembly, reordered inputs, immutability/determinism, failure atomicity, the
   objective gate, cost-contract validation, and real 500 kg integration.
 
-## Step 9 — Solver adapter
+## Step 9 — Solver adapter (Phase 13 implemented)
 
-- **Responsibility:** Translate model to solver input; call solver; translate
-  status/values to typed result; report diagnostics.
-- **Input contract:** Phase 11 `FormulationModel` when a solver is authorized
-  (not implemented here); the legacy `OptimizationModelHandoff`/`Solver.types.ts`
-  path is not used by the new engine.
-- **Output contract:** `SolverResultHandoff` with `SolverStatus`
-  (optimal/feasibleNotOptimal/infeasible/unbounded/interrupted/solverError/
-  invalidOutput), variable values, diagnostics, mapping gaps.
-- **Preconditions:** Model assembled; solver configured; Q7 resolved and explicit
-  authorization for solver execution.
-- **Postconditions:** Solver statuses mapped to domain distinctions; mapping
-  gaps documented where adapter doesn't support a status.
-- **Errors:** `UNSUPPORTED_CAPABILITY` for statuses/fields not supported by
-  adapter.
-- **Dependencies:** `calc/solver/` + `highs` (legacy, referenced not invoked);
-  Phase 11 model is the current representation. Phase 12 owns global pre-solve
-  feasibility analysis; this solver adapter remains unauthorized and not
-  implemented.
-- **Must not do:** Calculate requirements, classify feeds, invent constraints.
-- **Next consumer:** Verified result construction.
-- **Planned test coverage:** None in Phase 01 (solver not invoked).
+- **Responsibility:** Validate the model with the Phase 12 gate; translate it to
+  a neutral solver input and HiGHS `ModelData`; execute HiGHS through the
+  persistent API; map statuses; extract/verify a primal; separate a candidate
+  from an accepted verified optimal solution; and return a fully diagnostic
+  result.
+- **Input contract:** Phase 11 `FormulationModel` (variables, fixed
+  `[dfi-total, cp-daily-total, de-daily-total]` constraints, explicit
+  objective, metadata). The public entry point is `solveFormulationModel(model,
+options?, backend?)` from `calc/formulation/index.ts` / the existing
+  `"./formulation"` subpath; there is no new public subpath. The legacy
+  `OptimizationModelHandoff`/`Solver.types.ts` path is not used. A deep-frozen
+  snapshot is validated and executed; the original model is not mutated/frozen.
+- **Output contract:** `SolverResult` with `ok`, `outcome`
+  (`optimal`/`infeasible`/`unbounded`/`infeasibleOrUnbounded`/`limitReached`/
+  `interrupted`/`unknown`/`verificationFailed`/`gateFailed`/
+  `translationFailed`/`backendUnavailable`/`malformedResult`/`error`),
+  `accepted` (only a verified optimal solution), `candidate` (unverified primal
+  when safely mappable), `model`, internal `validation`, `diagnostics`,
+  `backend` (`id`/`version`), normalized `options`, and `failureStage`. `ok` is
+  true only for an accepted optimal solution; definitive negative outcomes still
+  return `ok: false`.
+- **Preconditions:** Model assembled; Phase 12 `validateFormulationModel()`
+  passes (no blocking diagnostics; unknown feasibility remains success). Q7/D6
+  remain undecided, so production default execution is blocked; explicit
+  feasibility approvals or explicit test-only cost contracts make a validated
+  model executable for verification/test-only execution, but Phase 13 does not
+  choose or default a production objective.
+- **Postconditions:** Solver statuses mapped to domain outcomes; candidate/accepted
+  separation; full verification evidence; validated snapshot/result/result
+  immutability; no solver metadata, generated IDs, timestamps, solution values
+  in the model, zero-fill, or relaxation. No feasibility/optimality claim beyond
+  the verified optimal result; Phase 12 proves infeasibility only.
+- **Errors:** `SOLVER_INVALID_OPTIONS` (error/options), `SOLVER_TRANSLATION_FAILED`
+  (translation), `SOLVER_BACKEND_UNAVAILABLE` (backend exception/error status),
+  `SOLVER_RESULT_MALFORMED` (not set/empty/malformed primal/objective), and
+  `SOLVER_VERIFICATION_FAILED` (verification failure). Phase 12 codes
+  (`MODEL_INFEASIBLE_PROVEN`, structural model errors) gate execution before the
+  backend. `SOLVER_GATE_NOT_READY` and `SOLVER_STATUS_UNSUPPORTED` are registered
+  taxonomy entries not emitted by the current path.
+- **Dependencies:** `calc/formulation/solver/` plus the existing `highs`
+  dependency (range updated to `^1.16.1` for its persistent API; no new
+  dependency); Phase 12 validation and Phase 11 model are the current
+  representation.
+- **Must not do:** Choose/default an objective policy; resolve Q7/D6; execute a
+  production default without authorization; calculate requirements, classify
+  feeds, invent constraints, convert units/DM, zero-fill, relax tolerances,
+  mutate/freeze the input, accept unverified solutions, or build/retain solver
+  matrices/solver metadata in the model. Legacy solver/engine code is not
+  reused, imported, wrapped, or executed.
+- **Next consumer:** Phase 14 (not implemented) would consume the verified result
+  for solution reconstruction/feed quantities/nutrient totals/presentation;
+  that work requires Q7/D6 and a separate plan.
+- **Test coverage:** 41 targeted tests across
+  `test/formulation/solver/` — translation/CSC/IDs, verification edge cases,
+  fake-backend gate/status/verification/lifecycle/option/exception tests, and
+  real HiGHS 500 kg feasibility + test-only cost/determinism/no-metadata
+  integration. Full formulation suite 795/795; full core 1859 passed with the
+  same 5 pre-existing legacy suite failures.
 
 ## Step 10 — Solution reconstruction and verification
 

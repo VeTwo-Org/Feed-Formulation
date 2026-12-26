@@ -313,3 +313,20 @@ export type {
   PreSolveValidationSuccess,
 } from "./model/validation/types";
 export { validateFormulationModel } from "./model/validation/validate";
+
+export { solveFormulationModel } from "./solver";
+export type {
+  BackendTolerances,
+  SolveFormulationModelOptions,
+  SolverAcceptedSolution,
+  SolverBackend,
+  SolverBackendResult,
+  SolverBackendStatus,
+  SolverCandidateSolution,
+  SolverFailureStage,
+  SolverInput,
+  SolverOutcome,
+  SolverResult,
+  SolutionVerification,
+  SolutionVerificationTolerances,
+} from "./solver/types";
