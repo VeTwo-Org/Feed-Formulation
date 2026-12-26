@@ -37,6 +37,7 @@ import { real500Request } from "../normalization/helpers";
 export interface SyntheticFeed {
   readonly itemId: string;
   readonly feedId: string;
+  readonly displayName?: string;
   readonly cp: number;
   readonly de: number;
 }
@@ -44,6 +45,14 @@ export interface SyntheticFeed {
 export interface SyntheticInputOptions {
   readonly reverseVariables?: boolean;
   readonly reverseCoefficients?: boolean;
+  readonly dfiLower?: NormalizedDFIBound;
+  readonly dfiUpper?: NormalizedDFIBound;
+  readonly variableBounds?: readonly SyntheticVariableBound[];
+}
+
+export interface SyntheticVariableBound {
+  readonly lower: number;
+  readonly upper: number | null;
 }
 
 function makeTraceability(
@@ -172,8 +181,8 @@ export function makeSyntheticInput(
           feed.de,
         ) as NormalizedDECoefficient,
     ),
-    dfiLower: makeDfBound(0, "minimum"),
-    dfiUpper: makeDfBound(100, "maximum"),
+    dfiLower: options.dfiLower ?? makeDfBound(0, "minimum"),
+    dfiUpper: options.dfiUpper ?? makeDfBound(100, "maximum"),
     cpRequirement,
     deRequirement,
     traceability: [],
@@ -183,7 +192,7 @@ export function makeSyntheticInput(
     (feed) => ({
       selectedItemId: feed.itemId,
       sourceFeedId: feed.feedId,
-      displayName: feed.feedId,
+      displayName: feed.displayName ?? feed.feedId,
       quantityBasis: "kgAsFedPerDay",
       cp: makeCoefficient("cp", feed.cp),
       de: makeCoefficient("de", feed.de),
@@ -208,19 +217,22 @@ export function makeSyntheticInput(
     },
   };
 
-  const variables: DecisionVariable[] = orderedVariables.map((feed) => ({
-    variableId: `feedQty:${feed.itemId}`,
-    selectedItemId: feed.itemId,
-    sourceFeedId: feed.feedId,
-    displayName: feed.feedId,
-    kind: "feedQuantity",
-    domain: "continuous",
-    quantityUnit: "kg/day",
-    quantityBasis: "kgAsFedPerDay",
-    lowerBound: 0,
-    upperBound: null,
-    coefficientSelectedItemId: feed.itemId,
-  }));
+  const variables: DecisionVariable[] = orderedVariables.map((feed, index) => {
+    const bounds = options.variableBounds?.[index] ?? { lower: 0, upper: null };
+    return {
+      variableId: `feedQty:${feed.itemId}`,
+      selectedItemId: feed.itemId,
+      sourceFeedId: feed.feedId,
+      displayName: feed.displayName ?? feed.feedId,
+      kind: "feedQuantity",
+      domain: "continuous",
+      quantityUnit: "kg/day",
+      quantityBasis: "kgAsFedPerDay",
+      lowerBound: bounds.lower,
+      upperBound: bounds.upper,
+      coefficientSelectedItemId: feed.itemId,
+    };
+  });
 
   const variableResult: DecisionVariableGenerationSuccess = {
     ok: true,
@@ -233,7 +245,9 @@ export function makeSyntheticInput(
       generatorVersion: "1.0",
       quantityBasis: "kgAsFedPerDay",
       variableCount: variables.length,
-      unboundedUpperCount: variables.length,
+      unboundedUpperCount: variables.filter(
+        (variable) => variable.upperBound === null,
+      ).length,
     },
   };
 

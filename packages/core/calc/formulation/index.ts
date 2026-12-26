@@ -277,3 +277,29 @@ export {
   buildDigestibleEnergyConstraint,
   buildHorseNutrientConstraints,
 } from "./nutrientConstraints";
+
+// -----------------------------------------------------------------------------
+// Phase 11 — Solver-independent model assembly (no solver)
+// -----------------------------------------------------------------------------
+
+export type {
+  CostObjectiveContract,
+  CostObjectivePolicy,
+  CostObjectiveTermInput,
+  FeasibilityObjectiveApproval,
+  FormulationModel,
+  LinearConstraint,
+  LinearConstraintTermRef,
+  LinearConstraintValidationView,
+  LinearObjective,
+  LinearObjectiveTerm,
+  ModelAssemblyFailure,
+  ModelAssemblyInput,
+  ModelAssemblyResult,
+  ModelAssemblySuccess,
+  ModelMetadata,
+  ObjectiveInput,
+  UndecidedObjective,
+} from "./model";
+
+export { assembleFormulationModel, resolveObjective } from "./model";
