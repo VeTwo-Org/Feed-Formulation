@@ -241,6 +241,36 @@ must not do, next consumer, and planned test coverage.
 - **Next consumer:** Optimization model assembly.
 - **Planned test coverage:** Contract representation tests (no solver).
 
+## Phase 10 — CP/DE nutrient constraint construction (solver-independent)
+
+- **Responsibility:** Build CP and DE daily-total nutrient constraints from the
+  Phase 06 normalized input, Phase 07 coefficients, and Phase 08 variables.
+- **Input contract:** `NutrientConstraintGenerationInput` (`normalized`,
+  `coefficients`, `variables`), with matching counts and ID sets.
+- **Output contract:** `cp-daily-total` and `de-daily-total` constraints with
+  nullable bounds, `g/day`/`Mcal/day` expression units, dense terms in variable
+  order, and provenance. The aggregate is atomic; failures return
+  `constraints: null` and all diagnostics.
+- **Preconditions:** Phase 05 validation passed (or the input is an already
+  validated normalized/coefficient/variable set); basis is `kgAsFedPerDay`;
+  requirements use `minimum`/`maximum`; CP is `g/day` and DE is `Mcal/day`.
+- **Postconditions:** CP/DE constraints reference the correct variables by
+  `selectedItemId`; explicit zero terms are retained; DFI and variable bounds are
+  unchanged; no objective/solver metadata is produced.
+- **Errors:** unsupported requirement semantics/time basis, missing/invalid
+  coefficient/variable sets, unknown/mismatched IDs, missing associations,
+  unsupported variable quantity, and basis/identity conflicts. All are blocking
+  for the aggregate.
+- **Dependencies:** Phase 06 normalization, Phase 07 coefficients, Phase 08
+  variables; shared formulation errors/diagnostics.
+- **Must not do:** Build an LP/objective, invoke HiGHS/GLPK, convert to DM, change
+  variable bounds or the Phase 09 DFI constraint, mutate inputs, or fabricate
+  range/target/equality bounds.
+- **Next consumer:** Phase 11 optimization model (not implemented; requires Q7 and
+  explicit authorization).
+- **Test coverage:** `test/formulation/nutrientConstraints/` (81 tests), including
+  real 500 kg integration and the Phase 09 DFI regression.
+
 ## Step 8 — Optimization model
 
 - **Responsibility:** Solver-independent mathematical representation.

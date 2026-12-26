@@ -137,6 +137,35 @@ or a complete request. `DUPLICATE_SOURCE_FEED_IDENTITY` and
 completeness; incomplete horse snapshots or unresolved feed classifications/analyses
 do. `objectivePolicy` is metadata only and is never interpreted or executed.
 
+## Phase 10 nutrient-constraint errors
+
+All Phase 10 constraint failures are blocking for the aggregate. Individual
+builders report the same codes for their nutrient; the aggregate returns
+`constraints: null` and all diagnostics when either fails.
+
+| Code | Severity | Trigger / behavior |
+| --- | --- | --- |
+| `UNSUPPORTED_REQUIREMENT_SEMANTICS` | fatal | `range`, `target`, or equality-like semantics on a single-value requirement; no bounds are fabricated. |
+| `UNKNOWN_REQUIREMENT_SEMANTICS` | fatal | Unrecognised semantics value. |
+| `UNRESOLVED_REQUIREMENT_TIME_BASIS` | fatal | Requirement unit is not a daily total (including concentration units such as `Mcal/kg` or `g/kg`). |
+| `UNRESOLVED_MEASUREMENT_BASIS` | fatal | Requirement basis is not `asFed`/undefined. |
+| `MISSING_COEFFICIENT_SET` | fatal | Coefficient result is missing, unsuccessful, or lacks a basis. |
+| `MISSING_VARIABLE_SET` | fatal | Variable result is missing, unsuccessful, or lacks a basis. |
+| `MISSING_NUTRIENT_COEFFICIENT` | fatal | A selected feed has no CP or DE coefficient. |
+| `UNKNOWN_NUTRIENT_ID` | fatal | Coefficient nutrient id is not `cp` or `de`. |
+| `UNKNOWN_COEFFICIENT_ITEM_ID` | fatal | A coefficient references an unknown selected item. |
+| `MISSING_COEFFICIENT_VARIABLE_ASSOCIATION` | fatal | A selected item/variable lacks a coefficient or variable association. |
+| `INCONSISTENT_SELECTED_ITEM_IDENTITY` | fatal | Coefficient/variable `sourceFeedId` does not match the normalized feed. |
+| `UNSUPPORTED_VARIABLE_QUANTITY` | fatal | Variable quantity basis/kind/domain is outside the approved as-fed `kg/day` set. |
+| `INVALID_REQUEST_STRUCTURE` | fatal | Malformed normalized/coefficient/variable structures or non-finite values. |
+| `EMPTY_FEED_LIST` | fatal | Empty coefficient or variable list. |
+| `DUPLICATE_SELECTED_ITEM_ID` | fatal | Duplicate item/variable/selected-item IDs. |
+| `INCONSISTENT_REQUEST_COMPLETENESS` | fatal | Count mismatch or incomplete upstream set; arrays are not joined by position. |
+| `NORMALIZATION_BASIS_CONFLICT` | fatal | Coefficient/variable/normalized basis is not `kgAsFedPerDay`. |
+
+Missing values are never zero-filled; zero coefficients/bounds are valid.
+Aggregate atomicity means a single nutrient failure invalidates the whole result.
+
 ## Implementation location
 
 - Error taxonomy: `packages/core/calc/formulation/errors.ts`.
@@ -145,7 +174,11 @@ do. `objectivePolicy` is metadata only and is never interpreted or executed.
   `packages/core/calc/formulation/horseRequirements.ts`.
 - Phase 04 request assembly and its diagnostics:
   `packages/core/calc/formulation/requestAssembly.ts`.
+- Phase 10 CP/DE constraint builders, bound mapping, and blocking codes:
+  `packages/core/calc/formulation/nutrientConstraints/` and the Phase 10 entries in
+  `calc/formulation/errors.ts` / `validation/diagnostics.ts`.
 - Barrel: `packages/core/calc/formulation/index.ts`.
 - Tests: `packages/core/test/formulation/errors-guards.test.ts`,
-  `packages/core/test/formulation/horse-requirements/`, and
-  `packages/core/test/formulation/request-assembly/`.
+  `packages/core/test/formulation/horse-requirements/`,
+  `packages/core/test/formulation/request-assembly/`, and
+  `packages/core/test/formulation/nutrientConstraints/`.

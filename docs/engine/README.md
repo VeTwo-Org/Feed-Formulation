@@ -85,24 +85,29 @@ See `architecture.md` for the dependency-direction Mermaid diagram and
   prohibited assumptions, unresolved questions (Q1–Q7).
 - `horse-capabilities.md` — capability profile, deferred features, objective
   policy decision.
-- `validation-and-errors.md` — error taxonomy, validation strategy, Phase 03 adapter diagnostics, and Phase 04 assembly diagnostics.
+- `validation-and-errors.md` — error taxonomy, validation strategy, Phase 03/04
+  assembly diagnostics, and Phase 10 nutrient-constraint diagnostics.
+- `nutrient-constraints.md` — Phase 10 CP/DE constraint contract, semantics,
+  units, identity/provenance, and failure behavior.
 - `testing-strategy.md` — test inventory, fixture categories, future examples.
-- `decisions/` — recorded phase decisions (D1–D18).
-- `phases/` — phase reports and reusable phase-report template.
+- `decisions/` — recorded phase decisions (D1–D23).
+- `phases/` — phase reports and reusable phase-report template; includes the
+  Phase 10 report.
 
 ## Current phase and next phase
 
-- Current: Phase 04 — Formulation request assembly (COMPLETE).
-- Next: Phase 05 — validation of the assembled request (cross-field consistency,
-  feasibility/readiness, diagnostic/blocking rules), then Phase 06 — unit/basis
-  normalization.
+- Current: Phase 10 — CP/DE nutrient constraint construction (COMPLETE).
+- Next: Phase 11 (optimization model/solver handoff) only after the Q7 product
+  decision, any range/equality upstream contract extension, and explicit
+  authorization. The approved Phase 10 plan stops at Phase 10.
 
 ## Known blockers
 
 Q7 (`docs/engine/units-and-bases.md`) — product decision on objective policy
-(feasibility vs cost) — remains pending and blocks objective/constraint
-construction (Phase 07+); Phase 04 assembly does not require it. Q1–Q6 are
-resolved against source data. Phase 03/04 have no new blockers.
+(feasibility vs cost) — remains pending and blocks Phase 11 objective/model work;
+Phase 10 constraint construction does not require it. Q1–Q6 are resolved against
+source data. The Phases 07–09 documentation gap remains open (implementation
+commits exist, no phase reports). Phase 10 has no new blockers.
 
 ## License
 

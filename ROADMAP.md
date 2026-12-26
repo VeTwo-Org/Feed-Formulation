@@ -985,3 +985,29 @@ timestamps.
 
 **Next phase:** Phase 07+ objective/constraint construction remains blocked on
 Q7 product decision (objective policy: feasibility vs cost).
+
+## Formulation Engine — Phase 10
+
+**Status:** COMPLETE (implementation + tests + documentation).
+
+Adds solver-independent CP (`g/day`) and DE (`Mcal/day`) daily-total nutrient
+constraints inside `packages/core/calc/formulation/nutrientConstraints/` from the
+Phase 06 normalized input, Phase 07 coefficients, and Phase 08 variables. No solver,
+objective, DFI/variable-bound mutation, DM conversion, or legacy path.
+
+- 12 new blocking error codes in `errors.ts` / `validation/diagnostics.ts`.
+- 81 new tests across 7 files in `test/formulation/nutrientConstraints/`; full
+  formulation suite 690/690 (47 files).
+- Real 500 kg `adult_average` integration: CP `630 g/day`, DE `16.7 Mcal/day`,
+  DFI `7.5–10 kg/day`; concentration-unit DE blocks upstream.
+- `minimum`/`maximum` only; `range`/`target`/equality rejected; association by
+  `selectedItemId`; aggregate atomicity; dense explicit zeros; no solver metadata.
+- Docs: `docs/engine/nutrient-constraints.md` and
+  `docs/engine/phases/phase-10-nutrient-constraints.md`.
+
+**Next phase:** Stop after Phase 10. Phase 11 requires the Q7 product decision,
+any range/equality upstream contract extension, and explicit authorization. Do not
+start it in this phase.
+
+**Documentation gap:** Phases 07–09 have implementation commits but no phase
+reports; this gap remains open. Phase 10 does not restate their contracts.

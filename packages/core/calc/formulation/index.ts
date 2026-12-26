@@ -244,3 +244,36 @@ export type {
 } from "./dfiConstraint";
 
 export { buildDailyFeedIntakeConstraint } from "./dfiConstraint";
+
+// -----------------------------------------------------------------------------
+// Phase 10 — CP/DE nutrient constraints
+// -----------------------------------------------------------------------------
+
+export type {
+  BoundMappingResult,
+  NutrientConstraint,
+  NutrientConstraintBounds,
+  NutrientConstraintBuildMetadata,
+  NutrientConstraintBuildFailure,
+  NutrientConstraintBuildResult,
+  NutrientConstraintBuildSuccess,
+  NutrientConstraintGenerationInput,
+  NutrientConstraintNutrient,
+  NutrientConstraintProvenance,
+  NutrientConstraintRequirementProvenance,
+  NutrientConstraintSemantics,
+  NutrientConstraintSetFailure,
+  NutrientConstraintSetMetadata,
+  NutrientConstraintSetResult,
+  NutrientConstraintSetSuccess,
+  NutrientConstraintTerm,
+  NutrientConstraintQuantityBasis,
+  NutrientCoefficientUnit,
+  NutrientExpressionUnit,
+} from "./nutrientConstraints";
+
+export {
+  buildCrudeProteinConstraint,
+  buildDigestibleEnergyConstraint,
+  buildHorseNutrientConstraints,
+} from "./nutrientConstraints";

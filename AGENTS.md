@@ -1284,3 +1284,56 @@ changed/new files. Pre-existing out-of-scope unchanged.
 
 **Next phase:** Phase 07+ objective/constraint construction remains blocked on
 Q7 product decision (objective policy: feasibility vs cost).
+
+## Formulation Engine — Phase 10 (2026-12-26)
+
+**Status:** COMPLETE (implementation + tests + documentation).
+
+Adds solver-independent CP (`g/day`) and DE (`Mcal/day`) daily-total nutrient
+constraints inside `packages/core/calc/formulation/nutrientConstraints/` from the
+Phase 06 normalized input, Phase 07 coefficients, and Phase 08 variables. No solver,
+objective, DFI/variable-bound mutation, DM conversion, or legacy path.
+
+**Implemented:** `nutrientConstraints/types.ts`, `bounds.ts`, `builder.ts`,
+`index.ts`; exports from `calc/formulation/index.ts` and the `"./formulation"`
+subpath; 12 new blocking error codes in `errors.ts` and
+`validation/diagnostics.ts`; tests in `test/formulation/nutrientConstraints/` (7
+files, 81 tests), including real 500 kg pipeline, synthetic math, requirement
+semantics, identity/mapping, units/bases, numeric/immutability, public API/
+boundaries, and full integration through Phase 09 DFI.
+
+**Behavior contracts:** canonical basis is `kgAsFedPerDay`; variables are
+`kg/day as-fed`; coefficients are `g/kg` or `Mcal/kg` as-fed; expressions are
+`g/day` or `Mcal/day`. `minimum` → `[value, null]`; `maximum` →
+`[null, value]`. `range`, `target`, equality-like, and unknown semantics are
+rejected because `Requirement<number>` has one value and no bound pair. CP must be
+`g/day`; DE must be `Mcal/day`; concentration units/non-daily time bases are
+rejected. Association is by `selectedItemId`, never array position; counts/ID sets
+are cross-checked; duplicate/missing IDs, ghost coefficients, and mismatched
+`sourceFeedId` are fatal. One dense term per variable, including explicit zeros,
+in deterministic order. Missing values are never zero-filled; zero
+coefficients/bounds are valid. Aggregate atomicity: `ok: true` only when both
+constraints are valid and no blocking diagnostics exist; otherwise
+`constraints: null` and all diagnostics. IDs are `cp-daily-total` and
+`de-daily-total`; no solver/objective metadata.
+
+**Real-data verification:** 500 kg `adult_average` with alfalfa + oats reaches
+complete through validation, normalization, coefficients, variables, Phase 09 DFI
+(`7.5–10 kg/day`), and Phase 10 (CP `630 g/day`, DE `16.7 Mcal/day`). A
+concentration-unit DE requirement blocks upstream (Phase 03 partial, then Phase 06
+`UNRESOLVED_DE_REQUIREMENT`) and is not converted.
+
+**Verification:** targeted 81/81; full formulation 690/690 (47 files); full core
+1754 passed with 5 pre-existing legacy suite failures from pre-existing
+working-tree deletions; typecheck clean for formulation/Phase 10 (only pre-existing
+legacy missing-module errors); targeted formulation build succeeds (256.01 KB ESM /
+84.44 KB declarations); full package build exits 1 only at pre-existing missing
+legacy modules, unrelated. Prettier clean on Phase 10 files; `git diff --check`
+clean; workflow audit PASS (0/0/0); `data:check`/`data:validate` PASS.
+
+**Next phase:** Stop after Phase 10. Phase 11 requires the Q7 product decision,
+any range/equality upstream contract extension, and explicit authorization. Do not
+start it in this phase.
+
+**Documentation gap:** Phases 07–09 have implementation commits but no phase
+reports; this gap remains open. Phase 10 does not restate their contracts.

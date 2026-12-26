@@ -294,3 +294,67 @@ legacy tests broken by pre-existing working-tree deletions.
 
 **Next phase:** Phase 07+ objective/constraint construction remains blocked on
 Q7 product decision (objective policy: feasibility vs cost).
+
+## Formulation Engine — Phase 10 (2026-12-26)
+
+**Status:** COMPLETE (implementation + tests + documentation).
+
+Adds solver-independent CP (`g/day`) and DE (`Mcal/day`) daily-total nutrient
+constraints inside `calc/formulation/nutrientConstraints/` from the Phase 06
+normalized input, Phase 07 coefficients, and Phase 08 variables. No solver,
+objective, DFI/variable-bound mutation, DM conversion, or legacy path.
+
+**Implemented:** `types.ts`, `bounds.ts`, `builder.ts`, `index.ts`; exports from
+`calc/formulation/index.ts` and the `"./formulation"` subpath; 12 new blocking
+error codes in `errors.ts` and `validation/diagnostics.ts`. New tests in
+`test/formulation/nutrientConstraints/` (7 files, 81 tests): real 500 kg pipeline,
+synthetic math, explicit zeros, maximum bounds, independent bounds, determinism/
+purity, individual-vs-aggregate builders, min/max mapping, zero/fractional bounds,
+provenance, missing/non-finite/negative values, unsupported range/target/equality,
+unknown semantics, unit/basis rejection, association by `selectedItemId` despite
+reversed arrays, duplicate/missing IDs, ghost coefficients, mismatched source feed
+identities, DM basis, failed upstream sets, NaN/Infinity/negative coefficients,
+aggregate atomicity, immutability, public API/boundaries, and full pipeline
+through Phase 09 DFI.
+
+**Behavior contracts:** canonical basis is `kgAsFedPerDay`; variables are
+`kg/day as-fed`; coefficients are `g/kg` or `Mcal/kg` as-fed; expressions are
+`g/day` or `Mcal/day`. `minimum` → `[value, null]`; `maximum` →
+`[null, value]`. `range`, `target`, equality-like, and unknown semantics are
+rejected because `Requirement<number>` carries one value and no bound pair. CP
+must be `g/day`; DE must be `Mcal/day`; concentration units and non-daily time
+bases are rejected. Association is by `selectedItemId`, never array position;
+counts/ID sets are cross-checked; duplicate/missing IDs, ghost coefficients, and
+mismatched `sourceFeedId` are fatal. One dense term per variable, including
+explicit zeros, in deterministic order. Missing values are never zero-filled;
+zero coefficients/bounds are valid. Aggregate atomicity: `ok: true` only when both
+constraints are valid and no blocking diagnostics exist; otherwise
+`constraints: null` and all diagnostics. IDs are `cp-daily-total` and
+`de-daily-total`; no solver/objective metadata.
+
+**Real-data verification:** 500 kg `adult_average` with alfalfa + oats reaches
+complete through validation, normalization, coefficients, variables, Phase 09 DFI
+(`7.5–10 kg/day`), and Phase 10 (CP `630 g/day`, DE `16.7 Mcal/day`). A
+concentration-unit DE requirement blocks upstream (Phase 03 partial, then Phase 06
+`UNRESOLVED_DE_REQUIREMENT`) and is not converted.
+
+**Verification:** targeted 81/81; full formulation 690/690 (47 files); full core
+1754 passed with 5 pre-existing legacy suite failures from pre-existing
+working-tree deletions; typecheck clean for formulation/Phase 10 (only pre-existing
+legacy missing-module errors); targeted formulation build succeeds (256.01 KB ESM /
+84.44 KB declarations); full package build exits 1 only at pre-existing missing
+legacy modules (`calc/speciesData`, legacy `calc/engine`, `calc/solver`), unrelated
+to Phase 10. Prettier clean; `git diff --check` clean; workflow audit PASS
+(0/0/0); `data:check`/`data:validate` PASS.
+
+**Next phase:** Stop after Phase 10. Phase 11 requires the Q7 product decision,
+any range/equality upstream contract extension, and explicit authorization. Do not
+start it in this phase.
+
+### Documentation gap: Phases 07–09
+
+Phases 07–09 have implementation commits but no phase reports in
+`docs/engine/phases/`. This Phase 10 report does not restate their contracts. The
+07–09 documentation gap remains open and should be backfilled from
+implementation/commit evidence before the next phase report; no implementation
+changes are made here.

@@ -55,11 +55,13 @@ When examples are needed for documentation, they must be:
 
 ## Coverage gap
 
-Constraint construction, normalization (unit conversion), solver invocation,
-and presentation rendering are NOT tested (not implemented yet). The Phase 03
-horse requirements/DFI adapter and the Phase 04 request assembler (structural
-identity/selection/source-identity/settings checks, immutable requests, complete/
-partial states, and real 27-case integration) are tested, including
-missing/ambiguous/incompatible/no-zero behavior, result/result-state handling, and
-diagnostic/blocking rules. Full Phase 05 validation and Phase 06 normalization
-tests will be added as those phases land.
+Solver invocation, LP/objective model construction, and presentation rendering are
+NOT tested (not implemented in this engine). Phase 03 horse requirements/DFI, Phase
+04 request assembly, Phase 05 validation, Phase 06 as-fed normalization, and Phase
+10 CP/DE nutrient constraints are tested. Phase 10 adds 81 tests across 7 files in
+`test/formulation/nutrientConstraints/` (real 500 kg pipeline, synthetic math,
+requirement semantics, identity/mapping, units/bases, numeric/immutability, public
+API/boundaries, integration). The full formulation suite is 690/690 across 47 files.
+The Phase 05/06 test suites cover validation and as-fed conversion/basis behavior,
+including missing/ambiguous/conflicting inputs, immutable outputs, and real-data
+matrices.

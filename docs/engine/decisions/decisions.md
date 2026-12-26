@@ -232,3 +232,57 @@ access/network/filesystem/randomness, and no scientific calculations.
 
 **Rationale:** Keeps tests and downstream traces reproducible and avoids hidden
 identity or timing behavior.
+
+## D19 — Solver-independent Phase 10 constraint scope
+
+**Decision:** Phase 10 builds CP and DE daily-total nutrient constraints only from
+approved Phase 06/07/08 artifacts. It does not build an objective, call a solver,
+convert to DM, change DFI or variable bounds, or produce solver metadata. The
+canonical basis is `kgAsFedPerDay`; variables are `kg/day as-fed`; coefficients are
+`g/kg as-fed` or `Mcal/kg as-fed`; expressions are `g/day` or `Mcal/day`.
+
+**Rationale:** Keeps constraint construction auditable and reusable by any
+solver-agnostic model handoff, and prevents Phase 10 from assuming an objective or
+solver policy (Q7).
+
+## D20 — Minimum/maximum only; no fabricated bound pairs
+
+**Decision:** Support `minimum` → `[value, null]` and `maximum` → `[null, value]`.
+Reject `range`, `target`, equality-like semantics, and unknown semantics with
+`UNSUPPORTED_REQUIREMENT_SEMANTICS` or `UNKNOWN_REQUIREMENT_SEMANTICS`. The
+approved `Requirement<number>` contract has one `value` and no upper/lower pair, so
+any pair or target would be fabricated. A target is not automatically a minimum.
+
+**Rationale:** Preserves the upstream contract and avoids silently changing
+requirement meaning.
+
+## D21 — As-fed canonical basis and no DM conversion
+
+**Decision:** Phase 10 consumes the Phase 06 as-fed canonical basis. CP is
+`g/day`, DE is `Mcal/day`; concentration coefficients are `g/kg` or `Mcal/kg` as-fed.
+Non-daily time bases, concentration requirement units, and non-as-fed requirement
+bases are rejected. No unit conversion, rounding, clamping, or DM conversion is
+performed in Phase 10.
+
+**Rationale:** The actual engine is as-fed; adding a DM pipeline or hard-coded
+factors would create a second normalization path and risk dimensional errors.
+
+## D22 — `selectedItemId` association and atomic aggregate
+
+**Decision:** Associate coefficients and variables by `selectedItemId`, never array
+position. Cross-check counts and ID sets; reject duplicate IDs, unknown IDs, missing
+associations, and mismatched `sourceFeedId`. The aggregate is atomic:
+`ok: true` only when both constraints are valid with no blocking diagnostics;
+otherwise `constraints: null` and all diagnostics.
+
+**Rationale:** Prevents position-based mapping errors and partial/invalid results
+from reaching a solver or model builder.
+
+## D23 — Dense explicit zeros, deterministic order, and no solver metadata
+
+**Decision:** Emit one dense term per variable, including explicit zeros, in the
+approved variable order. Missing values are never zero-filled; zero coefficients
+or bounds are valid. Do not emit solver/objective metadata or invented ids/timestamps.
+
+**Rationale:** Makes the constraint matrix explicit and deterministic while
+preserving the distinction between a valid zero and a missing value.

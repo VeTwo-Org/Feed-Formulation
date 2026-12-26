@@ -82,7 +82,7 @@ flowchart LR
 - Orchestration to call a solver is kept separate from pure domain
   transformations.
 
-## Phase 01–04 contract surface
+## Contract surface
 
 `packages/core/calc/formulation/` exposes:
 
@@ -113,6 +113,27 @@ flowchart LR
   `adaptHorseRequirementsFromStatusInput()`, `adaptRequirements()`,
   `adaptRequirementEntry()`, `adaptDfi()`, `selectRequirement()`,
   `classifyRequirement()`, `validateDfiBounds()`.
+- Phase 10 — CP/DE nutrient constraints: `NutrientConstraint`,
+  `NutrientConstraintBounds`, `NutrientConstraintBuildMetadata`,
+  `NutrientConstraintBuildSuccess/Failure/Result`,
+  `NutrientConstraintGenerationInput`, `NutrientConstraintSetSuccess/Failure/Result`,
+  `NutrientConstraintSetMetadata`, `NutrientConstraintTerm`,
+  `NutrientConstraintProvenance`, `NutrientConstraintRequirementProvenance`,
+  `NutrientConstraintSemantics`, `NutrientConstraintNutrient`,
+  `NutrientConstraintQuantityBasis`, `NutrientCoefficientUnit`,
+  `NutrientExpressionUnit`, `BoundMappingResult`; `mapRequirementToBounds()`,
+  `buildCrudeProteinConstraint()`, `buildDigestibleEnergyConstraint()`,
+  `buildHorseNutrientConstraints()`.
+
+## Phase 10 constraint layer
+
+`calc/formulation/nutrientConstraints/` is a pure, read-only constraint builder.
+It consumes the Phase 06 `NormalizedFormulationInput`, Phase 07 coefficient result,
+and Phase 08 variable result; cross-checks counts/ID sets; associates by
+`selectedItemId` (not array position); maps minimum/maximum requirements to
+nullable bounds; emits dense terms in deterministic variable order; and returns an
+atomic CP/DE set. It never mutates inputs, builds an objective, calls a solver, or
+alters the Phase 09 DFI or variable bounds.
 
 ## Legacy isolation
 
