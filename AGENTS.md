@@ -1072,11 +1072,10 @@ documented in AGENTS.md and reproduced on the baseline). Pre-existing
 out-of-scope: 12 root tsc zod errors, 33 pre-existing core format:check files,
 Bazel `//...` node_modules symlink parse error, tsup DTS validator error.
 
-**Next phase:** Phase 05 — validation of the assembled request (cross-field
-consistency, feasibility/readiness, diagnostic/blocking rules), then Phase 06 —
-unit/basis normalization. Q7 (objective policy) remains a product decision for
-objective/constraint construction (Phase 07+); Phase 04 request assembly is
-COMPLETE and does not require it.
+**Next phase:** Phase 05 — COMPLETE (validation of the assembled request:
+cross-field consistency, feasibility/readiness, diagnostic/blocking rules).
+Next: Phase 06 — unit/basis normalization, then Phase 07+ objective/constraint
+construction (Q7 product decision still required). No Phase 05 blockers.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
@@ -1212,8 +1211,76 @@ changed/new files. Repo-wide build still exits 1 at the pre-existing
 12 root tsc zod errors, 33 pre-existing core format:check files, Bazel `//...`
 node_modules symlink parse error.
 
-**Next phase:** Phase 05 — validation of the assembled request (cross-field
-consistency, feasibility/readiness, diagnostic/blocking rules), then Phase 06 —
-unit/basis normalization. Q7 (objective policy) remains a product decision for
-objective/constraint construction (Phase 07+); Phase 04 assembly does not require
-it. No Phase 04 blockers.
+**Next phase:** Phase 05 — COMPLETE (validation of the assembled request:
+cross-field consistency, feasibility/readiness, diagnostic/blocking rules).
+Next: Phase 06 — unit/basis normalization, then Phase 07+ objective/constraint
+construction (Q7 product decision still required). No Phase 05 blockers.
+
+## Formulation Engine — Phase 05 (2026-12-25)
+
+**Status:** COMPLETE (implementation + tests).
+
+Adds a deterministic, read-only validation layer for the canonical Phase 04
+`FormulationRequest` in `packages/core/calc/formulation/validation/` (no new
+package, no solver, no unit conversion, no calculation). Validates request
+structure/identity, horse reference/snapshot/observations, selected feeds, feed
+descriptors, units, bases, settings, and completeness consistency. Merges
+upstream diagnostics with dedupe/escalation/ordering. Does not mutate inputs.
+
+**Implemented:** `validation/types.ts`, `diagnostics.ts`, `units.ts`, `checks.ts`,
+`validate.ts`, `validation/index.ts`; 6 new error codes in `errors.ts`
+(`INVALID_REQUEST_STRUCTURE`, `INCONSISTENT_REQUEST_COMPLETENESS`,
+`INCONSISTENT_HORSE_REFERENCE`, `INCONSISTENT_REQUIREMENT_OBSERVATION`,
+`FEED_INPUT_MUTATED`, `INVALID_FEED_DM_VALUE`,
+`MISSING_REQUIREMENT_OBSERVATIONS`); barrel export from `calc/formulation/index.ts`
+and the existing `"./formulation"` subpath. 89 new tests across 7 files in
+`packages/core/test/formulation/validation/` (API, request structure/identity,
+horse, feeds, units, diagnostics, real data). Full formulation suite 481/481
+(29 files). `ok === true` only when computed completeness is "complete" and there
+are no blocking diagnostics; a partial request is never ready. Missing values are
+never zero-filled; missing units/bases are never invented. Units validated via
+`@vetwo/units`; bases via `@vetwo/nutrition-units`; no parallel unit registry.
+Missing DM is blocking for readiness despite docs warning (reconciled).
+`objectivePolicy` remains metadata only; Q7 remains a product decision required
+before Phase 07+.
+
+**Verification:** core `check-types` PASS (formulation validation clean),
+`test:types` PASS (formulation validation clean), formulation suite 481/481,
+workflow:audit PASS (0/0/0), data:check/data:validate PASS, targeted formulation
+DTS build succeeds (66.81 KB declarations), `git diff --check` clean, Prettier
+clean on changed/new files.
+
+**Next phase:** Phase 06 — unit/basis normalization. Q7 (objective policy)
+remains required before objective/constraint construction (Phase 07+).
+
+## Formulation Engine — Phase 06 (2026-12-26)
+
+**Status:** COMPLETE (implementation + tests + documentation).
+
+Adds deterministic, immutable as-fed unit/basis normalization inside
+`packages/core/calc/formulation/normalization/` (no new package, no solver,
+no DM conversion, no objective/constraint work). Produces a canonical
+`NormalizedFormulationInput` on the `kg/day as-fed` basis from a validated
+Phase 04 `FormulationRequest`; Phase 05 validation is the single readiness gate
+and is never bypassed. 4 new error codes
+(`QUANTITY_BASIS_NOT_DECLARED`, `UNSUPPORTED_QUANTITY_BASIS`,
+`MISSING_DM_FOR_NORMALIZATION`, `NORMALIZATION_BASIS_CONFLICT`); shared
+quantity-basis policy in `calc/formulation/policy.ts`. Output types updated to
+as-fed (`g/kg`, `Mcal/kg`, `kg/day`) with `NormalizationTraceability`. Full
+formulation suite 559/559 (37 files). `ok === true` only when Phase 05 passes,
+completeness is "complete", `quantityBasis` is not `kgDMPerDay`, and there are
+no blocking normalization diagnostics. Explicit `kgDMPerDay` is rejected;
+omitted basis defaults to as-fed with `QUANTITY_BASIS_NOT_DECLARED`. Missing DM
+is warning-only for as-fed; blocking for DM basis. CP percent → g/kg as-fed via
+`@vetwo/units` with no hard-coded factor. No rounding/clamping. Output deeply
+frozen, independent of input nested references, deterministic, no new ids or
+timestamps.
+
+**Verification:** core `check-types` clean for `calc/formulation`,
+`test:types` clean, formulation suite 559/559, targeted formulation DTS build
+succeeds (~71 KB declarations), workflow:audit PASS (0/0/0),
+data:check/data:validate PASS, `git diff --check` clean, Prettier clean on
+changed/new files. Pre-existing out-of-scope unchanged.
+
+**Next phase:** Phase 07+ objective/constraint construction remains blocked on
+Q7 product decision (objective policy: feasibility vs cost).

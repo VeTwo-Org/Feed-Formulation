@@ -25,6 +25,7 @@ export type {
   ValidatedFormulationInput,
   IsValidatedFormulationInput,
   ValueTraceability,
+  NormalizationTraceability,
   NormalizedCPCoefficient,
   NormalizedDECoefficient,
   NormalizedDFIBound,
@@ -171,3 +172,30 @@ export {
   assembleFormulationRequest,
   getScopedFeedIdentity,
 } from "./requestAssembly";
+
+// -----------------------------------------------------------------------------
+// Phase 05 — Formulation request validation
+// -----------------------------------------------------------------------------
+
+export type {
+  FormulationValidationMetadata,
+  FormulationValidationResult,
+} from "./validation";
+
+export {
+  FORMULATION_VALIDATOR_VERSION,
+  validateFormulationRequest,
+} from "./validation";
+
+// -----------------------------------------------------------------------------
+// Phase 06 — As-fed unit/basis normalization
+// -----------------------------------------------------------------------------
+
+export type {
+  FormulationNormalizationFailure,
+  FormulationNormalizationResult,
+  FormulationNormalizationSuccess,
+  NormalizationMetadata,
+} from "./normalization";
+
+export { normalizeFormulationRequest } from "./normalization";

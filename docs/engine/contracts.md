@@ -192,25 +192,26 @@ Branded input guaranteeing structural/domain checks passed.
 
 The brand distinguishes validated input from raw input at the type level.
 
-## 6.10 — NormalizedFormulationInput
+## 6.10 — NormalizedFormulationInput (Phase 06)
 
-Single declared quantity basis; traceable to originals.
+Single canonical quantity basis: `kg/day as-fed`; traceable to originals.
 
 | Field            | Type                                                      |
 | ---------------- | --------------------------------------------------------- |
 | `horse`          | `HorseReference`                                          |
-| `quantityBasis`  | `"kgDMPerDay" \| "kgAsFedPerDay"` (proposed `kgDMPerDay`) |
-| `feeds`          | `{ feedId, displayName? }[]`                              |
-| `cpCoefficients` | `NormalizedCPCoefficient[]`                               |
-| `deCoefficients` | `NormalizedDECoefficient[]`                               |
-| `dfiLower`       | `NormalizedDFIBound`                                      |
-| `dfiUpper`       | `NormalizedDFIBound`                                      |
-| `cpRequirement`  | `Requirement<number>`                                     |
-| `deRequirement`  | `Requirement<number>`                                     |
-| `traceability`   | `ValueTraceability[]`                                     |
+| `quantityBasis`  | `"kgAsFedPerDay"`                                         |
+| `feeds`          | `{ itemId, feedId, displayName? }[]` in request order     |
+| `cpCoefficients` | `NormalizedCPCoefficient[]` (`g/kg as-fed`, basis `asFed`) |
+| `deCoefficients` | `NormalizedDECoefficient[]` (`Mcal/kg as-fed`, basis `asFed`) |
+| `dfiLower`       | `NormalizedDFIBound` (`kg/day as-fed`, minimum)           |
+| `dfiUpper`       | `NormalizedDFIBound` (`kg/day as-fed`, maximum)           |
+| `cpRequirement`  | `Requirement<number>` (`g/day`, minimum)                  |
+| `deRequirement`  | `Requirement<number>` (`Mcal/day`, minimum)               |
+| `traceability`   | `NormalizationTraceability[]`                             |
 
-Proposed normalized bases: CP `g/kg DM`, DE `Mcal/kg DM`, DFI bounds on the
-declined quantity basis. Subject to source audit before implementation.
+CP percent is converted to `g/kg as-fed` via `@vetwo/units` (no hard-coded
+factor); DE passes through compatible units; DFI bounds and daily-total
+requirements copy snapshot values exactly, with no rounding/clamping.
 
 ## 6.11 — OptimizationModelHandoff
 
@@ -223,7 +224,7 @@ Mapping normalized data to solver-independent model.
 | `nutrientIdentifiers`  | `{ nutrientKey, unit, basis? }[]`                     |
 | `units`                | variable/coefficient/requirement units                |
 | `bounds`               | dfiLower/dfiUpper/cpRequirement/deRequirement numbers |
-| `objectivePolicy`      | `"feasibility" \| "cost" \| "undecided"`              |
+| `objectivePolicy`      | `"feasibility" \| "cost"`                             |
 | `provenance`           | `ValueTraceability[]`                                 |
 
 Must NOT build the LP model, invoke a solver, or know animal physiology.
@@ -377,15 +378,19 @@ requirements/DFI, build an LP model, solve, or generate ids.
 
 - `FormulationSettings` is explicit-only: optional `quantityBasis`
   (`"kgDMPerDay" | "kgAsFedPerDay"`) and optional `objectivePolicy`
-  (`"feasibility" | "cost" | "undecided"`). No defaults; unknown keys are
-  dropped; invalid known values are fatal (`UNSUPPORTED_FORMULATION_SETTING`).
-  `quantityBasis` is declared basis metadata, not normalized. `objectivePolicy`
-  is preserved as metadata only and is not an executable objective; Q7 remains
-  undecided.
+  (`"feasibility" | "cost"`). No defaults; unknown keys are dropped; invalid
+  known values are fatal (`UNSUPPORTED_FORMULATION_SETTING`). `quantityBasis`
+  is declared basis metadata; Phase 06 uses `kgAsFedPerDay` as the canonical
+  normalization basis and rejects `kgDMPerDay` (`UNSUPPORTED_QUANTITY_BASIS`)
+  because DM-basis/ration-DM normalization is deferred (Q7 product decision
+  pending). `objectivePolicy` is preserved as metadata only and is not an
+  executable objective; Q7 remains undecided.
 - `completeness` is `"complete"` only when the horse snapshot is complete and
   all selected classifications/nutrients are resolved; otherwise `"partial"`.
   Duplicate/structural warnings do not reduce completeness; unresolved upstream
-  data does.
+  data does. Missing feed DM is warning-only (not completeness-reducing) for
+  the as-fed basis because Phase 06 does not consume DM; it blocks the DM
+  basis via Phase 05 completeness.
 - Request diagnostics aggregate assembler diagnostics and upstream horse
   diagnostics; blocking entries produce `ok: false`, warnings and unresolved-upstream
   notes produce `ok: true` with `completeness: "partial"`.

@@ -205,9 +205,10 @@ describe("Raw vs Normalized input distinction", () => {
   it("normalized input declares a single quantity basis", () => {
     const normalized: NormalizedFormulationInput = {
       horse: horseRef,
-      quantityBasis: "kgDMPerDay",
+      quantityBasis: "kgAsFedPerDay",
       feeds: [
         {
+          itemId: "item-0",
           feedId: "alfalfa_hay_early_bloom",
           displayName: "Alfalfa Hay, Early Bloom",
         },
@@ -215,44 +216,83 @@ describe("Raw vs Normalized input distinction", () => {
       cpCoefficients: [
         {
           feedId: "alfalfa_hay_early_bloom",
+          itemId: "item-0",
           value: 180,
+          unit: "g/kg",
+          basis: "asFed",
           traceability: {
             originalValue: 18,
             originalUnit: "%",
-            originalBasis: "DM",
+            originalBasis: "asFed",
+            normalizedValue: 180,
+            normalizedUnit: "g/kg",
+            normalizedBasis: "asFed",
+            feedId: "alfalfa_hay_early_bloom",
+            itemId: "item-0",
+            fieldPath: "selectedFeeds[0].feed.cp",
             source: "data/horse/feeds.json",
+            transform: "as-fed % → g/kg as-fed",
           },
         },
       ],
       deCoefficients: [
         {
           feedId: "alfalfa_hay_early_bloom",
+          itemId: "item-0",
           value: 2.24,
+          unit: "Mcal/kg",
+          basis: "asFed",
           traceability: {
             originalValue: 2.24,
             originalUnit: "Mcal/kg",
+            originalBasis: "asFed",
+            normalizedValue: 2.24,
+            normalizedUnit: "Mcal/kg",
+            normalizedBasis: "asFed",
+            feedId: "alfalfa_hay_early_bloom",
+            itemId: "item-0",
+            fieldPath: "selectedFeeds[0].feed.de",
             source: "data/horse/feeds.json",
+            transform: "as-fed DE passthrough",
           },
         },
       ],
       dfiLower: {
         value: 7.5,
         unit: "kg/day",
+        basis: "asFed",
         semantics: "minimum",
         traceability: {
           originalValue: 1.5,
           originalUnit: "%",
+          originalBasis: "asFed",
+          normalizedValue: 7.5,
+          normalizedUnit: "kg/day",
+          normalizedBasis: "asFed",
+          feedId: "horse",
+          itemId: "horse",
+          fieldPath: "horse.snapshot.dfiLower",
           source: "consumption.json",
+          transform: "as-fed DFI minimum passthrough (kg/day)",
         },
       },
       dfiUpper: {
         value: 10,
         unit: "kg/day",
+        basis: "asFed",
         semantics: "maximum",
         traceability: {
           originalValue: 2,
           originalUnit: "%",
+          originalBasis: "asFed",
+          normalizedValue: 10,
+          normalizedUnit: "kg/day",
+          normalizedBasis: "asFed",
+          feedId: "horse",
+          itemId: "horse",
+          fieldPath: "horse.snapshot.dfiUpper",
           source: "consumption.json",
+          transform: "as-fed DFI maximum passthrough (kg/day)",
         },
       },
       cpRequirement: {
@@ -269,7 +309,7 @@ describe("Raw vs Normalized input distinction", () => {
       },
       traceability: [],
     };
-    expect(normalized.quantityBasis).toBe("kgDMPerDay");
+    expect(normalized.quantityBasis).toBe("kgAsFedPerDay");
     expect(normalized.cpCoefficients).toHaveLength(1);
     expect(normalized.deCoefficients).toHaveLength(1);
   });

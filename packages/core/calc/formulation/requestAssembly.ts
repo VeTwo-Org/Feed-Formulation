@@ -6,14 +6,16 @@
 //  calculation, LP, or solver logic.                                                     //
 //==========================================================================================//
 
-import { SUPPORTED_BASES, SUPPORTED_UNITS } from "./guards";
+import { defaultUnitRegistry, parseUnit, unitsCompatible } from "@vetwo/units";
+import { SUPPORTED_BASES } from "./guards";
+import { requiresDmForNormalization } from "./policy";
 import {
   fatalError,
   warningError,
   type FormulationErrorEntry,
   type FormulationErrorCode,
 } from "./errors";
-import type { ClassifiedFeedRecord } from "./classification";
+import { FEED_UNITS, type ClassifiedFeedRecord } from "./classification";
 import type {
   FormulationSettings,
   HorseRequirementSnapshot,
@@ -235,6 +237,19 @@ function isMissingRequirement(
   return (requirement as Missing).kind === "missing";
 }
 
+function isCompatibleFeedUnit(
+  unit: string,
+  nutrient: "cp" | "de" | "dm",
+): boolean {
+  try {
+    const parsed = parseUnit(unit, defaultUnitRegistry);
+    const expected = parseUnit(FEED_UNITS[nutrient], defaultUnitRegistry);
+    return unitsCompatible(parsed, expected);
+  } catch {
+    return false;
+  }
+}
+
 function checkFeedDescriptor(
   descriptor: ClassifiedFeedRecord["cp"],
   nutrient: "cp" | "de" | "dm",
@@ -244,6 +259,8 @@ function checkFeedDescriptor(
     readonly index: number;
     readonly diagnostics: FormulationErrorEntry[];
     readonly markUnresolved: () => void;
+    /** Whether the effective basis consumes DM (DM basis only; false for as-fed). */
+    readonly requiresDm: boolean;
   },
 ): void {
   const fieldPath =
@@ -255,6 +272,24 @@ function checkFeedDescriptor(
     de: "MISSING_FEED_DE_ANALYSIS",
     dm: "MISSING_FEED_DM_ANALYSIS",
   } as const;
+
+  // As-fed targets consume CP/DE coefficients and DFI bounds but not feed DM.
+  // A missing/invalid/ambiguous DM descriptor is therefore a warning and does not
+  // reduce request completeness; a present DM descriptor is not validated for a
+  // value that will not be used.
+  const dmNotRequired = nutrient === "dm" && !context.requiresDm;
+  if (dmNotRequired) {
+    if (descriptor.status === "present") return;
+    context.diagnostics.push(
+      feedDiagnostic(
+        codeByName[nutrient],
+        descriptor.diagnostic?.message ??
+          `${nutrient.toUpperCase()} analysis is ${descriptor.status}; not required for the as-fed basis.`,
+        { ...context, fieldPath },
+      ),
+    );
+    return;
+  }
 
   if (descriptor.status === "missing") {
     context.diagnostics.push(
@@ -302,7 +337,7 @@ function checkFeedDescriptor(
   if (
     typeof descriptor.unit !== "string" ||
     descriptor.unit.trim() === "" ||
-    !SUPPORTED_UNITS.has(descriptor.unit)
+    !isCompatibleFeedUnit(descriptor.unit, nutrient)
   ) {
     context.diagnostics.push(
       feedDiagnostic(
@@ -362,6 +397,10 @@ export function assembleFormulationRequest(
   const markUnresolved = (): void => {
     unresolvedUpstream = true;
   };
+
+  // The effective basis determines whether feed DM is consumed. As-fed targets
+  // do not consume DM, so missing DM must not make the assembled request partial.
+  const requiresDm = requiresDmForNormalization(input.settings);
 
   // -------------------------------------------------------------------------
   // Request identity
@@ -761,6 +800,7 @@ export function assembleFormulationRequest(
         index,
         diagnostics,
         markUnresolved,
+        requiresDm,
       });
     };
 

@@ -227,55 +227,85 @@ export interface ValueTraceability {
   readonly source?: string;
 }
 
-/** Normalized CP coefficient (g CP per kg DM). */
+/** Provenance for a Phase 06 as-fed normalized value. */
+export interface NormalizationTraceability {
+  /** Original numeric value, unit, and basis. */
+  readonly originalValue: number;
+  readonly originalUnit: string;
+  readonly originalBasis: "asFed" | "DM";
+  /** Normalized numeric value, unit, and basis. */
+  readonly normalizedValue: number;
+  readonly normalizedUnit: string;
+  readonly normalizedBasis: "asFed";
+  /** Stable feed identity and request-local selection id. */
+  readonly feedId: string;
+  readonly itemId: string;
+  /** Request field path of the source value. */
+  readonly fieldPath: string;
+  /** Source dataset/provenance for the original value. */
+  readonly source: string;
+  /** Human-readable transform description (not a calculation). */
+  readonly transform: string;
+  /** Optional observation evidence (for horse requirements/DFI). */
+  readonly evidence?: string;
+}
+
+/** Normalized CP coefficient (g CP per kg as-fed). */
 export interface NormalizedCPCoefficient {
   readonly feedId: string;
-  /** CP concentration in g/kg DM. */
+  readonly itemId: string;
+  /** CP concentration in g/kg as-fed. */
   readonly value: number;
-  readonly traceability: ValueTraceability;
+  readonly unit: "g/kg";
+  readonly basis: "asFed";
+  readonly traceability: NormalizationTraceability;
 }
 
-/** Normalized DE coefficient (Mcal DE per kg DM). */
+/** Normalized DE coefficient (Mcal DE per kg as-fed). */
 export interface NormalizedDECoefficient {
   readonly feedId: string;
-  /** DE concentration in Mcal/kg DM. */
+  readonly itemId: string;
+  /** DE concentration in Mcal/kg as-fed. */
   readonly value: number;
-  readonly traceability: ValueTraceability;
+  readonly unit: "Mcal/kg";
+  readonly basis: "asFed";
+  readonly traceability: NormalizationTraceability;
 }
 
-/** Normalized DFI bound on the declared quantity basis. */
+/** Normalized DFI bound on the as-fed basis. */
 export interface NormalizedDFIBound {
   readonly value: number;
-  /** Unit of the bound (must match the quantity basis). */
-  readonly unit: string;
+  readonly unit: "kg/day";
+  readonly basis: "asFed";
   readonly semantics: "minimum" | "maximum";
-  readonly traceability: ValueTraceability;
+  readonly traceability: NormalizationTraceability;
 }
 
-/** Normalized formulation input. */
+/** Normalized formulation input on the single as-fed basis. */
 export interface NormalizedFormulationInput {
   readonly horse: HorseReference;
-  /** Declared quantity basis for decision variables (proposed: kg DM/day). */
-  readonly quantityBasis: "kgDMPerDay" | "kgAsFedPerDay";
-  /** Feed decision variables with stable identifiers. */
+  /** Canonical Phase 06 quantity basis: kg/day as-fed. */
+  readonly quantityBasis: "kgAsFedPerDay";
+  /** Feed decision variables in request order; repeated selections remain distinct. */
   readonly feeds: ReadonlyArray<{
+    readonly itemId: string;
     readonly feedId: string;
     readonly displayName?: string;
   }>;
-  /** CP coefficients compatible with the quantity basis. */
+  /** CP coefficients in g/kg as-fed, aligned with feeds by index/itemId. */
   readonly cpCoefficients: ReadonlyArray<NormalizedCPCoefficient>;
-  /** DE coefficients compatible with the quantity basis. */
+  /** DE coefficients in Mcal/kg as-fed, aligned with feeds by index/itemId. */
   readonly deCoefficients: ReadonlyArray<NormalizedDECoefficient>;
-  /** DFI lower bound on the quantity basis. */
+  /** DFI lower bound in kg/day as-fed. */
   readonly dfiLower: NormalizedDFIBound;
-  /** DFI upper bound on the quantity basis. */
+  /** DFI upper bound in kg/day as-fed. */
   readonly dfiUpper: NormalizedDFIBound;
-  /** CP daily-total requirement on a compatible daily-total basis. */
+  /** CP daily-total requirement (g/day, minimum). */
   readonly cpRequirement: Requirement<number>;
-  /** DE daily-total requirement on a compatible daily-total basis. */
+  /** DE daily-total requirement (Mcal/day, minimum). */
   readonly deRequirement: Requirement<number>;
-  /** Traceability to original values and units. */
-  readonly traceability: ReadonlyArray<ValueTraceability>;
+  /** Traceability to original values, units, bases, and sources. */
+  readonly traceability: ReadonlyArray<NormalizationTraceability>;
 }
 
 // -----------------------------------------------------------------------------
