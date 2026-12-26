@@ -321,7 +321,7 @@ status mapping, malformed/non-finite results, verification failure with
 candidate/no accepted, option validation, backend exceptions, snapshot/freeze,
 and no solver metadata.
 
-Verification: targeted 41/41; full formulation 829/829 (65 files); full core
+Verification: targeted 41/41; full formulation 846/846 (67 files); full core
 1893 passed with the same 5 pre-existing legacy suite failures from pre-existing
 working-tree deletions; typecheck/test:types only pre-existing legacy
 missing-module errors; targeted formulation build succeeds (577.72 KB ESM /
@@ -339,12 +339,15 @@ clamping/zero-filling; no solver metadata in the model; no feasibility/optimalit
 proof beyond the verified optimal result and Phase 12 infeasibility-only analysis.
 `SOLVER_GATE_NOT_READY`/`SOLVER_STATUS_UNSUPPORTED` are registered but not emitted.
 
-**Phase 11/13/14 handoff:** Phase 13 provides the executed/verified solver result;
+**Phase 11/13/14/15 handoff:** Phase 13 provides the executed/verified solver result;
 Phase 14 reconstructs and independently verifies an accepted result with explicit
 as-fed/DM output, feed quantities, CP/DE/cost contributions, objective, and checks.
-Phase 14 does not rerun the solver or perform presentation. Phase 11 remains
-BLOCKED on Q7/D6 for an executable production objective; Phase 15/16 are not
+Phase 14 does not rerun the solver. Phase 15 consumes the Phase 14 outcome through
+`buildFormulationPresentation` to produce a shared raw/display formulation or
+table-free failure model; it does not recalculate or rerun anything. Phase 11 remains
+BLOCKED on Q7/D6 for an executable production objective; Phase 16 is not
 implemented. Full contract/examples/limitations/handoff:
 `docs/engine/solver-adapter.md`,
-`docs/engine/result-reconstruction.md`, and
-`docs/engine/phases/phase-14-result-reconstruction.md`.
+`docs/engine/result-reconstruction.md`,
+`docs/engine/phases/phase-14-result-reconstruction.md`, and
+`docs/engine/phases/phase-15-shared-presentation-model.md`.

@@ -314,20 +314,35 @@ data. A numerical policy is required for acceptance; missing/null/invalid policy
 is inconclusive. Missing/unusable DM is explicit `Missing` for as-fed output and
 inconclusive for DM output; it is never defaulted or zero-filled.
 
-| Code                         | Severity | Trigger / behavior                                                                                                                                                                                                 |
-| ---------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `MODEL_IDENTITY_UNAVAILABLE`  | fatal    | No pre-solve/result model is available, or model identity could not be verified; returns `inconclusive_missing_verification` with no ingredients/totals.                                                          |
-| `RECONSTRUCTION_CONSTRAINT_VIOLATION` | fatal | Reconstructed values violate a model variable bound or any model constraint beyond the explicit policy tolerance; returns `rejected_policy_violation` with no ingredients/totals.                            |
-| `RECONSTRUCTION_OBJECTIVE_MISMATCH` | fatal | Reconstructed feasibility/cost objective differs from the solver-reported objective beyond the explicit objective tolerance; returns `rejected_policy_violation` with no ingredients/totals.                    |
-| `RECONSTRUCTION_POLICY_VIOLATION` | fatal | Inconsistent mapping/model/result, missing/invalid cost handling, or another explicit policy violation; returns `rejected_policy_violation` with no ingredients/totals.                                         |
-| `RECONSTRUCTION_NUMERICAL_POLICY_UNAVAILABLE` | fatal | Numerical policy is missing/null/invalid (non-finite/negative tolerance, empty id/source), or tolerance reuse is unavailable; returns `inconclusive_missing_verification`.                              |
-| `RECONSTRUCTION_NUMERICAL_VERIFICATION_FAILED` | fatal | Reconstructed values/bounds/totals are non-finite or verification did not pass without a more specific code; returns `rejected_policy_violation` or `inconclusive_missing_verification` as appropriate. |
-| `RECONSTRUCTION_RESULT_UNAVAILABLE` | fatal | The solver result is not an eligible accepted optimal solution, or no accepted primal/objective is available; returns `unavailable_non_eligible_result` with no ingredients/totals.                      |
+| Code                                           | Severity | Trigger / behavior                                                                                                                                                                                      |
+| ---------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `MODEL_IDENTITY_UNAVAILABLE`                   | fatal    | No pre-solve/result model is available, or model identity could not be verified; returns `inconclusive_missing_verification` with no ingredients/totals.                                                |
+| `RECONSTRUCTION_CONSTRAINT_VIOLATION`          | fatal    | Reconstructed values violate a model variable bound or any model constraint beyond the explicit policy tolerance; returns `rejected_policy_violation` with no ingredients/totals.                       |
+| `RECONSTRUCTION_OBJECTIVE_MISMATCH`            | fatal    | Reconstructed feasibility/cost objective differs from the solver-reported objective beyond the explicit objective tolerance; returns `rejected_policy_violation` with no ingredients/totals.            |
+| `RECONSTRUCTION_POLICY_VIOLATION`              | fatal    | Inconsistent mapping/model/result, missing/invalid cost handling, or another explicit policy violation; returns `rejected_policy_violation` with no ingredients/totals.                                 |
+| `RECONSTRUCTION_NUMERICAL_POLICY_UNAVAILABLE`  | fatal    | Numerical policy is missing/null/invalid (non-finite/negative tolerance, empty id/source), or tolerance reuse is unavailable; returns `inconclusive_missing_verification`.                              |
+| `RECONSTRUCTION_NUMERICAL_VERIFICATION_FAILED` | fatal    | Reconstructed values/bounds/totals are non-finite or verification did not pass without a more specific code; returns `rejected_policy_violation` or `inconclusive_missing_verification` as appropriate. |
+| `RECONSTRUCTION_RESULT_UNAVAILABLE`            | fatal    | The solver result is not an eligible accepted optimal solution, or no accepted primal/objective is available; returns `unavailable_non_eligible_result` with no ingredients/totals.                     |
 
 All seven are registered in `BLOCKING_CODES`. Reused Phase 12/13 codes remain
 available for invalid model/input/mapping. Missing values are never zero-filled,
 no unverified solution is accepted, and no solver rerun/relaxation/rounding/
 clamping occurs.
+
+## Phase 15 presentation errors and failure reasons
+
+Phase 15 consumes a Phase 14 `ReconstructionResult` and adds no new error codes.
+Malformed presentation input is rejected through the existing `INVALID_MODEL_INPUT`
+path and returns a table-free failure. The presentation builder derives a precise
+`FailureReason` from the Phase 14 status, solver outcome, and diagnostic/warning
+codes: invalid input, policy violation, non-eligible result, missing verification,
+infeasible, unbounded, infeasible-or-unbounded, timeout/iteration limit,
+interruption, solver/backend error, malformed payload, model mismatch,
+reconstruction rejection, numerical verification failure, missing numerical
+policy, or inconclusive/unsupported. It does not infer infeasibility from timeout,
+missing policy, invalid input, or solver errors, and it does not identify a
+responsible constraint without evidence. Non-accepted outcomes never expose
+ingredients or totals.
 
 ## Implementation location
 
@@ -366,7 +381,7 @@ verification,solve,index}.ts`; Phase 13 solver codes in
   barrel exports `solveFormulationModel` and solver types through the existing
   `"./formulation"` subpath.
 - Phase 14 reconstruction/verification: `calc/formulation/resultReconstruction/
-  {types,canonical,mapping,quantities,objective,verification,reconstruct,index}.ts`;
+{types,canonical,mapping,quantities,objective,verification,reconstruct,index}.ts`;
   new codes in `calc/formulation/errors.ts` / `validation/diagnostics.ts`; the
   public barrel exports `computeModelFingerprint`, `reconstructSolverResult`,
   and reconstruction types through the existing `"./formulation"` subpath.
@@ -384,6 +399,10 @@ verification,solve,index}.ts`; Phase 13 solver codes in
   `packages/core/test/formulation/model-validation/`, and
   `packages/core/test/formulation/solver/`.
 - Phase 14 reconstruction/verification: `packages/core/test/formulation/
-  resultReconstruction/` (API, mapping, quantities/DM, objective/cost,
+resultReconstruction/` (API, mapping, quantities/DM, objective/cost,
   verification/corruption, immutability/real integration, and corrupted/
   incomplete models).
+- Phase 15 presentation: `packages/core/test/formulation/presentation/`
+  (accepted/multi/zero rows, raw/display and formatting, missing/partial states,
+  constraint review, failure reasons without tables, invalid input, and shared
+  plain-text/HTML consumer adapters).

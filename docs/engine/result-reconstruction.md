@@ -41,4 +41,4 @@ The real 500 kg model includes limestone with source DM `0`. As-fed reconstructi
 
 ## Limitations and handoff
 
-No solver rerun, solver metadata, presentation, DM-basis solver model, Phase 15/16 behavior, or production default objective/execution. Phase 11 remains BLOCKED on Q7/D6. Phase 14 stops after its scope; later presentation or DM-basis work requires a separate plan.
+No solver rerun, solver metadata, DM-basis solver model, or production default objective/execution. Phase 14 remains COMPLETE for reconstruction/verification; Phase 15 now consumes its accepted/failure outcomes through `buildFormulationPresentation` in `calc/formulation/presentation/`. Phase 16 remains not implemented. Phase 11 remains BLOCKED on Q7/D6; production default execution remains blocked. Later explicit DM-basis work requires a separate plan.

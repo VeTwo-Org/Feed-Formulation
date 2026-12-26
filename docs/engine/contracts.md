@@ -527,3 +527,19 @@ presentation is performed.
 **Phase 14 handoff:** reconstruction is COMPLETE for its scope. Later presentation
 or explicit DM-basis work requires separate plans; Phase 11 remains BLOCKED on
 Q7/D6 and production default execution remains blocked.
+
+## 6.29 — FormulationPresentationContract (Phase 15)
+
+Phase 15 adds `buildFormulationPresentation(outcome, options?)` through the existing `calc/formulation/index.ts` / `"./formulation"` subpath. It consumes a Phase 14 `ReconstructionResult` and optional `PresentationOptions` (`format`, `includeObjective`, `model`) and returns a discriminated `FormulationPresentation`.
+
+Public/supporting types:
+
+- `PresentationOptions` / `PresentationFormatPolicy` — explicit locale, rounding, unavailable text, currency display, zero-row/identifier/diagnostic/constraint/objective visibility, verification-status display, and residual display; no ambient locale/timezone/timestamps.
+- `PresentationIngredient` / `PresentationTotals` / `PresentationDfi` / `PresentationObjective` — raw and display values, stable identities, units/bases, cost contributions, objective type/verification, and explicit missing fields.
+- `PresentationConstraint` — original or derived DFI/CP/DE review with bounds, inclusivity, actual, status, residuals, tolerance, policy reference, requirement metadata when available, related diagnostics, and display strings.
+- `PresentationFailure` / `FailureReason` — every non-accepted Phase 14 status mapped to a precise reason (invalid input, policy violation, non-eligible result, missing verification, infeasible, unbounded, infeasible-or-unbounded, timeout/limit, interruption, solver error, malformed payload, model mismatch, reconstruction rejection, numerical verification failure, missing numerical policy, or inconclusive/unsupported). Failure results have no `ingredients` or `totals`.
+- `PresentationFormulation` — accepted-only formulation presentation with ingredients, totals, objective, constraints, verification, diagnostics/warnings, and metadata.
+
+Rules: accepted presentations require Phase 14 acceptance and never substitute an unverified candidate. Raw values remain unrounded; display formatting is explicit and cannot change totals or acceptance. Zero-quantity rows are preserved by default and may be hidden for display without changing totals. Missing values remain explicit (`Missing`/null/unavailable) with no defaults or zero-fill. Feasibility-only objectives are not labeled least-cost and do not show a cost total; cost appears only for explicit cost objectives. Constraint review uses the supplied original model when available; otherwise DFI/CP/DE are derived and CP/DE bounds/policies are explicitly unavailable. No solver rerun, nutrient recalculation, unit/DM conversion, objective decision, solver metadata/generated IDs/timestamps, or presentation before acceptance is performed. No new error codes are introduced; malformed presentation input uses the existing `INVALID_MODEL_INPUT` path and returns a table-free failure.
+
+**Phase 15 handoff:** the shared presentation model and consumer demonstrations are COMPLETE for their scope. Phase 16 remains not implemented; Phase 11 remains BLOCKED on Q7/D6 and production default execution remains blocked.

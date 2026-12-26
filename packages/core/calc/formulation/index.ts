@@ -355,3 +355,29 @@ export {
   computeModelFingerprint,
   reconstructSolverResult,
 } from "./resultReconstruction";
+
+// -----------------------------------------------------------------------------
+// Phase 15 — Shared formulation presentation model
+// -----------------------------------------------------------------------------
+
+export type {
+  CurrencyDisplay,
+  FailureReason,
+  FormulationPresentation,
+  PresentationConstraint,
+  PresentationDfi,
+  PresentationFailure,
+  PresentationFormatPolicy,
+  PresentationIngredient,
+  PresentationMetadata,
+  PresentationObjective,
+  PresentationOptions,
+  PresentationRequirement,
+  PresentationRounding,
+  PresentationTotals,
+} from "./presentation/types";
+
+export {
+  buildFormulationPresentation,
+  defaultPresentationFormat,
+} from "./presentation";

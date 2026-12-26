@@ -1,6 +1,6 @@
 # Formulation Engine — Phase 14 Result Reconstruction and Verification
 
-**Status:** COMPLETE for the solver-independent reconstruction scope (implementation, tests, documentation, and targeted/full verification below). Phase 11 remains BLOCKED on Q7/D6 for an executable production objective; production default execution remains blocked. Phase 14 is complete; Phase 15/16 are not implemented. Stop after Phase 14; no Phase 15/16.
+**Status:** COMPLETE for the solver-independent reconstruction scope (implementation, tests, documentation, and targeted/full verification below). Phase 11 remains BLOCKED on Q7/D6 for an executable production objective; production default execution remains blocked. Phase 14 is complete; Phase 15 is complete for its scope; Phase 16 is not implemented.
 
 ## Scope
 
@@ -71,15 +71,15 @@ New fatal/error codes: `MODEL_IDENTITY_UNAVAILABLE`, `RECONSTRUCTION_CONSTRAINT_
 
 ## Tests
 
-34 new tests across 7 files in `test/formulation/resultReconstruction/` (API, mapping, quantities, objective, verification/corruption, immutability/real integration, corrupted/incomplete models). Full formulation suite: 829/829 across 65 files. Full core: 1893 passed with the same 5 pre-existing legacy suite failures from pre-existing working-tree deletions.
+34 new tests across 7 files in `test/formulation/resultReconstruction/` (API, mapping, quantities, objective, verification/corruption, immutability/real integration, corrupted/incomplete models). Full formulation suite: 846/846 across 67 files after Phase 15. Full core: 1893 passed with the same 5 pre-existing legacy suite failures from pre-existing working-tree deletions.
 
 Targeted formulation build: ESM 577.72 KB / CJS 582.22 KB / DTS 106.77 KB (ESM+CJS+DTS) via `tsup calc/formulation/index.ts --format esm,cjs --dts --sourcemap false --out-dir /tmp/phase14-build`.
 
-Verification: new-file typecheck clean; full formulation 829/829; full core 1893 passed with the same 5 pre-existing legacy suite failures; targeted formulation build succeeds; workflow audit PASS (0/0/0); `data:check`/`data:validate` PASS; Prettier clean on new/changed files; `git diff --check` clean. Bazel //packages/core:vitest PASS for build and runs 1893/1893 tests across 91 files; the target exits 1 only for the same 5 pre-existing legacy missing-module suites (`calc/speciesData`, legacy `calc/engine`, `calc/solver`, `calc/validation/business-input`, and their feed/pipeline entry points).
+Verification: new-file typecheck clean; full formulation 846/846; full core 1893 passed with the same 5 pre-existing legacy suite failures; targeted formulation build succeeds; workflow audit PASS (0/0/0); `data:check`/`data:validate` PASS; Prettier clean on new/changed files; `git diff --check` clean. Bazel //packages/core:vitest PASS for build and runs 1893/1893 tests across 91 files; the target exits 1 only for the same 5 pre-existing legacy missing-module suites (`calc/speciesData`, legacy `calc/engine`, `calc/solver`, `calc/validation/business-input`, and their feed/pipeline entry points).
 
 ## Limitations
 
-- No solver rerun, solver matrices/solution metadata, presentation, or Phase 15/16 behavior.
+- No solver rerun, solver matrices/solution metadata, or Phase 16 behavior. Phase 15 presentation is a separate consumer of the Phase 14 result.
 - No production default objective/execution; Phase 11 remains BLOCKED on Q7/D6. The cost fixture is explicitly test-only.
 - No optimality claim beyond the Phase 13 verified optimal result; alternate optima are not asserted by quantity.
 - Canonical model is as-fed-only (`kgAsFedPerDay`). A DM-basis solver model is not created/solved; DM output conversion is supported when feed DM is available.
@@ -88,4 +88,4 @@ Verification: new-file typecheck clean; full formulation 829/829; full core 1893
 
 ## Next phase
 
-Stop after Phase 14. Phase 15/16 are not implemented. Phase 11 remains BLOCKED on Q7/D6; complete it only after an explicit objective decision, passing gates, and documentation synchronization. Phase 14 does not choose/default a production objective.
+Phase 15 — shared presentation model — is COMPLETE for its scope. Phase 16 is not implemented. Phase 11 remains BLOCKED on Q7/D6; complete it only after an explicit objective decision, passing gates, and documentation synchronization. Phase 14 does not choose/default a production objective.
