@@ -355,7 +355,40 @@ Verified optimal results are distinct from unverified candidates and from
 infeasibility/limit/malformed outcomes.
 
 **Consequences:** Phase 13 is COMPLETE for adapter/contract/real-backend
-integration; Phase 11 remains BLOCKED on Q7/D6; Phase 14/15 are not implemented
-and require the objective decision plus a separate plan. No solver metadata,
+integration; Phase 11 remains BLOCKED on Q7/D6; Phase 14 is complete and Phase
+15/16 are not implemented; later presentation/DM-basis work requires the objective
+decision plus a separate plan. No solver metadata,
 generated IDs, timestamps, solution values in the model, zero-filling, relaxation,
 or legacy-code reuse are permitted.
+
+## D28 — Phase 14 Result Reconstruction and Verification
+
+**Decision:** Phase 14 adds `computeModelFingerprint` and
+`reconstructSolverResult(result, context)` over the verified Phase 13
+`SolverResult`, through the existing `"./formulation"` subpath. It maps stable
+model variables to selected feeds, derives CP/DE contributions from model
+constraint coefficients, supports explicit as-fed/DM output, reconstructs
+feasibility/cost objectives, independently verifies bounds/constraints/totals/
+objective/DM, and returns an atomic frozen result or a fully diagnostic failure.
+Acceptance requires a validated model/identity, an eligible accepted optimal
+result, an explicit numerical policy (or explicit tolerance-reuse opt-in), and
+passing all checks. Missing/null/invalid policy is inconclusive; missing/
+unusable DM is explicit `Missing` for as-fed output and inconclusive for DM
+output; there are no defaults, zero-fill, rounding, clamping, relaxation, or
+solver rerun. New fatal/error codes are registered in `BLOCKING_CODES`. The
+canonical model remains as-fed-only; no DM-basis solver model is created. Phase
+14 is COMPLETE for its scope; Phase 11 remains BLOCKED on Q7/D6; Phase 15/16
+are not implemented. Stop after Phase 14; later presentation/DM-basis work
+requires separate plans.
+
+**Rationale:** Provides a solver-independent, auditable reconstruction boundary
+with explicit numerical acceptance evidence while preserving the no-claim/
+no-fabrication boundaries and the Q7/D6 blocker on production default execution.
+
+**Consequences:** Phase 14 is COMPLETE for reconstruction/verification. Phase 11
+remains BLOCKED on Q7/D6 for an executable production objective; production
+default execution remains blocked. Phase 15/16 are not implemented. No solver
+metadata, generated IDs, timestamps, solution values in the model, zero-filling,
+relaxation, or legacy-code reuse are permitted. DM output is an explicit
+conversion/reporting view, not a DM-basis solver model; source limestone DM `0`
+makes real 500 kg DM output inconclusive rather than defaulted.

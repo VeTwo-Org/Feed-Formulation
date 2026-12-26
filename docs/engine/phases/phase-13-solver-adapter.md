@@ -3,7 +3,8 @@
 **Status:** COMPLETE for the adapter, result contract, translation, execution,
 verification, real HiGHS integration, and tests/documentation. Production
 default execution remains BLOCKED on Q7/D6; Phase 11 remains BLOCKED for an
-executable production objective. Phase 14/15 are not implemented.
+executable production objective. Phase 14 is complete for
+reconstruction/verification; Phase 15/16 are not implemented.
 
 ## Objective
 
@@ -177,8 +178,10 @@ esm,cjs --dts`) succeeds: 515.53 KB ESM, 519.84 KB CJS, 98.61 KB
 
 ## Limitations
 
-- No solution reconstruction, feed quantities, nutrient totals, requirement
-  comparisons, presentation, or Phase 14/15 behavior.
+- Phase 13 itself performs no solution reconstruction, feed quantities, nutrient
+  totals, requirement comparisons, presentation, or Phase 15/16 behavior; Phase
+  14 separately implements solver-independent reconstruction/verification for
+  its scope.
 - No production default execution until Q7/D6 approves an objective policy and
   any required source/contract. Explicit feasibility approvals or explicit
   test-only cost contracts make a validated model executable for verification;
@@ -198,11 +201,12 @@ esm,cjs --dts`) succeeds: 515.53 KB ESM, 519.84 KB CJS, 98.61 KB
 
 ## Next phase
 
-Stop after Phase 13. Phase 14 is not implemented. Phase 11 remains BLOCKED on
-Q7/D6 for an executable production objective; complete it only after an explicit
-objective decision, passing gates, and documentation synchronization. Phase 14/15
-require that decision plus a separate plan; the Phase 13 solver result is their
-input, and no values may be fabricated or zero-filled.
+Stop after Phase 14. Phase 14 is complete for solver-independent
+reconstruction/verification; Phase 15/16 are not implemented. Phase 11 remains
+BLOCKED on Q7/D6 for an executable production objective; complete it only after
+an explicit objective decision, passing gates, and documentation synchronization.
+Phase 15/16 require that decision plus a separate plan; the Phase 13 solver
+result is input to Phase 14, and no values may be fabricated or zero-filled.
 
 ## Documentation gap reconciliation
 

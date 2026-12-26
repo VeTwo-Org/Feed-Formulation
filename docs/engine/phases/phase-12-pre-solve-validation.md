@@ -173,7 +173,8 @@ the HiGHS adapter/result contract and real-backend integration. It consumes the
 validated `FormulationModel` and never treats Phase 12 validation success as
 feasibility/optimality proof. Phase 11 remains BLOCKED on Q7/D6 until an explicit
 feasibility approval or approved cost contract/source is provided and gates pass.
-Phase 14/15 are not implemented and require a separate plan. See
+Phase 14 is complete for reconstruction/verification; Phase 15/16 are not
+implemented and require a separate plan. See
 `docs/engine/solver-adapter.md` and
 `docs/engine/phases/phase-13-solver-adapter.md`.
 
@@ -192,7 +193,8 @@ contract, translation/execution/verification, real HiGHS integration, and
 tests/documentation; it consumes the Phase 12-validated `FormulationModel` and
 does not change Phase 12 validation behavior. Production default execution
 remains BLOCKED on Q7/D6; Phase 11 remains BLOCKED for an executable production
-objective; Phase 14/15 are not implemented. See
+objective; Phase 14 is complete for reconstruction/verification; Phase 15/16
+are not implemented. See
 `docs/engine/solver-adapter.md` and
 `docs/engine/phases/phase-13-solver-adapter.md` for the contract, status mapping,
 verification, evidence, limitations, and Phase 14 handoff.

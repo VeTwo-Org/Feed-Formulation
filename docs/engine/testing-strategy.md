@@ -44,8 +44,9 @@
 | `coefficients/coefficients.test.ts`                | Phase 07: canonical coefficients, 12%-DM integration, multi-feed identities/totals, explicit zeros, precision, empty/duplicate IDs, non-finite values, basis conflicts, missing traceability, purity, determinism, provenance, metadata | passing |
 | `decisionVariables/decisionVariables.test.ts`      | Phase 08: single/multiple feeds, stable IDs, reordered inputs, duplicate display names, no DFI bound copying, basis/coefficient failures, empty/duplicate IDs, mathematical association, purity, determinism, no solver metadata        | passing |
 | `dfiConstraint/dfiConstraint.test.ts`              | Phase 09: aggregate constraint, term/variable references, equal/zero bounds, reversed/non-finite bounds, wrong units/bases, duplicates/missing IDs, DFI lower > upper, mathematical evaluation, purity, determinism, no solver metadata | passing |
+| `resultReconstruction/*.test.ts`                   | Phase 14: fingerprint/identity, required policy, mapping/order/duplicates, as-fed/DM and explicit missing DM, feasibility/cost objectives, independent verification, corrupted/incomplete results, immutability, real 500 kg and synthetic DM fixtures | passing |
 
-Total: 609 tests across 40 files, all passing.
+Total: 829 tests across 65 files, all passing.
 
 ## Fixture categories
 
@@ -73,28 +74,15 @@ When examples are needed for documentation, they must be:
 
 ## Coverage gap
 
-Solver invocation, LP/objective model construction, and presentation rendering are
-NOT tested (not implemented in this engine). Phase 03 horse requirements/DFI, Phase
-04 request assembly, Phase 05 validation, Phase 06 as-fed normalization, Phase
-07 coefficients (14 tests), Phase 08 decision variables (15 tests), Phase 09 DFI
-constraint (21 tests), Phase 10 CP/DE nutrient constraints, and Phase 11 structural
-model assembly are tested.
-Phase 05 adds 91 tests across 7 files in
-`test/formulation/validation/` (API/result shapes, diagnostics/blocking/order,
-feeds, horse/observations, units/bases, real 9×3 matrices, immutability, and
-pipeline integration). Phase 06 adds 76 tests across 8 files in
-`test/formulation/normalization/` (API, as-fed conversion, basis/DM rules,
-feed units, real 9×3 matrices, immutability, diagnostics, and pipeline
-integration). Phase 10 adds 81 tests across 7 files in
-`test/formulation/nutrientConstraints/` (real 500 kg pipeline, synthetic math,
-requirement semantics, identity/mapping, units/bases, numeric/immutability, public
-API/boundaries, integration). Phase 11 adds 41 tests across 4 files in
-`test/formulation/model/` (structural success/ordering/bounds/units/provenance,
-frozen/deterministic/non-mutating models, reordered inputs, distinct identities,
-blocked upstream components, structural failures, the objective gate,
-cost-contract validation, and real 500 kg integration). The full formulation suite
-is 731/731 across 51 files. The full core suite reports 1795 passed with 5 test
+Solver invocation and LP/objective model construction are covered by Phase 13/14
+fake/real-backend and reconstruction tests; presentation rendering is not
+implemented. Tested phases include Phase 03 horse requirements/DFI, Phase 04
+request assembly, Phase 05 validation (91 tests), Phase 06 as-fed normalization
+(76 tests), Phase 07 coefficients (14 tests), Phase 08 decision variables
+(15 tests), Phase 09 DFI constraint (21 tests), Phase 10 CP/DE nutrient
+constraints (81 tests), Phase 11 structural model assembly (41 tests), Phase 12
+pre-solve validation (23 tests), Phase 13 solver adapter (41 tests), and Phase 14
+reconstruction/verification (34 tests). The full formulation suite is
+829/829 across 65 files. The full core suite reports 1893 passed with 5 test
 files failing due to pre-existing working-tree deletions of legacy modules
-(unrelated to Phase 11). The Phase 05/06 test suites cover validation and as-fed
-conversion/basis behavior, including missing/ambiguous/conflicting inputs,
-immutable outputs, and real-data matrices.
+(unrelated to Phase 14).

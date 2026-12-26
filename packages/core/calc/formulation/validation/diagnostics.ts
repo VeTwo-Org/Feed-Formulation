@@ -92,6 +92,14 @@ export const BLOCKING_CODES: ReadonlySet<FormulationErrorCode> = new Set([
   "SOLVER_RESULT_MALFORMED",
   "SOLVER_VERIFICATION_FAILED",
   "SOLVER_STATUS_UNSUPPORTED",
+  // Phase 14 — solver-independent result reconstruction and numerical verification
+  "MODEL_IDENTITY_UNAVAILABLE",
+  "RECONSTRUCTION_CONSTRAINT_VIOLATION",
+  "RECONSTRUCTION_OBJECTIVE_MISMATCH",
+  "RECONSTRUCTION_POLICY_VIOLATION",
+  "RECONSTRUCTION_NUMERICAL_POLICY_UNAVAILABLE",
+  "RECONSTRUCTION_NUMERICAL_VERIFICATION_FAILED",
+  "RECONSTRUCTION_RESULT_UNAVAILABLE",
 ]);
 
 // -----------------------------------------------------------------------------

@@ -306,6 +306,29 @@ solver-acceptance failure. `MODEL_INFEASIBLE_PROVEN` remains blocking and may
 produce a solver-level `infeasible` outcome without a backend call. Missing
 values are never zero-filled, and no unverified primal is accepted.
 
+## Phase 14 result reconstruction errors
+
+Phase 14 reconstructs a verified Phase 13 result and independently verifies it.
+It never reruns the solver, chooses an objective, or accepts unverified/partial
+data. A numerical policy is required for acceptance; missing/null/invalid policy
+is inconclusive. Missing/unusable DM is explicit `Missing` for as-fed output and
+inconclusive for DM output; it is never defaulted or zero-filled.
+
+| Code                         | Severity | Trigger / behavior                                                                                                                                                                                                 |
+| ---------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `MODEL_IDENTITY_UNAVAILABLE`  | fatal    | No pre-solve/result model is available, or model identity could not be verified; returns `inconclusive_missing_verification` with no ingredients/totals.                                                          |
+| `RECONSTRUCTION_CONSTRAINT_VIOLATION` | fatal | Reconstructed values violate a model variable bound or any model constraint beyond the explicit policy tolerance; returns `rejected_policy_violation` with no ingredients/totals.                            |
+| `RECONSTRUCTION_OBJECTIVE_MISMATCH` | fatal | Reconstructed feasibility/cost objective differs from the solver-reported objective beyond the explicit objective tolerance; returns `rejected_policy_violation` with no ingredients/totals.                    |
+| `RECONSTRUCTION_POLICY_VIOLATION` | fatal | Inconsistent mapping/model/result, missing/invalid cost handling, or another explicit policy violation; returns `rejected_policy_violation` with no ingredients/totals.                                         |
+| `RECONSTRUCTION_NUMERICAL_POLICY_UNAVAILABLE` | fatal | Numerical policy is missing/null/invalid (non-finite/negative tolerance, empty id/source), or tolerance reuse is unavailable; returns `inconclusive_missing_verification`.                              |
+| `RECONSTRUCTION_NUMERICAL_VERIFICATION_FAILED` | fatal | Reconstructed values/bounds/totals are non-finite or verification did not pass without a more specific code; returns `rejected_policy_violation` or `inconclusive_missing_verification` as appropriate. |
+| `RECONSTRUCTION_RESULT_UNAVAILABLE` | fatal | The solver result is not an eligible accepted optimal solution, or no accepted primal/objective is available; returns `unavailable_non_eligible_result` with no ingredients/totals.                      |
+
+All seven are registered in `BLOCKING_CODES`. Reused Phase 12/13 codes remain
+available for invalid model/input/mapping. Missing values are never zero-filled,
+no unverified solution is accepted, and no solver rerun/relaxation/rounding/
+clamping occurs.
+
 ## Implementation location
 
 - Error taxonomy: `packages/core/calc/formulation/errors.ts`.
@@ -342,6 +365,11 @@ verification,solve,index}.ts`; Phase 13 solver codes in
   `calc/formulation/errors.ts` / `validation/diagnostics.ts`; the public
   barrel exports `solveFormulationModel` and solver types through the existing
   `"./formulation"` subpath.
+- Phase 14 reconstruction/verification: `calc/formulation/resultReconstruction/
+  {types,canonical,mapping,quantities,objective,verification,reconstruct,index}.ts`;
+  new codes in `calc/formulation/errors.ts` / `validation/diagnostics.ts`; the
+  public barrel exports `computeModelFingerprint`, `reconstructSolverResult`,
+  and reconstruction types through the existing `"./formulation"` subpath.
 - Barrel: `packages/core/calc/formulation/index.ts`.
 - Tests: `packages/core/test/formulation/errors-guards.test.ts`,
   `packages/core/test/formulation/horse-requirements/`,
@@ -355,3 +383,7 @@ verification,solve,index}.ts`; Phase 13 solver codes in
   `packages/core/test/formulation/model/`,
   `packages/core/test/formulation/model-validation/`, and
   `packages/core/test/formulation/solver/`.
+- Phase 14 reconstruction/verification: `packages/core/test/formulation/
+  resultReconstruction/` (API, mapping, quantities/DM, objective/cost,
+  verification/corruption, immutability/real integration, and corrupted/
+  incomplete models).

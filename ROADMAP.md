@@ -1188,7 +1188,8 @@ synchronization.
 **Status:** COMPLETE for the adapter, result contract, translation/execution/
 verification, real HiGHS integration, and tests/documentation. Production
 default execution remains BLOCKED on Q7/D6; Phase 11 remains BLOCKED for an
-executable production objective; Phase 14/15 are not implemented.
+executable production objective; Phase 14 is complete for
+reconstruction/verification; Phase 15/16 are not implemented.
 
 Adds `calc/formulation/solver/{types,translator,highsBackend,verification,solve,index}.ts`
 and public exports through the existing `"./formulation"` subpath. It enforces
@@ -1214,13 +1215,32 @@ missing-module errors; targeted formulation build succeeds (515.53 KB ESM /
 Bazel test runs the full suite with 1859 passes and only the same 5 pre-existing
 legacy suite failures; new files are covered by existing globs.
 
-**Limitations:** no solution reconstruction/feed quantities/nutrient totals/
-presentation or Phase 14/15; no production default objective/execution until
-Q7/D6; alternate optima not asserted by quantity; no DM conversion/rounding/
-clamping/zero-filling; no solver metadata in the model; no feasibility/optimality
-proof beyond the verified optimal result and Phase 12 infeasibility-only analysis.
+**Limitations:** Phase 13 itself performs no solution reconstruction/feed
+quantities/nutrient totals/presentation; Phase 14 separately implements
+reconstruction/verification for its scope. No Phase 15/16 behavior; no
+production default objective/execution until Q7/D6; alternate optima not
+asserted by quantity; no DM conversion/rounding/clamping/zero-filling; no solver
+metadata in the model; no feasibility/optimality proof beyond the verified
+optimal result and Phase 12 infeasibility-only analysis.
 
-**Next phase:** Stop after Phase 13. Phase 14 is not implemented. Phase 11 remains
-BLOCKED on Q7/D6; Phase 14/15 require that decision plus a separate plan. The
-Phase 12 report's "stop after Phase 12" is superseded for Phase 13's scope;
-Phase 12 behavior is unchanged.
+**Next phase:** Stop after Phase 14. Phase 14 is complete for
+solver-independent reconstruction/verification; Phase 15/16 are not implemented.
+Phase 11 remains BLOCKED on Q7/D6; Phase 15/16 require that decision plus a
+separate plan. The Phase 12 report's "stop after Phase 12" is superseded for
+Phase 13's scope; Phase 12 behavior is unchanged.
+
+## Formulation Engine — Phase 14
+
+**Status:** COMPLETE for the solver-independent reconstruction scope (implementation, tests, documentation, and targeted/full verification below). Phase 11 remains BLOCKED on Q7/D6 for an executable production objective; production default execution remains blocked. Phase 14 is complete; Phase 15/16 are not implemented. Stop after Phase 14; no Phase 15/16.
+
+**Implemented:** `calc/formulation/resultReconstruction/{types,canonical,mapping,quantities,objective,verification,reconstruct,index}.ts`; public exports through the existing `"./formulation"` subpath. Adds `computeModelFingerprint` and `reconstructSolverResult`, an explicit numerical verification policy (no defaults), as-fed/DM output, model-derived CP/DE contributions, feasibility/cost objective reconstruction, independent bounds/constraint/objective/total/DM verification, canonical content fingerprints, atomic frozen results, and 7 new fatal/error codes registered in `BLOCKING_CODES`. No new dependency, solver rerun, objective decision, DM-basis solver model, presentation, or Phase 11/12/13 contract change.
+
+**Behavior contracts:** acceptance requires verified model identity, an eligible accepted optimal result, a valid explicit policy (or explicit tolerance reuse), and passing all checks. Failure results have `ingredients: null`/`totals: null`; no partial rows/zero-fill. Missing/unusable DM is explicit `Missing` for as-fed output and inconclusive for DM output, never defaulted. CP/DE contributions use model constraint coefficients; DFI uses original model expression/bounds; cost only for explicit cost objectives. Canonical model remains as-fed-only. Results are deeply frozen/deterministic and do not mutate inputs.
+
+**Real-data/synthetic evidence:** real 500 kg `adult_average` feasibility values `[6,2,1]` reconstruct to DFI `9`, CP `1316 g/day`, DE `19.14 Mcal/day`, as-fed total `9 kg/day` (test-selected feasible point, not uniqueness); missing DM is explicit `Missing` for as-fed and inconclusive for DM; a real alfalfa/oats two-feed DM fixture succeeds; test-only cost `8` at `(8,0)` reconstructs exactly; corrupted primals/objectives, wrong fingerprints/models, duplicate/incomplete structures, and missing policies are rejected/inconclusive without partial totals. Source limestone DM `0` makes real 500 kg DM output inconclusive rather than defaulted.
+
+**Verification:** 34 new tests across 7 files; full formulation 829/829 (65 files); full core 1893 passed with the same 5 pre-existing legacy suite failures from pre-existing working-tree deletions; new-file typecheck/test:types clean; targeted formulation build succeeds (ESM 577.72 KB / CJS 582.22 KB / DTS 106.77 KB, ESM+CJS+DTS); workflow audit PASS (0/0/0); `data:check`/`data:validate` PASS; Prettier clean; `git diff --check` clean. Bazel //packages/core:vitest PASS for build and runs 1893/1893 tests across 91 files; the target exits 1 only for the same 5 pre-existing legacy missing-module suites (`calc/speciesData`, legacy `calc/engine`, `calc/solver`, `calc/validation/business-input`, and their feed/pipeline entry points).
+
+**Limitations:** no solver rerun/solver metadata/presentation/Phase 15/16; no production default objective/execution until Q7/D6; no optimality claim beyond the verified optimal result; canonical model is as-fed-only; DM solver models out of scope; no rounding/clamping/zero-filling/partial totals; source limestone DM `0` blocks real 500 kg DM output rather than being defaulted.
+
+**Next phase:** Stop after Phase 14. Phase 15/16 are not implemented. Phase 11 remains BLOCKED on Q7/D6; complete it only after an explicit objective decision, passing gates, and documentation synchronization. Phase 14 does not choose/default a production objective.

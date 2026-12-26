@@ -307,9 +307,10 @@ Key contracts:
   retry, zero-fill, or value adjustment.
 - The adapter is LP/continuous-only, uses the existing `highs` dependency
   (`^1.16.1`), adds no new dependency/public subpath, and does not choose/default
-  an objective, resolve Q7/D6, or perform solution reconstruction/presentation.
+  an objective or resolve Q7/D6. Phase 14 separately adds solver-independent
+  reconstruction/verification in `calc/formulation/resultReconstruction/`.
 - The adapter never reuses/import/wraps/executes legacy `calc/solver/` or legacy
-  `calc/engine` code.
+  `calc/engine` code. Phase 14 also does not rerun the solver or reuse legacy code.
 
 Real-data evidence: the 500 kg `adult_average` feasibility model (3 variables/3
 constraints; CP 630 g/day, DE 16.7 Mcal/day, DFI 7.5–10 kg/day) solves to
@@ -320,28 +321,30 @@ status mapping, malformed/non-finite results, verification failure with
 candidate/no accepted, option validation, backend exceptions, snapshot/freeze,
 and no solver metadata.
 
-Verification: targeted 41/41; full formulation 795/795 (58 files); full core
-1859 passed with the same 5 pre-existing legacy suite failures from pre-existing
+Verification: targeted 41/41; full formulation 829/829 (65 files); full core
+1893 passed with the same 5 pre-existing legacy suite failures from pre-existing
 working-tree deletions; typecheck/test:types only pre-existing legacy
-missing-module errors; targeted formulation build succeeds (515.53 KB ESM /
-519.84 KB CJS / 98.61 KB declarations, ESM+CJS+DTS); circular check PASS
+missing-module errors; targeted formulation build succeeds (577.72 KB ESM /
+582.22 KB CJS / 106.77 KB declarations, ESM+CJS+DTS); circular check PASS
 (116 files, 12 pre-existing warnings); workflow audit PASS (0/0/0);
 `data:check` PASS; Prettier clean; `git diff --check` clean. Bazel build PASS;
-Bazel test runs the full suite with 1859 passes and only the same 5 pre-existing
+Bazel test runs the full suite with 1893 passes and only the same 5 pre-existing
 legacy suite failures; new files are covered by existing globs.
 
-Limitations: no solution reconstruction/feed quantities/nutrient totals/presentation
-or Phase 14/15; no production default objective or execution until Q7/D6;
-alternate optima not asserted by quantity; no DM conversion/rounding/clamping/
-zero-filling; no solver metadata in the model; no feasibility/optimality proof
-beyond the verified optimal result and Phase 12 infeasibility-only analysis.
+Limitations: Phase 13 itself performs no solution reconstruction/feed
+quantities/nutrient totals/presentation; Phase 14 now provides that reconstruction
+for its scope. Phase 13 has no production default objective or execution until
+Q7/D6; alternate optima are not asserted by quantity; no DM conversion/rounding/
+clamping/zero-filling; no solver metadata in the model; no feasibility/optimality
+proof beyond the verified optimal result and Phase 12 infeasibility-only analysis.
 `SOLVER_GATE_NOT_READY`/`SOLVER_STATUS_UNSUPPORTED` are registered but not emitted.
 
-**Phase 11/13 handoff:** Phase 13 provides the executed/verified solver result
-for later solution reconstruction/presentation work. It does not provide feed
-quantities, nutrient totals, requirement comparisons, presentation, or a
-production default objective. Phase 11 remains BLOCKED on Q7/D6 for an executable
-production objective; Phase 14/15 require that decision plus a separate plan.
-Full contract/examples/limitations/Phase 14 handoff:
-`docs/engine/solver-adapter.md` and
-`docs/engine/phases/phase-13-solver-adapter.md`.
+**Phase 11/13/14 handoff:** Phase 13 provides the executed/verified solver result;
+Phase 14 reconstructs and independently verifies an accepted result with explicit
+as-fed/DM output, feed quantities, CP/DE/cost contributions, objective, and checks.
+Phase 14 does not rerun the solver or perform presentation. Phase 11 remains
+BLOCKED on Q7/D6 for an executable production objective; Phase 15/16 are not
+implemented. Full contract/examples/limitations/handoff:
+`docs/engine/solver-adapter.md`,
+`docs/engine/result-reconstruction.md`, and
+`docs/engine/phases/phase-14-result-reconstruction.md`.

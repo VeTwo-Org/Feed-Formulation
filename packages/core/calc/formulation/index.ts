@@ -330,3 +330,28 @@ export type {
   SolutionVerification,
   SolutionVerificationTolerances,
 } from "./solver/types";
+
+// -----------------------------------------------------------------------------
+// Phase 14 — Solver-independent result reconstruction and numerical verification
+// -----------------------------------------------------------------------------
+
+export type {
+  NumericalVerificationPolicy,
+  ReconstructionContext,
+  ReconstructionIngredientProvenance,
+  ReconstructedIngredient,
+  ReconstructedDfi,
+  ReconstructedTotals,
+  ReconstructedObjective,
+  ReconstructionResidual,
+  ReconstructionVerification,
+  ReconstructionResult,
+  ReconstructionStatus,
+  OutputBasis,
+  VerificationCheckStatus,
+} from "./resultReconstruction/types";
+
+export {
+  computeModelFingerprint,
+  reconstructSolverResult,
+} from "./resultReconstruction";

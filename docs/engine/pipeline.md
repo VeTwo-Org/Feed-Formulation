@@ -534,31 +534,31 @@ options?, backend?)` from `calc/formulation/index.ts` / the existing
   mutate/freeze the input, accept unverified solutions, or build/retain solver
   matrices/solver metadata in the model. Legacy solver/engine code is not
   reused, imported, wrapped, or executed.
-- **Next consumer:** Phase 14 (not implemented) would consume the verified result
-  for solution reconstruction/feed quantities/nutrient totals/presentation;
-  that work requires Q7/D6 and a separate plan.
+- **Next consumer:** Phase 14 is COMPLETE for solver-independent reconstruction:
+  it consumes the verified result for feed quantities, CP/DE/cost contributions,
+  as-fed/DM output, objective reconstruction, and independent verification.
+  Presentation or later DM-basis work requires separate plans; production default
+  execution remains blocked on Q7/D6.
 - **Test coverage:** 41 targeted tests across
   `test/formulation/solver/` — translation/CSC/IDs, verification edge cases,
   fake-backend gate/status/verification/lifecycle/option/exception tests, and
   real HiGHS 500 kg feasibility + test-only cost/determinism/no-metadata
-  integration. Full formulation suite 795/795; full core 1859 passed with the
-  same 5 pre-existing legacy suite failures.
+  integration. Full formulation suite 829/829 (65 files); full core 1893 passed
+  with the same 5 pre-existing legacy suite failures. Phase 14 adds 34 tests
+  across 7 files in `test/formulation/resultReconstruction/`.
 
-## Step 10 — Solution reconstruction and verification
+## Step 10 — Solution reconstruction and verification (Phase 14 implemented)
 
-- **Responsibility:** Map solver variable values back to feed quantities;
-  compute nutrient totals; verify against requirements.
-- **Input contract:** `SolverResultHandoff` + `NormalizedFormulationInput`.
-- **Output contract:** `FormulationResult` (`FormulationSuccess` or
-  `FormulationFailure`).
-- **Preconditions:** Solver result available.
-- **Postconditions:** Failure results contain no fabricated zero-valued rows.
-- **Errors:** Solver-error propagation; verification failures as warnings.
-- **Dependencies:** None new in Phase 01.
-- **Must not do:** Independently recompute nutrients; fabricate rows on
-  failure.
-- **Next consumer:** Presentation model.
-- **Planned test coverage:** Contract representation tests.
+- **Responsibility:** Map a verified Phase 13 solver result back to feed quantities; compute CP/DE/cost contributions from original model coefficients; reconstruct objectives; verify bounds, all constraints, totals, objective/cost, and DM conversions; and return one atomic accepted or diagnostic result.
+- **Input contract:** `SolverResult` (accepted optimal primal + model snapshot) plus `ReconstructionContext` (optional pre-solve model, expected fingerprint, Phase 04 request, optional Phase 06 normalized snapshot, output basis, explicit numerical policy, optional tolerance-reuse opt-in). Public API: `reconstructSolverResult(result, context)` and `computeModelFingerprint(model)` from `calc/formulation/index.ts` / the existing `"./formulation"` subpath.
+- **Output contract:** `ReconstructionResult` with status (`accepted`, `rejected_invalid_input`, `rejected_policy_violation`, `unavailable_non_eligible_result`, `inconclusive_missing_verification`), ingredients/totals/objective only when accepted, verification checks/residuals, diagnostics/warnings, fingerprint/model identity, and solver outcome. Failure results have `ingredients: null` and `totals: null`.
+- **Preconditions:** The solver result is an eligible accepted optimal solution; a validated model is available (pre-solve or result snapshot); the numerical policy is valid and supplied for acceptance (or tolerance reuse is explicitly approved); DM output has usable DM for every selected feed when that basis is requested.
+- **Postconditions:** Accepted results are deeply frozen/deterministic, preserve precision, do not mutate inputs, and include explicit `Missing` for optional unavailable DM. Failure results contain no fabricated zero rows/partial totals. No solver rerun, relaxation, rounding/clamping, or objective-policy decision.
+- **Errors:** New fatal/error codes `MODEL_IDENTITY_UNAVAILABLE`, `RECONSTRUCTION_CONSTRAINT_VIOLATION`, `RECONSTRUCTION_OBJECTIVE_MISMATCH`, `RECONSTRUCTION_POLICY_VIOLATION`, `RECONSTRUCTION_NUMERICAL_POLICY_UNAVAILABLE`, `RECONSTRUCTION_NUMERICAL_VERIFICATION_FAILED`, and `RECONSTRUCTION_RESULT_UNAVAILABLE`; all are in `BLOCKING_CODES`. Reused Phase 12/13 structural codes may appear for invalid model/input/mapping.
+- **Dependencies:** `calc/formulation/resultReconstruction/` plus the existing Phase 11 model and Phase 13 solver result contracts. No new package/subpath/dependency.
+- **Must not do:** Rerun the solver; choose/default an objective or resolve Q7/D6; independently recompute CP/DE from raw feed analyses; fabricate rows/totals on failure; zero-fill/default/round/clamp/relax; accept unverified solutions; mutate/freeze inputs; build a DM-basis solver model; or perform presentation. Legacy formulation/solver code is not reused.
+- **Next consumer:** Presentation model or later explicit DM-basis work; both require separate plans. Production default execution remains blocked on Q7/D6; Phase 11 remains BLOCKED for an executable production objective.
+- **Test coverage:** 34 new tests across 7 files in `test/formulation/resultReconstruction/` (API, mapping, quantities/DM, objective/cost, verification/corruption, immutability/real integration, corrupted/incomplete models). Full formulation 829/829 (65 files); full core 1893 passed with the same 5 pre-existing legacy suite failures. Targeted formulation build succeeds (ESM 577.72 KB / CJS 582.22 KB / DTS 106.77 KB, ESM+CJS+DTS); new-file typecheck/test:types clean; workflow audit PASS (0/0/0); `data:check`/`data:validate` PASS; Prettier clean; `git diff --check` clean. Bazel //packages/core:vitest PASS for build and runs 1893/1893 tests across 91 files; the target exits 1 only for the same 5 pre-existing legacy missing-module suites (`calc/speciesData`, legacy `calc/engine`, `calc/solver`, `calc/validation/business-input`, and their feed/pipeline entry points).
 
 ## Step 11 — Formulation table presentation model
 

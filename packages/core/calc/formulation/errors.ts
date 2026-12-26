@@ -132,6 +132,16 @@ export const FormulationErrorCode = {
   SOLVER_RESULT_MALFORMED: "SOLVER_RESULT_MALFORMED",
   SOLVER_VERIFICATION_FAILED: "SOLVER_VERIFICATION_FAILED",
   SOLVER_STATUS_UNSUPPORTED: "SOLVER_STATUS_UNSUPPORTED",
+  // Phase 14 — solver-independent result reconstruction and numerical verification
+  MODEL_IDENTITY_UNAVAILABLE: "MODEL_IDENTITY_UNAVAILABLE",
+  RECONSTRUCTION_CONSTRAINT_VIOLATION: "RECONSTRUCTION_CONSTRAINT_VIOLATION",
+  RECONSTRUCTION_OBJECTIVE_MISMATCH: "RECONSTRUCTION_OBJECTIVE_MISMATCH",
+  RECONSTRUCTION_POLICY_VIOLATION: "RECONSTRUCTION_POLICY_VIOLATION",
+  RECONSTRUCTION_NUMERICAL_POLICY_UNAVAILABLE:
+    "RECONSTRUCTION_NUMERICAL_POLICY_UNAVAILABLE",
+  RECONSTRUCTION_NUMERICAL_VERIFICATION_FAILED:
+    "RECONSTRUCTION_NUMERICAL_VERIFICATION_FAILED",
+  RECONSTRUCTION_RESULT_UNAVAILABLE: "RECONSTRUCTION_RESULT_UNAVAILABLE",
 } as const;
 
 export type FormulationErrorCode =
@@ -241,6 +251,14 @@ export function fatalError(
     readonly animalId?: string;
     readonly fieldPath?: string;
     readonly source?: FormulationErrorEntry["source"];
+    readonly variableId?: string;
+    readonly constraintId?: string;
+    readonly objectiveId?: string;
+    readonly expected?: unknown;
+    readonly actual?: unknown;
+    readonly expectedUnit?: string;
+    readonly actualUnit?: string;
+    readonly basis?: string;
   },
 ): FormulationErrorEntry {
   return {
@@ -252,6 +270,24 @@ export function fatalError(
     message,
     blocksProgression: true,
     source: options?.source,
+    ...(options?.variableId !== undefined
+      ? { variableId: options.variableId }
+      : {}),
+    ...(options?.constraintId !== undefined
+      ? { constraintId: options.constraintId }
+      : {}),
+    ...(options?.objectiveId !== undefined
+      ? { objectiveId: options.objectiveId }
+      : {}),
+    ...(options?.expected !== undefined ? { expected: options.expected } : {}),
+    ...(options?.actual !== undefined ? { actual: options.actual } : {}),
+    ...(options?.expectedUnit !== undefined
+      ? { expectedUnit: options.expectedUnit }
+      : {}),
+    ...(options?.actualUnit !== undefined
+      ? { actualUnit: options.actualUnit }
+      : {}),
+    ...(options?.basis !== undefined ? { basis: options.basis } : {}),
   };
 }
 
@@ -267,6 +303,14 @@ export function warningError(
     readonly animalId?: string;
     readonly fieldPath?: string;
     readonly source?: FormulationErrorEntry["source"];
+    readonly variableId?: string;
+    readonly constraintId?: string;
+    readonly objectiveId?: string;
+    readonly expected?: unknown;
+    readonly actual?: unknown;
+    readonly expectedUnit?: string;
+    readonly actualUnit?: string;
+    readonly basis?: string;
   },
 ): FormulationErrorEntry {
   return {
@@ -278,5 +322,23 @@ export function warningError(
     message,
     blocksProgression: false,
     source: options?.source,
+    ...(options?.variableId !== undefined
+      ? { variableId: options.variableId }
+      : {}),
+    ...(options?.constraintId !== undefined
+      ? { constraintId: options.constraintId }
+      : {}),
+    ...(options?.objectiveId !== undefined
+      ? { objectiveId: options.objectiveId }
+      : {}),
+    ...(options?.expected !== undefined ? { expected: options.expected } : {}),
+    ...(options?.actual !== undefined ? { actual: options.actual } : {}),
+    ...(options?.expectedUnit !== undefined
+      ? { expectedUnit: options.expectedUnit }
+      : {}),
+    ...(options?.actualUnit !== undefined
+      ? { actualUnit: options.actualUnit }
+      : {}),
+    ...(options?.basis !== undefined ? { basis: options.basis } : {}),
   };
 }

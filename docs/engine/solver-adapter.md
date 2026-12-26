@@ -25,7 +25,7 @@ contract for the Phase 11 `FormulationModel`. The adapter:
 
 Out of scope: choosing or defaulting an objective policy, resolving Q7/D6,
 production default execution, solution reconstruction into feed quantities,
-nutrient totals, requirement comparisons, presentation, Phase 14/15, and any
+nutrient totals, requirement comparisons, presentation, Phase 15/16, and any
 reuse/execution of legacy formulation or solver code.
 
 ## Public API
@@ -234,7 +234,8 @@ feedQty:item-b=0)`; repeated solves are deterministic for this unique
 ## Limitations
 
 - No solution reconstruction, feed quantities, nutrient totals, requirement
-  comparisons, presentation, or Phase 14/15 behavior.
+  comparisons, presentation, or Phase 15/16 behavior. Phase 14 separately
+  performs solver-independent reconstruction/verification.
 - No production default execution until Q7/D6 approves an objective policy and
   any required source/contract. Explicit feasibility approvals or explicit
   test-only cost contracts make the validated model executable for verification;
@@ -255,10 +256,19 @@ feedQty:item-b=0)`; repeated solves are deterministic for this unique
 
 ## Phase 14 handoff
 
-Phase 13 provides a validated, executed, verified solver result, but does not
-provide solution reconstruction, feed quantities, nutrient totals, requirement
-comparisons, presentation, or a production default objective. Phase 14/15
-require an explicit Q7/D6 decision (feasibility approval or approved cost
-contract/source), any required scope/gate approval, and a separate plan. The
-solver result is the input to that work; no values may be fabricated or
-zero-filled.
+Phase 13 provides a validated, executed, verified solver result. Phase 14 is
+COMPLETE for its scope: `computeModelFingerprint` and
+`reconstructSolverResult` in `calc/formulation/resultReconstruction/` map the
+verified primal to feed quantities, derive CP/DE/cost contributions from model
+coefficients, support explicit as-fed/DM output, reconstruct feasibility/cost
+objectives, and independently verify bounds/constraints/totals/objective/DM.
+Failure results contain no partial rows or zero-filled totals; accepted results
+are deeply frozen/deterministic and do not mutate inputs.
+
+Phase 14 does not rerun the solver, choose/default an objective, resolve Q7/D6,
+build a DM-basis solver model, perform presentation, or implement Phase 15/16.
+Phase 11 remains BLOCKED on Q7/D6 for an executable production objective;
+production default execution remains blocked. See
+`docs/engine/result-reconstruction.md` and
+`docs/engine/phases/phase-14-result-reconstruction.md` for the contract, evidence,
+limitations, and handoff. No values may be fabricated or zero-filled.

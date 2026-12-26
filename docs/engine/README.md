@@ -9,10 +9,11 @@ solver-independent optimization model.
 
 ## Current implementation status
 
-Phases 01–10, Phase 12, and Phase 13 are complete for their scopes; Phase 11
-is implemented and tested but BLOCKED on Q7 (objective policy). Phase 13 adds
-the HiGHS adapter/result contract and real-backend integration; production
-default execution remains blocked on Q7/D6.
+Phases 01–10, Phase 12, Phase 13, and Phase 14 are complete for their scopes;
+Phase 11 is implemented and tested but BLOCKED on Q7 (objective policy). Phase
+13 adds the HiGHS adapter/result contract and real-backend integration; Phase 14
+adds solver-independent result reconstruction/verification and explicit as-fed/
+DM output. Production default execution remains blocked on Q7/D6.
 
 - Phase 01: architectural layers and dependency boundaries; pipeline contracts
   for every step; unit/basis specification (Q1–Q6 resolved; Q7 pending product
@@ -68,6 +69,11 @@ default execution remains blocked on Q7/D6.
   mapping, candidate/accepted separation, solution verification, snapshot/
   immutability, real HiGHS and 500 kg integration; no objective-policy decision
   or production default execution.
+- Phase 14: solver-independent result reconstruction/verification — explicit
+  as-fed/DM output, model-derived CP/DE contributions, feasibility/cost
+  objective reconstruction, canonical content fingerprints, independent bounds/
+  constraint/objective/total/DM verification, atomic frozen results, and
+  corruption/missing-data rejection; no solver rerun or objective-policy decision.
 
 ## Initial scope
 
@@ -114,7 +120,7 @@ See `architecture.md` for the dependency-direction Mermaid diagram and
 - `architecture.md` — layers, boundaries, Mermaid diagram, dependency rules.
 - `pipeline.md` — per-step responsibility, input/output, pre/postconditions,
   errors, dependencies, must-not-do, next consumer, test coverage.
-- `contracts.md` — each pipeline contract (6.1–6.26) with fields and rationale.
+- `contracts.md` — each pipeline contract (6.1–6.28) with fields and rationale.
 - `units-and-bases.md` — unit compatibility matrix, dimensional rules,
   prohibited assumptions, unresolved questions (Q1–Q7).
 - `horse-capabilities.md` — capability profile, deferred features, objective
@@ -122,33 +128,38 @@ See `architecture.md` for the dependency-direction Mermaid diagram and
 - `validation-and-errors.md` — error taxonomy, validation strategy, Phase 03/04
   assembly diagnostics, Phase 05 request-validation diagnostics, Phase 06
   normalization diagnostics, Phase 07–09 reused diagnostics, Phase 10
-  nutrient-constraint diagnostics, and Phase 11 model-assembly diagnostics.
+  nutrient-constraint diagnostics, Phase 11 model-assembly diagnostics, and
+  Phase 14 result-reconstruction diagnostics.
 - `nutrient-constraints.md` — Phase 10 CP/DE constraint contract, semantics,
   units, identity/provenance, and failure behavior.
 - `model-assembly.md` — Phase 11 objective contract and solver-independent model
   assembly (BLOCKED on Q7; structural assembly implemented), plus the Phase 12
-  pre-solve validation ownership boundary and the Phase 13 solver-adapter
-  handoff.
+  pre-solve validation ownership boundary, the Phase 13 solver-adapter handoff,
+  and the Phase 14 reconstruction contract.
 - `solver-adapter.md` — Phase 13 adapter/result contract, status mapping,
-  verification, examples, limitations, and Phase 14 handoff.
+  verification, examples, limitations, and the Phase 14 handoff (now implemented
+  in `result-reconstruction.md`).
+- `result-reconstruction.md` — Phase 14 public API, behavior contracts, real/
+  synthetic evidence, DM/numerical-policy rules, limitations, and handoff.
 - `testing-strategy.md` — test inventory, fixture categories, future examples.
-- `decisions/` — recorded phase decisions (D1–D25).
+- `decisions/` — recorded phase decisions (D1–D28).
 - `phases/` — phase reports and reusable phase-report template; includes the
   Phase 05, 06, 07, 08, 09, 10, 11, 12, and 13 reports.
 
 ## Current phase and next phase
 
-- Current: Phase 11 — objective contract and solver-independent model assembly
-  (BLOCKED on Q7; structural assembly implemented and tested, not COMPLETE).
-  Phase 12 — pre-solve validation is COMPLETE. Phase 13 — HiGHS solver adapter
-  and result contract is COMPLETE for adapter/contract/real-backend integration;
-  production default execution remains blocked on Q7/D6.
-- Next: stop after Phase 13; no Phase 14/15. Resolve Q7/D6 (explicit feasibility
+- Current: Phase 14 — solver-independent result reconstruction/verification is
+  COMPLETE for its scope. Phase 11 — objective contract and solver-independent
+  model assembly (BLOCKED on Q7; structural assembly implemented and tested, not
+  COMPLETE). Phase 12 — pre-solve validation is COMPLETE. Phase 13 — HiGHS solver
+  adapter/result contract is COMPLETE for adapter/contract/real-backend
+  integration; production default execution remains blocked on Q7/D6.
+- Next: stop after Phase 14; no Phase 15/16. Resolve Q7/D6 (explicit feasibility
   approval or an approved cost contract/source) to complete Phase 11 if an
-  executable production objective is required. Phase 13 provides the verified
-  solver result for any later Phase 14/15 work, which require a separate plan.
-  Phases 01–10, 12, and 13 are complete for their scopes; Phase 11 remains
-  blocked.
+  executable production objective is required. Phase 13/14 provide the verified
+  result/reconstruction for any later presentation or DM-basis work, which
+  require separate plans. Phases 01–10, 12, 13, and 14 are complete for their
+  scopes; Phase 11 remains blocked.
 
 ## Known blockers
 
@@ -156,13 +167,14 @@ Q7 (`docs/engine/units-and-bases.md`) — product decision on objective policy
 (feasibility vs cost) — remains pending and blocks Phase 11 executable objective
 selection and any production default solver execution; Phase 11 structural
 assembly is implemented but the phase is not COMPLETE. Phase 12 pre-solve
-validation and Phase 13 adapter/contract/real-backend integration are complete
-and do not require Q7 for validation, translation, test-only execution, or
-verification; Phase 13 does not choose or default a production objective.
-Phase 10 constraint construction and Phase 12 pre-solve validation do not require
-Q7. Q1–Q6 are resolved against source data. Phases 01–10, 12, and 13 are complete
-for their scopes and documented; Phase 11 has no new blockers beyond Q7. Phase
-14/15 remain unimplemented and require Q7/D6 plus a separate plan.
+validation, Phase 13 adapter/contract/real-backend integration, and Phase 14
+result reconstruction/verification are complete and do not require Q7 for
+their scopes; Phase 13/14 do not choose or default a production objective.
+Phase 10 constraint construction, Phase 12 pre-solve validation, and Phase 14
+reconstruction do not require Q7. Q1–Q6 are resolved against source data.
+Phases 01–10, 12, 13, and 14 are complete for their scopes and documented;
+Phase 11 has no new blockers beyond Q7. Phase 15/16 remain unimplemented and
+require Q7/D6 plus separate plans.
 
 ## License
 

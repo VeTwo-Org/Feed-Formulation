@@ -475,7 +475,55 @@ is LP/continuous-only, uses the existing `highs` dependency (range
 `^1.16.1`), adds no new dependency or public subpath, and never reuses legacy
 solver/engine code.
 
-**Phase 14 handoff:** the verified result is the input to later solution
-reconstruction/presentation work; Phase 13 does not provide feed quantities,
-nutrient totals, requirement comparisons, presentation, or a production default
-objective. Phase 14/15 require Q7/D6 plus a separate plan.
+## 6.28 — ResultReconstructionContract (Phase 14)
+
+Phase 14 adds `computeModelFingerprint(model)` and
+`reconstructSolverResult(result, context)` through the existing
+`calc/formulation/index.ts` / `"./formulation"` subpath. It consumes a verified
+Phase 13 `SolverResult` and optional pre-solve model/request/normalized context,
+and returns a deeply frozen `ReconstructionResult`.
+
+Public/supporting types:
+
+- `ReconstructionStatus` — `accepted`, `rejected_invalid_input`,
+  `rejected_policy_violation`, `unavailable_non_eligible_result`,
+  `inconclusive_missing_verification`.
+- `NumericalVerificationPolicy` — explicit `id`, `source`, `variableTolerance`,
+  `constraintTolerance`, and `objectiveTolerance`; no defaults.
+- `ReconstructionContext` — optional `model`, `expectedModelFingerprint`,
+  `request`, `normalized`, `outputBasis`, `numericalPolicy`, and
+  `allowSolverToleranceReuse`.
+- `ReconstructedIngredient` / `ReconstructedTotals` / `ReconstructedObjective` /
+  `ReconstructionVerification` — feed quantities, as-fed/DM values, CP/DE
+  contributions, cost contributions, DFI, objective, checks/residuals, and
+  provenance.
+- `ReconstructionResult` — status, fingerprint/identity, solver outcome, nullable
+  ingredients/totals/objective, verification, diagnostics, and warnings.
+
+Output rules: ingredients/totals/objective are non-null only for `accepted`;
+failure results contain no partial rows or zero-filled totals. Accepted results
+are deeply frozen/deterministic, preserve precision, and do not mutate inputs.
+As-fed output accepts explicitly missing per-feed DM with a missing DM total;
+DM output requires usable DM for every selected feed and otherwise returns
+`inconclusive_missing_verification`. CP/DE contributions use model constraint
+coefficients; DFI uses original model expression/bounds; cost is reconstructed
+only for an explicit cost objective with terms. The canonical model remains
+`kgAsFedPerDay`; DM output is a conversion/reporting view, not a DM-basis solver
+model.
+
+Phase 14 codes: `MODEL_IDENTITY_UNAVAILABLE`,
+`RECONSTRUCTION_CONSTRAINT_VIOLATION`, `RECONSTRUCTION_OBJECTIVE_MISMATCH`,
+`RECONSTRUCTION_POLICY_VIOLATION`,
+`RECONSTRUCTION_NUMERICAL_POLICY_UNAVAILABLE`,
+`RECONSTRUCTION_NUMERICAL_VERIFICATION_FAILED`, and
+`RECONSTRUCTION_RESULT_UNAVAILABLE`; all are registered in `BLOCKING_CODES`.
+Reused Phase 12/13 structural codes may appear for invalid model/input/mapping.
+Missing/null/invalid policy is inconclusive; non-optimal/non-eligible outcomes
+are unavailable; failed identity/policy/constraint/objective/numeric verification
+is rejected or inconclusive per the phase report. No solver rerun, relaxation,
+rounding/clamping/zero-filling, objective decision, DM-basis solver model, or
+presentation is performed.
+
+**Phase 14 handoff:** reconstruction is COMPLETE for its scope. Later presentation
+or explicit DM-basis work requires separate plans; Phase 11 remains BLOCKED on
+Q7/D6 and production default execution remains blocked.
