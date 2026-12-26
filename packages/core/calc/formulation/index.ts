@@ -228,3 +228,19 @@ export type {
 } from "./decisionVariables";
 
 export { generateDecisionVariables } from "./decisionVariables";
+
+// -----------------------------------------------------------------------------
+// Phase 09 — Daily Feed Intake constraint
+// -----------------------------------------------------------------------------
+
+export type {
+  DfiConstraintGenerationFailure,
+  DfiConstraintGenerationInput,
+  DfiConstraintGenerationMetadata,
+  DfiConstraintGenerationResult,
+  DfiConstraintGenerationSuccess,
+  DfiConstraintTerm,
+  DailyFeedIntakeConstraint,
+} from "./dfiConstraint";
+
+export { buildDailyFeedIntakeConstraint } from "./dfiConstraint";
