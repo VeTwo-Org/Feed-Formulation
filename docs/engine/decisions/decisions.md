@@ -303,15 +303,30 @@ contract; missing/undecided objectives are blocked. Q7/D6 remain undecided.
 **Rationale:** Keeps Phase 11 structurally useful while preventing an implicit
 zero-cost objective or an unapproved cost model from reaching a solver.
 
-## D25 — No production cost contract and no Phase 12 without authorization
+## D25 — No production cost contract; no solver execution without authorization
 
 **Decision:** There is no production cost/price/currency/conversion/missing-price
 contract in the engine or `data/horse`. A cost objective without an explicit
 contract is blocked with `MISSING_COST_CONTRACT`; no default price, exchange rate,
 universal moisture assumption, or missing-price policy is invented. Solver
-execution, solver-specific matrices, solution values, global pre-solve feasibility,
-and Phase 12 are not implemented and require Q7 resolution plus explicit
-authorization.
+execution, solver-specific matrices, solution values, and any
+feasibility/optimality claim remain unauthorized and not implemented. Q7/D6
+remain undecided for an executable production objective.
 
 **Rationale:** Avoids fabricating economics or feasibility/optimality claims and
 keeps Phase 11 structural and auditable.
+
+## D26 — Phase 12 solver-independent pre-solve validation
+
+**Decision:** Phase 12 implements `validateFormulationModel()` over an assembled
+`FormulationModel`: structural validation, exact rational bound tightening,
+infeasibility-only proofs, and objective boundedness analysis. It never invokes a
+solver, builds solver matrices, extracts solutions, or claims feasibility or
+optimality. Unknown feasibility remains success; `MODEL_INFEASIBLE_PROVEN` is
+blocking and `OBJECTIVE_UNBOUNDED` is a warning. Phase 12 does not require Q7 for
+structural/feasibility analysis, but it does not supply or interpret a production
+objective policy.
+
+**Rationale:** Makes infeasibility detectable before any solver invocation while
+preserving the no-claim/no-fabrication boundaries and keeping Phase 11 blocked on
+Q7/D6 for executable production objectives.

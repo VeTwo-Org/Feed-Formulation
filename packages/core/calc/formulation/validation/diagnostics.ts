@@ -82,6 +82,8 @@ export const BLOCKING_CODES: ReadonlySet<FormulationErrorCode> = new Set([
   "INVALID_MODEL_BOUNDS",
   "INCONSISTENT_MODEL_IDENTITY",
   "UNSUPPORTED_UNIT_OR_NUTRIENT_IDENTITY",
+  // Phase 12 — solver-independent pre-solve validation
+  "MODEL_INFEASIBLE_PROVEN",
 ]);
 
 // -----------------------------------------------------------------------------
@@ -92,6 +94,10 @@ export const BLOCKING_CODES: ReadonlySet<FormulationErrorCode> = new Set([
 export function entryKey(entry: FormulationErrorEntry): string {
   return [
     entry.code,
+    entry.modelId ?? "",
+    entry.variableId ?? "",
+    entry.constraintId ?? "",
+    entry.objectiveId ?? "",
     entry.feedId ?? "",
     entry.animalId ?? "",
     entry.fieldPath ?? "",

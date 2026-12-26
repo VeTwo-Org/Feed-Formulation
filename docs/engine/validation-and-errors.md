@@ -261,6 +261,26 @@ triggers are in `model-assembly.md` section 5.
 | `MISSING_COST_CONTRACT`                 | fatal    | Cost objective has no explicit contract.                                                                                            |
 | `MISSING_PRICE_CONVERSION`              | fatal    | Reserved for a future approved contract requiring a currency/basis conversion; not emitted by the current fail-closed path.         |
 
+## Phase 12 pre-solve validation errors
+
+Phase 12 reuses the Phase 11 structural codes and adds two analysis outcomes:
+`MODEL_INFEASIBLE_PROVEN` (blocking) and `OBJECTIVE_UNBOUNDED` (warning). The
+result is `ok:false`/`valid:false`/`model:null` when any blocking diagnostic
+exists; unknown feasibility with no blocking diagnostic remains success.
+`MODEL_INFEASIBLE_PROVEN` is present in `BLOCKING_CODES`; `OBJECTIVE_UNBOUNDED`
+is not. Full contracts are in
+`docs/engine/phases/phase-12-pre-solve-validation.md`.
+
+| Code | Severity | Trigger / behavior |
+| ---- | -------- | ------------------ |
+| `MODEL_INFEASIBLE_PROVEN` | fatal | Exact interval analysis proves a contradiction from tightened bounds/constraints; `model` is `null` and analysis is returned. |
+| `OBJECTIVE_UNBOUNDED` | warning | Objective analysis proves an unbounded direction; validation still succeeds, but the warning is returned. |
+
+Structural Phase 11 errors remain blocking and are returned before analysis.
+Non-finite or malformed input, duplicate/unknown IDs, invalid bounds, identity
+mismatches, unsupported units/nutrient identities, and invalid/missing objective
+coefficients are structural blocking errors.
+
 ## Implementation location
 
 - Error taxonomy: `packages/core/calc/formulation/errors.ts`.
@@ -286,6 +306,11 @@ triggers are in `model-assembly.md` section 5.
 - Phase 11 model contracts, fail-closed objective resolution, and atomic assembly:
   `packages/core/calc/formulation/model/` and the Phase 11 entries in
   `calc/formulation/errors.ts` / `validation/diagnostics.ts`.
+- Phase 12 `validateFormulationModel()` structural checks, exact rational
+  analysis, and result assembly:
+  `packages/core/calc/formulation/model/validation/`; `MODEL_INFEASIBLE_PROVEN`
+  and `OBJECTIVE_UNBOUNDED` in `calc/formulation/errors.ts` and
+  `validation/diagnostics.ts`.
 - Barrel: `packages/core/calc/formulation/index.ts`.
 - Tests: `packages/core/test/formulation/errors-guards.test.ts`,
   `packages/core/test/formulation/horse-requirements/`,
@@ -295,5 +320,6 @@ triggers are in `model-assembly.md` section 5.
   `packages/core/test/formulation/coefficients/`,
   `packages/core/test/formulation/decisionVariables/`,
   `packages/core/test/formulation/dfiConstraint/`,
-  `packages/core/test/formulation/nutrientConstraints/`, and
-  `packages/core/test/formulation/model/`.
+  `packages/core/test/formulation/nutrientConstraints/`,
+  `packages/core/test/formulation/model/`, and
+  `packages/core/test/formulation/model-validation/`.

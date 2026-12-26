@@ -9,8 +9,8 @@ solver-independent optimization model.
 
 ## Current implementation status
 
-Phases 01–10 are complete; Phase 11 is implemented and tested but BLOCKED on
-Q7 (objective policy).
+Phases 01–10 and Phase 12 are complete; Phase 11 is implemented and tested
+but BLOCKED on Q7 (objective policy).
 
 - Phase 01: architectural layers and dependency boundaries; pipeline contracts
   for every step; unit/basis specification (Q1–Q6 resolved; Q7 pending product
@@ -57,6 +57,10 @@ Q7 (objective policy).
 - Phase 11: fail-closed objective gate and atomic solver-independent model
   assembly (`[DFI, CP, DE]` order, terms in variable order, deep clone/freeze);
   structural assembly implemented and tested, BLOCKED on Q7.
+- Phase 12: solver-independent pre-solve validation (`validateFormulationModel`)
+  with exact rational bound tightening, infeasibility-only proofs, objective
+  boundedness analysis, and non-blocking `OBJECTIVE_UNBOUNDED`; no solver or
+  solution values.
 
 ## Initial scope
 
@@ -115,29 +119,33 @@ See `architecture.md` for the dependency-direction Mermaid diagram and
 - `nutrient-constraints.md` — Phase 10 CP/DE constraint contract, semantics,
   units, identity/provenance, and failure behavior.
 - `model-assembly.md` — Phase 11 objective contract and solver-independent model
-  assembly (BLOCKED on Q7; structural assembly implemented).
+  assembly (BLOCKED on Q7; structural assembly implemented), plus the Phase 12
+  pre-solve validation ownership boundary.
 - `testing-strategy.md` — test inventory, fixture categories, future examples.
 - `decisions/` — recorded phase decisions (D1–D25).
 - `phases/` — phase reports and reusable phase-report template; includes the
-  Phase 05, 06, 07, 08, 09, 10, and 11 reports.
+  Phase 05, 06, 07, 08, 09, 10, 11, and 12 reports.
 
 ## Current phase and next phase
 
 - Current: Phase 11 — objective contract and solver-independent model assembly
   (BLOCKED on Q7; structural assembly implemented and tested, not COMPLETE).
-- Next: resolve Q7/D6 (explicit feasibility approval or an approved cost
-  contract/source), then complete Phase 11 and, only with explicit authorization,
-  start Phase 12 global pre-solve analysis. Phases 05–09 are complete;
-  Phase 10 is complete.
+  Phase 12 — pre-solve validation is COMPLETE.
+- Next: stop after Phase 12; no Phase 13/solver integration. Resolve Q7/D6
+  (explicit feasibility approval or an approved cost contract/source) to complete
+  Phase 11 if an executable production objective is required. Phases 05–10 and
+  Phase 12 are complete; Phase 11 remains blocked.
 
 ## Known blockers
 
 Q7 (`docs/engine/units-and-bases.md`) — product decision on objective policy
-(feasibility vs cost) — remains pending and blocks Phase 11 objective selection;
-Phase 11 structural assembly is implemented but the phase is not COMPLETE. Phase
-10 constraint construction does not require Q7. Q1–Q6 are resolved against source
-data. Phases 05–09 are complete and documented; Phase 11 has no new blockers
-beyond Q7.
+(feasibility vs cost) — remains pending and blocks Phase 11 executable objective
+selection; Phase 11 structural assembly is implemented but the phase is not
+COMPLETE. Phase 12 pre-solve validation is complete and does not require Q7 for
+structural/feasibility analysis. Phase 10 constraint construction and Phase 12
+pre-solve validation do not require Q7. Q1–Q6 are resolved against source data.
+Phases 05–10 and Phase 12 are complete and documented; Phase 11 has no new
+blockers beyond Q7.
 
 ## License
 

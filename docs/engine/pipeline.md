@@ -472,10 +472,13 @@ the current contracts.
   `calc/formulation/model/`.
 - **Must not do:** Invoke HiGHS/GLPK/solver; build solver-specific matrices;
   produce solution values; select a default objective; invent price/currency/
-  conversion/missing-price policy; convert to DM; implement Phase 12 global
-  feasibility; mutate inputs.
-- **Next consumer:** Phase 12 global pre-solve analysis/solver adapter (not
-  implemented; requires Q7 resolution and explicit authorization).
+  conversion/missing-price policy; convert to DM; implement Phase 12 solver
+  execution; mutate inputs. Phase 12 pre-solve validation is complete and separate.
+- **Next consumer:** Phase 12 global pre-solve validation is COMPLETE
+  (`validateFormulationModel`; infeasibility-only proofs and objective
+  boundedness analysis, no solver/solution). Phase 12 does not require Q7 for
+  structural/feasibility analysis. A solver adapter remains unauthorized and
+  not implemented.
 - **Test coverage:** `test/formulation/model/` (41 tests), including structural
   assembly, reordered inputs, immutability/determinism, failure atomicity, the
   objective gate, cost-contract validation, and real 500 kg integration.
@@ -498,7 +501,8 @@ the current contracts.
   adapter.
 - **Dependencies:** `calc/solver/` + `highs` (legacy, referenced not invoked);
   Phase 11 model is the current representation. Phase 12 owns global pre-solve
-  feasibility, not this adapter.
+  feasibility analysis; this solver adapter remains unauthorized and not
+  implemented.
 - **Must not do:** Calculate requirements, classify feeds, invent constraints.
 - **Next consumer:** Verified result construction.
 - **Planned test coverage:** None in Phase 01 (solver not invoked).

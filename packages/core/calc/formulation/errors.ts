@@ -119,7 +119,11 @@ export const FormulationErrorCode = {
   MISSING_COST_CONTRACT: "MISSING_COST_CONTRACT",
   INVALID_MODEL_BOUNDS: "INVALID_MODEL_BOUNDS",
   INCONSISTENT_MODEL_IDENTITY: "INCONSISTENT_MODEL_IDENTITY",
-  UNSUPPORTED_UNIT_OR_NUTRIENT_IDENTITY: "UNSUPPORTED_UNIT_OR_NUTRIENT_IDENTITY",
+  UNSUPPORTED_UNIT_OR_NUTRIENT_IDENTITY:
+    "UNSUPPORTED_UNIT_OR_NUTRIENT_IDENTITY",
+  // Phase 12 — solver-independent pre-solve validation
+  MODEL_INFEASIBLE_PROVEN: "MODEL_INFEASIBLE_PROVEN",
+  OBJECTIVE_UNBOUNDED: "OBJECTIVE_UNBOUNDED",
 } as const;
 
 export type FormulationErrorCode =
@@ -157,6 +161,24 @@ export interface FormulationErrorEntry {
     readonly value?: unknown;
     readonly dataset?: string;
   };
+  /** Phase 12: model identifier, when the diagnostic is model-scoped. */
+  readonly modelId?: string;
+  /** Phase 12: variable identifier, when the diagnostic is variable-scoped. */
+  readonly variableId?: string;
+  /** Phase 12: constraint identifier, when the diagnostic is constraint-scoped. */
+  readonly constraintId?: string;
+  /** Phase 12: objective identifier/context, when the diagnostic is objective-scoped. */
+  readonly objectiveId?: string;
+  /** Phase 12: expected value, when the diagnostic compares an expectation. */
+  readonly expected?: unknown;
+  /** Phase 12: actual value, when the diagnostic compares an observed value. */
+  readonly actual?: unknown;
+  /** Phase 12: expected unit, when applicable. */
+  readonly expectedUnit?: string;
+  /** Phase 12: actual unit, when applicable. */
+  readonly actualUnit?: string;
+  /** Phase 12: quantity basis, when applicable. */
+  readonly basis?: string;
 }
 
 // -----------------------------------------------------------------------------

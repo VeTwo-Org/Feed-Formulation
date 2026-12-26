@@ -1050,8 +1050,10 @@ DTS build succeeds; Prettier clean; `git diff --check` clean; workflow audit
 PASS (0/0/0); data:check/data:validate PASS.
 
 **Limitations:** Variables remain explicitly unbounded; no upper bounds are
-inferred from DFI/requirements (Phase 12/global feasibility, not started). No
-solver matrices/objective coefficients/solution values. Q7 remains pending.
+inferred from DFI/requirements. Phase 12 pre-solve validation is implemented for
+assembled models (infeasibility-only proofs and objective boundedness analysis),
+but solver execution/global feasibility proof is not. No solver
+matrices/objective coefficients/solution values. Q7 remains pending.
 
 **Next phase:** Phase 09 builds one aggregate `dfi-total` / `daily-feed-intake`
 constraint from these variables and the normalized DFI bounds.
@@ -1106,9 +1108,10 @@ objective, DFI/variable-bound mutation, DM conversion, or legacy path.
   `docs/engine/phases/phase-10-nutrient-constraints.md`.
 
 **Next phase:** Phase 11 — structural model assembly is implemented and tested,
-but the phase is BLOCKED on Q7 for an executable objective. Complete Phase 11 only
-after an explicit feasibility approval or approved cost contract/source; start
-Phase 12 only with explicit authorization.
+but the phase is BLOCKED on Q7 for an executable objective. Phase 12 pre-solve
+validation is COMPLETE. Stop after Phase 12; no Phase 13/solver integration. Complete
+Phase 11 only after an explicit feasibility approval or approved cost
+contract/source.
 
 ## Formulation Engine — Phase 11
 
@@ -1124,11 +1127,55 @@ objective policy is approved and no cost/price/currency contract exists.
 - Fail-closed objective gate: missing/undecided blocked; explicit
   feasibility-only zero objective allowed; cost requires an explicit contract.
   Atomic deep-cloned/frozen model with fixed `[DFI, CP, DE]` order; no solver,
-  matrices, solution values, feasibility claims, DM conversion, or Phase 12.
+  matrices, or solution values. Phase 12 pre-solve validation is COMPLETE
+  (infeasibility-only proofs and objective boundedness analysis, no solver).
 - Docs: `docs/engine/model-assembly.md` and
   `docs/engine/phases/phase-11-objective-model-assembly.md`.
 
-**Next phase:** Stop after Phase 11. Mark COMPLETE only after an explicit objective
-decision, passing gates, and documentation synchronization. Phase 12 requires that
-plus explicit authorization and is not started. The Phases 05–09 documentation gap
-is closed by the five new reports.
+**Next phase:** Phase 12 is COMPLETE; stop after Phase 12. No Phase 13/solver
+integration. Phase 11 remains BLOCKED on Q7/D6; complete it only after an explicit
+objective decision, passing gates, and documentation synchronization. The Phases
+05–09 documentation gap is closed by the five new reports.
+
+
+## Formulation Engine — Phase 12
+
+**Status:** COMPLETE (implementation + tests + documentation).
+
+Adds solver-independent pre-solve validation over the Phase 11 `FormulationModel`
+in `packages/core/calc/formulation/model/validation/` (no new package, no solver,
+no solution values). Public API: `validateFormulationModel(model)` exported from
+`model/validation`, `model/index.ts`, and `calc/formulation/index.ts` through the
+existing `"./formulation"` subpath. It validates structure, tightens upper bounds
+with exact rational arithmetic, proves infeasibility only from an exact
+contradiction, and reports objective boundedness as bounded/unbounded/unknown with
+side/direction-specific boundedness. `MODEL_INFEASIBLE_PROVEN` is blocking and in
+`BLOCKING_CODES`; `OBJECTIVE_UNBOUNDED` is a non-blocking warning. Unknown
+feasibility remains success; `valid` is structural only, while `ok` also requires
+no proven infeasibility. Input is not mutated/frozen; success returns the same
+model reference; failure returns `model: null`. No new IDs/timestamps/solver
+metadata or solution values.
+
+- 23 new tests across 3 files in `test/formulation/model-validation/`; full
+  formulation 754/754 (54 files); full core 1818 passed with 5 pre-existing legacy
+  suite failures from pre-existing working-tree deletions.
+- Real 500 kg feasibility-only/test cost models validate `ok: true` with
+  `feasibility: "unknown"` and bounded objectives via the finite DFI upper; a
+  synthetic DFI `0–2`/CP `500` model proves `MODEL_INFEASIBLE_PROVEN`; a synthetic
+  `0.3` boundary model remains `unknown` and valid. No solver/solution/matrix
+  fields are exposed.
+- Typecheck only pre-existing legacy missing-module errors (no new
+  `calc/formulation` errors); targeted formulation build succeeds
+  (485.89 KB ESM / 93.33 KB declarations, ESM+CJS+DTS); workflow audit PASS
+  (0/0/0); `data:check` PASS; Prettier clean; `git diff --check` clean.
+
+**Limitations:** no solver, matrices, solution values, optimality claims, or
+feasibility proof (infeasibility only); bound tightening is conservative and can
+leave feasibility `unknown`; objective unboundedness is non-blocking; no DM
+conversion, rounding, clamping, or zero-filling. Bazel was not rerun for this
+increment; new files are covered by existing globs and the full Vitest suite passes,
+with the same pre-existing legacy test failures.
+
+**Next phase:** Stop after Phase 12. No Phase 13/solver integration. Phase 11
+remains BLOCKED on Q7/D6; complete it only after an explicit objective decision,
+passing gates, and documentation synchronization.

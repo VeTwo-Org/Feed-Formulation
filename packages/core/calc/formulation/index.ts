@@ -303,3 +303,13 @@ export type {
 } from "./model";
 
 export { assembleFormulationModel, resolveObjective } from "./model";
+
+export type {
+  PreSolveAnalysis,
+  PreSolveFeasibility,
+  PreSolveObjectiveAnalysis,
+  PreSolveValidationFailure,
+  PreSolveValidationResult,
+  PreSolveValidationSuccess,
+} from "./model/validation/types";
+export { validateFormulationModel } from "./model/validation/validate";

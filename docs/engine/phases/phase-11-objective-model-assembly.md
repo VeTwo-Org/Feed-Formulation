@@ -31,8 +31,9 @@ solver, invent a cost/price/currency contract, or claim feasibility/optimality.
 - Horse only; canonical `kgAsFedPerDay` basis; CP/DE/DFI constraints from Phases
   08–10; one dense term per variable; atomic assembly.
 - Excluded: solver invocation, LP/solver matrices, solution values, global
-  feasibility/boundedness, DM conversion, objective policy invention, Phase 12,
-  and changes to scientific calculations/data/upstream contracts.
+  feasibility/boundedness proofs, DM conversion, and objective policy invention.
+  Phase 12 pre-solve validation is implemented separately and does not execute a
+  solver; it also does not change scientific calculations/data/upstream contracts.
 
 ## Implementation
 
@@ -115,16 +116,20 @@ evaluates to DFI `10`, CP `960 g/day`, DE `24 Mcal/day`; a test-only
   objective without a contract is blocked (`MISSING_COST_CONTRACT`).
 - `MISSING_PRICE_CONVERSION` and `UNSUPPORTED_OBJECTIVE_TYPE` are registered for
   future/runtime cases but are not emitted by the current fail-closed path.
-- No solver, solver matrices, solution values, global feasibility analysis, or
-  Phase 12 work. Phase 12 owns global pre-solve feasibility, not structural
-  validity.
+- No solver, solver matrices, or solution values. Phase 12 is implemented for
+  solver-independent pre-solve validation (infeasibility-only proofs and
+  objective boundedness analysis), but it does not execute a solver or claim
+  feasibility/optimality.
 
 ## Next phase
 
-Stop after Phase 11. Phase 11 can be marked COMPLETE only after an explicit
-objective decision (feasibility approval or approved cost contract/source), a
-passing full gate set, and documentation synchronization. Phase 12 requires that
-decision plus explicit authorization and must not be started now.
+Stop after Phase 12; no Phase 13/solver integration. Phase 11 can be marked
+COMPLETE only after an explicit objective decision (feasibility approval or
+approved cost contract/source), a passing full gate set, and documentation
+synchronization. Phase 12 pre-solve validation is COMPLETE; it validates assembled
+models and proves infeasibility only. It does not require Q7 for structural or
+feasibility analysis, but Phase 11 still requires Q7/D6 for an executable
+production objective.
 
 **Documentation gap:** Phases 07–09 now have reports
 (`phase-07-nutrient-coefficient-generation.md`,

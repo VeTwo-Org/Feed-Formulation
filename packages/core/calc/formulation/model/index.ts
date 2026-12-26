@@ -22,5 +22,16 @@ export type {
   UndecidedObjective,
 } from "./types";
 
+export type {
+  PreSolveAnalysis,
+  PreSolveFeasibility,
+  PreSolveObjectiveAnalysis,
+  PreSolveValidationFailure,
+  PreSolveValidationResult,
+  PreSolveValidationSuccess,
+} from "./validation/types";
+
+export { validateFormulationModel } from "./validation/validate";
+
 export { resolveObjective } from "./objective";
 export { assembleFormulationModel } from "./assembly";

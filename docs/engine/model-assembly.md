@@ -193,9 +193,13 @@ identity, bounds, units/bases, dense coverage, objective terms, provenance,
 determinism, immutability, and structured failures. It does not determine whether
 the model is globally feasible or bounded.
 
-**Phase 12 (not implemented):** global pre-solve feasibility/boundedness analysis,
-solver execution, solution extraction, and any solver-specific representation.
-Phase 11 must not claim feasibility or optimality or invoke a solver.
+**Phase 12 (implemented):** `validateFormulationModel()` over an assembled
+`FormulationModel` adds solver-independent pre-solve structural validation, exact
+rational bound tightening, infeasibility-only proofs, and objective boundedness
+analysis. It does not invoke a solver, build solver matrices, extract solutions,
+or claim feasibility/optimality. Phase 11 remains BLOCKED on Q7/D6 for an
+executable production objective; Phase 12 does not require an executable objective
+for structural/feasibility analysis.
 
 ## 7. Verification and limitations
 
@@ -209,40 +213,66 @@ no changes to scientific calculations, data, or upstream phase contracts.
 
 - `pnpm --dir packages/core exec vitest run test/formulation/model` → 4 files,
   41/41 passed.
-- `pnpm --dir packages/core exec vitest run test/formulation` → 51 files,
-  731/731 passed (Phases 01–11 regressions).
-- `pnpm --dir packages/core exec vitest run` → 1795 passed; 5 test files fail
+- `pnpm --dir packages/core exec vitest run test/formulation` → 54 files,
+  754/754 passed (Phases 01–12 regressions).
+- `pnpm --dir packages/core exec vitest run` → 1818 passed; 5 test files fail
   because pre-existing working-tree deletions remove legacy modules
   (`calc/speciesData`, legacy `calc/engine`, `calc/solver`,
-  `calc/validation/business-input`). These failures are unrelated to Phase 11.
-- `pnpm --dir packages/core run check-types` → only the 14 pre-existing legacy
-  missing-module errors; no `calc/formulation/model` errors.
+  `calc/validation/business-input`). These failures are unrelated to Phase 11/12.
+- `pnpm --dir packages/core run check-types` → only pre-existing legacy
+  missing-module errors; no `calc/formulation/model` or validation errors.
 - `pnpm --dir packages/core run test:types` → same pre-existing legacy errors;
   no new test-file errors.
-- Targeted formulation build (`tsup calc/formulation/index.ts --format esm --dts`)
-  → 424.44 KB ESM / 90.14 KB declarations, success.
+- Targeted formulation build (`tsup calc/formulation/index.ts --format esm,cjs
+  --dts`) → 485.89 KB ESM / 93.33 KB declarations, success.
 - `pnpm --dir packages/core workflow:audit` → PASS (0/0/0).
 - `pnpm data:check` / `pnpm data:validate` → PASS.
-- Bazel: `bazel build //packages/core:vitest //packages/core:pkg` → success.
-  `bazel test //packages/core:vitest` → 1795 passed; the target fails only on the
-  same 5 pre-existing legacy test files with missing modules (unrelated to
-  Phase 11).
+- Bazel: not rerun for this increment; new files are covered by the existing
+  `calc/**/*.ts` and `test/**/*.test.ts` globs, and the full Vitest suite passes.
+  The pre-existing legacy test-module failures remain.
 - Prettier clean on changed/new files; `git diff --check` clean.
 
 **Limitations / blockers:**
 
-- Q7/D6 remain undecided; no production objective policy is approved. The phase
+- Q7/D6 remain undecided; no production objective policy is approved. Phase 11
   stays BLOCKED until an explicit feasibility approval or a cost contract/source
   is provided.
 - No cost/price/currency contract exists in the engine or `data/horse`; a cost
   objective without an explicit contract is blocked.
 - `MISSING_PRICE_CONVERSION` and `UNSUPPORTED_OBJECTIVE_TYPE` are registered for
   future/runtime cases but are not emitted by the current fail-closed path.
-- No solver, no solver-specific matrices, no solution values, no global feasibility
-  analysis, and no Phase 12 work.
+- No solver, no solver-specific matrices, no solution values, and no
+  feasibility/optimality proof. Phase 12 proves infeasibility only; it never
+  proves feasibility, boundedness of the region in general, or optimality.
 
-**Phase 12 handoff:** the assembled model contract, objective policy/units, stable
-IDs, explicit bounds, provenance/diagnostics, and the unresolved Q7/cost-contract
-status are provided above and in
+## 8. Phase 12 — pre-solve validation (implemented)
+
+`validateFormulationModel(model)` accepts an assembled `FormulationModel` and
+returns `ok`/`valid`/`model`/`diagnostics`/`blocking`/`warnings`/`analysis`. It
+runs structural validation first; on blocking structural errors it skips analysis
+and returns `model: null`. Otherwise it runs exact rational interval analysis:
+
+- `tightenBounds` derives upper bounds from finite constraint upper bounds and
+  non-negative coefficients, iterating to a fixed point; negative coefficients do
+  not tighten.
+- `constraintRange` computes safe min/max over the tightened box; a variable
+  lower greater than its tightened upper, or a constraint whose min exceeds its
+  upper or max falls below its lower, proves infeasibility.
+- `analyzeFeasibility` returns only `"proven-infeasible"` or `"unknown"`; it never
+  returns `"proven-feasible"`. Unknown feasibility still yields success.
+- `analyzeObjective` reports `"bounded"`, `"unbounded"`, or `"unknown"` with
+  side/direction-specific `boundedForDirection`; unboundedness is a warning.
+- `MODEL_INFEASIBLE_PROVEN` is added to `BLOCKING_CODES` and makes the result
+  `ok:false`, `valid:false`, `model:null`. `OBJECTIVE_UNBOUNDED` is a warning.
+- Validation does not mutate or freeze the input; on success it returns the same
+  model reference. No new IDs/timestamps/solver metadata/solution values.
+
+Full behavior contracts and evidence:
+`docs/engine/phases/phase-12-pre-solve-validation.md`.
+
+**Phase 11/12 handoff:** the assembled model contract, objective policy/units,
+stable IDs, explicit bounds, provenance/diagnostics, and the unresolved
+Q7/cost-contract status are provided above and in
 `docs/engine/phases/phase-11-objective-model-assembly.md`. Phase 12 owns global
-pre-solve feasibility, not structural validity.
+pre-solve feasibility analysis, not structural validity. Phase 11 remains BLOCKED
+on Q7/D6 for an executable production objective; Phase 12 is COMPLETE.

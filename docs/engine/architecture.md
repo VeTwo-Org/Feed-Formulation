@@ -150,6 +150,10 @@ flowchart LR
   `CostObjectiveContract`, `ObjectiveInput`, `ModelAssemblyInput`,
   `ModelAssemblySuccess/Failure/Result`; `resolveObjective()` and
   `assembleFormulationModel()`.
+- Phase 12 — solver-independent pre-solve validation:
+  `validateFormulationModel()`, `PreSolveAnalysis`, `PreSolveFeasibility`,
+  `PreSolveObjectiveAnalysis`, and the exact rational/analysis internals; no
+  solver, solution, or optimality claim.
 
 ## Phase 10 constraint layer
 
@@ -173,6 +177,20 @@ converts to DM, or mutates inputs. Fixed constraint order is
 `[dfi-total, cp-daily-total, de-daily-total]`; objective terms follow variable order.
 The objective policy remains a product decision (Q7/D6): missing/undecided and
 cost-without-contract are blocked, and feasibility-only requires explicit approval.
+Phase 11 remains BLOCKED on Q7/D6 for an executable production objective.
+
+## Phase 12 pre-solve validation layer
+
+`calc/formulation/model/validation/` adds `validateFormulationModel()` over an
+assembled `FormulationModel`. It validates structure, tightens upper bounds with
+exact rational arithmetic, proves infeasibility only from an exact contradiction,
+and reports objective boundedness without claiming feasibility or optimality.
+Unknown feasibility remains success; `MODEL_INFEASIBLE_PROVEN` is blocking and
+`OBJECTIVE_UNBOUNDED` is a non-blocking warning. Validation never mutates or
+freezes the input, never invokes a solver, and returns the same model reference
+on success. It does not construct a solver matrix or solution. Phase 12 is
+COMPLETE and does not require Q7 for structural/feasibility analysis; Phase 11
+still requires Q7/D6 for an executable production objective.
 
 ## Legacy isolation
 
