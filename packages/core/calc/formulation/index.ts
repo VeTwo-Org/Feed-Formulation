@@ -199,3 +199,21 @@ export type {
 } from "./normalization";
 
 export { normalizeFormulationRequest } from "./normalization";
+
+// -----------------------------------------------------------------------------
+// Phase 07 — Nutrient coefficient generation
+// -----------------------------------------------------------------------------
+
+export type {
+  CoefficientBasis,
+  CoefficientQuantityBasis,
+  FeedNutrientCoefficients,
+  NutrientCoefficient,
+  NutrientCoefficientGenerationFailure,
+  NutrientCoefficientGenerationMetadata,
+  NutrientCoefficientGenerationResult,
+  NutrientCoefficientGenerationSuccess,
+  NutrientId,
+} from "./coefficients";
+
+export { generateNutrientCoefficients } from "./coefficients";
