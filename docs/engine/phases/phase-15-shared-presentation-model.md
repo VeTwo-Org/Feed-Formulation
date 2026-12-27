@@ -1,6 +1,6 @@
 # Formulation Engine — Phase 15 Shared Presentation Model
 
-**Status:** COMPLETE for the shared presentation model, lightweight consumer demonstrations, and documentation. Phase 16 is not implemented. Phase 11 remains BLOCKED on Q7/D6 for an executable production objective; production default execution remains blocked.
+**Status:** COMPLETE for the shared presentation model, lightweight consumer demonstrations, and documentation. Phase 16 is complete for verification-only end-to-end verification. Phase 11 remains BLOCKED on Q7/D6 for an executable production objective; production default execution remains blocked.
 
 ## Implemented
 
@@ -67,7 +67,7 @@ Added `packages/core/test/formulation/presentation/presentation.test.ts` (14 tes
 
 ## Limitations
 
-- Phase 15 does not implement Phase 16 end-to-end CLI/web/PDF rendering or a new design system.
+- Phase 15 itself does not implement Phase 16 end-to-end CLI/web/PDF rendering or a new design system; Phase 16 adds verification-only tests for the existing presentation and full real-engine chain, not a renderer.
 - No production default objective/execution; Q7/D6 remains pending.
 - No production cost/price/currency contract; cost is limited to explicit Phase 14 cost objectives and test-only fixtures.
 - Constraint metadata without an original model is explicitly partial for CP/DE bounds/policies.
@@ -75,4 +75,4 @@ Added `packages/core/test/formulation/presentation/presentation.test.ts` (14 tes
 
 ## Phase 16 handoff
 
-Phase 16 can consume `FormulationPresentation` directly: documented table contracts, raw/display separation, locale/rounding policy, missing/partial behavior, failure table-free rendering, and the plain-text/HTML consumption examples. Remaining work is the final end-to-end CLI/web/PDF integration, not another presentation model.
+Phase 16 consumed `FormulationPresentation` directly and added verification-only end-to-end coverage: `packages/core/test/formulation/e2e/` (7 test files / 27 tests) chains the real pipeline through presentation, including synthetic optima, DFI boundaries, the real 500 kg horse scenario, DM/as-fed boundaries, negative/infeasible/corrupted cases, presentation consistency, and legacy isolation. See `phase-16-end-to-end-verification.md`. Remaining work for production is an explicit Q7/D6 objective/price contract and a separate production CLI/web/PDF rendering phase, not another presentation model.

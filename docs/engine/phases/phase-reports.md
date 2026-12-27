@@ -478,11 +478,7 @@ conversion or zero-filling. Bazel was not rerun for this increment; new files ar
 covered by existing globs and the full Vitest suite passes, with the same
 pre-existing legacy test failures.
 
-**Next phase:** Phase 13 is COMPLETE for adapter/contract/real-backend
-integration; production default execution remains BLOCKED on Q7/D6. Phase 14
-is complete for solver-independent reconstruction/verification; Phase 15/16 are
-not implemented. Phase 11 remains BLOCKED on Q7/D6; complete it only after an
-explicit objective decision, passing gates, and documentation synchronization.
+**Next phase:** Current cumulative status: Phase 13 is COMPLETE for adapter/contract/real-backend integration; production default execution remains BLOCKED on Q7/D6. Phase 14 is complete for solver-independent reconstruction/verification; Phase 15 is complete for its scope; Phase 16 is complete for verification-only end-to-end verification. Phase 11 remains BLOCKED on Q7/D6; production default execution requires an explicit objective decision and a separate plan.
 
 ## Formulation Engine — Phase 13 (2026-12-26)
 
@@ -490,7 +486,8 @@ explicit objective decision, passing gates, and documentation synchronization.
 verification, real HiGHS integration, and tests/documentation. Production
 default execution remains BLOCKED on Q7/D6; Phase 11 remains BLOCKED for an
 executable production objective; Phase 14 is complete for
-reconstruction/verification; Phase 15/16 are not implemented.
+reconstruction/verification; Phase 15 is complete for its scope; Phase 16 is
+complete for verification-only end-to-end verification.
 
 Adds `calc/formulation/solver/{types,translator,highsBackend,verification,solve,index}.ts`
 and public exports through the existing `"./formulation"` subpath. It owns
@@ -524,21 +521,24 @@ legacy suite failures; new files are covered by existing globs.
 
 **Limitations:** Phase 13 itself performs no solution reconstruction/feed
 quantities/nutrient totals/presentation; Phase 14 separately implements
-reconstruction/verification for its scope. No Phase 15/16 behavior; no
+reconstruction/verification for its scope, Phase 15 adds the shared presentation
+model, and Phase 16 adds verification-only end-to-end coverage. No Phase 14/15/16
+behavior is part of Phase 13 itself; no
 production default objective/execution until
 Q7/D6; alternate optima not asserted by quantity; no DM conversion/rounding/
 clamping/zero-filling; no solver metadata in the model; no feasibility/optimality
 proof beyond the verified optimal result and Phase 12 infeasibility-only analysis.
 
-**Next phase:** Stop after Phase 14. Phase 14 is complete for solver-independent
-reconstruction/verification; Phase 15/16 are not implemented. Phase 11 remains
-BLOCKED on Q7/D6; Phase 15/16 require that decision plus a separate plan. The
-Phase 12 report's "stop after Phase 12" is superseded by this Phase 13 entry
-for Phase 13's scope; Phase 12 behavior is unchanged.
+**Next phase:** Current cumulative status: Phase 14 is complete for solver-independent
+reconstruction/verification; Phase 15 is complete for its scope; Phase 16 is complete
+for verification-only end-to-end verification. Phase 11 remains
+BLOCKED on Q7/D6; production default execution requires an explicit objective
+decision plus a separate plan. The Phase 12 report's "stop after Phase 12" is
+superseded by this Phase 13 entry for Phase 13's scope; Phase 12 behavior is unchanged.
 
 ## Formulation Engine — Phase 14 (2026-12-26)
 
-**Status:** COMPLETE for the solver-independent reconstruction scope (implementation, tests, documentation, and targeted/full verification below). Phase 11 remains BLOCKED on Q7/D6; production default execution remains blocked. Phase 14 is complete; Phase 15 is complete for its scope; Phase 16 is not implemented.
+**Status:** COMPLETE for the solver-independent reconstruction scope (implementation, tests, documentation, and targeted/full verification below). Phase 11 remains BLOCKED on Q7/D6; production default execution remains blocked. Phase 14 is complete; Phase 15 is complete for its scope; Phase 16 is complete for verification-only end-to-end verification.
 
 **Implementation:** `calc/formulation/resultReconstruction/{types,canonical,mapping,quantities,objective,verification,reconstruct,index}.ts`; public exports through the existing `"./formulation"` subpath. Adds `computeModelFingerprint` and `reconstructSolverResult`, a required explicit numerical verification policy, as-fed/DM output, model-derived CP/DE contributions, feasibility/cost objective reconstruction, independent constraint/objective/total/DM verification, canonical content fingerprints, atomic frozen results, and 7 new fatal/error codes registered in `BLOCKING_CODES`. No new dependency, solver rerun, objective decision, DM-basis solver model, presentation, or Phase 11/12/13 contract change.
 
@@ -548,11 +548,11 @@ for Phase 13's scope; Phase 12 behavior is unchanged.
 
 **Limitations:** no solver rerun/solver metadata/Phase 16; Phase 15 presentation is separate; no production default objective/execution until Q7/D6; no optimality claim beyond the verified optimal result; canonical model is as-fed-only; DM solver models out of scope; no rounding/clamping/zero-filling/partial totals; source limestone DM `0` blocks real 500 kg DM output rather than being defaulted.
 
-**Next phase:** Phase 15 — shared presentation model (COMPLETE for its scope). Phase 16 is not implemented. Phase 11 remains BLOCKED on Q7/D6; complete it only after an explicit objective decision, passing gates, and documentation synchronization.
+**Next phase:** Phase 15 — shared presentation model (COMPLETE for its scope), then Phase 16 — verification-only end-to-end verification (COMPLETE). Phase 11 remains BLOCKED on Q7/D6; complete it only after an explicit objective decision, passing gates, and documentation synchronization. Phase 14 and Phase 16 do not choose/default a production objective.
 
 ## Formulation Engine — Phase 15 (2026-12-26)
 
-**Status:** COMPLETE for the shared deterministic presentation model, lightweight consumer demonstrations, and documentation. Phase 16 is not implemented. Phase 11 remains BLOCKED on Q7/D6 for an executable production objective; production default execution remains blocked.
+**Status:** COMPLETE for the shared deterministic presentation model, lightweight consumer demonstrations, and documentation. Phase 16 is complete for verification-only end-to-end verification. Phase 11 remains BLOCKED on Q7/D6 for an executable production objective; production default execution remains blocked.
 
 **Implementation:** `calc/formulation/presentation/{types,formatting,presentation,index}.ts`; public exports through the existing `"./formulation"` subpath. Adds `buildFormulationPresentation(outcome, options?)` returning a discriminated `FormulationPresentation`: accepted-only formulation with raw/display values, stable identities, totals/DFI/cost, constraint review, verification, diagnostics/warnings, and metadata; or a table-free failure with status, `FailureReason`, summary, solver outcome, optional verification/fingerprint/related constraint IDs, and diagnostics/warnings. Options make locale, rounding, currency display, unavailable text, zero-row/identifier/diagnostic/constraint/objective visibility, verification-status display, and residual display explicit. No new package/subpath/runtime dependency, solver rerun, objective decision, model-field change, scientific calculation, or legacy code reuse.
 
@@ -562,4 +562,16 @@ for Phase 13's scope; Phase 12 behavior is unchanged.
 
 **Limitations:** no Phase 16 end-to-end CLI/web/PDF rendering or new design system; no production default objective/execution; no production cost/price/currency contract; constraint metadata without an original model is explicitly partial for CP/DE bounds/policies; no solver metadata/generated IDs/timestamps/solver rerun/nutrient recalculation.
 
-**Next phase:** Stop after Phase 15. Phase 16 remains not implemented; Phase 11 remains BLOCKED on Q7/D6; complete Phase 11 only after an explicit objective decision, passing gates, and documentation synchronization. Phase 15 does not choose/default a production objective.
+**Next phase:** Phase 16 — verification-only end-to-end verification (COMPLETE). Phase 11 remains BLOCKED on Q7/D6; complete Phase 11 only after an explicit objective decision, passing gates, and documentation synchronization. Phase 15 does not choose/default a production objective.
+
+## Formulation Engine — Phase 16 (2026-12-26)
+
+**Status:** COMPLETE — GO for verification-only. The new formulation engine's real pipeline was verified from request assembly through presentation using real stage functions, synthetic hand-calculated fixtures, the real 500 kg horse scenario with real HiGHS, negative/infeasible/corrupted cases, DM/as-fed boundary behavior, presentation consistency, and legacy isolation. Phase 11 remains BLOCKED on Q7/D6 for an executable production objective; production default execution remains blocked. No production source, formula, data, public API, or scientific calculation was changed in Phase 16.
+
+**Implemented:** `packages/core/test/formulation/e2e/` with `e2e-helpers.ts`, `synthetic-optimum.test.ts`, `dfi-boundaries.test.ts`, `real-horse.test.ts`, `units-bases.test.ts`, `negative-infeasible.test.ts`, `presentation-consistency.test.ts`, and `legacy-isolation.test.ts`. The helper chains the real request assembly, validation, normalization, coefficients, decision variables, DFI/CP/DE constraints, model assembly, pre-solve validation, real HiGHS/fake backend solving, reconstruction, and presentation. `docs/engine/phases/phase-16-end-to-end-verification.md` is the standalone report.
+
+**Real/synthetic evidence:** synthetic unique optimum A6/B4 with CP 1400, DE 24, DFI 10, test-only cost 14; CP-limited and DE-limited 6/4 solutions with the expected binding residual and slack; multiple-optima case does not assert a split; DFI lower/upper boundaries at 4/10 with residuals ≈ 0; real 500 kg `adult_average` feasibility solve with 3 variables/3 constraints, DFI 7.5–10, CP ≥ 630, DE ≥ 16.7, all constraints verified, independent CP/DE recomputation, missing cost/DM explicit, feasibility-only objective correctly not least-cost. Missing DM still solves for as-fed; explicit `kgDMPerDay` rejects `UNSUPPORTED_QUANTITY_BASIS`; DM-basis feed rejects `NORMALIZATION_BASIS_CONFLICT`; 80% DM fixture arithmetic is checked without claiming engine DM conversion. Negative cases cover proven infeasibility, controlled infeasible backend, corrupted results (negative/NaN/Inf/missing variable/constraint/objective), timeout/unbounded, duplicate IDs, missing CP observations, failed adapter, malformed models, empty selection, unresolved classification, unsupported units/species, and invalid status (`UPSTREAM_STATUS_FAILURE`). Presentation tests independently reconcile rows/totals/objective/constraints, separate raw/display rounding, and preserve/hide zero rows. Legacy isolation uses runtime mocks and a transitive TypeScript dependency-graph BFS (madge-compatible) with forbidden legacy patterns plus a smoke solve.
+
+**Verification:** `test/formulation/e2e` 7 files / 27 tests PASS; full formulation 74 files / 873 tests PASS; full core `vitest run` 100/105 files and 1937/1937 tests pass with 5 pre-existing legacy missing-module suites failing to load; `workflow:audit` PASS 0/0/0; `data:check`/`data:validate` PASS; Prettier clean on E2E files; targeted formulation build succeeds. Full core typecheck/test:types and full package build still exit with only pre-existing legacy missing-module errors; full build is blocked by the same pre-existing deletions. `git diff --check` has only a pre-existing `styles/globals.css` blank-line-at-EOF issue. Bazel build PASS; Bazel test 100/105 files and 1937/1937 tests pass with the same 5 pre-existing legacy missing-module suites; targeted formulation build ESM `604.07 KB` / CJS `608.71 KB` / DTS `114.98 KB`.
+
+**Limitations:** no production objective/execution; Q7/D6 remains pending; no production CLI/web/PDF renderer; no DM conversion (as-fed canonical, explicit DM basis rejected, missing DM not defaulted); no Phase 11 completion; full core/build clean summaries are blocked by pre-existing legacy missing modules. No commit/stage/push/merge/reset/stash.
