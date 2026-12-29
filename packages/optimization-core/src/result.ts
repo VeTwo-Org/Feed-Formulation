@@ -1,4 +1,12 @@
-export type SolveStatus = "optimal"|"feasible"|"infeasible"|"unbounded"|"infeasible_or_unbounded"|"time_limit"|"error"|"unknown";
+export type SolveStatus =
+  | 'optimal'
+  | 'feasible'
+  | 'infeasible'
+  | 'unbounded'
+  | 'infeasible_or_unbounded'
+  | 'time_limit'
+  | 'error'
+  | 'unknown';
 
 export interface SolveResult {
   status: SolveStatus;

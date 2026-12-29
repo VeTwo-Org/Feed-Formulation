@@ -40,6 +40,7 @@ Public API (`packages/core/calc/animal-status/displayNames.ts`, re-exported from
   label is passed where a canonical ID is required (calculation boundary guard).
 
 Build wiring:
+
 - `packages/core/tsup.config.ts` — added `calc/animal-status/index.ts` entry.
 - `packages/core/package.json` — added `"./animal-status"` subpath export
   (types/import/default → `dist/animal-status/index.*`).
@@ -51,15 +52,15 @@ parse error (documented out of scope; affects all subpath exports equally).
 
 ## Species with / without selectable statuses
 
-| Species | Selectable statuses | Notes |
-|---|---|---|
-| Horse | 37 | full resolver + requirements |
-| Rabbit | 4 | top-level categories |
-| Goat | 7 | `goat_requirements` + `additional_requirements` |
-| Sheep | 17 | `.requirements` only; concentration view excluded |
-| Dairy | 2 | weight-keyed |
-| Beef | 0 | no explicit status IDs; no selector rendered |
-| Poultry | 0 | empty `requirements.json`; no selector rendered |
+| Species | Selectable statuses | Notes                                             |
+| ------- | ------------------- | ------------------------------------------------- |
+| Horse   | 37                  | full resolver + requirements                      |
+| Rabbit  | 4                   | top-level categories                              |
+| Goat    | 7                   | `goat_requirements` + `additional_requirements`   |
+| Sheep   | 17                  | `.requirements` only; concentration view excluded |
+| Dairy   | 2                   | weight-keyed                                      |
+| Beef    | 0                   | no explicit status IDs; no selector rendered      |
+| Poultry | 0                   | empty `requirements.json`; no selector rendered   |
 
 ## Calculation boundaries preserved
 
@@ -77,43 +78,43 @@ parse error (documented out of scope; affects all subpath exports equally).
 ## Example (visible label vs submitted ID)
 
 ```ts
-const options = getStatusOptions("horse");
+const options = getStatusOptions('horse');
 // [{ value: "growing_4m", label: "Growing (4 Months)" }, ...]
 
 // UI renders: <option value="growing_4m">Growing (4 Months)</option>
 // Submission/persistence/calculation uses: "growing_4m" (the canonical ID)
 // Never: "Growing (4 Months)" (the label)
 
-const label = getStatusLabel("horse", "growing_4m"); // "Growing (4 Months)"
-assertCanonicalStatusId("horse", "growing_4m");      // OK
-assertCanonicalStatusId("horse", "Growing (4 Months)"); // throws (label ≠ ID)
+const label = getStatusLabel('horse', 'growing_4m'); // "Growing (4 Months)"
+assertCanonicalStatusId('horse', 'growing_4m'); // OK
+assertCanonicalStatusId('horse', 'Growing (4 Months)'); // throws (label ≠ ID)
 ```
 
 ## Files changed
 
-| File | Change |
-|---|---|
-| `packages/core/calc/animal-status/displayNames.ts` | NEW — shared display-name adapter |
-| `packages/core/calc/animal-status/index.ts` | re-export adapter + `AnimalStatusOption` type |
-| `packages/core/tsup.config.ts` | added `calc/animal-status/index.ts` entry |
-| `packages/core/package.json` | added `"./animal-status"` subpath export |
-| `packages/core/test/animal-status-display-names.test.ts` | NEW — 29 tests (all 8 criteria) |
+| File                                                     | Change                                        |
+| -------------------------------------------------------- | --------------------------------------------- |
+| `packages/core/calc/animal-status/displayNames.ts`       | NEW — shared display-name adapter             |
+| `packages/core/calc/animal-status/index.ts`              | re-export adapter + `AnimalStatusOption` type |
+| `packages/core/tsup.config.ts`                           | added `calc/animal-status/index.ts` entry     |
+| `packages/core/package.json`                             | added `"./animal-status"` subpath export      |
+| `packages/core/test/animal-status-display-names.test.ts` | NEW — 29 tests (all 8 criteria)               |
 
 No generated data files, scientific sources, schemas, or APIs modified.
 
 ## Tests executed (all green)
 
-| Gate | Result |
-|---|---|
-| core `test` (incl. new file) | 1067/1067 pass (28 files) |
-| new `animal-status-display-names.test.ts` | 29/29 pass |
-| core `check-types` | PASS |
-| `workflow:audit` | PASS (0 ERROR / 0 WARNING / 0 INFO) |
-| `pnpm data:validate` | PASS (7 species) |
-| `pnpm data:test` | 317/317 pass |
-| `pnpm data:check` | PASS (packages synchronized) |
-| `git diff --check` | clean |
-| Prettier on changed files | clean |
+| Gate                                      | Result                              |
+| ----------------------------------------- | ----------------------------------- |
+| core `test` (incl. new file)              | 1067/1067 pass (28 files)           |
+| new `animal-status-display-names.test.ts` | 29/29 pass                          |
+| core `check-types`                        | PASS                                |
+| `workflow:audit`                          | PASS (0 ERROR / 0 WARNING / 0 INFO) |
+| `pnpm data:validate`                      | PASS (7 species)                    |
+| `pnpm data:test`                          | 317/317 pass                        |
+| `pnpm data:check`                         | PASS (packages synchronized)        |
+| `git diff --check`                        | clean                               |
+| Prettier on changed files                 | clean                               |
 
 ## Pre-existing / out-of-scope (not caused by Task 03)
 
@@ -123,7 +124,7 @@ No generated data files, scientific sources, schemas, or APIs modified.
   `animal-status` succeeds; `check-types`/tests green.
 - `bazel build //...` node_modules symlink parse error — pre-existing,
   unrelated; targeted vitest targets build/pass.
-- 33 core `format:check` files (trace/*, docs/educational/*, etc.) —
+- 33 core `format:check` files (trace/_, docs/educational/_, etc.) —
   pre-existing, unmodified, not Task 03 files.
 - Two `Needs review` labels (goat `milk_production_per_kg`, dairy
   `maintenance_plus_last_2_months_gestation`) retain Task 02 fallback labels

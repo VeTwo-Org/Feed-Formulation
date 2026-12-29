@@ -1,10 +1,10 @@
-"use client";
+'use client';
 
-import { useEffect, useRef, type ReactNode } from "react";
-import { TransitionRouter } from "next-transition-router";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useSmoothScroll } from "@/components/hooks/use-smooth-scroll";
+import { useEffect, useRef, type ReactNode } from 'react';
+import { TransitionRouter } from 'next-transition-router';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useSmoothScroll } from '@/components/hooks/use-smooth-scroll';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -72,15 +72,15 @@ export function PageTransition({ children }: { children: ReactNode }) {
       timelineRef.current = null;
       if (page) {
         gsap.killTweensOf(page);
-        gsap.set(page, { clearProps: "transform,opacity" });
+        gsap.set(page, { clearProps: 'transform,opacity' });
       }
       if (overlay) {
         gsap.killTweensOf(overlay);
-        gsap.set(overlay, { clearProps: "all" });
+        gsap.set(overlay, { clearProps: 'all' });
       }
       if (line) {
         gsap.killTweensOf(line);
-        gsap.set(line, { clearProps: "transform" });
+        gsap.set(line, { clearProps: 'transform' });
       }
       // Never leave the rail stopped if we are torn down mid-transition.
       scroll.start();
@@ -95,8 +95,9 @@ export function PageTransition({ children }: { children: ReactNode }) {
     const overlay = overlayRef.current;
     if (overlay) {
       gsap.set(overlay, {
-        visibility: "visible",
-        pointerEvents: "auto",
+        visibility: 'visible',
+        pointerEvents: 'auto',
+        willChange: 'opacity',
       });
     }
     const line = lineRef.current;
@@ -109,15 +110,15 @@ export function PageTransition({ children }: { children: ReactNode }) {
       {
         autoAlpha: 1,
         duration: TRANSITION_TIMES.exit * 0.75,
-        ease: "power1.out",
+        ease: 'power1.out',
       },
-      0,
+      0
     )
       .fromTo(
         line,
         { scaleX: 0 },
-        { scaleX: 1, duration: TRANSITION_TIMES.exit, ease: "power2.inOut" },
-        0,
+        { scaleX: 1, duration: TRANSITION_TIMES.exit, ease: 'power2.inOut' },
+        0
       )
       .to(
         pageRef.current,
@@ -125,9 +126,9 @@ export function PageTransition({ children }: { children: ReactNode }) {
           opacity: 0,
           y: -10,
           duration: TRANSITION_TIMES.exit * 0.8,
-          ease: "power1.in",
+          ease: 'power1.in',
         },
-        0.04,
+        0.04
       );
     return tl;
   };
@@ -135,12 +136,12 @@ export function PageTransition({ children }: { children: ReactNode }) {
   const createEnterTimeline = (complete: () => void): GsapTimeline => {
     const tl = gsap.timeline({ onComplete: complete });
     timelineRef.current = tl;
-    gsap.set(pageRef.current, { opacity: 0, y: 14 });
+    gsap.set(pageRef.current, { opacity: 0, y: 14, willChange: 'transform, opacity' });
     tl.fromTo(
       lineRef.current,
       { scaleX: 1 },
-      { scaleX: 0, duration: TRANSITION_TIMES.exit, ease: "power2.out" },
-      0,
+      { scaleX: 0, duration: TRANSITION_TIMES.exit, ease: 'power2.out' },
+      0
     )
       .to(
         pageRef.current,
@@ -148,31 +149,26 @@ export function PageTransition({ children }: { children: ReactNode }) {
           opacity: 1,
           y: 0,
           duration: TRANSITION_TIMES.enter * 0.65,
-          ease: "power2.out",
+          ease: 'power2.out',
         },
-        0.1,
+        0.1
       )
       .to(
         overlayRef.current,
         {
           autoAlpha: 0,
           duration: TRANSITION_TIMES.enter * 0.5,
-          ease: "power1.in",
+          ease: 'power1.in',
         },
-        0.18,
+        0.18
       );
     return tl;
   };
 
-  const runTransition = async (
-    isExit: boolean,
-    next: () => void,
-  ): Promise<void> => {
+  const runTransition = async (isExit: boolean, next: () => void): Promise<void> => {
     // Reduced motion (checked live at invocation): instant navigation, no
     // decorations, no delay. Also guards a missing container (SSR edge).
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced || !pageRef.current || !overlayRef.current) {
       return next();
     }
@@ -200,7 +196,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
     }
 
     // ENTER: the new page is mounted (but hidden under the surface).
-    gsap.set(pageRef.current, { pointerEvents: "none" });
+    gsap.set(pageRef.current, { pointerEvents: 'none' });
     await new Promise<void>((resolve) => {
       const tl = createEnterTimeline(() => {
         // Re-calibrate scroll-driven animation: layout changed with the route.
@@ -211,10 +207,10 @@ export function PageTransition({ children }: { children: ReactNode }) {
       timelineRef.current = tl;
     });
     // Restore interaction only after the reveal settles.
-    gsap.set(pageRef.current, { clearProps: "pointer-events" });
+    gsap.set(pageRef.current, { clearProps: 'pointer-events' });
     gsap.set(overlayRef.current, {
-      visibility: "hidden",
-      pointerEvents: "none",
+      visibility: 'hidden',
+      pointerEvents: 'none',
     });
     scroll.start(); // resume user scrolling (no-op when smooth-scroll inactive)
     next();

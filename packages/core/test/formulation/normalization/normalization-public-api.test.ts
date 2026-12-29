@@ -22,7 +22,9 @@ describe("Phase 06 public API", () => {
     const result = normalizeFormulationRequest(real500Request());
     expectTypeOf(result).toEqualTypeOf<FormulationNormalizationResult>();
     if (result.ok) {
-      expectTypeOf(result.normalized).toEqualTypeOf<NormalizedFormulationInput>();
+      expectTypeOf(
+        result.normalized,
+      ).toEqualTypeOf<NormalizedFormulationInput>();
       expect(result.blocking).toEqual([]);
     } else {
       expectTypeOf(result.normalized).toEqualTypeOf<null>();
@@ -48,7 +50,9 @@ describe("Phase 06 public API", () => {
       "traceability",
     ]);
     for (const key of keys) {
-      expect(key.toLowerCase()).not.toMatch(/objective|solver|lp|model|cost|default/);
+      expect(key.toLowerCase()).not.toMatch(
+        /objective|solver|lp|model|cost|default/,
+      );
     }
   });
 

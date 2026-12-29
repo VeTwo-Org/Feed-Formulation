@@ -136,7 +136,7 @@ only.
 
 - `validateBusinessInput` stages: structure → animal → feed eligibility;
   output `{species, statusId, parameters, eligibleFeeds, disabledFeeds,
-  feedResults}`.
+feedResults}`.
 - `validateAnimalInput` never throws for ordinary invalid input; returns typed
   result.
 - `getStatusInputRequirements` returns `null` outside supported species.
@@ -181,15 +181,15 @@ Location: `packages/workflow-learning/`.
 
 ## 12. Canonical Data & Generated Packages (current state)
 
-| Species | Feeds resolved | Feed constraints | Requirements | Display names | Consumption | Minerals limits | Other |
-|---------|----------------|------------------|--------------|---------------|-------------|-----------------|-------|
-| Horse | 41 local | 41 | weights 200–900 (7 roots), 37 status entries at 500 | 37 | 37 entries | present (2 minerals) | diet-proportion 41, dry-matter-basis, horse-unit |
-| Dairy | 66 shared | 66 | 2 roots | 2 | — | — | dry-matter-intake, lactation (2), milk-production (6), dairy-unit |
-| Beef | 66 shared | 66 | 2 roots | 0 | — | — | beef-unit |
-| Sheep | 66 shared | 66 | roots `requirements`, `concentrationsPercent` | 17 | — | — | sheep-unit |
-| Goat | 66 shared | 66 | roots `goat_requirements`, `additional_requirements` | 7 | — | — | goat-unit |
-| Rabbit | 66 shared | 66 | 4 roots | 4 | — | — | rabbit-unit |
-| Poultry | **0** | 66 keys (effectively empty) | **empty `{}`** | 0 | — | — | units only |
+| Species | Feeds resolved | Feed constraints            | Requirements                                         | Display names | Consumption | Minerals limits      | Other                                                             |
+| ------- | -------------- | --------------------------- | ---------------------------------------------------- | ------------- | ----------- | -------------------- | ----------------------------------------------------------------- |
+| Horse   | 41 local       | 41                          | weights 200–900 (7 roots), 37 status entries at 500  | 37            | 37 entries  | present (2 minerals) | diet-proportion 41, dry-matter-basis, horse-unit                  |
+| Dairy   | 66 shared      | 66                          | 2 roots                                              | 2             | —           | —                    | dry-matter-intake, lactation (2), milk-production (6), dairy-unit |
+| Beef    | 66 shared      | 66                          | 2 roots                                              | 0             | —           | —                    | beef-unit                                                         |
+| Sheep   | 66 shared      | 66                          | roots `requirements`, `concentrationsPercent`        | 17            | —           | —                    | sheep-unit                                                        |
+| Goat    | 66 shared      | 66                          | roots `goat_requirements`, `additional_requirements` | 7             | —           | —                    | goat-unit                                                         |
+| Rabbit  | 66 shared      | 66                          | 4 roots                                              | 4             | —           | —                    | rabbit-unit                                                       |
+| Poultry | **0**          | 66 keys (effectively empty) | **empty `{}`**                                       | 0             | —           | —                    | units only                                                        |
 
 - `pnpm data:validate`, `pnpm data:check` pass; data is canonical and must not be
   edited by migration phases.

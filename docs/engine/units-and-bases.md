@@ -117,26 +117,28 @@ The horse adapter preserves both the original daily total and the resolver-repor
 
 ## Unresolved questions
 
-| Id  | Question                                                                                        | Owner/Source                   | Blocks                                         | Status                                                                           |
-| --- | ----------------------------------------------------------------------------------------------- | ------------------------------ | ---------------------------------------------- | -------------------------------------------------------------------------------- |
-| Q1  | Is horse DFI expressed as kg DM/day or kg as-fed/day in source?                                 | `data/horse/consumption.json`  | constraint construction                        | **RESOLVED** (% body weight → kg/day)                                            |
-| Q2  | Are horse CP/DE requirements daily totals or per-body-weight densities?                         | `data/horse/requirements.json` | constraint construction                        | **RESOLVED** (daily totals, g/day and Mcal/day)                                  |
-| Q3  | Are feed CP/DE values DM or as-fed basis?                                                       | `data/horse/feeds.json`        | normalization                                  | **RESOLVED** (as-fed)                                                            |
-| Q4  | Is feed dry matter a fraction (%) or absolute?                                                  | `data/horse/feeds.json`        | DM conversion                                  | **RESOLVED** (% of as-fed weight)                                                |
-| Q5  | Can Unit.basis (`@vetwo/units`) convert across the needed bases?                                | `@vetwo/units` docs            | conversion support                             | **RESOLVED** (yes, via `Quantity`)                                               |
-| Q6  | Does `@vetwo/nutrition-units` supply CP/DE/DFI conversion coefficients?                         | `@vetwo/nutrition-units` docs  | conversion support                             | **RESOLVED** (yes, via `BasisConverter`, `NutritionMath`, `CoefficientResolver`) |
-| Q7  | What objective policy (feasibility vs cost) applies to the executable objective/Phase 11 model? | product decision               | executable objective / Phase 11 model assembly | **PENDING** (product decision required)                                          |
+| Id  | Question                                                                                        | Owner/Source                   | Blocks                                         | Status                                                                                                                             |
+| --- | ----------------------------------------------------------------------------------------------- | ------------------------------ | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Q1  | Is horse DFI expressed as kg DM/day or kg as-fed/day in source?                                 | `data/horse/consumption.json`  | constraint construction                        | **RESOLVED** (% body weight → kg/day)                                                                                              |
+| Q2  | Are horse CP/DE requirements daily totals or per-body-weight densities?                         | `data/horse/requirements.json` | constraint construction                        | **RESOLVED** (daily totals, g/day and Mcal/day)                                                                                    |
+| Q3  | Are feed CP/DE values DM or as-fed basis?                                                       | `data/horse/feeds.json`        | normalization                                  | **RESOLVED** (as-fed)                                                                                                              |
+| Q4  | Is feed dry matter a fraction (%) or absolute?                                                  | `data/horse/feeds.json`        | DM conversion                                  | **RESOLVED** (% of as-fed weight)                                                                                                  |
+| Q5  | Can Unit.basis (`@vetwo/units`) convert across the needed bases?                                | `@vetwo/units` docs            | conversion support                             | **RESOLVED** (yes, via `Quantity`)                                                                                                 |
+| Q6  | Does `@vetwo/nutrition-units` supply CP/DE/DFI conversion coefficients?                         | `@vetwo/nutrition-units` docs  | conversion support                             | **RESOLVED** (yes, via `BasisConverter`, `NutritionMath`, `CoefficientResolver`)                                                   |
+| Q7  | What objective policy (feasibility vs cost) applies to the executable objective/Phase 11 model? | product decision               | executable objective / Phase 11 model assembly | **SCOPED DECISION (2026-12-27): feasibility-only for the first executable Horse web integration; least-cost deferred/unapproved.** |
 
-Contract definitions proceed regardless. Q1–Q6 are resolved; Q7 remains pending
-and blocks the executable production objective and Phase 11 model assembly.
-Phases 07–09 construct coefficients, decision variables, and the structural DFI
-constraint without choosing an objective; Phase 04 request assembly does not
-interpret or execute an objective. Phase 11 implements structural model assembly
-plus a fail-closed objective gate; it does not choose an objective. Phase 13
-implements the HiGHS adapter/result contract and real HiGHS integration for
-validated/test-only models, but does not choose/default a production objective;
-Q7/D6 still block production default execution and an executable production
-objective for Phase 11.
+Contract definitions proceed regardless. Q1–Q6 are resolved; Q7 has a scoped
+decision: feasibility-only is approved for the first executable Horse web
+integration, while least-cost/cost/price/currency remains deferred and
+unapproved. The feasibility-only web integration is executable; Phase 11
+remains blocked for a cost production objective. Phases 07–09 construct
+coefficients, decision variables, and the structural DFI constraint without
+choosing an objective; Phase 04 request assembly does not interpret or execute
+an objective. Phase 11 implements structural model assembly plus a fail-closed
+objective gate; it does not choose an objective. Phase 13 implements the HiGHS
+adapter/result contract and real HiGHS integration for validated/test-only
+models, but does not choose/default a production objective; cost remains
+blocked without an approved contract.
 
 ## Phase 04 — request assembly does not convert or assign units/bases
 
@@ -147,8 +149,9 @@ Settings are metadata only:
   a converted quantity and not a default. The assembler never converts feed
   values or DFI to the declared basis.
 - `objectivePolicy` (`feasibility`/`cost`/`undecided`) is metadata; it is not a
-  unit and is never interpreted or executed. Q7 remains pending for objective
-  construction.
+  unit and is never interpreted or executed. Q7 has a scoped decision:
+  feasibility-only for the first executable Horse web integration (2026-12-27);
+  least-cost remains deferred/unapproved.
 - Feed descriptors remain `%` CP, `Mcal/kg` DE, `%` DM as-fed; DFI bounds remain
   `kg/day` as-fed. No DM conversion is performed.
 - `Missing`/missing/ambiguous/unresolved units or bases remain unresolved and
@@ -164,10 +167,12 @@ Settings are metadata only:
   `horse-requirements-source-mapping.md` and this file.
 - Unit conversion algorithms NOT implemented in Phase 01 (referenced only);
   Phase 02 uses as-fed basis directly, avoiding DM conversion.
-- Q1–Q6 resolved against source data; Q7 pending product decision for the
-  executable production objective/Phase 11 model assembly; Phases 07–09 artifact
-  construction does not require Q7. Phase 13 adapter/contract/real-backend
-  integration is complete for validated/test-only models; production default
-  execution remains blocked on Q7/D6.
+- Q1–Q6 resolved against source data; Q7 has a scoped decision:
+  feasibility-only for the first executable Horse web integration (2026-12-27),
+  with least-cost deferred/unapproved. Phases 07–09 artifact construction does
+  not require an objective. Phase 13 adapter/contract/real-backend integration
+  is complete for validated/test-only models; the feasibility-only web
+  integration is executable, while a cost production objective remains blocked
+  without an approved contract.
 - Phase 04 preserves units/bases and treats settings/objective metadata as
   non-executable metadata; see `request-contract.md`.

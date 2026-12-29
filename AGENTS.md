@@ -10,7 +10,7 @@ Guidance for AI agents working in this repository.
   from the Root).
 - `packages/` — workspace packages and libraries (`@vetwo/feed-core` = core
   feed-formulation logic + the generated `@vetwo/feed-data-*` packages).
-  - `packages/core/calc/animal-condition/` — Animal Condition & Status module:
+  - Token governance: `docs/ui/token-governance-decision.md`, `docs/ui/phase-a-token-governance-report.md`; runtime flow `tokens/Color.css` → `tokens/tokens.css` → `styles/globals.css`; `pnpm tokens:check` / `pnpm tokens:test` gate in `verify:domain`.
     types, schema, resolver, public API. See
     `docs/workflows/animal-condition-and-status.md` for usage.
 - `packages/core/calc/animal-status/` — Unified, species-agnostic status
@@ -1644,3 +1644,441 @@ superseded for Phase 13's scope; Phase 12 behavior is unchanged.
 **Verification:** `test/formulation/e2e` 7 files / 27 tests PASS; full formulation 74 files / 873 tests PASS; full core `vitest run` 100/105 files and 1937/1937 tests pass with 5 pre-existing legacy missing-module suites failing to load; `workflow:audit` PASS 0/0/0; `data:check`/`data:validate` PASS; Prettier clean on E2E files; targeted formulation build succeeds. Full core typecheck/test:types and full package build still exit with only pre-existing legacy missing-module errors; full build is blocked by the same pre-existing deletions. `git diff --check` has only a pre-existing `styles/globals.css` blank-line-at-EOF issue. Bazel build PASS; Bazel test 100/105 files and 1937/1937 tests pass with the same 5 pre-existing legacy missing-module suites; targeted formulation build ESM `604.07 KB` / CJS `608.71 KB` / DTS `114.98 KB`.
 
 **Limitations:** no production objective/execution; Q7/D6 remains pending; no production CLI/web/PDF renderer; no DM conversion (as-fed canonical, explicit DM basis rejected, missing DM not defaulted); no Phase 11 completion; full core/build clean summaries are blocked by pre-existing legacy missing modules. No commit/stage/push/merge/reset/stash.
+
+## Formulation Table Web Integration — Task 01 (2026-12-27)
+
+**Status:** COMPLETE (audit only; no implementation).
+
+Audited `/Horse/formulation/start` and defined the web-to-engine integration contract without modifying scientific calculations, data, APIs, dependencies, or build/test configuration.
+
+Audit report: `docs/engine/formulation-table-web-integration/task-01-audit.md`.
+
+Key findings:
+
+- The Horse route validates animal status, parameters, and feed eligibility, then stops; it does not call the formulation engine.
+- The Horse engine is verified through presentation, but no public orchestrator exists.
+- Horse status IDs are canonical; display labels are presentation-only.
+- Web feed IDs must be mapped to core classification source identities before integration.
+- Draft feed amounts are not engine inputs; solver quantities are outputs.
+- Least-cost execution remains blocked on Q7/D6. Feasibility-only execution is the verified production-safe path.
+
+## Formulation Table Web Integration — Task 01B (2026-12-27)
+
+**Status:** DECIDED — FEASIBILITY-ONLY FOR THE FIRST EXECUTABLE INTEGRATION; LEAST-COST DEFERRED.
+
+User decision 2026-12-27: use feasibility-only for the first executable Horse formulation integration; least-cost is deferred. The implementation uses an explicit zero-term minimize approval with the source `User decision 2026-12-27: feasibility-only for the first executable Horse formulation integration; least-cost deferred.`; it does not implement cost/price/currency.
+
+Report: `docs/engine/formulation-table-web-integration/task-01b-report.md`.
+
+## Formulation Table Web Integration — Task 02 (2026-12-27)
+
+**Status:** COMPLETE (implementation, tests, build, and runtime verification).
+
+Implemented the server-side feasibility-only Horse adapter without changing engine science:
+
+- `packages/core/calc/formulation/formulationPipeline.ts`: `runFormulationPipeline` chains the verified Phase 03–16 stages, ensures the built-in Horse resolver registration, uses explicit `1e-9` reconstruction tolerances and a 30s server-side solver limit, and returns a discriminated result or presentation. It imports `generateNutrientCoefficients` from the internal phase barrel, correcting the Task 01 inventory.
+- `app/actions/formulation.ts`: `"use server"` `formulateHorse` validates transport, supplies the feasibility approval, generates a request UUID, and returns serializable data.
+- `components/ValidatedFormulationBuilder.tsx` / `components/SpeciesFormulationStartPage.tsx`: feed IDs only (no amounts), duplicate-ID rejection, weight/season/required parameters, expected status comparison, feasibility-only submit label, and `FormulationResultPanel`.
+- `components/FormulationResultPanel.tsx`: success/failure rendering with totals, DFI, constraints, verification, warnings/diagnostics, and no tables on failure.
+- `next.config.ts`: `serverExternalPackages` for `highs` and `@vetwo/feed-core/formulation` so the Node runtime loads the HiGHS native addon instead of bundling it.
+- `packages/core/dist/formulation/`: rebuilt with the registration fix. The initial runtime failure (`UNREGISTERED_SPECIES`) was caused by the built formulation entry dropping the resolver registration under `sideEffects: false`; explicit `ensureHorseResolverRegistration()` in the pipeline fixes it. The temporary build config was removed.
+
+Verification: core `check-types`/`test:types` clean; full formulation suite 75 files / 880 tests PASS; targeted formulation build succeeds (ESM 686.49 KB / DTS 117.32 KB); `next build` PASS; web lint 0 errors (25 pre-existing warnings); Prettier clean; `workflow:audit` PASS (0/0/0); `data:check`/`data:validate` PASS. Playwright on dev (`localhost:3000`) and production (`localhost:3003`) accepts 500 kg `adult_average` + alfalfa/oats: DFI `7.5 kg/day`, CP `738.6521739130434 g/day`, DE `16.7 Mcal/day`, verified optimal; infeasible Oystershell-only returns `MODEL_INFEASIBLE_PROVEN` with no reconstruction; duplicate feed, missing weight, and missing season show clear client failures; a contradictory worker/maintenance input returns a clean upstream status failure. The status/parameter mismatch gate is covered by the core pipeline test; the UI resolver rejects some contradictory worker/maintenance combinations before the mismatch gate.
+
+**Limitations:** least-cost/cost/price/currency remains deferred and unapproved; no DM conversion or missing-value defaults; no non-Horse wiring; solver remains server-side/Node-only; full core build is still blocked by pre-existing missing legacy modules; root typecheck has pre-existing errors; 33 pre-existing `format:check` files remain. No commit/stage/push/merge/reset/stash; the pre-existing dirty tree was preserved. Build output `packages/core/dist/formulation/` is untracked generated output.
+
+Dedicated horse-input section (builds on the same `ValidatedFormulationBuilder`): canonical status selector from `getStatusOptions('horse')` (`data/horse/display-names.json`), status-specific required/optional/conditional fields derived from `buildHorseStatusInputRequirements`, field-level validation via pure `validateInputs`/`buildEngineParameters` in `lib/validation.ts` (empty input preserved, never coerced to zero, no stale hidden values), typed payload contract for Task 03, and no legacy/solver imports in the client. Tests: `packages/core/test/business-input-validation-horse-requirements.test.ts` (19/19) and `lib/horse-input.test.ts` (included in `pnpm web:unit`, 27/27).
+
+Report: `docs/engine/formulation-table-web-integration/task-02-implementation-report.md` (server pipeline) and `task-02-report.md` (horse inputs).
+
+## Formulation Table Web Integration — Tasks 03–07 (2026-12-27)
+
+**Status:** COMPLETE (Horse formulation table UI, engine-backed execution, failure states, and full verification).
+
+Implemented per `docs/Phase-ui.md`, preserving the approved feasibility-only objective (least-cost/cost remains deferred):
+
+- Feed selection (`lib/formulation.ts`, `lib/formulation-web.ts`, `components/ValidatedFormulationBuilder.tsx`): canonical feed options with display names, IDs, types, CP/DE/DM values/units/bases; explicit missing-analysis and non-convertible DM notices; search by name/ID/type; add/remove; duplicate rejection; draft list; no draft amounts sent; per-feed limits explicitly not applied (not in engine contract). Pure feed-selection helpers (`addFeedToDraft`, `removeFeedFromDraft`, `isFeedAlreadySelected`) extracted to `lib/validation.ts` with dedicated unit tests in `lib/feed-selection.test.ts` (18 tests).
+- Server execution: `app/actions/formulation.ts` → `runFormulationPipeline`; duplicate-submit guard, loading state, structured serializable success/failure; no legacy imports.
+- Ration table (`components/FormulationResultPanel.tsx`): presentation-model-only ingredient rows, totals, DFI/CP/DE constraint review, objective/verification metadata, explicit missing DM/cost; no nutrient math in React; zero rows preserved; stale-result marker (`buildFormulationInputKey`) when inputs change.
+- Failure UX: table-free panels distinguishing constraint conflict (`No feasible formulation found`), solver failure (`Solver failed`), unverified reconstruction, status/feed/normalization/input failures, missing analysis (feed + nutrient identified), and unit/basis mismatch; selections preserved for retry. Failure classification/notices live in `lib/formulation-web.ts`.
+- Tests: `e2e/horse-formulation.spec.ts` (5 Playwright tests: real engine/table arithmetic, stale/refresh, local validation + infeasible conflict + preserved-selection retry, mobile/keyboard/dark-mode no-overflow, feed search/duplicate/zero-DM notices); `lib/formulation-web.test.ts` (6 unit tests via `pnpm web:unit`); `lib/feed-selection.test.ts` (18 unit tests via `pnpm web:unit`); `packages/core/test/formulation/pipeline/web-pipeline.test.ts` (10 tests, including hand-calculated `6/2/1 → DFI 9, CP 1316 g/day, DE 19.14 Mcal/day` via test-only backend, canonical-coefficient check, status/input/feed/approval failures, infeasible vs solver-failure separation); `web-isolation.test.ts` (approved core subpaths/no legacy imports/no independent result math).
+- Verification: core `check-types`/`test:types` PASS; formulation 76 files / 883 tests PASS; `web:unit` — 3 files / 45 tests PASS; web lint 0 errors (25 pre-existing warnings); `web:build` PASS; changed app/lib/e2e tsc clean; Playwright horse spec 5/5 PASS and full suite re-verified; `data:generate`/`data:check`/`data:validate` PASS; `workflow:audit` PASS (0/0/0); Prettier clean on changed files.
+
+Report: `docs/engine/formulation-table-web-integration/task-03-07-report.md`.
+
+## Formulation Table Web Integration — Task 06 (2026-12-27)
+
+**Status:** COMPLETE (failure recovery and stale-result UX hardening).
+
+Hardened the Horse formulation flow at `/Horse/formulation/start` so users always distinguish a current result, a stale previous result, a pending calculation, and a failed attempt. No scientific calculations, formulas, solver objectives, tolerances, or Q7/D6 decisions changed; feasibility-only remains approved, least-cost/cost deferred.
+
+- `components/ValidatedFormulationBuilder.tsx`: failure no longer overwrites the last successful result (`result`/`resultInputKey` untouched on `ok: false`); `lastAttemptFailed` tracks the latest attempt; pending feedback ("Calculating your formulation…") shown during `submitting`; duplicate-submit guard (`submittingRef.current` + `RequestCounter`/`isCurrent`) takes effect synchronously before the await; late responses discarded; stale warning preserved across failed retries; failure notice separates "this attempt failed" from the previous result.
+- `lib/formulation-web.ts`: added pure `isResultStale(resultInputKey, currentInputKey)` helper; only calculation-relevant inputs (status id, weight, season, parameters, feed IDs) affect staleness; UI-only state does not.
+- `lib/formulation-web.test.ts`: added stale-result detection tests.
+
+Failure categories use the structured Task 04 contract (`getFailureHeader`, `categorizeFailureDiagnostics`, missing-analysis / basis-mismatch callouts); no raw exception strings or solver logs parsed in the browser; no stack traces or internal paths exposed.
+
+Report: `docs/engine/formulation-table-web-integration/task-06-report.md`.
+
+Verification gates: `pnpm web:unit`, `pnpm --dir packages/core exec vitest run test/formulation`, `pnpm web:lint`, `pnpm web:build`, `pnpm exec tsc --noEmit`, Prettier, `git diff --check`, `pnpm data:check`/`data:validate`, `workflow:audit`; focused browser verification at `/Horse/formulation/start` (valid submit, stale warning, pending/duplicate guard, validation failure + recovery, infeasible handling). Test execution was blocked in this sandbox (pnpm/vitest/next restricted); record exact outcomes when run.
+
+Report: `docs/engine/formulation-table-web-integration/task-06-report.md`.
+
+## Formulation Table Web Integration — Task 07 (2026-12-29)
+
+**Status:** COMPLETE (verification-only; no production source/formula/data/API changes).
+
+Verification-only completion of the Horse formulation flow at `/Horse/formulation/start`. The existing suites already cover the independent oracle, real 500 kg scenario, negative/boundary cases, presentation consistency, legacy isolation, and browser E2E. Task 07 added `packages/core/test/formulation/e2e/independent-oracle.test.ts` (1 test, 6/4 feasibility-only oracle, hand-calculated CP 1400 g/day / DE 24 Mcal/day / DFI 10 kg) to close the independent-oracle gap; the oracle does not import engine contribution/reconstruction functions for expected values. No new formulation functionality was introduced in Task 07.
+
+- Report: `docs/engine/formulation-table-web-integration/task-07-report.md`.
+- Independent oracle: `web-pipeline.test.ts` hand-calculated 6/2/1 → DFI 9, CP 1316 g/day, DE 19.14 Mcal/day; synthetic 6/4 and boundary cases in `e2e/synthetic-optimum.test.ts`.
+- Real case: 500 kg `adult_average`, summer, alfalfa + oats + limestone; DFI 7.5–10, CP ≥ 630, DE ≥ 16.7; verified by `web-pipeline.test.ts` and `e2e/real-horse.test.ts`.
+- Negative tests: missing analysis, incompatible bases, conflicting constraints, status mismatch, invalid weight/season, unknown feed, missing approval, solver backend failure, reconstruction failure — `web-pipeline.test.ts` + `e2e/negative-infeasible.test.ts`.
+- Legacy isolation: `web-isolation.test.ts` (scans `app/`, `components/`, `lib/`) + `e2e/legacy-isolation.test.ts` (transitive BFS + smoke solve).
+- Browser E2E: `e2e/horse-formulation.spec.ts` (5 tests); full suite 54/54 per prior report.
+- Limitations: manual browser acceptance pending; Q7/D6 unresolved (feasibility-only); full core build blocked by pre-existing missing legacy modules; root tsc pre-existing zod errors. Task 07 added `packages/core/test/formulation/e2e/independent-oracle.test.ts` (1 test, 6/4 feasibility-only oracle); gates re-executed: formulation 77 files / 884 tests PASS, `check-types` clean, `web:unit` 3 files / 50 tests PASS, `web:build` PASS, `web:lint` 0 errors, `workflow:audit` PASS (0/0/0), `data:check`/`data:validate` PASS, Bazel build+test PASS.
+
+Verification gates carried from Task 03–07/Task 06 reports: formulation 76 files / 883 tests PASS; `web:unit` 3 files / 45 tests PASS; `web:build` PASS; `workflow:audit` PASS; `data:check`/`data:validate` PASS; Prettier clean; `git diff --check` clean.
+
+## Formulation Hub & Species Studios (2026-12-29)
+
+**Status:** COMPLETE (routing refactor + verification; no engine/data/scientific changes).
+
+- `/formulation` is the species chooser; each species opens at `/formulation/<Species>/studio` (canonical casing, dynamic route resolves case-insensitively; unknown species `notFound()`).
+- Old `/<Species>/formulation` and `/<Species>/formulation/start` routes are retired and permanently redirected to the studio; `/formulation/:species` redirects to `/formulation/:species/studio`.
+- Horse remains the only engine-backed species; other species remain demo/no-feed-data workspaces. Feed parameters are shown in a collapsible "Feed parameters reference" section inside the studio.
+- `components/ValidatedFormulationBuilder.tsx` renders structured failure panels for first-attempt failures while still preserving a prior successful result/stale marker on failed retries.
+- Verification: `pnpm web:unit` 50/50, `pnpm web:lint` 0 errors (26 pre-existing warnings), `pnpm web:build` PASS, Playwright `e2e/species-navigation.spec.ts` + `e2e/horse-formulation.spec.ts` 60/60 PASS on production, Prettier clean.
+- Report: `docs/engine/formulation-table-web-integration/task-08-formulation-hub-and-studio-routes.md`.
+
+# shadcn/ui
+
+> shadcn/ui is a collection of beautifully-designed, accessible components and a code distribution platform. It is built with TypeScript, Tailwind CSS, and Radix UI primitives. It supports multiple frameworks including Next.js, Vite, Remix, Astro, and more. Open Source. Open Code. AI-Ready. It also comes with a command-line tool to install and manage components and a registry system to publish and distribute code.
+
+## Overview
+
+- [Introduction](https://ui.shadcn.com/docs): Core principles—Open Code, Composition, Distribution, Beautiful Defaults, and AI-Ready design.
+- [CLI](https://ui.shadcn.com/docs/cli): Command-line tool for installing and managing components.
+- [components.json](https://ui.shadcn.com/docs/components-json): Configuration file for customizing the CLI and component installation.
+- [Theming](https://ui.shadcn.com/docs/theming): Guide to customizing colors, typography, and design tokens.
+- [Typeset](https://ui.shadcn.com/docs/typeset): Typography for rendered markdown, from blog posts to streaming chat. One CSS file that scales from its container and reads your theme.
+- [Changelog](https://ui.shadcn.com/docs/changelog): Release notes and version history.
+- [Skills](https://ui.shadcn.com/docs/skills): Deep shadcn/ui knowledge for AI assistants like Claude Code.
+- [Directory](https://ui.shadcn.com/docs/directory): Community registries built into the CLI.
+
+## Installation
+
+- [Next.js](https://ui.shadcn.com/docs/installation/next): Install shadcn/ui in a Next.js project.
+- [Vite](https://ui.shadcn.com/docs/installation/vite): Install shadcn/ui in a Vite project.
+- [Remix](https://ui.shadcn.com/docs/installation/remix): Install shadcn/ui in a Remix project.
+- [Astro](https://ui.shadcn.com/docs/installation/astro): Install shadcn/ui in an Astro project.
+- [Laravel](https://ui.shadcn.com/docs/installation/laravel): Install shadcn/ui in a Laravel project.
+- [Gatsby](https://ui.shadcn.com/docs/installation/gatsby): Install shadcn/ui in a Gatsby project.
+- [React Router](https://ui.shadcn.com/docs/installation/react-router): Install shadcn/ui in a React Router project.
+- [TanStack Router](https://ui.shadcn.com/docs/installation/tanstack-router): Install shadcn/ui in a TanStack Router project.
+- [TanStack Start](https://ui.shadcn.com/docs/installation/tanstack): Install shadcn/ui in a TanStack Start project.
+- [Manual Installation](https://ui.shadcn.com/docs/installation/manual): Manually install shadcn/ui without the CLI.
+
+## Components
+
+### Form & Input
+
+- [Field](https://ui.shadcn.com/docs/components/field): Field component for form inputs with labels and error messages.
+- [Button](https://ui.shadcn.com/docs/components/button): Button component with multiple variants.
+- [Button Group](https://ui.shadcn.com/docs/components/button-group): Group multiple buttons together.
+- [Input](https://ui.shadcn.com/docs/components/input): Text input component.
+- [Input Group](https://ui.shadcn.com/docs/components/input-group): Input component with prefix and suffix addons.
+- [Input OTP](https://ui.shadcn.com/docs/components/input-otp): One-time password input component.
+- [Textarea](https://ui.shadcn.com/docs/components/textarea): Multi-line text input component.
+- [Checkbox](https://ui.shadcn.com/docs/components/checkbox): Checkbox input component.
+- [Radio Group](https://ui.shadcn.com/docs/components/radio-group): Radio button group component.
+- [Select](https://ui.shadcn.com/docs/components/select): Select dropdown component.
+- [Native Select](https://ui.shadcn.com/docs/components/native-select): Styled native HTML select element.
+- [Switch](https://ui.shadcn.com/docs/components/switch): Toggle switch component.
+- [Slider](https://ui.shadcn.com/docs/components/slider): Slider input component.
+- [Calendar](https://ui.shadcn.com/docs/components/calendar): Calendar component for date selection.
+- [Date Picker](https://ui.shadcn.com/docs/components/date-picker): Date picker component combining input and calendar.
+- [Combobox](https://ui.shadcn.com/docs/components/combobox): Searchable select component with autocomplete.
+- [Label](https://ui.shadcn.com/docs/components/label): Form label component.
+
+### Layout & Navigation
+
+- [Accordion](https://ui.shadcn.com/docs/components/accordion): Collapsible accordion component.
+- [Breadcrumb](https://ui.shadcn.com/docs/components/breadcrumb): Breadcrumb navigation component.
+- [Navigation Menu](https://ui.shadcn.com/docs/components/navigation-menu): Accessible navigation menu with dropdowns.
+- [Sidebar](https://ui.shadcn.com/docs/components/sidebar): Collapsible sidebar component for app layouts.
+- [Tabs](https://ui.shadcn.com/docs/components/tabs): Tabbed interface component.
+- [Separator](https://ui.shadcn.com/docs/components/separator): Visual divider between content sections.
+- [Scroll Area](https://ui.shadcn.com/docs/components/scroll-area): Custom scrollable area with styled scrollbars.
+- [Resizable](https://ui.shadcn.com/docs/components/resizable): Resizable panel layout component.
+
+### Overlays & Dialogs
+
+- [Dialog](https://ui.shadcn.com/docs/components/dialog): Modal dialog component.
+- [Alert Dialog](https://ui.shadcn.com/docs/components/alert-dialog): Alert dialog for confirmation prompts.
+- [Sheet](https://ui.shadcn.com/docs/components/sheet): Slide-out panel component (drawer).
+- [Drawer](https://ui.shadcn.com/docs/components/drawer): Mobile-friendly drawer component using Vaul.
+- [Popover](https://ui.shadcn.com/docs/components/popover): Floating popover component.
+- [Tooltip](https://ui.shadcn.com/docs/components/tooltip): Tooltip component for additional context.
+- [Hover Card](https://ui.shadcn.com/docs/components/hover-card): Card that appears on hover.
+- [Context Menu](https://ui.shadcn.com/docs/components/context-menu): Right-click context menu.
+- [Dropdown Menu](https://ui.shadcn.com/docs/components/dropdown-menu): Dropdown menu component.
+- [Menubar](https://ui.shadcn.com/docs/components/menubar): Horizontal menubar component.
+- [Command](https://ui.shadcn.com/docs/components/command): Command palette component (cmdk).
+
+### Feedback & Status
+
+- [Alert](https://ui.shadcn.com/docs/components/alert): Alert component for messages and notifications.
+- [Toast](https://ui.shadcn.com/docs/components/toast): Toast notification component using Sonner.
+- [Sonner](https://ui.shadcn.com/docs/components/sonner): Opinionated toast component for React.
+- [Progress](https://ui.shadcn.com/docs/components/progress): Progress bar component.
+- [Spinner](https://ui.shadcn.com/docs/components/spinner): Loading spinner component.
+- [Skeleton](https://ui.shadcn.com/docs/components/skeleton): Skeleton loading placeholder.
+- [Badge](https://ui.shadcn.com/docs/components/badge): Badge component for labels and status indicators.
+- [Empty](https://ui.shadcn.com/docs/components/empty): Empty state component for no data scenarios.
+
+### Display & Media
+
+- [Avatar](https://ui.shadcn.com/docs/components/avatar): Avatar component for user profiles.
+- [Card](https://ui.shadcn.com/docs/components/card): Card container component.
+- [Table](https://ui.shadcn.com/docs/components/table): Table component for displaying data.
+- [Data Table](https://ui.shadcn.com/docs/components/data-table): Advanced data table with sorting, filtering, and pagination.
+- [Chart](https://ui.shadcn.com/docs/components/chart): Chart components using Recharts.
+- [Carousel](https://ui.shadcn.com/docs/components/carousel): Carousel component using Embla Carousel.
+- [Aspect Ratio](https://ui.shadcn.com/docs/components/aspect-ratio): Container that maintains aspect ratio.
+- [Typography](https://ui.shadcn.com/docs/components/typography): Typography styles and components.
+- [Item](https://ui.shadcn.com/docs/components/item): Generic item component for lists and menus.
+- [Kbd](https://ui.shadcn.com/docs/components/kbd): Keyboard shortcut display component.
+
+### Misc
+
+- [Collapsible](https://ui.shadcn.com/docs/components/collapsible): Collapsible container component.
+- [Toggle](https://ui.shadcn.com/docs/components/toggle): Toggle button component.
+- [Toggle Group](https://ui.shadcn.com/docs/components/toggle-group): Group of toggle buttons.
+- [Pagination](https://ui.shadcn.com/docs/components/pagination): Pagination component for lists and tables.
+- [Direction](https://ui.shadcn.com/docs/components/direction): Text direction provider for RTL support.
+
+## Dark Mode
+
+- [Dark Mode](https://ui.shadcn.com/docs/dark-mode): Overview of dark mode implementation.
+- [Dark Mode - Next.js](https://ui.shadcn.com/docs/dark-mode/next): Dark mode setup for Next.js.
+- [Dark Mode - Vite](https://ui.shadcn.com/docs/dark-mode/vite): Dark mode setup for Vite.
+- [Dark Mode - Astro](https://ui.shadcn.com/docs/dark-mode/astro): Dark mode setup for Astro.
+- [Dark Mode - Remix](https://ui.shadcn.com/docs/dark-mode/remix): Dark mode setup for Remix.
+
+## RTL
+
+- [RTL](https://ui.shadcn.com/docs/rtl): Overview of right-to-left language support.
+- [RTL - Next.js](https://ui.shadcn.com/docs/rtl/next): RTL setup for Next.js.
+- [RTL - Vite](https://ui.shadcn.com/docs/rtl/vite): RTL setup for Vite.
+- [RTL - TanStack Start](https://ui.shadcn.com/docs/rtl/start): RTL setup for TanStack Start.
+
+## Forms
+
+- [Forms Overview](https://ui.shadcn.com/docs/forms): Guide to building forms with shadcn/ui.
+- [React Hook Form](https://ui.shadcn.com/docs/forms/react-hook-form): Using shadcn/ui with React Hook Form.
+- [TanStack Form](https://ui.shadcn.com/docs/forms/tanstack-form): Using shadcn/ui with TanStack Form.
+- [Formisch](https://ui.shadcn.com/docs/forms/formisch): Using shadcn/ui with Formisch.
+- [Forms - Next.js](https://ui.shadcn.com/docs/forms/next): Building forms in Next.js with Server Actions.
+
+## Advanced
+
+- [Monorepo](https://ui.shadcn.com/docs/monorepo): Using shadcn/ui in a monorepo setup.
+- [React 19](https://ui.shadcn.com/docs/react-19): React 19 support and migration guide.
+- [Tailwind CSS v4](https://ui.shadcn.com/docs/tailwind-v4): Tailwind CSS v4 support and setup.
+- [JavaScript](https://ui.shadcn.com/docs/javascript): Using shadcn/ui with JavaScript (no TypeScript).
+- [Figma](https://ui.shadcn.com/docs/figma): Figma design resources.
+- [v0](https://ui.shadcn.com/docs/v0): Generating UI with v0 by Vercel.
+
+## MCP Server
+
+- [MCP Server](https://ui.shadcn.com/docs/mcp): Model Context Protocol server for AI integrations. Allows AI assistants to browse, search, and install components from registries using natural language. Works with Claude Code, Cursor, VS Code (GitHub Copilot), Codex and more.
+
+## Registry
+
+- [Registry Overview](https://ui.shadcn.com/docs/registry): Creating and publishing your own component registry.
+- [Getting Started](https://ui.shadcn.com/docs/registry/getting-started): Set up your own registry.
+- [Examples](https://ui.shadcn.com/docs/registry/examples): Example registries.
+- [FAQ](https://ui.shadcn.com/docs/registry/faq): Common questions about registries.
+- [Authentication](https://ui.shadcn.com/docs/registry/authentication): Adding authentication to your registry.
+- [Registry MCP](https://ui.shadcn.com/docs/registry/mcp): MCP integration for registries.
+- [Namespaces](https://ui.shadcn.com/docs/registry/namespace): Using multiple registries with namespace support.
+- [Add a Registry](https://ui.shadcn.com/docs/registry/registry-index): Open source registry index and how to submit yours.
+- [Open in v0](https://ui.shadcn.com/docs/registry/open-in-v0): Integrating your registry with Open in v0.
+- [registry.json](https://ui.shadcn.com/docs/registry/registry-json): `registry.json` schema for your own registry.
+- [registry-item.json](https://ui.shadcn.com/docs/registry/registry-item-json): `registry-item.json` specification for registry items.
+
+### Registry Schemas
+
+- [Registry Schema](https://ui.shadcn.com/schema/registry.json): JSON Schema for registry index files. Defines the structure for a collection of components, hooks, pages, etc. Requires name, homepage, and items array.
+- [Registry Item Schema](https://ui.shadcn.com/schema/registry-item.json): JSON Schema for individual registry items. Defines components, hooks, themes, and other distributable code with properties for dependencies, files, Tailwind config, CSS variables, and more.
+
+---
+
+## Modern Web Guidance — Mandatory UI Development Workflow
+
+**Status:** Mandatory. Installed by `pnpm dlx modern-web-guidance@latest install --agent opencode --yes` (2026-12-29), locked in `skills-lock.json` (source `GoogleChrome/modern-web-guidance`, commit `f86bda736bdb4cf7391e097b74adb0c2c8b700d0`, 218 guides / 17 categories) at `.agents/skills/modern-web-guidance/`. Policy detail: `docs/ui/modern-web-guidance-policy.md`.
+
+### Activation triggers
+
+Execute Modern Web Guidance **FIRST** — before planning or editing — for any task touching HTML, CSS, Tailwind, layout, typography, colour/contrast, dark mode/theming, container queries, anchor positioning, dialogs/modals/popovers, tables, forms/validation/autofill, custom selects, scrollbars, scroll-driven animations, view transitions, parallax/reveals, responsive design, mobile navigation/drawers, client-side JavaScript, client-side routing/state, dates/timezones, security/sanitization, passkeys, CWV (LCP/INP/CLS), fetch priority, image optimization, content-visibility, Web Components, built-in AI, WebAssembly, accessibility/focus/error announcement, reduced motion, or UI/UX bug fixes.
+
+Do **not** trigger for backend-only work (SQL, ORMs, API routes), infra/scripts (CI/CD, Docker, Actions, Python/Go, Git), or tooling/trivial work (tsconfig/ESLint/Vite config, tests, copy/renames, third-party docs).
+
+### Commands and usage
+
+Use `pnpm dlx` (never `npx`; pnpm is the exclusive package manager):
+
+```sh
+pnpm dlx modern-web-guidance@latest search "<2-5 word action-oriented query>"
+pnpm dlx modern-web-guidance@latest retrieve "<guide-id>"
+pnpm dlx modern-web-guidance@latest list --categories
+pnpm dlx modern-web-guidance@latest list -c <category>
+```
+
+- Use targeted searches/retrieves only; never preload or dump all 218 guides.
+- Queries describe one capability in 2–5 words without framework/app names; split multi-feature tasks.
+- On weak/empty search, rephrase once with the concrete UI noun, then fall back to `list --categories` / `list -c <name>`, or proceed if uncovered.
+- Retrieve matching guides plus the relevant discipline guide (`html`, `css`, `js`, `forms`, `accessibility`, `color`, `performance`, `security`). Read full retrieved content (including any temp file path the CLI reports).
+- Do not run `legacy-scan` for ordinary feature/bugfix/audit work; only for an explicitly requested broad legacy-pattern modernization scan.
+- If the CLI/network is unavailable, prefer the installed `.agents/skills/modern-web-guidance/` files; if unavailable, report it and fall back to project policy without fabricating guidance.
+
+### Nine-step mandatory workflow
+
+1. **Scope check** — confirm the task touches UI/HTML/CSS/client JS; if yes, Modern Web Guidance is mandatory.
+2. **Search** — run focused `search` call(s) per capability.
+3. **Verify search results** — judge by descriptions; rephrase once if weak, then list/fallback or record as uncovered.
+4. **Retrieve and read** — retrieve the best guide(s) + discipline guide(s) and read them fully.
+5. **Reconcile with project policy** — apply guidance unless it conflicts with repository invariants (see precedence); record conflicts.
+6. **Design the implementation** — choose minimal project-consistent change; note browser baseline/fallbacks per the guide.
+7. **Implement** — preserve semantics/accessibility/platform features; adapt to React/TS/Tailwind; do not alter scientific calculations, canonical data, or business logic for styling.
+8. **Verify** — run relevant tests/lint/build/type/format/browser checks and inspect rendered states (light/dark, keyboard, mobile, reduced motion) where possible; never claim visual verification from source alone.
+9. **Report** — list guides used, decisions/conflicts, exact checks run (Passed/Failed/Blocked/Not run/Not applicable), and include a one-line Modern Web Guidance attribution when it shaped the work.
+
+### Project-policy precedence
+
+1. Explicit user instruction in the current task.
+2. Repository invariants in `AGENTS.md` (monochrome/no hue, canonical data integrity, no fabricated scientific values/units, pnpm-only installs/lockfile, `@vetwo/feed-core` must never depend on `@vetwo/feed-workflow-learning`, preserve pre-existing working-tree changes, no commit/stage/merge/push unless authorized).
+3. Documented design system (`DESIGN.md`, `docs/ui/design-system.md`).
+4. Modern Web Guidance defaults (Baseline Widely available unless a custom browser support policy is documented).
+5. Ad hoc/legacy patterns.
+
+Adapt the underlying platform/accessibility principle when a guide conflicts with project identity; do not copy a conflicting visual system.
+
+### React/TypeScript adaptation rules
+
+- Prefer semantic HTML and native platform features before adding JS/ARIA.
+- Spread/cast newly shipped HTML attributes (`{...({ popover: 'hint' } as any)}`) rather than editing `@types/react` or dropping the feature.
+- Guard `window`/`document`/`HTMLElement` in SSR; initialise observers/animations in client effects; clean up listeners.
+- Use `useId()` for per-instance IDs (including SVG patterns/anchor names); never hard-code duplicate IDs.
+- Follow the guide's fallback requirements for non-Baseline features; include a fallback unless the user defines an explicit browser policy.
+- Keep Tailwind/React idioms while retaining the modern accessibility/motion/platform behaviour.
+- Keep form errors announced (`role="alert"` / `aria-describedby`), labels associated, and focus visible (≥ 3:1) as established in `components/ValidatedFormulationBuilder.tsx`.
+
+### Reporting expectations
+
+Every UI task using the skill must explicitly report:
+
+- Trigger/activation reason.
+- Search queries and retrieved guide IDs (or "none relevant" after rephrase/list).
+- How guidance was applied and any project-policy conflicts/adaptations.
+- Exact verification commands and results classified as **Passed / Failed / Blocked / Not run / Not applicable**.
+- Any unavailable skill/CLI/tooling with the exact limitation.
+- A brief one-line attribution when Modern Web Guidance informed the work.
+
+Never fabricate guide IDs, screenshots, test results, or execution traces.
+
+---
+
+## Automatic Skill Routing Configuration
+
+**Purpose:** deterministically select the smallest relevant skill set before work begins, using only skills that actually exist in the repository or harness. **Never invent skill names or claim a missing skill was loaded.**
+
+### Global defaults
+
+```yaml
+skills:
+  auto_route: true
+  prompt_first_ui_work: true
+  load_smallest_relevant_set: true
+  deduplicate_by_path: true
+  project_policy_wins: true
+  missing_skill_behavior: report_and_do_not_fabricate
+  offline_fallback: installed_local_skill_then_report
+  override_precedence: [user_instruction, task_override, global_defaults]
+```
+
+- Resolve repository-local skills from `.agents/skills/<name>/SKILL.md` and `.opencode/skills/<name>/SKILL.md`; read the full `SKILL.md` of every selected skill before planning/editing.
+- Deduplicate identical skills found in both roots; report the resolved path.
+- Do not load unrelated skills (styling/infra tasks should not load nutrition skills, etc.).
+
+### Task routing table
+
+| Task signal (keywords/intent)                                                                                                                                                                                                                                                                                                      | Route to skill(s)                                                              | Location                                                  | Notes                                                                          |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | --------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| HTML/CSS/Tailwind/UI/layout/typography/colour/contrast/dark mode/theme/animation/reduced motion/dialog/modal/popover/table/form/validation/autofill/accessibility/focus/responsive/mobile nav/CWV/performance/image/client-side JS/dates/timezones/sanitization/security/passkeys/Web Components/WebAssembly/built-in AI/UI bugfix | `modern-web-guidance`                                                          | `.agents/skills/modern-web-guidance/SKILL.md`             | Mandatory search→retrieve→apply 9-step workflow above                          |
+| Nutrition units, basis/unit conversion, LP coefficients, `@vetwo/nutrition-units`, `@vetwo/units`                                                                                                                                                                                                                                  | `vetwo-nutrition-units`                                                        | `.opencode/skills/vetwo-nutrition-units/SKILL.md`         | Load full `SKILL.md`; use documented public exports only                       |
+| Both UI and nutrition-unit work                                                                                                                                                                                                                                                                                                    | `modern-web-guidance` + `vetwo-nutrition-units`                                | both paths                                                | Do not let UI work change scientific units/formulas                            |
+| Backend/data/API/infra/CI/Git/test-only/config/copy/rename (not UI-facing)                                                                                                                                                                                                                                                         | none (unless UI-facing)                                                        | —                                                         | Modern Web Guidance not required                                               |
+| OpenCode itself (agents/skills/tools/permissions/plugins/API)                                                                                                                                                                                                                                                                      | `opencode`                                                                     | harness skill list                                        | Use available harness skill; never invent a local path                         |
+| Report an OpenCode issue/bug                                                                                                                                                                                                                                                                                                       | `report`                                                                       | harness skill list                                        | Only for issue reporting                                                       |
+| Frontend design/redesign/audit/polish                                                                                                                                                                                                                                                                                              | `modern-web-guidance` (+ harness design skill such as `impeccable` if exposed) | `.agents/skills/modern-web-guidance/SKILL.md` (+ harness) | Modern Web Guidance remains mandatory; additive design skill never replaces it |
+| Orca worktrees/terminals/browser/handoff                                                                                                                                                                                                                                                                                           | `orca-cli`                                                                     | harness skill list                                        | Only when user asks for Orca features                                          |
+| Orca workers/orchestration/fan-out                                                                                                                                                                                                                                                                                                 | `orchestration` / `orca-cli`                                                   | harness skill list                                        | Per user request                                                               |
+| GUI control outside CLI/API                                                                                                                                                                                                                                                                                                        | `orca-computer-use`                                                            | harness skill list                                        | Per user request                                                               |
+
+Only skills present in `.agents/skills/`, `.opencode/skills/`, or the harness skill list may be routed. The only repository-documented package skill currently is `vetwo-nutrition-units` (see "VeTwo Packages and Skills").
+
+### Overrides
+
+- User prompt overrides (e.g. "skip Modern Web Guidance for this backend-only change", custom browser support policy, named queries) take precedence; record the override and reason.
+- Task/config overrides may use: `auto_route`, `force_skills`, `disable_skills`, `modern_web_guidance` (`required` / `optional` / `skip`), `queries`, `browser_support_policy`, `offline_fallback`.
+- Overrides cannot enable a nonexistent skill; if a forced skill is missing, report it and continue honestly.
+- Multi-signal tasks load the smallest union of required skills.
+
+### Missing-skill and offline reporting
+
+If a routed skill or the guidance CLI is unavailable:
+
+1. Report exactly which skill/CLI is missing and the reason/error (no secrets).
+2. Do not invent guides or pretend a skill loaded.
+3. Continue using documented project policy (`DESIGN.md`, `docs/ui/`), noting reduced confidence for browser-baseline specifics.
+4. Run and report all applicable local verification honestly.
+
+If `skills-lock.json` and `.agents/skills/modern-web-guidance/` disagree (one present, one missing), treat the installation as incomplete, report it, and do not fabricate the missing half.
+
+## Responsive Tables & Content Layout (Phase D)
+
+Phase D complete (report: `docs/ui/phase-d-responsive-tables-report.md`). Rules:
+
+- Every data table needs a visible `<caption>` (or `aria-labelledby`), `scope="col"` on column headers, `scope="row"` on row headers, and an `overflow-x-auto` wrapper scoped to the table region (no page-level horizontal overflow).
+- Wide-table overflow wrappers that scroll must be labelled keyboard-scrollable regions (`role="region"`, `aria-label`, `tabIndex={0}`); never add an unlabeled focusable wrapper. Shared primitive: `components/ui/table.tsx` (optional `ariaLabel` prop).
+- Never silently hide important columns at narrow widths; column prioritization only hides genuinely secondary data exposed via a deliberate interaction. Scientific values, units, totals, and summaries stay visible.
+- Tables stay real semantic `<table>`/`<thead>`/`<tbody>`/`<tfoot>` markup; numeric cells use `tabular-nums` right alignment; total/summary rows in `<tfoot>`.
+- Page content uses `max-w-[var(--content-max-width)]` (1240px) with 20px mobile / 32px `sm` gutters; long-form prose caps at 840px (`.reading-column`).
+- Runtime workflow diagrams use a plain `` with `alt`, `loading="lazy"`, `max-w-[680px]` inside an `overflow-x-auto` figure (documented `next/image` exception).
+- RTL/LTR: numeric ordering is not reversed unless data model/interface convention requires it; unsupported RTL cases are documented, not claimed as parity.
+
+Full details: `docs/ui/phase-d-responsive-tables-report.md` and `docs/ui/design-system.md` ("Responsive tables").
+
+## Accessibility (Phase E)
+
+- Target WCAG 2.2 AA; prefer native HTML semantics; no unnecessary ARIA.
+- Focus indicators use `--ring` token; forced-colors overrides in `styles/globals.css`.
+- Automated checks: `pnpm web:test:a11y` (Playwright + axe-core) on key routes in light/dark.
+- Manual verification checklist: `docs/ui/phase-e-manual-verification-checklist.md`.
+- Full report: `docs/ui/phase-e-completion-report.md`.
+
+## Motion, Media, Typography, i18n (Phase F)
+
+- Reduced motion: CSS + GSAP/Lenis respect `prefers-reduced-motion`; do not add movement without reduced-motion fallback.
+- Media: meaningful images require alt text; decorative images use empty alt.
+- Typography: fonts are latin-only currently; Arabic requires product decision + font verification.
+- Directionality: LTR only currently; no i18n framework. Use logical CSS properties for new code.
+
+## Design System Governance (Phase G)
+
+- Hard-coded color detection: `pnpm colors:check` (informational).
+- Token validation: `pnpm tokens:check` / `pnpm tokens:test`.
+- Prefer semantic tokens; document exceptions.
+- Skills-inspired design system application (2026-12-29): Geist fonts, accent `#888888`/`#aaaaaa`, 4px radius, monochrome preserved. See `docs/ui/skills-design-system-application.md`.

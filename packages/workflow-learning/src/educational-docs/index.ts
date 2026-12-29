@@ -10,4 +10,4 @@ export {
   generateAllDocuments,
   type GenerateEducationalDocOptions,
   type GenerateAllOptions,
-} from "./educational-doc-generator";
+} from './educational-doc-generator';

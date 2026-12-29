@@ -1,8 +1,8 @@
-import { Badge } from "@/components/reui/badge"
+import { Badge } from '@/components/reui/badge';
 
-import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
-import { BellIcon, SparklesIcon, ArrowRightIcon } from "lucide-react"
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { BellIcon, SparklesIcon, ArrowRightIcon } from 'lucide-react';
 
 export function Pattern() {
   return (
@@ -25,15 +25,13 @@ export function Pattern() {
           </Badge>
           <div className="flex items-center gap-1">
             <SparklesIcon aria-hidden="true" />
-            <span className="text-secondary-foreground text-xs font-medium">
-              Featured
-            </span>
+            <span className="text-secondary-foreground text-xs font-medium">Featured</span>
           </div>
         </div>
 
         <p className="text-foreground text-sm">
-          Simplifying your workflow from day one. Manage your tasks, projects,
-          and team in one place.
+          Simplifying your workflow from day one. Manage your tasks, projects, and team in one
+          place.
         </p>
 
         <Button>
@@ -42,5 +40,5 @@ export function Pattern() {
         </Button>
       </CardContent>
     </Card>
-  )
+  );
 }

@@ -22,14 +22,15 @@ Copied `packages/core/scripts/design-tokens.ts` → `src/svg/design-tokens.ts` a
 
 New package SVG API (`src/svg/index.ts`):
 
-| Export | Purpose |
-|---|---|
-| `generateDiagram(workflowId, level?, options?)` | Render a single workflow diagram to SVG (+ optional PNG) |
-| `generateAllDiagrams(options?)` | Render all three workflows; returns `{ results, allValid }` |
-| `renderSVG`, `renderPNG`, `buildDiagramModel`, `validateWorkflow` | Lower-level primitives |
-| `generateAllDiagrams` / `generateDiagram` re-export from package root via `./svg` subpath | Consumers import `@vetwo/feed-workflow-learning/svg` |
+| Export                                                                                    | Purpose                                                     |
+| ----------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| `generateDiagram(workflowId, level?, options?)`                                           | Render a single workflow diagram to SVG (+ optional PNG)    |
+| `generateAllDiagrams(options?)`                                                           | Render all three workflows; returns `{ results, allValid }` |
+| `renderSVG`, `renderPNG`, `buildDiagramModel`, `validateWorkflow`                         | Lower-level primitives                                      |
+| `generateAllDiagrams` / `generateDiagram` re-export from package root via `./svg` subpath | Consumers import `@vetwo/feed-workflow-learning/svg`        |
 
 Key behaviors preserved:
+
 - SVG is primary; PNG is generated via ImageMagick `convert` and is **non-fatal** (PNG failure emits a warning; SVG still produced).
 - Deterministic SVG output (byte-identical for identical input).
 - Validation via `validateWorkflow()` before rendering; invalid definitions still produce SVG with validation status reported.
@@ -53,8 +54,13 @@ Tests: `packages/workflow-learning/test/svg-diagram.test.ts` (single-workflow SV
 These were repointed to the canonical package:
 
 ```ts
-import type { FormulaPresentation, PublishingModel, StepPresentation, WorkflowId } from "@vetwo/feed-workflow-learning";
-import { buildPublishingModel, listPublishableWorkflows } from "@vetwo/feed-workflow-learning";
+import type {
+  FormulaPresentation,
+  PublishingModel,
+  StepPresentation,
+  WorkflowId,
+} from '@vetwo/feed-workflow-learning';
+import { buildPublishingModel, listPublishableWorkflows } from '@vetwo/feed-workflow-learning';
 ```
 
 The new package exports all four types and both functions from its main entry with the **same signature** as Core (`buildPublishingModel({ workflowId, level })`, `listPublishableWorkflows(): WorkflowId[]`).
@@ -80,14 +86,14 @@ So the repoint is behavior-preserving for Web rendering.
 
 ## 4. Verification Summary
 
-| Check | Result |
-|---|---|
-| `pnpm --dir packages/workflow-learning run test` | 58 passed (5 files) |
-| `pnpm --dir packages/workflow-learning run build` | ESM build OK (4 entries) |
-| Model equivalence Core vs new (9 models) | identical except `generatedAt` |
-| `eslint` on repointed page | 0 errors |
-| `tsc --noEmit` `app/learn` | no errors |
-| `pnpm web:build` | EXIT:0, `/learn/[workflowId]` builds |
+| Check                                             | Result                               |
+| ------------------------------------------------- | ------------------------------------ |
+| `pnpm --dir packages/workflow-learning run test`  | 58 passed (5 files)                  |
+| `pnpm --dir packages/workflow-learning run build` | ESM build OK (4 entries)             |
+| Model equivalence Core vs new (9 models)          | identical except `generatedAt`       |
+| `eslint` on repointed page                        | 0 errors                             |
+| `tsc --noEmit` `app/learn`                        | no errors                            |
+| `pnpm web:build`                                  | EXIT:0, `/learn/[workflowId]` builds |
 
 ---
 

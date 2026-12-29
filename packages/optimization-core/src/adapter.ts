@@ -1,9 +1,15 @@
-import type { OptimizationModel } from "./model.js";
-import type { SolveResult } from "./result.js";
+import type { OptimizationModel } from './model.js';
+import type { SolveResult } from './result.js';
 
-export interface SolverCapabilities { lp: boolean; mip: boolean; qp: boolean; }
+export interface SolverCapabilities {
+  lp: boolean;
+  mip: boolean;
+  qp: boolean;
+}
 
-export interface SolveOptions { timeLimit?: number; }
+export interface SolveOptions {
+  timeLimit?: number;
+}
 
 export interface SolverSession {
   solve(options?: SolveOptions): Promise<SolveResult>;

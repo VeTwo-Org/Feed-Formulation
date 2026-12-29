@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import { useMemo } from "react";
-import { useLenis } from "@/components/providers/SmoothScrolling";
-import type Lenis from "lenis";
+import { useMemo } from 'react';
+import { useLenis } from '@/components/providers/SmoothScrolling';
+import type Lenis from 'lenis';
 
 /**
  * Controller API consumed by transition orchestration code (e.g. the
@@ -36,6 +36,6 @@ export function useSmoothScroll(): SmoothScrollController {
       },
       getLenis: () => lenis,
     }),
-    [lenis],
+    [lenis]
   );
 }

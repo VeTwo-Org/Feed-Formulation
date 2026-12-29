@@ -104,7 +104,9 @@ export function createChildContext(
   parent: TraceContext,
   childWorkflowId: string,
   overrides?: Partial<
-    CreateTraceContextOptions & { recordingPolicy?: Partial<TraceRecordingPolicy> }
+    CreateTraceContextOptions & {
+      recordingPolicy?: Partial<TraceRecordingPolicy>;
+    }
   >,
 ): TraceContext {
   const policy: TraceRecordingPolicy = {

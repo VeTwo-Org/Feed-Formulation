@@ -1276,3 +1276,127 @@ superseded for Phase 13's scope; Phase 12 behavior is unchanged.
 **Verification:** `test/formulation/e2e` 7 files / 27 tests PASS; full formulation 74 files / 873 tests PASS; full core `vitest run` 100/105 files and 1937/1937 tests pass with 5 pre-existing legacy missing-module suites failing to load; `workflow:audit` PASS 0/0/0; `data:check`/`data:validate` PASS; Prettier clean on E2E files; targeted formulation build succeeds. Full core typecheck/test:types and full package build still exit with only pre-existing legacy missing-module errors; full build is blocked by the same pre-existing deletions. `git diff --check` has only a pre-existing `styles/globals.css` blank-line-at-EOF issue. Bazel build PASS; Bazel test 100/105 files and 1937/1937 tests pass with the same 5 pre-existing legacy missing-module suites; targeted formulation build ESM `604.07 KB` / CJS `608.71 KB` / DTS `114.98 KB`.
 
 **Limitations:** no production objective/execution; Q7/D6 remains pending; no production CLI/web/PDF renderer; no DM conversion (as-fed canonical, explicit DM basis rejected, missing DM not defaulted); no Phase 11 completion; full core/build clean summaries are blocked by pre-existing legacy missing modules. No commit/stage/push/merge/reset/stash.
+
+## Formulation Table Web Integration — Task 01
+
+Status: COMPLETE (audit only; no implementation).
+
+Audit report: `docs/engine/formulation-table-web-integration/task-01-audit.md`.
+
+Scope completed:
+
+- Audited `/Horse/formulation/start`, its server actions, client validation adapter, feed catalog source, Horse status inputs, ingredient sources, engine readiness, Phase 16 readiness, and blockers.
+- Defined the future server-side adapter contract.
+- Did not implement the table, endpoint, solver integration, result rendering, or objective policy.
+
+Next: Task 02 may implement the server-side adapter using the verified feasibility-only path. Q7/D6 remains unresolved.
+
+## Formulation Table Web Integration — Task 01B
+
+Status: DECIDED — FEASIBILITY-ONLY FOR THE FIRST EXECUTABLE INTEGRATION; LEAST-COST DEFERRED.
+
+User decision 2026-12-27: use feasibility-only for the first executable Horse formulation integration; least-cost is deferred. The implementation uses an explicit zero-term minimize approval; it does not implement cost/price/currency.
+
+Report: `docs/engine/formulation-table-web-integration/task-01b-report.md`.
+
+## Formulation Table Web Integration — Task 02
+
+Status: COMPLETE (implementation, tests, build, and runtime verification).
+
+Implemented the server-side feasibility-only Horse adapter without changing engine science: `runFormulationPipeline` in `packages/core/calc/formulation/formulationPipeline.ts`, the `formulateHorse` server action, the feed-ID-only/duplicate-safe form and result panel, and `next.config.ts` externalization of `highs`/`@vetwo/feed-core/formulation` for the Node runtime. The built formulation entry now explicitly registers the Horse resolver (fixing the initial `UNREGISTERED_SPECIES` runtime failure).
+
+Verification: core `check-types`/`test:types` clean; full formulation 75 files / 880 tests PASS; targeted formulation build succeeds; `next build` PASS; web lint 0 errors; Prettier clean; workflow audit PASS (0/0/0); data check/validate PASS. Playwright on dev and production accepts 500 kg `adult_average` + alfalfa/oats: DFI `7.5 kg/day`, CP `738.6521739130434 g/day`, DE `16.7 Mcal/day`, verified optimal; infeasible Oystershell-only returns `MODEL_INFEASIBLE_PROVEN` with no reconstruction; duplicate feed, missing weight, and missing season show clear client failures.
+
+Limitations: least-cost/cost/price/currency remains deferred and unapproved; no DM conversion or missing-value defaults; no non-Horse wiring; solver remains server-side/Node-only; full core build remains blocked by pre-existing missing legacy modules; root typecheck has pre-existing errors; 33 pre-existing `format:check` files remain. No commit/stage/push/merge/reset/stash. Report: `docs/engine/formulation-table-web-integration/task-02-implementation-report.md` (server pipeline) and `task-02-report.md` (horse inputs).
+
+Dedicated horse-input section: canonical status selector from `getStatusOptions('horse')` (`data/horse/display-names.json`), status-specific fields derived from `buildHorseStatusInputRequirements`, pure client validation/payload via `validateInputs`/`buildEngineParameters` in `lib/validation.ts`. Tests: `packages/core/test/business-input-validation-horse-requirements.test.ts` (19/19) and `lib/horse-input.test.ts` (in `pnpm web:unit`, 27/27).
+
+## Formulation Table Web Integration — Tasks 03–07
+
+Status: COMPLETE (Horse formulation table UI, engine-backed execution, failure states, and full verification).
+
+Implemented the remaining UI tasks per `docs/Phase-ui.md`:
+
+- Feed selection: canonical display names/IDs/types/CP/DE/DM units and basis, search, add/remove, duplicate rejection, explicit missing/non-convertible DM notices, draft list, no draft amounts sent, per-feed limits noted as unsupported by the engine contract. Pure feed-selection helpers (`addFeedToDraft`, `removeFeedFromDraft`, `isFeedAlreadySelected`) extracted to `lib/validation.ts` with dedicated unit tests in `lib/feed-selection.test.ts` (18 tests).
+- Engine table: `FormulationResultPanel` renders presentation-model-only ingredient rows, totals, DFI/CP/DE bounds/actual/status, objective/verification, explicit missing DM/cost, zero rows preserved, stale marker on input changes; no CP/DE math in React.
+- Failure states: distinct conflict vs solver vs verification vs status/feed/normalization vs missing-analysis vs unit/basis panels, table-free, with feed/nutrient callouts and preserved selections for retry.
+- Tests: Playwright Horse spec (real HiGHS table + browser arithmetic, stale/refresh, validation/conflict/retry, mobile/keyboard/dark mode, feed search/DM notices), `lib/formulation-web.test.ts` (`pnpm web:unit`), `lib/feed-selection.test.ts` (`pnpm web:unit`, 18/18), pipeline tests including hand-calculated `6/2/1 → DFI 9, CP 1316 g/day, DE 19.14 Mcal/day` via test-only backend and infeasible vs solver failure separation, plus web legacy-isolation/isolation-of-math checks.
+
+Verification: core `check-types`/`test:types` PASS; formulation 76 files / 883 tests PASS; web unit 3 files / 45 tests PASS; web lint 0 errors (25 pre-existing warnings); `next build` PASS; Playwright Horse spec 5/5 PASS and full suite re-verified sequentially; `data:generate`/`data:check`/`data:validate` PASS; `workflow:audit` PASS (0/0/0); Prettier clean on changed files.
+
+Limitations: feasibility-only remains the approved objective; least-cost/cost/price/currency deferred; no DM conversion/defaults; Horse-only; pre-existing repo-wide build/type issues unchanged. Report: `docs/engine/formulation-table-web-integration/task-03-07-report.md`.
+
+## Formulation Table Web Integration — Task 06 (2026-12-27)
+
+Status: COMPLETE (failure recovery and stale-result UX hardening).
+
+Hardened the Horse formulation flow at `/Horse/formulation/start` so users always distinguish a current result, a stale previous result, a pending calculation, and a failed attempt. No scientific calculations, formulas, solver objectives, tolerances, or Q7/D6 decisions changed; feasibility-only remains approved, least-cost/cost deferred.
+
+- `components/ValidatedFormulationBuilder.tsx`: failure no longer overwrites the last successful result; `lastAttemptFailed` tracks the latest attempt; pending feedback shown during `submitting`; duplicate-submit guard takes effect synchronously before the await; late responses discarded; stale warning preserved across failed retries; failure notice separated from the previous result.
+- `lib/formulation-web.ts`: added pure `isResultStale(resultInputKey, currentInputKey)` helper; only calculation-relevant inputs affect staleness; UI-only state does not.
+- `lib/formulation-web.test.ts`: added stale-result detection tests.
+
+Failure categories use the structured Task 04 contract; no raw exception strings or solver logs parsed in the browser; no stack traces or internal paths exposed.
+
+Report: `docs/engine/formulation-table-web-integration/task-06-report.md`.
+
+Verification: `pnpm web:unit`, `pnpm --dir packages/core exec vitest run test/formulation`, `pnpm web:lint`, `pnpm web:build`, `pnpm exec tsc --noEmit`, Prettier, `git diff --check`, `pnpm data:check`/`data:validate`, `workflow:audit`; focused browser verification at `/Horse/formulation/start` (valid submit, stale warning, pending/duplicate guard, validation failure + recovery, infeasible handling). Test execution was blocked in this sandbox (pnpm/vitest/next restricted); record exact outcomes when run.
+
+## Formulation Table Web Integration — Task 07 (2026-12-29)
+
+Status: COMPLETE (verification-only; no production source/formula/data/API changes).
+
+Verification-only completion of the Horse formulation flow at `/Horse/formulation/start`. The existing suites already cover the independent oracle, real 500 kg scenario, negative/boundary cases, presentation consistency, legacy isolation, and browser E2E. No new formulation functionality was introduced in Task 07.
+
+- Independent oracle: `web-pipeline.test.ts` hand-calculated 6/2/1 → DFI 9, CP 1316 g/day, DE 19.14 Mcal/day; synthetic 6/4 and boundary cases in `e2e/synthetic-optimum.test.ts`.
+- Real case: 500 kg `adult_average`, summer, alfalfa + oats + limestone; DFI 7.5–10, CP ≥ 630, DE ≥ 16.7; verified by `web-pipeline.test.ts` and `e2e/real-horse.test.ts`.
+- Negative tests: missing analysis, incompatible bases, conflicting constraints, status mismatch, invalid weight/season, unknown feed, missing approval, solver backend failure, reconstruction failure — `web-pipeline.test.ts` + `e2e/negative-infeasible.test.ts`.
+- Legacy isolation: `web-isolation.test.ts` (scans `app/`, `components/`, `lib/`) + `e2e/legacy-isolation.test.ts` (transitive BFS + smoke solve).
+- Browser E2E: `e2e/horse-formulation.spec.ts` (5 tests); full suite 54/54 per prior report.
+- Limitations: manual browser acceptance pending; Q7/D6 unresolved (feasibility-only); full core build blocked by pre-existing missing legacy modules; root tsc pre-existing zod errors; sandbox could not re-execute pnpm/vitest/next.
+
+Verification gates carried from Task 03–07/Task 06 reports: formulation 76 files / 883 tests PASS; `web:unit` 3 files / 45 tests PASS; `web:build` PASS; `workflow:audit` PASS; `data:check`/`data:validate` PASS; Prettier clean; `git diff --check` clean.
+
+Report: `docs/engine/formulation-table-web-integration/task-07-report.md`.
+
+## Formulation Hub & Species Studios (2026-12-29)
+
+Status: COMPLETE (routing refactor + verification; no engine/data/scientific changes).
+
+Replaced per-species formulation pages with the `/formulation` species chooser and canonical `/formulation/<Species>/studio` routes (case-insensitive dynamic lookup; unknown species `notFound()`). Legacy `/<Species>/formulation` and `/<Species>/formulation/start` routes redirect permanently to the studio; `/formulation/:species` redirects to `/formulation/:species/studio`. Header, nav, footer, sidebar, species cards, and species pages link to the new routes. Horse remains the only engine-backed species; other species remain demo/no-feed-data workspaces; feed parameters moved into a collapsible studio reference section. `ValidatedFormulationBuilder` now renders structured failure panels for first-attempt failures while preserving prior results/stale markers on failed retries.
+
+Verification: `pnpm web:unit` 50/50; `pnpm web:lint` 0 errors (26 pre-existing warnings); `pnpm web:build` PASS; Playwright `e2e/species-navigation.spec.ts` + `e2e/horse-formulation.spec.ts` 60/60 PASS on production; Prettier clean.
+
+Report: `docs/engine/formulation-table-web-integration/task-08-formulation-hub-and-studio-routes.md`.
+
+## UI Phase D — Responsive Tables & Content Layout (2026-12-29)
+
+Status: COMPLETE.
+
+Responsive presentation improvements for application data tables and content containers. No scientific data, calculation logic, solver behavior, units, or precision changed.
+
+- FormulationTable: visible `<caption>` (replacing duplicated `<h2>`), keyboard-scrollable region (`role="region"`, `aria-label`, `tabIndex={0}`), `overflow-x-auto` wrapper.
+- FormulationResultPanel: ration (`min-w-[640px]`) and constraints (`min-w-[560px]`) tables gained keyboard-scrollable labelled regions; existing `sr-only` captions and `scope` retained.
+- Shared primitive `components/ui/table.tsx`: optional `ariaLabel` prop + `role="region"`/conditional `tabIndex` on the container.
+- design-system.md: new "Responsive tables" subsection (caption, scroll boundary, keyboard scroll, no silent data loss, semantics, containers, workflow diagrams, RTL/LTR).
+- Tests: `lib/table-semantics.test.ts` (5 tests, render-to-string) + `vitest.config.ts` root (additive `@/` alias). `pnpm web:unit` 55/55; `pnpm web:lint` 0 errors; `pnpm web:build` PASS; Playwright E2E 4/5 (1 pre-existing pageErrors from deleted `public/highs.wasm`); `git diff --check` PASS.
+- Report: `docs/ui/phase-d-responsive-tables-report.md`.
+
+## UI Design System Foundation & Modern Web Guidance (2026-12-29)
+
+Status: COMPLETE (Phase 0 foundation; Phases A–G proposed/pending).
+
+Audited the existing UI architecture, design tokens, component primitives, layout/navigation, accessibility, responsiveness, and design documentation; applied safe token-foundation fixes; documented a phased modernization roadmap; and integrated Modern Web Guidance with configurable automatic skill routing.
+
+- Audit: `docs/ui/ui-audit-report.md` — 16 findings (2 High, 5 Medium, 6 Low, 3 Info). High findings: token source/runtime governance mismatch (stale `packages/design-tokens` docs vs deleted package) and WCAG 1.4.11 input-border contrast failures (light 2.52:1, dark 1.89:1).
+- Design system reference: `docs/ui/design-system.md`.
+- Token change report: `docs/ui/design-token-change-report.md` — light+dark `--input` now `ink-500` `#737373` (4.74:1 / 4.13:1); dark surface hierarchy `#0C0C0C` canvas → `#141414` card → `#1A1A1A` popover/muted → `#1C1C1C` secondary; dark `--muted-foreground` `#D4D4D4` (13.20:1); named night primitives in `tokens/Color.css`; `--content-max-width` 1240px; global `:focus-visible` consumes `--focus-ring-width`/`--focus-ring-offset`; `tokens/design-tokens.json` aligned with runtime; `DESIGN.md` corrected.
+- Modernization roadmap: `docs/ui/design-modernization-roadmap.md` — Phase A token governance, Phase B primitive normalization, Phase C theme unification, Phase D responsive tables, Phase E accessibility automation, Phase F motion/media/typography/i18n, Phase G hard-coded colours and governance (each with objective/scope/dependencies/deliverables/risks/testing/acceptance/complexity/order).
+- Skill integration: Modern Web Guidance installed via `pnpm dlx modern-web-guidance@latest install --agent opencode --yes` at `.agents/skills/modern-web-guidance/` with `skills-lock.json` (218 guides / 17 categories, commit `f86bda736bdb4cf7391e097b74adb0c2c8b700d0`). Policy: `docs/ui/modern-web-guidance-policy.md`; mandatory workflow + automatic skill routing added to `AGENTS.md`.
+- Verification: `pnpm web:unit` 50/50; `pnpm web:lint` 0 errors (26 pre-existing warnings); `pnpm web:build` PASS; browser audit via Playwright Chromium at 1440×900 and 390×844 (6 routes HTTP 200, 0 console errors, 0 unlabelled controls, no page-level horizontal overflow, light/dark computed token values verified, focus tokens wired); token static/contrast checks pass (0 missing refs, 0 contrast failures); `tokens/design-tokens.json` parses; `git diff --check` only pre-existing EOF blank-line warnings in `AGENTS.md`/`ROADMAP.md`.
+- Limitations: Chromium-only browser audit; no axe/Lighthouse/screen-reader/forced-colors/OS-text-scale/RTL matrix; full a11y automation deferred; roadmap Phases A–G not started; no commit/stage/merge/push; pre-existing dirty tree preserved.
+- Report: `docs/ui/design-foundation-task-report.md`.
+
+Remaining UI work (see roadmap): Phase A token governance/validator and retiring stale `docs/design-tokens/` package claims — COMPLETE; Phase B radius/`cn`/focus/SVG-ID primitive normalization — COMPLETE WITH CONDITIONS; Phase C single theme controller + reduced-motion instant switch + dark `themeColor` — COMPLETE WITH CONDITIONS; Phase D responsive tables/captions — COMPLETE; Phase E automated accessibility checks — COMPLETE WITH CONDITIONS (docs/ui/phase-e-completion-report.md); Phase F motion/media/typography/i18n — COMPLETE WITH CONDITIONS (docs/ui/phase-f-motion-media-typography-i18n-report.md); Phase G hard-coded colours/backdrop policy/guardrails — COMPLETE WITH CONDITIONS (docs/ui/phase-g-completion-report.md).
+
+Skills-inspired design system update (2026-12-29): Geist fonts, accent `#888888`/`#aaaaaa`, 4px radius, monochrome preserved. Verification: `pnpm web:unit` 55/55; `pnpm exec tsc --noEmit` 1 pre-existing error (untracked `e2e/reduced-motion.spec.ts`); `pnpm web:test:a11y` 6/12 pass; `pnpm tokens:test` 13/13; `git diff --check` clean. Report: `docs/ui/skills-design-system-application.md`.

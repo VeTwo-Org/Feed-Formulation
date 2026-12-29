@@ -1,50 +1,53 @@
-import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, Sparkles } from "lucide-react";
+import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 
-import { Badge } from "@/components/reui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { accentStyles, type Species } from "@/lib/species";
-import { cn } from "@/lib/utils";
+import { Button } from '@/components/ui/button';
+import {
+  formulationReadinessLabels,
+  getFormulationCtaLabel,
+  getFormulationReadiness,
+  getFormulationStudioHref,
+  type Species,
+} from '@/lib/species';
 
-export function SpeciesCard({ species }: { species: Species }) {
+export function SpeciesCard({
+  species,
+  hasFeedData = true,
+}: {
+  species: Species;
+  hasFeedData?: boolean;
+}) {
   const Icon = species.icon;
-  const accent = accentStyles[species.accent];
+  const readiness = getFormulationReadiness(species.route, hasFeedData);
+  // Surface the first key fact (e.g. "Diet: Forage + concentrates")
+  const keyFact = species.facts[0];
 
   return (
-    <Card
-      className={cn(
-        "group flex h-full flex-col overflow-hidden transition-[border-color,box-shadow] duration-300 hover:shadow-[var(--shadow-elevated)]",
-        accent.hover
-      )}
-    >
-      <CardContent className="flex flex-1 flex-col gap-4 p-5 sm:p-6">
-        <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg border border-border bg-muted">
-          <Image
-            src={species.image.src}
-            alt={species.image.alt}
-            fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
-            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-          />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
-        </div>
+    <article className="group flex h-full flex-col overflow-hidden rounded-md border border-border bg-background transition-colors duration-200 hover:border-foreground/40">
+      <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-border bg-muted">
+        <Image
+          src={species.image.src}
+          alt={species.image.alt}
+          fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
+          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+        />
+        <div
+          className="pointer-events-none absolute inset-2 border border-white/25 dark:border-black/20"
+          aria-hidden
+        />
+      </div>
 
-        <div className="flex items-center justify-between gap-4">
-          <Badge
-            variant="outline"
-            className={cn("gap-1.5 border-transparent", accent.chip)}
-          >
+      <div className="flex flex-1 flex-col gap-4 p-5 sm:p-6">
+        <div className="flex items-center justify-between gap-3">
+          <span className="editorial-label inline-flex items-center gap-1.5 text-muted-foreground">
             <Icon className="size-3.5" aria-hidden />
             {species.category}
-          </Badge>
-          <div className="flex items-center gap-1 text-muted-foreground">
-            <Sparkles className="size-3.5 text-accent" aria-hidden />
-            <span className="text-xs font-medium text-secondary-foreground">
-              Field guide
-            </span>
-          </div>
+          </span>
+          <span className="editorial-label shrink-0 text-muted-foreground">
+            {formulationReadinessLabels[readiness]}
+          </span>
         </div>
 
         <div className="flex-1">
@@ -56,28 +59,34 @@ export function SpeciesCard({ species }: { species: Species }) {
               {species.name}
             </Link>
           </h3>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            {species.summary}
-          </p>
+          {/* Key fact — one line of measurable info */}
+          {keyFact && (
+            <p className="editorial-label mt-1.5 text-muted-foreground">
+              {keyFact.label}: {keyFact.value}
+            </p>
+          )}
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{species.summary}</p>
         </div>
 
-        <div className="flex flex-col gap-2 border-t border-border pt-4 sm:flex-row sm:items-center">
-          <Button asChild size="sm" className="flex-1">
+        <div className="flex flex-col gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:gap-4">
+          {/* Primary CTA: view the species reference page */}
+          <Button asChild className="h-10 flex-1 rounded-md px-5 text-sm">
             <Link href={`/${species.route}`}>
               View page
               <ArrowRight
-                className="size-3.5 transition-transform group-hover:translate-x-0.5"
+                className="size-4 transition-transform group-hover:translate-x-0.5"
                 aria-hidden
               />
             </Link>
           </Button>
-          <Button asChild variant="outline" size="sm" className="flex-1">
-            <Link href={`/${species.route}/formulation/start`}>
-              Start formulation
+          {/* Secondary CTA: status-aware formulation entry */}
+          <Button asChild variant="outline" className="h-10 flex-1 rounded-md px-4 text-sm">
+            <Link href={getFormulationStudioHref(species.route)}>
+              {getFormulationCtaLabel(species.route)}
             </Link>
           </Button>
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </article>
   );
 }

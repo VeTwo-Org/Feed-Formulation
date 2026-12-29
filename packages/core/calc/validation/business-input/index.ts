@@ -46,7 +46,6 @@ export type {
 export { validateBusinessInput } from "./pipeline/validator";
 export {
   validateAndCalculateDailyFeedIntake,
-  validateAndFormulate,
 } from "./pipeline/guarded";
 
 // -----------------------------------------------------------------------------

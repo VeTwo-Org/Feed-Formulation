@@ -12,11 +12,7 @@ import {
   realHorseResult,
   selection,
 } from "../request-assembly/helpers";
-import {
-  assembleRequest,
-  real500Request,
-  syntheticFeedWith,
-} from "./helpers";
+import { assembleRequest, real500Request, syntheticFeedWith } from "./helpers";
 
 describe("Phase 06 normalization API", () => {
   it("returns a complete as-fed result for a valid request", () => {
@@ -40,12 +36,7 @@ describe("Phase 06 normalization API", () => {
     const result = normalizeFormulationRequest(
       assembleRequest(
         realHorseResult(500),
-        [
-          selection(
-            "item-0",
-            realClassifiedFeed("alfalfa_hay_early_bloom"),
-          ),
-        ],
+        [selection("item-0", realClassifiedFeed("alfalfa_hay_early_bloom"))],
         { quantityBasis: "kgAsFedPerDay" } satisfies FormulationSettings,
       ),
     );
@@ -116,7 +107,9 @@ describe("Phase 06 normalization API", () => {
       const previousRank = severityRank[previous.severity];
       const currentRank = severityRank[current.severity];
       if (previousRank === currentRank) {
-        expect(previous.code.localeCompare(current.code)).toBeLessThanOrEqual(0);
+        expect(previous.code.localeCompare(current.code)).toBeLessThanOrEqual(
+          0,
+        );
       } else {
         expect(previousRank).toBeLessThan(currentRank);
       }

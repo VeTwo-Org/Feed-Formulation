@@ -7,9 +7,9 @@
 //  Consumes the publishing model / canonical definitions.                                  //
 //==========================================================================================//
 
-import { execSync } from "child_process";
-import fs from "fs";
-import path from "path";
+import { execSync } from 'child_process';
+import fs from 'fs';
+import path from 'path';
 import {
   type DataProvenance,
   type FormulaMetadata,
@@ -18,14 +18,14 @@ import {
   type StepOutput,
   type WorkflowDefinition,
   type WorkflowStep,
-} from "../schema";
-import { validateWorkflow } from "../validation/validator";
+} from '../schema';
+import { validateWorkflow } from '../validation/validator';
 import {
   DESIGN_TOKENS,
   generateSvgStyleBlock,
   nodeTypeToCssClass,
   type DiagramGeneratorNodeType,
-} from "./design-tokens";
+} from './design-tokens';
 
 // -----------------------------------------------------------------------------
 // Diagram model types
@@ -54,7 +54,7 @@ export interface DiagramNode {
 export interface DiagramEdge {
   fromStepId: string;
   toStepId: string;
-  label: "success" | "failure";
+  label: 'success' | 'failure';
   x1: number;
   y1: number;
   x2: number;
@@ -99,11 +99,7 @@ const {
     inputLabel: INPUT_LABEL,
     outputLabel: OUTPUT_LABEL,
   },
-  fontSize: {
-    boxText: BOX_TEXT_SIZE,
-    boxTextSmall: BOX_TEXT_SMALL_SIZE,
-    caption: CAPTION_SIZE,
-  },
+  fontSize: { boxText: BOX_TEXT_SIZE, boxTextSmall: BOX_TEXT_SMALL_SIZE, caption: CAPTION_SIZE },
   lineHeight: {
     boxText: BOX_TEXT_LINE_HEIGHT,
     boxTextSmall: BOX_TEXT_SMALL_LINE_HEIGHT,
@@ -126,9 +122,9 @@ function charWidth(fontSize: number): number {
 }
 
 function wrapText(text: string, maxWidth: number, fontSize: number): string[] {
-  const words = text.split(" ");
+  const words = text.split(' ');
   const lines: string[] = [];
-  let current = "";
+  let current = '';
   const cw = charWidth(fontSize);
 
   for (const word of words) {
@@ -142,15 +138,15 @@ function wrapText(text: string, maxWidth: number, fontSize: number): string[] {
   }
   if (current) lines.push(current);
 
-  return lines.length > 0 ? lines : [""];
+  return lines.length > 0 ? lines : [''];
 }
 
 function measureNodeContentHeight(
   node: Pick<
     DiagramNode,
-    "title" | "description" | "inputs" | "outputs" | "formulas" | "dataSources"
+    'title' | 'description' | 'inputs' | 'outputs' | 'formulas' | 'dataSources'
   >,
-  width: number,
+  width: number
 ): number {
   const innerWidth = width - INNER_PADDING_X * 2;
 
@@ -170,12 +166,12 @@ function measureNodeContentHeight(
   if (node.inputs.length > 0 || node.outputs.length > 0) {
     height += SECTION_GAP;
     if (node.inputs.length > 0) {
-      const inputText = node.inputs.map((i) => `IN: ${i.name}`).join(", ");
+      const inputText = node.inputs.map((i) => `IN: ${i.name}`).join(', ');
       const inputLines = wrapText(inputText, innerWidth, CAPTION_SIZE);
       height += inputLines.length * CAPTION_LINE_HEIGHT;
     }
     if (node.outputs.length > 0) {
-      const outputText = node.outputs.map((o) => `OUT: ${o.name}`).join(", ");
+      const outputText = node.outputs.map((o) => `OUT: ${o.name}`).join(', ');
       const outputLines = wrapText(outputText, innerWidth, CAPTION_SIZE);
       height += outputLines.length * CAPTION_LINE_HEIGHT;
     }
@@ -204,26 +200,25 @@ function measureNodeContentHeight(
 
 function operationTypeToNodeType(
   operationType: OperationType,
-  step: WorkflowStep,
+  step: WorkflowStep
 ): DiagramGeneratorNodeType {
   switch (operationType) {
-    case "validation":
-      return step.successTransitions.length > 1 ||
-        step.failureTransitions.length > 0
-        ? "decision"
-        : "validation";
-    case "lookup":
-      return "lookup";
-    case "calculation":
-      return "calculation";
-    case "orchestration":
-      return step.failureTransitions.length > 0 ? "decision" : "processing";
-    case "transformation":
-      return "processing";
-    case "error":
-      return "error";
+    case 'validation':
+      return step.successTransitions.length > 1 || step.failureTransitions.length > 0
+        ? 'decision'
+        : 'validation';
+    case 'lookup':
+      return 'lookup';
+    case 'calculation':
+      return 'calculation';
+    case 'orchestration':
+      return step.failureTransitions.length > 0 ? 'decision' : 'processing';
+    case 'transformation':
+      return 'processing';
+    case 'error':
+      return 'error';
     default:
-      return "processing";
+      return 'processing';
   }
 }
 
@@ -231,9 +226,7 @@ function operationTypeToNodeType(
 // Build diagram model from validated workflow definition
 // -----------------------------------------------------------------------------
 
-export function buildDiagramModel(
-  definition: WorkflowDefinition,
-): DiagramModel {
+export function buildDiagramModel(definition: WorkflowDefinition): DiagramModel {
   // Group steps by order for layout
   const stepsByOrder = new Map<number, WorkflowStep[]>();
   for (const step of definition.steps) {
@@ -259,7 +252,7 @@ export function buildDiagramModel(
         formulas: step.formulas,
         dataSources: step.dataSources,
       },
-      NODE_WIDTH,
+      NODE_WIDTH
     );
 
     nodes.push({
@@ -287,21 +280,21 @@ export function buildDiagramModel(
       const errorHeight = measureNodeContentHeight(
         {
           title: `Error: ${step.stepId}`,
-          description: "Failure path from " + step.title,
+          description: 'Failure path from ' + step.title,
           inputs: [],
           outputs: [],
           formulas: [],
           dataSources: [],
         },
-        NODE_WIDTH,
+        NODE_WIDTH
       );
       errorNodes.push({
         stepId: `${step.stepId}-error`,
         order: step.order,
         title: `Error: ${step.stepId}`,
-        description: "Failure path from " + step.title,
-        operationType: "error",
-        nodeType: "error",
+        description: 'Failure path from ' + step.title,
+        operationType: 'error',
+        nodeType: 'error',
         x: 0,
         y: 0,
         width: NODE_WIDTH,
@@ -328,7 +321,7 @@ export function buildDiagramModel(
     const maxNodeHeight = Math.max(
       0,
       ...levelNodes.map((n) => n.height),
-      ...levelErrors.map((n) => n.height),
+      ...levelErrors.map((n) => n.height)
     );
     levelHeight.set(order, maxNodeHeight);
     currentY += maxNodeHeight + NODE_PADDING_Y;
@@ -357,24 +350,14 @@ export function buildDiagramModel(
     for (const targetId of node.successTransitions) {
       const target = allNodes.get(targetId);
       if (target) {
-        edges.push(
-          createEdge(node.stepId, targetId, "success", sourceNode, target),
-        );
+        edges.push(createEdge(node.stepId, targetId, 'success', sourceNode, target));
       }
     }
 
     for (const _targetId of node.failureTransitions) {
       const errorNode = allNodes.get(`${node.stepId}-error`);
       if (errorNode) {
-        edges.push(
-          createEdge(
-            node.stepId,
-            errorNode.stepId,
-            "failure",
-            sourceNode,
-            errorNode,
-          ),
-        );
+        edges.push(createEdge(node.stepId, errorNode.stepId, 'failure', sourceNode, errorNode));
       }
     }
   }
@@ -431,7 +414,7 @@ function layoutNodes(
   nodes: DiagramNode[],
   errorNodes: DiagramNode[],
   sortedOrders: number[],
-  _stepsByOrder: Map<number, WorkflowStep[]>,
+  _stepsByOrder: Map<number, WorkflowStep[]>
 ): void {
   for (const order of sortedOrders) {
     const levelNodes = nodes.filter((n) => n.order === order);
@@ -440,8 +423,7 @@ function layoutNodes(
     const totalCount = levelNodes.length + levelErrorNodes.length;
     if (totalCount === 0) continue;
 
-    const totalWidth =
-      totalCount * NODE_WIDTH + (totalCount - 1) * NODE_PADDING_X;
+    const totalWidth = totalCount * NODE_WIDTH + (totalCount - 1) * NODE_PADDING_X;
     const startX = MARGIN + (800 - totalWidth) / 2;
 
     let x = startX;
@@ -459,9 +441,9 @@ function layoutNodes(
 function createEdge(
   fromId: string,
   toId: string,
-  label: "success" | "failure",
+  label: 'success' | 'failure',
   from: DiagramNode,
-  to: DiagramNode,
+  to: DiagramNode
 ): DiagramEdge {
   const fromBottomY = from.y + from.height;
   const toTopY = to.y;
@@ -490,13 +472,13 @@ export function renderSVG(model: DiagramModel): string {
 
   lines.push(
     `<?xml version="1.0" encoding="UTF-8"?>`,
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${model.width}" height="${model.height}" viewBox="0 0 ${model.width} ${model.height}" font-family="${t.fontFamily}" font-size="${f.boxText}">`,
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${model.width}" height="${model.height}" viewBox="0 0 ${model.width} ${model.height}" font-family="${t.fontFamily}" font-size="${f.boxText}">`
   );
 
   // Defs
   lines.push(`  <defs>`);
   lines.push(
-    `    <marker id="arrowhead" markerWidth="${t.spacing.arrowheadMarkerWidth}" markerHeight="${t.spacing.arrowheadMarkerHeight}" refX="${t.spacing.arrowheadRefX}" refY="${t.spacing.arrowheadRefY}" orient="auto">`,
+    `    <marker id="arrowhead" markerWidth="${t.spacing.arrowheadMarkerWidth}" markerHeight="${t.spacing.arrowheadMarkerHeight}" refX="${t.spacing.arrowheadRefX}" refY="${t.spacing.arrowheadRefY}" orient="auto">`
   );
   lines.push(`      <polygon points="0 0, 10 3.5, 0 7" fill="#333"/>`);
   lines.push(`    </marker>`);
@@ -504,27 +486,23 @@ export function renderSVG(model: DiagramModel): string {
   lines.push(`  </defs>`);
 
   // Title
+  lines.push(`  <text x="${model.width / 2}" y="25" class="title">${escapeXml(model.name)}</text>`);
   lines.push(
-    `  <text x="${model.width / 2}" y="25" class="title">${escapeXml(model.name)}</text>`,
+    `  <text x="${model.width / 2}" y="45" class="subtitle">${escapeXml(model.description)}</text>`
   );
   lines.push(
-    `  <text x="${model.width / 2}" y="45" class="subtitle">${escapeXml(model.description)}</text>`,
-  );
-  lines.push(
-    `  <text x="${model.width / 2}" y="62" class="subtitle">Workflow: ${model.workflowId} v${model.version} | Status: ${model.status} | Species: ${model.supportedSpecies.join(", ") || "none (species-agnostic)"}</text>`,
+    `  <text x="${model.width / 2}" y="62" class="subtitle">Workflow: ${model.workflowId} v${model.version} | Status: ${model.status} | Species: ${model.supportedSpecies.join(', ') || 'none (species-agnostic)'}</text>`
   );
 
   // Edges (render first so they appear behind nodes)
   for (const edge of model.edges) {
-    const strokeClass = edge.label === "failure" ? "line-failure" : "line";
+    const strokeClass = edge.label === 'failure' ? 'line-failure' : 'line';
     lines.push(
-      `  <line x1="${edge.x1}" y1="${edge.y1}" x2="${edge.x2}" y2="${edge.y2}" class="${strokeClass}"/>`,
+      `  <line x1="${edge.x1}" y1="${edge.y1}" x2="${edge.x2}" y2="${edge.y2}" class="${strokeClass}"/>`
     );
     const labelX = (edge.x1 + edge.x2) / 2;
     const labelY = (edge.y1 + edge.y2) / 2 - 6;
-    lines.push(
-      `  <text x="${labelX}" y="${labelY}" class="label">${edge.label}</text>`,
-    );
+    lines.push(`  <text x="${labelX}" y="${labelY}" class="label">${edge.label}</text>`);
   }
 
   // Nodes
@@ -532,18 +510,18 @@ export function renderSVG(model: DiagramModel): string {
     const cssClass = nodeTypeToCssClass(node.nodeType);
 
     lines.push(
-      `  <rect x="${node.x}" y="${node.y}" width="${node.width}" height="${node.height}" class="${cssClass}"/>`,
+      `  <rect x="${node.x}" y="${node.y}" width="${node.width}" height="${node.height}" class="${cssClass}"/>`
     );
 
     // Step number (extracted from stepId, e.g. "HORSE_DFI-01" -> "01")
-    const stepNumber = node.stepId.split("-").pop() ?? "";
+    const stepNumber = node.stepId.split('-').pop() ?? '';
     lines.push(
-      `  <text x="${node.x + INNER_PADDING_X}" y="${node.y + CAPTION_LINE_HEIGHT + 4}" class="step-id">Step ${stepNumber}</text>`,
+      `  <text x="${node.x + INNER_PADDING_X}" y="${node.y + CAPTION_LINE_HEIGHT + 4}" class="step-id">Step ${stepNumber}</text>`
     );
 
     // Step ID (smaller, below step number)
     lines.push(
-      `  <text x="${node.x + INNER_PADDING_X}" y="${node.y + CAPTION_LINE_HEIGHT * 2 + 6}" class="step-id" style="font-size:${CAPTION_SIZE}px; font-weight:normal;">${node.stepId}</text>`,
+      `  <text x="${node.x + INNER_PADDING_X}" y="${node.y + CAPTION_LINE_HEIGHT * 2 + 6}" class="step-id" style="font-size:${CAPTION_SIZE}px; font-weight:normal;">${node.stepId}</text>`
     );
 
     // Title (wrapped, prominent)
@@ -552,21 +530,17 @@ export function renderSVG(model: DiagramModel): string {
     const titleLines = wrapText(node.title, innerWidth, BOX_TEXT_SIZE);
     for (const tline of titleLines) {
       lines.push(
-        `  <text x="${node.x + node.width / 2}" y="${ty}" class="box-text">${escapeXml(tline)}</text>`,
+        `  <text x="${node.x + node.width / 2}" y="${ty}" class="box-text">${escapeXml(tline)}</text>`
       );
       ty += BOX_TEXT_LINE_HEIGHT;
     }
     ty += TITLE_LINE_GAP;
 
     // Description (wrapped, smaller)
-    const descLines = wrapText(
-      node.description,
-      innerWidth,
-      BOX_TEXT_SMALL_SIZE,
-    );
+    const descLines = wrapText(node.description, innerWidth, BOX_TEXT_SMALL_SIZE);
     for (const dline of descLines) {
       lines.push(
-        `  <text x="${node.x + node.width / 2}" y="${ty}" class="box-text" style="font-size:${BOX_TEXT_SMALL_SIZE}px; fill:${TEXT_MUTED};">${escapeXml(dline)}</text>`,
+        `  <text x="${node.x + node.width / 2}" y="${ty}" class="box-text" style="font-size:${BOX_TEXT_SMALL_SIZE}px; fill:${TEXT_MUTED};">${escapeXml(dline)}</text>`
       );
       ty += BOX_TEXT_SMALL_LINE_HEIGHT;
     }
@@ -574,11 +548,11 @@ export function renderSVG(model: DiagramModel): string {
     // Inputs
     if (node.inputs.length > 0) {
       ty += SECTION_GAP;
-      const inputText = node.inputs.map((i) => `IN: ${i.name}`).join(", ");
+      const inputText = node.inputs.map((i) => `IN: ${i.name}`).join(', ');
       const inputLines = wrapText(inputText, innerWidth, CAPTION_SIZE);
       for (const iline of inputLines) {
         lines.push(
-          `  <text x="${node.x + INNER_PADDING_X}" y="${ty}" class="box-text" style="font-size:${CAPTION_SIZE}px; fill:${INPUT_LABEL};">${escapeXml(iline)}</text>`,
+          `  <text x="${node.x + INNER_PADDING_X}" y="${ty}" class="box-text" style="font-size:${CAPTION_SIZE}px; fill:${INPUT_LABEL};">${escapeXml(iline)}</text>`
         );
         ty += CAPTION_LINE_HEIGHT;
       }
@@ -587,11 +561,11 @@ export function renderSVG(model: DiagramModel): string {
     // Outputs
     if (node.outputs.length > 0) {
       ty += SECTION_GAP;
-      const outputText = node.outputs.map((o) => `OUT: ${o.name}`).join(", ");
+      const outputText = node.outputs.map((o) => `OUT: ${o.name}`).join(', ');
       const outputLines = wrapText(outputText, innerWidth, CAPTION_SIZE);
       for (const oline of outputLines) {
         lines.push(
-          `  <text x="${node.x + INNER_PADDING_X}" y="${ty}" class="box-text" style="font-size:${CAPTION_SIZE}px; fill:${OUTPUT_LABEL};">${escapeXml(oline)}</text>`,
+          `  <text x="${node.x + INNER_PADDING_X}" y="${ty}" class="box-text" style="font-size:${CAPTION_SIZE}px; fill:${OUTPUT_LABEL};">${escapeXml(oline)}</text>`
         );
         ty += CAPTION_LINE_HEIGHT;
       }
@@ -601,16 +575,16 @@ export function renderSVG(model: DiagramModel): string {
     for (const formula of node.formulas) {
       ty += SECTION_GAP;
       lines.push(
-        `  <text x="${node.x + INNER_PADDING_X}" y="${ty}" class="formula">F: ${escapeXml(formula.name)}</text>`,
+        `  <text x="${node.x + INNER_PADDING_X}" y="${ty}" class="formula">F: ${escapeXml(formula.name)}</text>`
       );
       ty += FORMULA_LINE_HEIGHT;
       lines.push(
-        `  <text x="${node.x + INNER_PADDING_X}" y="${ty}" class="formula">  ${escapeXml(formula.expression)}</text>`,
+        `  <text x="${node.x + INNER_PADDING_X}" y="${ty}" class="formula">  ${escapeXml(formula.expression)}</text>`
       );
       ty += FORMULA_LINE_HEIGHT;
       for (const conv of formula.conversions) {
         lines.push(
-          `  <text x="${node.x + INNER_PADDING_X * 2}" y="${ty}" class="formula">    ${escapeXml(conv.fromUnit)} → ${escapeXml(conv.toUnit)}: ${escapeXml(conv.operation)}</text>`,
+          `  <text x="${node.x + INNER_PADDING_X * 2}" y="${ty}" class="formula">    ${escapeXml(conv.fromUnit)} → ${escapeXml(conv.toUnit)}: ${escapeXml(conv.operation)}</text>`
         );
         ty += FORMULA_LINE_HEIGHT;
       }
@@ -618,11 +592,9 @@ export function renderSVG(model: DiagramModel): string {
 
     // Data provenance indicator
     if (node.dataSources.length > 0) {
-      const categories = [
-        ...new Set(node.dataSources.map((d) => d.category)),
-      ].join(", ");
+      const categories = [...new Set(node.dataSources.map((d) => d.category))].join(', ');
       lines.push(
-        `  <text x="${node.x + node.width - INNER_PADDING_X}" y="${node.y + node.height - PROVENANCE_TAG_Y_OFFSET}" class="step-id" style="text-anchor:end; font-size:${CAPTION_SIZE}px;">[${categories}]</text>`,
+        `  <text x="${node.x + node.width - INNER_PADDING_X}" y="${node.y + node.height - PROVENANCE_TAG_Y_OFFSET}" class="step-id" style="text-anchor:end; font-size:${CAPTION_SIZE}px;">[${categories}]</text>`
       );
     }
   }
@@ -631,21 +603,20 @@ export function renderSVG(model: DiagramModel): string {
   if (model.provenanceCategories.size > 0) {
     const legendY = model.height - LEGEND_HEIGHT + 10;
     lines.push(
-      `  <rect x="${MARGIN}" y="${legendY}" width="${model.width - MARGIN * 2}" height="${LEGEND_HEIGHT - 10}" class="legend-box"/>`,
+      `  <rect x="${MARGIN}" y="${legendY}" width="${model.width - MARGIN * 2}" height="${LEGEND_HEIGHT - 10}" class="legend-box"/>`
     );
     lines.push(
-      `  <text x="${MARGIN + 10}" y="${legendY + 20}" class="legend-text" style="font-weight:bold;">Data Provenance:</text>`,
+      `  <text x="${MARGIN + 10}" y="${legendY + 20}" class="legend-text" style="font-weight:bold;">Data Provenance:</text>`
     );
 
     let legendX = MARGIN + 10;
     for (const category of [...model.provenanceCategories].sort()) {
-      const color =
-        (PROVENANCE_COLORS as Record<string, string>)[category] ?? "#666";
+      const color = (PROVENANCE_COLORS as Record<string, string>)[category] ?? '#666';
       lines.push(
-        `  <rect x="${legendX}" y="${legendY + 30}" width="16" height="16" fill="${color}" stroke="#333"/>`,
+        `  <rect x="${legendX}" y="${legendY + 30}" width="16" height="16" fill="${color}" stroke="#333"/>`
       );
       lines.push(
-        `  <text x="${legendX + 20}" y="${legendY + 42}" class="legend-text">${category}</text>`,
+        `  <text x="${legendX + 20}" y="${legendY + 42}" class="legend-text">${category}</text>`
       );
       legendX += 20 + category.length * 7 + 40;
     }
@@ -653,19 +624,15 @@ export function renderSVG(model: DiagramModel): string {
 
   lines.push(`</svg>`);
 
-  return lines.join("\n");
+  return lines.join('\n');
 }
 
 // -----------------------------------------------------------------------------
 // PNG generation
 // -----------------------------------------------------------------------------
 
-export function renderPNG(
-  svgContent: string,
-  outputPath: string,
-  scale: number = 2,
-): void {
-  const tmpSvg = outputPath.replace(/\.png$/, ".tmp.svg");
+export function renderPNG(svgContent: string, outputPath: string, scale: number = 2): void {
+  const tmpSvg = outputPath.replace(/\.png$/, '.tmp.svg');
   fs.writeFileSync(tmpSvg, svgContent);
 
   try {
@@ -674,8 +641,8 @@ export function renderPNG(
     execSync(
       `convert -density 150 -background none -define png:exclude-chunks=tIME -resize ${scale * 100}% "${tmpSvg}" "${outputPath}"`,
       {
-        stdio: "pipe",
-      },
+        stdio: 'pipe',
+      }
     );
   } finally {
     if (fs.existsSync(tmpSvg)) {
@@ -698,11 +665,11 @@ export function writeSVG(svgContent: string, outputPath: string): void {
 
 function escapeXml(text: string): string {
   return text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&apos;");
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
 }
 
 // -----------------------------------------------------------------------------
@@ -718,7 +685,7 @@ export interface GenerateDiagramOptions {
 
 export function generateDiagram(
   definition: WorkflowDefinition,
-  options: GenerateDiagramOptions,
+  options: GenerateDiagramOptions
 ): {
   svgPath: string;
   pngPath?: string;

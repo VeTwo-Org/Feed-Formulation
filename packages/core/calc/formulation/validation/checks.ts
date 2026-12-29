@@ -781,7 +781,11 @@ export function checkFeedDescriptor(
   // for a value that will not be used.
   const dmNotRequired = nutrient === "dm" && !context.requiresDm;
   if (dmNotRequired) {
-    if (descriptor == null || !isPlainObject(descriptor) || descriptor.status !== "present") {
+    if (
+      descriptor == null ||
+      !isPlainObject(descriptor) ||
+      descriptor.status !== "present"
+    ) {
       diagnostics.push(
         warningError(
           "MISSING_FEED_DM_ANALYSIS",

@@ -443,7 +443,10 @@ export function nutrientRequirement(
         },
         error: {
           category: "lookup",
-          code: err instanceof RequirementsError ? err.code : "INVALID_REQUIREMENTS_DATA",
+          code:
+            err instanceof RequirementsError
+              ? err.code
+              : "INVALID_REQUIREMENTS_DATA",
           message: err.message,
           stepId: "NUTRIENT_REQUIREMENTS-02",
           executionId: traceContext!.executionId,

@@ -10,11 +10,11 @@ export {
   auditFreshness,
   computeCurrentHashes,
   getCanonicalDefinitions,
-} from "./workflow-audit";
+} from './workflow-audit';
 export type {
   AuditDiagnostic,
   AuditResult,
   AuditOptions,
   Manifest,
   Severity,
-} from "./workflow-audit";
+} from './workflow-audit';

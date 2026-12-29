@@ -109,17 +109,17 @@ For the deferred per-species formulation-table subpage:
 
 ## 2. Commands & Gates (current baselines)
 
-| Gate | Command | Current baseline |
-|------|---------|------------------|
-| Core types | `pnpm --dir packages/core check-types` | pass |
-| Core tests | `pnpm --dir packages/core test` | pass (1228) |
-| Data validation | `pnpm data:validate` | pass |
-| Data sync | `pnpm data:check` | pass |
-| Core workflow audit | `pnpm --dir packages/core workflow:audit` | pass (0/0/0) |
-| Optimization tests | per-package `pnpm --dir packages/optimization-* test` | pass (core 1, highs 6, glpk 6, bench 1) |
-| Workflow-learning tests | `pnpm --dir packages/workflow-learning test` | pass (73) |
-| Workflow-learning audit | `pnpm --dir packages/workflow-learning workflow:audit` | pass (0/0/0) |
-| Whitespace hygiene | `git diff --check` | pass |
+| Gate                          | Command                                                              | Current baseline                                                                     |
+| ----------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Core types                    | `pnpm --dir packages/core check-types`                               | pass                                                                                 |
+| Core tests                    | `pnpm --dir packages/core test`                                      | pass (1228)                                                                          |
+| Data validation               | `pnpm data:validate`                                                 | pass                                                                                 |
+| Data sync                     | `pnpm data:check`                                                    | pass                                                                                 |
+| Core workflow audit           | `pnpm --dir packages/core workflow:audit`                            | pass (0/0/0)                                                                         |
+| Optimization tests            | per-package `pnpm --dir packages/optimization-* test`                | pass (core 1, highs 6, glpk 6, bench 1)                                              |
+| Workflow-learning tests       | `pnpm --dir packages/workflow-learning test`                         | pass (73)                                                                            |
+| Workflow-learning audit       | `pnpm --dir packages/workflow-learning workflow:audit`               | pass (0/0/0)                                                                         |
+| Whitespace hygiene            | `git diff --check`                                                   | pass                                                                                 |
 | **Known non-gates currently** | `workflow-learning verify`, root `tsc --noEmit`, core `format:check` | pre-existing failures documented in doc `01`; must not be treated as new regressions |
 
 ## 3. Parity Definition of Done per Matrix Entry

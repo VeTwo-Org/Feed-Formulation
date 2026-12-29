@@ -15,7 +15,9 @@ import {
 
 describe("Phase 07 coefficient generation", () => {
   it("Case A: canonical concentrations map directly to coefficients", () => {
-    const result = generateNutrientCoefficients(normalizeFormulationRequest(real500Request()).normalized!);
+    const result = generateNutrientCoefficients(
+      normalizeFormulationRequest(real500Request()).normalized!,
+    );
     expect(result.ok).toBe(true);
     if (!result.ok) return;
     expect(result.feeds).toHaveLength(3);
@@ -34,10 +36,9 @@ describe("Phase 07 coefficient generation", () => {
   });
 
   it("Case B: percentage normalization integration (12% DM -> 120)", () => {
-    const request = assembleRequest(
-      realHorseResult(500),
-      [selection("item-0", realClassifiedFeed("alfalfa_hay_early_bloom"))],
-    );
+    const request = assembleRequest(realHorseResult(500), [
+      selection("item-0", realClassifiedFeed("alfalfa_hay_early_bloom")),
+    ]);
     const normalized = normalizeFormulationRequest(request);
     expect(normalized.ok).toBe(true);
     if (!normalized.ok) return;
@@ -65,7 +66,9 @@ describe("Phase 07 coefficient generation", () => {
       "limestone",
     ]);
     // independent totals: 2*180 + 3*118 = 714 (hypothetical)
-    expect(2 * result.feeds[0]!.cp.value + 3 * result.feeds[1]!.cp.value).toBe(714);
+    expect(2 * result.feeds[0]!.cp.value + 3 * result.feeds[1]!.cp.value).toBe(
+      714,
+    );
   });
 
   it("Case I: explicit zero CP preserved", () => {
@@ -75,7 +78,9 @@ describe("Phase 07 coefficient generation", () => {
     const result = generateNutrientCoefficients(normalized.normalized);
     expect(result.ok).toBe(true);
     if (!result.ok) return;
-    const limestone = result.feeds.find((feed) => feed.sourceFeedId === "limestone")!;
+    const limestone = result.feeds.find(
+      (feed) => feed.sourceFeedId === "limestone",
+    )!;
     expect(limestone.cp.value).toBe(0);
     expect(limestone.de.value).toBe(0);
   });
@@ -100,7 +105,9 @@ describe("Phase 07 coefficient generation", () => {
     const result = generateNutrientCoefficients(empty);
     expect(result.ok).toBe(false);
     if (result.ok) return;
-    expect(result.blocking.some((b) => b.code === "EMPTY_FEED_LIST")).toBe(true);
+    expect(result.blocking.some((b) => b.code === "EMPTY_FEED_LIST")).toBe(
+      true,
+    );
   });
 
   it("fails on duplicate selected item ids", () => {
@@ -119,7 +126,9 @@ describe("Phase 07 coefficient generation", () => {
     const result = generateNutrientCoefficients(mutated);
     expect(result.ok).toBe(false);
     if (result.ok) return;
-    expect(result.blocking.some((b) => b.code === "DUPLICATE_SELECTED_ITEM_ID")).toBe(true);
+    expect(
+      result.blocking.some((b) => b.code === "DUPLICATE_SELECTED_ITEM_ID"),
+    ).toBe(true);
   });
 
   it("fails on non-finite coefficient", () => {
@@ -136,18 +145,25 @@ describe("Phase 07 coefficient generation", () => {
     const result = generateNutrientCoefficients(mutated);
     expect(result.ok).toBe(false);
     if (result.ok) return;
-    expect(result.blocking.some((b) => b.code === "INVALID_FEED_NUTRIENT_ANALYSIS")).toBe(true);
+    expect(
+      result.blocking.some((b) => b.code === "INVALID_FEED_NUTRIENT_ANALYSIS"),
+    ).toBe(true);
   });
 
   it("fails on wrong canonical basis", () => {
     const normalized = normalizeFormulationRequest(real500Request());
     expect(normalized.ok).toBe(true);
     if (!normalized.ok) return;
-    const mutated = { ...normalized.normalized, quantityBasis: "kgDMPerDay" as never };
+    const mutated = {
+      ...normalized.normalized,
+      quantityBasis: "kgDMPerDay" as never,
+    };
     const result = generateNutrientCoefficients(mutated);
     expect(result.ok).toBe(false);
     if (result.ok) return;
-    expect(result.blocking.some((b) => b.code === "NORMALIZATION_BASIS_CONFLICT")).toBe(true);
+    expect(
+      result.blocking.some((b) => b.code === "NORMALIZATION_BASIS_CONFLICT"),
+    ).toBe(true);
   });
 
   it("fails on missing traceability", () => {
@@ -157,14 +173,19 @@ describe("Phase 07 coefficient generation", () => {
     const mutated = {
       ...normalized.normalized,
       cpCoefficients: [
-        { ...normalized.normalized.cpCoefficients[0]!, traceability: undefined },
+        {
+          ...normalized.normalized.cpCoefficients[0]!,
+          traceability: undefined,
+        },
         ...normalized.normalized.cpCoefficients.slice(1),
       ],
     };
     const result = generateNutrientCoefficients(mutated);
     expect(result.ok).toBe(false);
     if (result.ok) return;
-    expect(result.blocking.some((b) => b.code === "INVALID_REQUEST_STRUCTURE")).toBe(true);
+    expect(
+      result.blocking.some((b) => b.code === "INVALID_REQUEST_STRUCTURE"),
+    ).toBe(true);
   });
 
   it("does not mutate the normalized input", () => {

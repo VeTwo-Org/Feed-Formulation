@@ -11,7 +11,7 @@ export interface DataIssue {
 }
 
 export function formatIssue(issue: DataIssue): string {
-  const where = issue.path ? ` at ${issue.path}` : "";
+  const where = issue.path ? ` at ${issue.path}` : '';
   return `[${issue.species}] ${issue.file}${where}: ${issue.reason}`;
 }
 
@@ -22,9 +22,9 @@ export class DataValidationError extends Error {
   constructor(issues: DataIssue[]) {
     super(
       `data validation failed with ${issues.length} issue(s):\n` +
-        issues.map((i) => `  - ${formatIssue(i)}`).join("\n"),
+        issues.map((i) => `  - ${formatIssue(i)}`).join('\n')
     );
-    this.name = "DataValidationError";
+    this.name = 'DataValidationError';
     this.issues = issues;
   }
 }

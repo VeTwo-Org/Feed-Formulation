@@ -1,18 +1,10 @@
-import { copyFile, mkdir, writeFile } from "node:fs/promises";
-import { dirname, join } from "node:path";
-import type { FileInventory } from "./forensics-scan";
-import type {
-  Classification,
-  CleanupFinding,
-  Relationship,
-} from "./forensics-classify";
-import type {
-  ExactFileDuplicate,
-  NestedDuplication,
-  RecordOverlap,
-} from "./forensics-duplicates";
-import type { TransformationMap } from "./forensics-plan";
-import type { ProvenanceEntry } from "./forensics-provenance";
+import { copyFile, mkdir, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import type { FileInventory } from './forensics-scan';
+import type { Classification, CleanupFinding, Relationship } from './forensics-classify';
+import type { ExactFileDuplicate, NestedDuplication, RecordOverlap } from './forensics-duplicates';
+import type { TransformationMap } from './forensics-plan';
+import type { ProvenanceEntry } from './forensics-provenance';
 
 export interface ReportJson {
   generatedBy: string;
@@ -62,12 +54,12 @@ export function buildReportJson(args: {
   const jsonFiles = files.filter((f) => f.json);
   const species = new Set(
     args.classifications
-      .filter((c) => c.ownership === "species-specific" && c.species)
-      .map((c) => c.species as string),
+      .filter((c) => c.ownership === 'species-specific' && c.species)
+      .map((c) => c.species as string)
   );
   return {
-    generatedBy: "forensics-analyze",
-    scope: "data/",
+    generatedBy: 'forensics-analyze',
+    scope: 'data/',
     counts: {
       files: files.length,
       jsonFiles: jsonFiles.length,
@@ -76,7 +68,7 @@ export function buildReportJson(args: {
       emptyJson: files.filter((f) => f.json && f.jsonValid && f.empty).length,
       species: species.size,
       sharedDatasets: args.classifications.filter((c) =>
-        ["shared", "partially-shared"].includes(c.ownership),
+        ['shared', 'partially-shared'].includes(c.ownership)
       ).length,
       exactFileDuplicates: args.exactFileDuplicates.length,
       recordOverlaps: args.recordOverlaps.length,
@@ -84,7 +76,7 @@ export function buildReportJson(args: {
       uniformCopies: args.transformationMap.copies.length,
       uniformPlaceholders: args.transformationMap.placeholders.length,
       provenanceDiverged: args.provenance.filter((p) =>
-        ["diverged", "restructured"].includes(p.status),
+        ['diverged', 'restructured'].includes(p.status)
       ).length,
       provenanceGaps: args.provenanceGaps.length,
       ambiguousTransformations: args.transformationMap.reviewRequired.length,
@@ -102,30 +94,29 @@ export function buildReportJson(args: {
   };
 }
 
-const mdTable = (rows: string[][]): string =>
-  rows.map((r) => `| ${r.join(" | ")} |`).join("\n");
+const mdTable = (rows: string[][]): string => rows.map((r) => `| ${r.join(' | ')} |`).join('\n');
 
 export function buildReportMarkdown(
   report: ReportJson,
   currentTree: string,
-  proposedTree: string,
+  proposedTree: string
 ): string {
   const c = report.counts;
   const inv = report.inventory
     .filter((f) => f.json)
     .map((f) => [
       `\`${f.path}\``,
-      f.jsonValid ? "valid" : `INVALID (${f.jsonError ?? "?"})`,
+      f.jsonValid ? 'valid' : `INVALID (${f.jsonError ?? '?'})`,
       f.topType,
-      String(f.recordCount ?? "—"),
-      f.empty ? "empty" : "—",
+      String(f.recordCount ?? '—'),
+      f.empty ? 'empty' : '—',
       `\`${f.shape.slice(0, 90)}\``,
     ]);
   const dupRows =
     report.recordOverlaps.length === 0
-      ? "_none_"
+      ? '_none_'
       : mdTable([
-          ["File A", "Key A", "File B", "Key B", "Verdict", "Evidence"],
+          ['File A', 'Key A', 'File B', 'Key B', 'Verdict', 'Evidence'],
           ...report.recordOverlaps.map((o) => [
             `\`${o.fileA}\``,
             `\`${o.keyA}\``,
@@ -137,22 +128,20 @@ export function buildReportMarkdown(
         ]);
   const reviewRows =
     report.transformationMap.reviewRequired.length === 0
-      ? "_none — no ambiguities detected_"
+      ? '_none — no ambiguities detected_'
       : report.transformationMap.reviewRequired
           .map(
             (r, i) =>
-              `### R${i + 1}. ${r.topic}\n\n- Sources: ${r.sources.map((s) => `\`${s}\``).join(", ")}\n- Proposal: ${r.proposal}\n- Reason: ${r.reason}`,
+              `### R${i + 1}. ${r.topic}\n\n- Sources: ${r.sources.map((s) => `\`${s}\``).join(', ')}\n- Proposal: ${r.proposal}\n- Reason: ${r.reason}`
           )
-          .join("\n\n");
-  const speciesSections = [
-    ...new Set(report.classifications.map((x) => x.species).filter(Boolean)),
-  ]
+          .join('\n\n');
+  const speciesSections = [...new Set(report.classifications.map((x) => x.species).filter(Boolean))]
     .sort()
     .map((s) => {
       const owned = report.classifications.filter((x) => x.species === s);
-      return `### ${s}\n\n${owned.map((o) => `- \`${o.path}\` — ${o.reasons.join("; ")}`).join("\n")}`;
+      return `### ${s}\n\n${owned.map((o) => `- \`${o.path}\` — ${o.reasons.join('; ')}`).join('\n')}`;
     })
-    .join("\n\n");
+    .join('\n\n');
 
   return `# Static Data Forensics Report
 
@@ -204,10 +193,10 @@ Ownership per file is recorded in \`report.json\` (\`classifications\`).
 ## 4. Duplicate findings
 
 Exact file duplicates (formatting-insensitive):
-${report.exactFileDuplicates.length === 0 ? "_none_" : report.exactFileDuplicates.map((d) => `- \`${d.files.join("\`, \`")}\``).join("\n")}
+${report.exactFileDuplicates.length === 0 ? '_none_' : report.exactFileDuplicates.map((d) => `- \`${d.files.join('\`, \`')}\``).join('\n')}
 
 Nested scoping redundancies:
-${report.nestedDuplication.length === 0 ? "_none_" : report.nestedDuplication.map((n) => `- \`${n.file}\` → \`${n.keyPath}\`: ${n.detail}`).join("\n")}
+${report.nestedDuplication.length === 0 ? '_none_' : report.nestedDuplication.map((n) => `- \`${n.file}\` → \`${n.keyPath}\`: ${n.detail}`).join('\n')}
 
 Record overlaps across feed catalogs:
 ${dupRows}
@@ -230,17 +219,17 @@ ${report.provenance
         ...p.notes.map((n) => `note: ${n}`),
         ...p.diffs.slice(0, 12).map((d) => {
           const fmt = (v: unknown) =>
-            v === undefined ? "—" : (JSON.stringify(v)?.slice(0, 120) ?? "?");
-          return `${d.kind} \`${d.path}\`${d.kind === "changed" ? ` (${fmt(d.oldValue)} → ${fmt(d.newValue)})` : d.kind === "removed" ? ` (${fmt(d.oldValue)})` : ` (${fmt(d.newValue)})`}`;
+            v === undefined ? '—' : (JSON.stringify(v)?.slice(0, 120) ?? '?');
+          return `${d.kind} \`${d.path}\`${d.kind === 'changed' ? ` (${fmt(d.oldValue)} → ${fmt(d.newValue)})` : d.kind === 'removed' ? ` (${fmt(d.oldValue)})` : ` (${fmt(d.newValue)})`}`;
         }),
         ...(p.diffs.length > 12 ? [`… +${p.diffs.length - 12} more`] : []),
-      ].join("<br>") || "—",
-    ].join(" | "),
+      ].join('<br>') || '—',
+    ].join(' | ')
   )
-  .join("\n")}
+  .join('\n')}
 
 Live files with no legacy snapshot (provenance gap — origin unverified):
-${report.provenanceGaps.length === 0 ? "_none_" : report.provenanceGaps.map((f) => `- \`${f}\``).join("\n")}
+${report.provenanceGaps.length === 0 ? '_none_' : report.provenanceGaps.map((f) => `- \`${f}\``).join('\n')}
 
 ## 4c. Preview-only uniform species categories
 
@@ -251,12 +240,12 @@ changed to achieve this — gaps were filled inside the preview only:
 Copies from the shared catalog (verbatim content, traceable to source):
 ${
   report.transformationMap.copies.length === 0
-    ? "_none_"
+    ? '_none_'
     : mdTable([
-        ["Species", "Dataset", "Shared source", "Records"],
+        ['Species', 'Dataset', 'Shared source', 'Records'],
         ...report.transformationMap.copies.map((e) => [
-          `\`${e.species ?? "?"}\``,
-          `\`${e.dataset ?? "?"}\``,
+          `\`${e.species ?? '?'}\``,
+          `\`${e.dataset ?? '?'}\``,
           `\`${e.source}\``,
           String(e.recordsAffected),
         ]),
@@ -264,38 +253,38 @@ ${
 }
 
 Explicit empty placeholders (no shared source exists — no data invented):
-${report.transformationMap.placeholders.length === 0 ? "_none_" : report.transformationMap.placeholders.map((e) => `- \`${e.destination}\`: ${e.reason}`).join("\n")}
+${report.transformationMap.placeholders.length === 0 ? '_none_' : report.transformationMap.placeholders.map((e) => `- \`${e.destination}\`: ${e.reason}`).join('\n')}
 
 ## 5. Shared-data findings
 
 ${
   report.classifications
-    .filter((x) => ["shared", "partially-shared"].includes(x.ownership))
-    .map((x) => `- \`${x.path}\` (${x.ownership}): ${x.reasons.join("; ")}`)
-    .join("\n") || "_none_"
+    .filter((x) => ['shared', 'partially-shared'].includes(x.ownership))
+    .map((x) => `- \`${x.path}\` (${x.ownership}): ${x.reasons.join('; ')}`)
+    .join('\n') || '_none_'
 }
 
 Provenance snapshots (\`data/_source/\`, retained, not migrated):
 ${report.classifications
-  .filter((x) => x.ownership === "provenance")
+  .filter((x) => x.ownership === 'provenance')
   .map((x) => `- \`${x.path}\``)
-  .join("\n")}
+  .join('\n')}
 
 Core consumption evidence:
 ${
   report.relationships
-    .filter((r) => r.kind === "consumed-by-core")
+    .filter((r) => r.kind === 'consumed-by-core')
     .map((r) => `- \`${r.from}\` ← ${r.detail}`)
-    .join("\n") || "_none detected_"
+    .join('\n') || '_none detected_'
 }
 
 ## 6. Species-data findings
 
-${speciesSections || "_none_"}
+${speciesSections || '_none_'}
 
 ## 7. Cleanup findings
 
-${report.cleanup.length === 0 ? "_none_" : report.cleanup.map((x) => `- \`${x.path}\` [${x.severity}] **${x.issue}**: ${x.detail}`).join("\n")}
+${report.cleanup.length === 0 ? '_none_' : report.cleanup.map((x) => `- \`${x.path}\` [${x.severity}] **${x.issue}**: ${x.detail}`).join('\n')}
 
 No scientific value was judged here — structural observations only.
 
@@ -345,10 +334,7 @@ overwritten by the source mirror.
 - mistake \`reviewRequired\` proposals for decisions — they await humans.
 `;
 
-export async function writeTextFile(
-  path: string,
-  content: string,
-): Promise<void> {
+export async function writeTextFile(path: string, content: string): Promise<void> {
   await mkdir(dirname(path), { recursive: true });
   await writeFile(path, content);
 }

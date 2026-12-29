@@ -20,4 +20,11 @@
   --color-ink-800: #262626;
   --color-ink-900: #171717;
   --color-ink-950: #0a0a0a;
+
+  /* Night surfaces — dark theme only, intentionally softer than pure black */
+  --color-night-surface: #0c0c0c;
+  --color-night-elevated: #141414;
+  --color-night-popover: #1a1a1a;
+  --color-night-secondary: #1c1c1c;
+  --color-night-rule: #2e2e2e;
 }

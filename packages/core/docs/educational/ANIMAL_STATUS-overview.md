@@ -1,9 +1,8 @@
 # Animal Status Resolution
 
-**Workflow ID:** `ANIMAL_STATUS`  |  **Domain:** animal-status  |  **Level:** overview
+**Workflow ID:** `ANIMAL_STATUS` | **Domain:** animal-status | **Level:** overview
 
 **Diagram:** [ANIMAL_STATUS workflow diagram](docs/diagrams/ANIMAL_STATUS.svg)
-
 
 ---
 
@@ -23,7 +22,6 @@ The Animal Status Resolution workflow determines a standardized feed-formulation
 
 - Understand how the final standardized status result is produced.
 
-
 ## Prerequisites
 
 - Understanding of animal attributes: species, age, sex, weight, season.
@@ -31,7 +29,6 @@ The Animal Status Resolution workflow determines a standardized feed-formulation
 - Familiarity with the concept of feed formulation status (e.g. growing, adult, senior).
 
 - Basic understanding of validation pipelines and error handling.
-
 
 ## Workflow Overview
 
@@ -48,7 +45,9 @@ The workflow has seven steps: (1) validate the generic input structure, (2) vali
 **Learning objective:** Understand what input the Animal Status workflow accepts and how it is validated.
 
 ### Inputs
+
 #### Animal Status Input (`animal-input`)
+
 - **Meaning:** Raw animal data including species, season, weightKg, and species-specific parameters.
 - **Type:** `AnimalStatusInput`
 - **Required:** true
@@ -58,22 +57,22 @@ The workflow has seven steps: (1) validate the generic input structure, (2) vali
 - **Origin:** Provided directly by the caller as a function argument.
 
 ### How It Works
+
 The workflow receives an AnimalStatusInput object and validates it against SharedInputSchema using Zod. This schema checks that species is a non-empty string, season is 'summer' or 'winter', and weightKg is a finite number greater than zero. Species-specific parameters are passed through without validation at this stage — they are validated later by the species resolver.
 
 ### Validation Rules
+
 - species must be a non-empty string
 
 - season must be 'summer' or 'winter'
 
 - weightKg must be a finite number greater than zero
 
-
 ### Failure Conditions
+
 - Malformed input → INVALID_PARAMETERS error, workflow stops.
 
-
 **Next step:** Validated input is passed to ANIMAL_STATUS-02 for six-field contract validation.
-
 
 ---
 
@@ -86,7 +85,9 @@ The workflow receives an AnimalStatusInput object and validates it against Share
 **Learning objective:** Understand the optional six-field user contract (age, sex, working) and how it is validated.
 
 ### Inputs
+
 #### Validated Animal Input (`validated-input`)
+
 - **Meaning:** Output from ANIMAL_STATUS-01 that passed generic schema validation.
 - **Type:** `AnimalStatusInput`
 - **Required:** true
@@ -96,22 +97,22 @@ The workflow receives an AnimalStatusInput object and validates it against Share
 - **Origin:** Output from ANIMAL_STATUS-01.
 
 ### How It Works
+
 If the six-field contract fields (age, sex, working) are present in the input, they are validated: age must be a non-negative finite number, sex must be 'male' or 'female', and working must be boolean. Missing fields are acceptable — only present fields are validated.
 
 ### Validation Rules
+
 - age must be non-negative finite number when present
 
 - sex must be 'male' or 'female' when present
 
 - working must be boolean when present
 
-
 ### Failure Conditions
+
 - Invalid six-field field → validation error, workflow stops.
 
-
 **Next step:** Species-specific parameters (including age, sex, working) are passed to ANIMAL_STATUS-03 for species resolver lookup.
-
 
 ---
 
@@ -124,7 +125,9 @@ If the six-field contract fields (age, sex, working) are present in the input, t
 **Learning objective:** Understand how species resolvers are registered and looked up, and why unregistered species are rejected.
 
 ### Inputs
+
 #### Species Identifier (`species`)
+
 - **Meaning:** Species string from the validated input.
 - **Type:** `string`
 - **Required:** true
@@ -134,18 +137,18 @@ If the six-field contract fields (age, sex, working) are present in the input, t
 - **Origin:** Extracted from the validated input (output from ANIMAL_STATUS-01).
 
 ### How It Works
+
 The workflow looks up the species in the SpeciesResolverRegistry. The registry maps species names to resolver configurations. Horse is registered explicitly via registerHorseResolver(). If the species is not registered, the workflow rejects with UNREGISTERED_SPECIES.
 
 ### Validation Rules
+
 - Species must have a registered resolver
 
-
 ### Failure Conditions
+
 - Species not in registry → UNREGISTERED_SPECIES error.
 
-
 **Next step:** The resolver is passed to ANIMAL_STATUS-04 (age enforcement) and ANIMAL_STATUS-05 (load definitions).
-
 
 ---
 
@@ -158,7 +161,9 @@ The workflow looks up the species in the SpeciesResolverRegistry. The registry m
 **Learning objective:** Understand the 4-month minimum formulation age rule and why age is never rounded.
 
 ### Inputs
+
 #### Age in Months (`ageInMonths`)
+
 - **Meaning:** Animal age extracted from species-specific parameters.
 - **Type:** `number | undefined`
 - **Unit:** `months`
@@ -169,22 +174,22 @@ The workflow looks up the species in the SpeciesResolverRegistry. The registry m
 - **Origin:** Extracted from species parameters (output from ANIMAL_STATUS-02).
 
 ### How It Works
+
 The workflow extracts the animal's age in months from the species parameters. If age is present and less than 4 months, the workflow rejects with AGE_BELOW_FORMULATION_MINIMUM. Age exactly 4 months is accepted. Age is never rounded or modified — the raw value is used.
 
 ### Validation Rules
+
 - ageInMonths < 4 → reject with AGE_BELOW_FORMULATION_MINIMUM
 
 - age exactly 4 → accepted
 
 - Age is never rounded or modified
 
-
 ### Failure Conditions
+
 - Age < 4 months → AGE_BELOW_FORMULATION_MINIMUM error.
 
-
 **Next step:** If age passes, the workflow proceeds to ANIMAL_STATUS-05 to load authoritative status definitions.
-
 
 ---
 
@@ -197,7 +202,9 @@ The workflow extracts the animal's age in months from the species parameters. If
 **Learning objective:** Understand where authoritative status definitions come from and how they are loaded.
 
 ### Inputs
+
 #### Species Resolver (`resolver`)
+
 - **Meaning:** Registered species resolver from ANIMAL_STATUS-03.
 - **Type:** `SpeciesResolverConfig`
 - **Required:** true
@@ -207,20 +214,20 @@ The workflow extracts the animal's age in months from the species parameters. If
 - **Origin:** Output from ANIMAL_STATUS-03 (species resolver lookup).
 
 ### How It Works
+
 The workflow calls the resolver's loadDefinitions() method to retrieve a flat map of status ID → definition for the species. For Horse, this returns 37 status IDs. The definitions must be a non-empty object where each status ID maps to a definition.
 
 ### Validation Rules
+
 - Definitions must be a non-empty object
 
 - Each status ID must map to a definition
 
-
 ### Failure Conditions
+
 - Definitions missing or malformed → validation error.
 
-
 **Next step:** Definitions are passed to ANIMAL_STATUS-07 for status verification.
-
 
 ---
 
@@ -233,7 +240,9 @@ The workflow calls the resolver's loadDefinitions() method to retrieve a flat ma
 **Learning objective:** Understand how species-specific parameters are validated and how the status ID is calculated.
 
 ### Inputs
+
 #### Species Parameters (`species-params`)
+
 - **Meaning:** Extracted species-specific parameters (age, sex, working, etc.).
 - **Type:** `Record<string, unknown>`
 - **Required:** true
@@ -243,24 +252,24 @@ The workflow calls the resolver's loadDefinitions() method to retrieve a flat ma
 - **Origin:** Output from ANIMAL_STATUS-02 (six-field contract validation).
 
 ### How It Works
+
 The workflow validates the species-specific parameters against the resolver's Zod parameterSchema. If valid, it calls the resolver's resolveStatusId() method to calculate the status ID. For Horse, this uses age, sex, working, weight, season, and species to determine the appropriate status (e.g. growing, adult, senior).
 
 ### Validation Rules
+
 - All required parameters must be present
 
 - Parameters must pass the resolver's Zod schema
 
 - Calculated status ID must exist in authoritative definitions
 
-
 ### Failure Conditions
+
 - Parameters fail Zod schema → validation error.
 
 - Calculated status ID not in definitions → INVALID_STATUS_RESULT.
 
-
 **Next step:** The calculated status ID and optional metadata are passed to ANIMAL_STATUS-07 for verification.
-
 
 ---
 
@@ -273,7 +282,9 @@ The workflow validates the species-specific parameters against the resolver's Zo
 **Learning objective:** Understand how the calculated status is verified and how the final result is structured.
 
 ### Inputs
+
 #### Resolved Status ID (`status-id`)
+
 - **Meaning:** Calculated status identifier from the species resolver.
 - **Type:** `string`
 - **Required:** true
@@ -283,6 +294,7 @@ The workflow validates the species-specific parameters against the resolver's Zo
 - **Origin:** status-id: output from ANIMAL_STATUS-06.
 
 #### Authoritative Definitions (`definitions`)
+
 - **Meaning:** Flat map of status ID → definition from ANIMAL_STATUS-05.
 - **Type:** `Record<string, unknown>`
 - **Required:** true
@@ -292,23 +304,24 @@ The workflow validates the species-specific parameters against the resolver's Zo
 - **Origin:** definitions: output from ANIMAL_STATUS-05.
 
 ### How It Works
+
 The workflow checks that the calculated status ID exists in the authoritative definitions loaded in ANIMAL_STATUS-05. If it exists, the workflow returns a standardized success result with the status ID. If not, it returns an error result with INVALID_STATUS_RESULT.
 
 ### Output
+
 The result is a standardized AnimalStatusResult — either success (with status ID) or error (with error code). Callers inspect the success flag to decide whether to proceed.
 
 ### Validation Rules
+
 - Status ID must exist in definitions (INVALID_STATUS_RESULT if not)
 
 - Return AnimalStatusResultSuccess or AnimalStatusResultError
 
-
 ### Failure Conditions
+
 - Status ID not in definitions → INVALID_STATUS_RESULT error.
 
-
 **Next step:** Terminal step — result is returned to the caller. Downstream workflows (e.g. Nutrient Requirements) use the resolved status ID.
-
 
 ---
 
@@ -327,10 +340,8 @@ The Animal Status Resolution workflow validates animal input, enforces a 4-month
 
 - `NUTRIENT_REQUIREMENTS`
 
-
 ## References
 
 - packages/core/calc/animal-status/engine.ts — resolveAnimalStatus implementation.
 
 - packages/core/calc/animal-status/registry.ts — SpeciesResolverRegistry.
-

@@ -11,11 +11,7 @@ import {
   realHorseResult,
   selection,
 } from "../request-assembly/helpers";
-import {
-  assembleRequest,
-  real500Request,
-  syntheticFeedWith,
-} from "./helpers";
+import { assembleRequest, real500Request, syntheticFeedWith } from "./helpers";
 
 describe("Phase 06 diagnostics and messages", () => {
   it("marks omitted basis as a non-blocking warning", () => {
@@ -40,12 +36,7 @@ describe("Phase 06 diagnostics and messages", () => {
     const result = normalizeFormulationRequest(
       assembleRequest(
         realHorseResult(500),
-        [
-          selection(
-            "item-0",
-            realClassifiedFeed("alfalfa_hay_early_bloom"),
-          ),
-        ],
+        [selection("item-0", realClassifiedFeed("alfalfa_hay_early_bloom"))],
         { quantityBasis: "kgDMPerDay" },
       ),
     );
@@ -62,18 +53,15 @@ describe("Phase 06 diagnostics and messages", () => {
 
   it("explains missing DM for conversion", () => {
     const result = normalizeFormulationRequest(
-      assembleRequest(
-        realHorseResult(500),
-        [
-          selection(
-            "item-0",
-            syntheticFeedWith({
-              cp: { basis: "DM" },
-              dryMatter: { status: "missing" },
-            }),
-          ),
-        ],
-      ),
+      assembleRequest(realHorseResult(500), [
+        selection(
+          "item-0",
+          syntheticFeedWith({
+            cp: { basis: "DM" },
+            dryMatter: { status: "missing" },
+          }),
+        ),
+      ]),
     );
     expect(result.ok).toBe(false);
     if (result.ok) return;
@@ -87,12 +75,9 @@ describe("Phase 06 diagnostics and messages", () => {
 
   it("explains DM-basis conflict for as-fed output", () => {
     const result = normalizeFormulationRequest(
-      assembleRequest(
-        realHorseResult(500),
-        [
-          selection("item-0", syntheticFeedWith({ cp: { basis: "DM" } })),
-        ],
-      ),
+      assembleRequest(realHorseResult(500), [
+        selection("item-0", syntheticFeedWith({ cp: { basis: "DM" } })),
+      ]),
     );
     expect(result.ok).toBe(false);
     if (result.ok) return;
@@ -123,23 +108,17 @@ describe("Phase 06 diagnostics and messages", () => {
     if (result.ok) return;
     expect(result.blocking.length).toBeGreaterThan(0);
     expect(result.stoppedAtCode).toBe(result.blocking[0]!.code);
-    expect(result.warnings.some((w) => w.code === "DUPLICATE_SOURCE_FEED_IDENTITY")).toBe(
-      true,
-    );
+    expect(
+      result.warnings.some((w) => w.code === "DUPLICATE_SOURCE_FEED_IDENTITY"),
+    ).toBe(true);
     expect(result.stoppedEarly).toBe(false);
   });
 
   it("keeps failure diagnostics deduped and deterministically ordered", () => {
     const result = normalizeFormulationRequest(
-      assembleRequest(
-        realHorseResult(500),
-        [
-          selection(
-            "item-0",
-            syntheticFeedWith({ cp: { status: "missing" } }),
-          ),
-        ],
-      ),
+      assembleRequest(realHorseResult(500), [
+        selection("item-0", syntheticFeedWith({ cp: { status: "missing" } })),
+      ]),
     );
     expect(result.ok).toBe(false);
     if (result.ok) return;
@@ -152,7 +131,9 @@ describe("Phase 06 diagnostics and messages", () => {
       const previousRank = severityRank[previous.severity];
       const currentRank = severityRank[current.severity];
       if (previousRank === currentRank) {
-        expect(previous.code.localeCompare(current.code)).toBeLessThanOrEqual(0);
+        expect(previous.code.localeCompare(current.code)).toBeLessThanOrEqual(
+          0,
+        );
       } else {
         expect(previousRank).toBeLessThan(currentRank);
       }
@@ -162,15 +143,9 @@ describe("Phase 06 diagnostics and messages", () => {
   it("never emits info-severity entries on success or failure", () => {
     for (const request of [
       real500Request(),
-      assembleRequest(
-        realHorseResult(500),
-        [
-          selection(
-            "item-0",
-            syntheticFeedWith({ cp: { status: "missing" } }),
-          ),
-        ],
-      ),
+      assembleRequest(realHorseResult(500), [
+        selection("item-0", syntheticFeedWith({ cp: { status: "missing" } })),
+      ]),
     ]) {
       const result = normalizeFormulationRequest(request);
       for (const entry of result.diagnostics) {

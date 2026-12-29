@@ -1,5 +1,14 @@
 # Phase Decisions — Formulation Engine
 
+## 2026-12-27 Update — scoped feasibility-only decision
+
+For the first executable Horse formulation web integration, the product decision is:
+
+- Objective policy: **feasibility-only** (zero-term minimize), approved with source `User decision 2026-12-27: feasibility-only for the first executable Horse formulation integration; least-cost deferred.`
+- Least-cost/cost/price/currency: **deferred and remains unapproved**; no cost contract exists.
+
+This is scoped to that integration. It does not make a production cost objective executable and does not change the engine's fail-closed cost gate. Historical phase notes below predate this update.
+
 ## D1 — Domain location
 
 **Decision:** Formulation domain lives inside `@vetwo/feed-core` at
@@ -60,11 +69,9 @@ daily totals (`g/day`, `Mcal/day`) with minimum semantics.
 
 ## D6 — Objective policy
 
-**Decision:** Objective policy is `undecided`; not implemented in Phase 01.
-Explicit decision required before Phase 02 constraint construction.
+**Decision:** Phase 01 did not choose an objective. For the first executable Horse formulation web integration (2026-12-27), the objective policy is **feasibility-only** (zero-term minimize), approved with source `User decision 2026-12-27: feasibility-only for the first executable Horse formulation integration; least-cost deferred.` Least-cost/cost/price/currency remains deferred and unapproved.
 
-**Rationale:** No silent zero-cost objective. `feasibility` vs `cost` is a
-product decision.
+**Rationale:** No silent zero-cost objective; the approval is explicit and scoped. `feasibility` vs `cost` was a product decision; cost remains blocked without an approved contract.
 
 ## D7 — Legacy exclusion
 
@@ -204,8 +211,9 @@ used contracts. Reassembly is deterministic and does not mutate prior outputs.
 are dropped; invalid known values are fatal
 `UNSUPPORTED_FORMULATION_SETTING`. `quantityBasis` is declared basis metadata, not
 normalized. `objectivePolicy` is caller metadata only: the assembler never adds it,
-never interprets it, and it is not an executable objective. Q7 remains undecided;
-Phase 11 must approve any executable objective.
+never interprets it, and it is not an executable objective. Q7 was pending at
+this phase; the 2026-12-27 scoped decision approves feasibility-only for the
+first executable Horse web integration, with least-cost deferred.
 
 **Rationale:** Prevents implicit formulation modes or cost minimization and keeps
 the request from becoming an options bag.
@@ -298,7 +306,9 @@ on any blocking issue; and never invokes a solver, builds solver matrices, or
 produces solution values. Feasibility-only requires explicit approval
 (`approved: true` + non-empty `approvalSource`) and produces a zero-term
 `minimize` objective with `expressionUnit: "none"`. Cost requires an explicit
-contract; missing/undecided objectives are blocked. Q7/D6 remain undecided.
+contract; missing/undecided objectives are blocked. Q7/D6: feasibility-only is
+approved for the first executable Horse web integration (2026-12-27);
+least-cost remains deferred and unapproved.
 
 **Rationale:** Keeps Phase 11 structurally useful while preventing an implicit
 zero-cost objective or an unapproved cost model from reaching a solver.
@@ -310,8 +320,9 @@ contract in the engine or `data/horse`. A cost objective without an explicit
 contract is blocked with `MISSING_COST_CONTRACT`; no default price, exchange rate,
 universal moisture assumption, or missing-price policy is invented. Solver
 execution, solver-specific matrices, solution values, and any
-feasibility/optimality claim remain unauthorized and not implemented. Q7/D6
-remain undecided for an executable production objective.
+feasibility/optimality claim remain unauthorized and not implemented. Q7/D6:
+feasibility-only is approved for the first executable Horse web integration
+(2026-12-27); least-cost remains deferred and unapproved.
 
 **Rationale:** Avoids fabricating economics or feasibility/optimality claims and
 keeps Phase 11 structural and auditable.
@@ -329,7 +340,8 @@ objective policy.
 
 **Rationale:** Makes infeasibility detectable before any solver invocation while
 preserving the no-claim/no-fabrication boundaries and keeping Phase 11 blocked on
-Q7/D6 for executable production objectives.
+Q7/D6 for cost production objectives; the feasibility-only web integration is
+executable.
 
 ## D27 — Phase 13 HiGHS solver adapter and result contract
 
@@ -350,12 +362,14 @@ reuse/execute legacy solver/engine code. `SOLVER_GATE_NOT_READY` and
 
 **Rationale:** Provides a production-shaped, auditable solver boundary and an
 explicit result contract while preserving the Phase 12 gate, the no-claim/no-
-fabrication boundaries, and the Q7/D6 blocker on production default execution.
+fabrication boundaries, and the Q7/D6 blocker on production cost/default
+execution; the feasibility-only web integration is executable.
 Verified optimal results are distinct from unverified candidates and from
 infeasibility/limit/malformed outcomes.
 
 **Consequences:** Phase 13 is COMPLETE for adapter/contract/real-backend
-integration; Phase 11 remains BLOCKED on Q7/D6; Phase 14 is complete and Phase
+integration; Phase 11 remains BLOCKED for a cost production objective; the
+feasibility-only web integration is executable; Phase 14 is complete and Phase
 15/16 are not implemented; later presentation/DM-basis work requires the objective
 decision plus a separate plan. No solver metadata,
 generated IDs, timestamps, solution values in the model, zero-filling, relaxation,
@@ -377,7 +391,8 @@ unusable DM is explicit `Missing` for as-fed output and inconclusive for DM
 output; there are no defaults, zero-fill, rounding, clamping, relaxation, or
 solver rerun. New fatal/error codes are registered in `BLOCKING_CODES`. The
 canonical model remains as-fed-only; no DM-basis solver model is created. Phase
-14 is COMPLETE for its scope; Phase 11 remains BLOCKED on Q7/D6; Phase 15/16
+14 is COMPLETE for its scope; Phase 11 remains BLOCKED for a cost production
+objective; the feasibility-only web integration is executable; Phase 15/16
 are not implemented. Stop after Phase 14; later presentation/DM-basis work
 requires separate plans.
 
@@ -386,8 +401,8 @@ with explicit numerical acceptance evidence while preserving the no-claim/
 no-fabrication boundaries and the Q7/D6 blocker on production default execution.
 
 **Consequences:** Phase 14 is COMPLETE for reconstruction/verification. Phase 11
-remains BLOCKED on Q7/D6 for an executable production objective; production
-default execution remains blocked. Phase 15/16 are not implemented. No solver
+remains BLOCKED for a cost production objective; the feasibility-only web
+integration is executable. Phase 15/16 are not implemented. No solver
 metadata, generated IDs, timestamps, solution values in the model, zero-filling,
 relaxation, or legacy-code reuse are permitted. DM output is an explicit
 conversion/reporting view, not a DM-basis solver model; source limestone DM `0`
@@ -399,4 +414,4 @@ makes real 500 kg DM output inconclusive rather than defaulted.
 
 **Rationale:** Provides one renderer-independent representation for CLI/web/PDF while preserving Phase 14 acceptance evidence and the no-fabrication/no-recalculation boundaries. It avoids a second presentation model and makes missing/partial data and failure reasons explicit without inventing tables.
 
-**Consequences:** Phase 15 is COMPLETE for the shared presentation model, consumer demonstrations, and documentation. Phase 14 remains COMPLETE. Phase 11 remains BLOCKED on Q7/D6 for an executable production objective; production default execution remains blocked. Phase 16 remains not implemented. No new error codes, solver metadata, generated IDs/timestamps, or scientific calculations are introduced. Full CLI/web/PDF rendering and Phase 16 end-to-end integration require separate plans.
+**Consequences:** Phase 15 is COMPLETE for the shared presentation model, consumer demonstrations, and documentation. Phase 14 remains COMPLETE. Phase 11 remains BLOCKED for a cost production objective; the feasibility-only web integration is executable. Phase 16 remains not implemented. No new error codes, solver metadata, generated IDs/timestamps, or scientific calculations are introduced. Full CLI/web/PDF rendering and Phase 16 end-to-end integration require separate plans.

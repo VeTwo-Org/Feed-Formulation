@@ -12,55 +12,55 @@ Added human-readable display names to 107 canonical feed materials (66 shared + 
 
 ### Data Files
 
-| File | Change |
-|------|--------|
-| `data/shared/feeds.json` | 66 feed records with `displayName` |
-| `data/horse/feeds.json` | 41 feed records with `displayName` |
-| `data/horse/meta.json` | Added `"diet-proportion"` to `requiredDatasets` (dataset existed but was missing from validation) |
-| `data/{beef,dairy,goat,poultry,rabbit,sheep}/feed-constraints.json` | Constraint keys migrated from Capitalized to lowercase `snake_case` (437 total) |
+| File                                                                | Change                                                                                            |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `data/shared/feeds.json`                                            | 66 feed records with `displayName`                                                                |
+| `data/horse/feeds.json`                                             | 41 feed records with `displayName`                                                                |
+| `data/horse/meta.json`                                              | Added `"diet-proportion"` to `requiredDatasets` (dataset existed but was missing from validation) |
+| `data/{beef,dairy,goat,poultry,rabbit,sheep}/feed-constraints.json` | Constraint keys migrated from Capitalized to lowercase `snake_case` (437 total)                   |
 
 ### Generator
 
-| File | Change |
-|------|--------|
-| `scripts/data/generator/merge.ts` | `FeedCatalogFeed` includes `readonly displayName`; `buildDisplayNameLookup()` maps feed IDs to display names; `effectiveFeedCatalog()` returns `{ id, name, displayName }` |
-| `scripts/data/generator/validate.ts` | Validates `displayName` only for `exportName === "feeds"` (scoped to prevent over-broad constraint validation) |
+| File                                 | Change                                                                                                                                                                     |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `scripts/data/generator/merge.ts`    | `FeedCatalogFeed` includes `readonly displayName`; `buildDisplayNameLookup()` maps feed IDs to display names; `effectiveFeedCatalog()` returns `{ id, name, displayName }` |
+| `scripts/data/generator/validate.ts` | Validates `displayName` only for `exportName === "feeds"` (scoped to prevent over-broad constraint validation)                                                             |
 
 ### Tests
 
-| File | Change |
-|------|--------|
-| `scripts/data/gen-display-names.test.ts` | NEW — 12 tests: coverage, catalog consistency, lookalikes, generated packages, SQLite, scientific preservation, determinism |
-| `scripts/data/gen-feed-name-migration.test.ts` | NEW — 107/437/371 migration consistency checks, seven-package consistency, mock fixtures, lookalike separation |
-| `scripts/data/gen-feedcatalog.test.ts` | Updated key set assertion to include `displayName` |
-| `scripts/data/gen-consumer.test.ts` | Updated feed catalog key assertion to include `displayName` |
-| `scripts/data/gen-engine.test.ts` | Added `displayName` to synthetic feed fixture |
-| `scripts/data/gen-generation.test.ts` | Added `displayName` to synthetic feed fixtures |
-| `scripts/data/gen-model.test.ts` | Added `displayName` to synthetic feed fixtures |
-| `scripts/data/gen-no-pricing.test.ts` | Updated feed catalog key assertion to include `displayName` |
-| `scripts/data/gen-feednames.test.ts` | Updated `FEED_ID` regex to lowercase snake_case; updated `HORSE_SUFFIXED` and near-miss pairs to lowercase |
-| `scripts/data/fixtures/mock-data/horse/feeds.json` | Added `displayName` to 2 feed records |
-| `scripts/data/fixtures/mock-data/shared/feeds.json` | Added `displayName` to 4 feed records |
+| File                                                | Change                                                                                                                      |
+| --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `scripts/data/gen-display-names.test.ts`            | NEW — 12 tests: coverage, catalog consistency, lookalikes, generated packages, SQLite, scientific preservation, determinism |
+| `scripts/data/gen-feed-name-migration.test.ts`      | NEW — 107/437/371 migration consistency checks, seven-package consistency, mock fixtures, lookalike separation              |
+| `scripts/data/gen-feedcatalog.test.ts`              | Updated key set assertion to include `displayName`                                                                          |
+| `scripts/data/gen-consumer.test.ts`                 | Updated feed catalog key assertion to include `displayName`                                                                 |
+| `scripts/data/gen-engine.test.ts`                   | Added `displayName` to synthetic feed fixture                                                                               |
+| `scripts/data/gen-generation.test.ts`               | Added `displayName` to synthetic feed fixtures                                                                              |
+| `scripts/data/gen-model.test.ts`                    | Added `displayName` to synthetic feed fixtures                                                                              |
+| `scripts/data/gen-no-pricing.test.ts`               | Updated feed catalog key assertion to include `displayName`                                                                 |
+| `scripts/data/gen-feednames.test.ts`                | Updated `FEED_ID` regex to lowercase snake_case; updated `HORSE_SUFFIXED` and near-miss pairs to lowercase                  |
+| `scripts/data/fixtures/mock-data/horse/feeds.json`  | Added `displayName` to 2 feed records                                                                                       |
+| `scripts/data/fixtures/mock-data/shared/feeds.json` | Added `displayName` to 4 feed records                                                                                       |
 
 ### Core
 
-| File | Change |
-|------|--------|
-| `packages/core/calc/horse/horse.ts` | `Barseem_Hay` → `barseem_hay`, `Wheat_Straw_Horse` → `wheat_straw_horse` |
-| `packages/core/calc/horse/funcs/func.ts` | `Dicalcium_Phosphate` → `dicalcium_phosphate`, `Limestone` → `limestone` |
-| `packages/core/test/Engine.test.ts` | Updated feed IDs to lowercase (`barley_straw_horse`, `alfalfa_fresh_late_vegetation`, `corn_grain`, `cotton_seeds`); updated `feedAmounts` key lookup |
+| File                                     | Change                                                                                                                                                |
+| ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/core/calc/horse/horse.ts`      | `Barseem_Hay` → `barseem_hay`, `Wheat_Straw_Horse` → `wheat_straw_horse`                                                                              |
+| `packages/core/calc/horse/funcs/func.ts` | `Dicalcium_Phosphate` → `dicalcium_phosphate`, `Limestone` → `limestone`                                                                              |
+| `packages/core/test/Engine.test.ts`      | Updated feed IDs to lowercase (`barley_straw_horse`, `alfalfa_fresh_late_vegetation`, `corn_grain`, `cotton_seeds`); updated `feedAmounts` key lookup |
 
 ## Verification Results
 
-| Check | Result |
-|-------|--------|
-| `pnpm data:test` | 317/317 pass |
-| `pnpm data:validate` | PASS (7 species) |
-| `pnpm data:check` | PASS (packages synchronized) |
-| `pnpm --dir packages/core run check-types` | PASS |
-| `pnpm --dir packages/core run test` | 1038/1038 pass |
-| `pnpm --dir packages/core workflow:audit` | PASS (0/0/0) |
-| Formatting (modified files) | PASS |
+| Check                                      | Result                       |
+| ------------------------------------------ | ---------------------------- |
+| `pnpm data:test`                           | 317/317 pass                 |
+| `pnpm data:validate`                       | PASS (7 species)             |
+| `pnpm data:check`                          | PASS (packages synchronized) |
+| `pnpm --dir packages/core run check-types` | PASS                         |
+| `pnpm --dir packages/core run test`        | 1038/1038 pass               |
+| `pnpm --dir packages/core workflow:audit`  | PASS (0/0/0)                 |
+| Formatting (modified files)                | PASS                         |
 
 ## Generated Artifacts
 

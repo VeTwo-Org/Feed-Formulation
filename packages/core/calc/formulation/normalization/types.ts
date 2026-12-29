@@ -11,9 +11,7 @@ import type { NormalizedFormulationInput } from "../types";
 export const FORMULATION_NORMALIZER_VERSION = "1.0" as const;
 
 /** Effective quantity basis metadata. */
-export type NormalizationQuantityBasis =
-  | "kgAsFedPerDay"
-  | "kgDMPerDay";
+export type NormalizationQuantityBasis = "kgAsFedPerDay" | "kgDMPerDay";
 
 /** Safe metadata about the normalization run; contains no clocks or randomness. */
 export interface NormalizationMetadata {
@@ -61,7 +59,6 @@ export interface FormulationNormalizationFailure {
 }
 
 export type FormulationNormalizationResult =
-  | FormulationNormalizationSuccess
-  | FormulationNormalizationFailure;
+  FormulationNormalizationSuccess | FormulationNormalizationFailure;
 
 export type { FormulationErrorEntry, FormulationErrorCode };

@@ -6,12 +6,12 @@ import { describe, expect, it } from "vitest";
 
 import { assembleFormulationRequest } from "../../../calc/formulation/requestAssembly";
 import type { ClassifiedFeedRecord } from "../../../calc/formulation/classification";
-import type { FormulationRequest, FormulationSettings } from "../../../calc/formulation/types";
+import type {
+  FormulationRequest,
+  FormulationSettings,
+} from "../../../calc/formulation/types";
 import { validateFormulationRequest } from "../../../calc/formulation/validation";
-import {
-  realHorseResult,
-  syntheticFeed,
-} from "../request-assembly/helpers";
+import { realHorseResult, syntheticFeed } from "../request-assembly/helpers";
 import { assembleValidRequest } from "./helpers";
 
 function assembleSyntheticRequest(

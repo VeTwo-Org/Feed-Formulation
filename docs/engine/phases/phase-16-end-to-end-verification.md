@@ -2,8 +2,9 @@
 
 **Status:** COMPLETE — GO for verification-only.
 
-Production default execution remains BLOCKED on Q7/D6. Phase 11 remains
-BLOCKED for an executable production objective. No production objective,
+Production default cost execution remains BLOCKED on Q7/D6. A scoped
+feasibility-only Horse web integration is executable (Task 02, 2026-12-27); it
+does not complete Phase 11 for a cost objective. No production cost
 price/currency contract, formula, data, public API, or scientific calculation
 was changed. This phase adds end-to-end verification tests and documentation
 only.
@@ -284,9 +285,7 @@ changed in Phase 16.
 
 ## Known limits and blockers
 
-- Q7/D6 remains pending; there is no approved production cost/price/currency
-  contract. Production default execution and an executable Phase 11 production
-  objective remain BLOCKED.
+- Q7/D6: a scoped feasibility-only decision exists for the first executable Horse web integration (2026-12-27); least-cost/cost remains deferred and unapproved, with no approved production cost/price/currency contract. Cost production default execution and an executable Phase 11 cost objective remain BLOCKED.
 - The real scenario uses explicit `feasibility` approval, not a production cost
   objective. Test-only costs appear only in clearly labeled synthetic
   mathematical fixtures.
@@ -307,4 +306,19 @@ changed in Phase 16.
 Only after an explicit Q7/D6 decision and an approved production objective/price
 contract, proceed to a separate production execution/rendering phase with its
 own plan, tests, and documentation. Without that decision, stop at
-verification-only completion and do not choose or default a production objective.
+verification-only completion and do not choose or default a production cost
+objective.
+
+## Addendum 2026-12-27 — scoped feasibility-only web integration
+
+A scoped feasibility-only production web integration was implemented and verified
+(Task 02). The real 500 kg `adult_average` + alfalfa/oats scenario returns a
+verified optimal feasibility-only result: DFI `7.5 kg/day`, CP
+`738.6521739130434 g/day`, DE `16.7 Mcal/day`, constraints verified, no cost.
+Oystershell-only returns `MODEL_INFEASIBLE_PROVEN` with no reconstruction.
+
+This addendum does not change Phase 16's verification-only scope and does not
+complete Phase 11 for a cost objective. The feasibility-only web integration is
+executable; least-cost/cost remains deferred/unapproved, and Phase 11 remains
+blocked for a cost production objective. See
+`docs/engine/formulation-table-web-integration/task-02-implementation-report.md`.

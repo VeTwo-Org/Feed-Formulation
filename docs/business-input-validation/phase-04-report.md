@@ -6,14 +6,14 @@ Implemented a reusable, staged pre-calculation business input validation pipelin
 
 ## Verification Results
 
-| Check | Result |
-|-------|--------|
-| Core typecheck (`tsc --noEmit`) | PASS (0 errors) |
-| Core tests (`vitest run`) | PASS (1228 tests across 31 files, including 43 new pipeline tests) |
-| Prettier format check | PASS (all new files clean) |
-| Data validation (`pnpm data:validate`) | PASS (7 species) |
-| Workflow audit (`pnpm workflow:audit`) | PASS (0/0/0) |
-| Core build (tsup) | Pre-existing workspace conflicts (packages/ vs generated/) — unrelated to changes |
+| Check                                  | Result                                                                            |
+| -------------------------------------- | --------------------------------------------------------------------------------- |
+| Core typecheck (`tsc --noEmit`)        | PASS (0 errors)                                                                   |
+| Core tests (`vitest run`)              | PASS (1228 tests across 31 files, including 43 new pipeline tests)                |
+| Prettier format check                  | PASS (all new files clean)                                                        |
+| Data validation (`pnpm data:validate`) | PASS (7 species)                                                                  |
+| Workflow audit (`pnpm workflow:audit`) | PASS (0/0/0)                                                                      |
+| Core build (tsup)                      | Pre-existing workspace conflicts (packages/ vs generated/) — unrelated to changes |
 
 ## Implemented Validation APIs
 
@@ -44,28 +44,26 @@ Implemented a reusable, staged pre-calculation business input validation pipelin
 
 ## Error Codes
 
-| Code | Meaning |
-|------|---------|
-| `PIPELINE_INVALID_INPUT_STRUCTURE` | Stage A: input shape invalid |
+| Code                                                         | Meaning                                                     |
+| ------------------------------------------------------------ | ----------------------------------------------------------- |
+| `PIPELINE_INVALID_INPUT_STRUCTURE`                           | Stage A: input shape invalid                                |
 | All `ValidationErrorCode` / `HorseValidationErrorCode` codes | Stage B: species, status, parameter issues (passed through) |
-| All `FeedValidationErrorCode` codes | Stage C: per-feed eligibility issues |
+| All `FeedValidationErrorCode` codes                          | Stage C: per-feed eligibility issues                        |
 
 ## Supported Species
 
-| Species | Support level | Stage B behavior |
-|---------|--------------|------------------|
-| horse | Implemented | Full parameter validation |
+| Species                    | Support level           | Stage B behavior                  |
+| -------------------------- | ----------------------- | --------------------------------- |
+| horse                      | Implemented             | Full parameter validation         |
 | rabbit, goat, sheep, dairy | Known but unimplemented | `SPECIES_KNOWN_BUT_UNIMPLEMENTED` |
-| beef, poultry | No selectable statuses | `SPECIES_NO_SELECTABLE_STATUSES` |
-| Any other | Unknown | `SPECIES_UNKNOWN` |
+| beef, poultry              | No selectable statuses  | `SPECIES_NO_SELECTABLE_STATUSES`  |
+| Any other                  | Unknown                 | `SPECIES_UNKNOWN`                 |
 
 ## Test Coverage (43 test cases)
 
 1–7. Stage A input structure validation (empty species/statusId, non-object parameters, non-array feedIds, mixed entries, all-issues-together, valid structure) ✅
 8–16. Stage B short-circuit on animal status failure (unknown species, known-but-unimplemented, no-statuses, unknown status ID, missing ageInMonths, age below 4 months, invalid parameter type, pipeline blocked) ✅
-17–23. Stage C feed eligibility (all eligible, mixed eligible/disabled, zero conc rejects energy+protein, unknown feed ID, display label as feed ID, all disabled, positive proportions) ✅
-24. Configuration gaps (stallions_breeding → CONFIG_MISSING) ✅
-25. Display labels rejected (as statusId and as feedId) ✅
+17–23. Stage C feed eligibility (all eligible, mixed eligible/disabled, zero conc rejects energy+protein, unknown feed ID, display label as feed ID, all disabled, positive proportions) ✅ 24. Configuration gaps (stallions_breeding → CONFIG_MISSING) ✅ 25. Display labels rejected (as statusId and as feedId) ✅
 26–29. Determinism & non-mutation (repeated calls identical, input not mutated, feedIds not mutated, parameters not mutated) ✅
 30–31. Result shape (success includes all fields, failure has issues) ✅
 32–35. Guarded DFI (invalid → not called, missing param → not called, valid → called once, traceContext passed) ✅
@@ -83,14 +81,14 @@ Implemented a reusable, staged pre-calculation business input validation pipelin
 
 ## File Locations
 
-| File | Purpose |
-|------|---------|
-| `packages/core/calc/validation/business-input/pipeline/types.ts` | Pipeline types, PipelineErrorCode |
-| `packages/core/calc/validation/business-input/pipeline/validator.ts` | `validateBusinessInput` (Stage A–D) |
-| `packages/core/calc/validation/business-input/pipeline/guarded.ts` | Guarded adapters |
-| `packages/core/calc/validation/business-input/pipeline/index.ts` | Pipeline barrel export |
-| `packages/core/calc/validation/business-input/index.ts` | Public barrel (includes pipeline exports) |
-| `packages/core/test/business-input-validation-pipeline.test.ts` | Tests (43 test cases) |
+| File                                                                 | Purpose                                   |
+| -------------------------------------------------------------------- | ----------------------------------------- |
+| `packages/core/calc/validation/business-input/pipeline/types.ts`     | Pipeline types, PipelineErrorCode         |
+| `packages/core/calc/validation/business-input/pipeline/validator.ts` | `validateBusinessInput` (Stage A–D)       |
+| `packages/core/calc/validation/business-input/pipeline/guarded.ts`   | Guarded adapters                          |
+| `packages/core/calc/validation/business-input/pipeline/index.ts`     | Pipeline barrel export                    |
+| `packages/core/calc/validation/business-input/index.ts`              | Public barrel (includes pipeline exports) |
+| `packages/core/test/business-input-validation-pipeline.test.ts`      | Tests (43 test cases)                     |
 
 ## Source-of-Truth Ownership
 
@@ -105,11 +103,11 @@ All validation rules are derived from existing canonical source:
 
 ## Downstream Entry Points (NOT Modified)
 
-| Entry point | File |
-|-------------|------|
-| `dailyFeedIntake()` | `packages/core/calc/consumption/workflow.ts:74` |
-| `formulate()` | `packages/core/calc/main.ts:19` |
-| `calculateSingelSource()` | `packages/core/calc/horse/horse.ts:54` |
+| Entry point               | File                                            |
+| ------------------------- | ----------------------------------------------- |
+| `dailyFeedIntake()`       | `packages/core/calc/consumption/workflow.ts:74` |
+| `formulate()`             | `packages/core/calc/main.ts:19`                 |
+| `calculateSingelSource()` | `packages/core/calc/horse/horse.ts:54`          |
 
 ## Unresolved Rules / Limitations
 

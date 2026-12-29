@@ -48,28 +48,29 @@ business-input/
 
 ## Separation of Concerns
 
-| Concern | Location | Responsibility |
-|---------|----------|----------------|
-| Input shape validation | `types.ts` + `species.ts` | Validate species, statusId existence, parameter presence |
-| Status-specific parameter requirements | `requirements.ts` + `horse/rules.ts` | Required/optional/conditional fields per status |
-| Species-specific business rules | `horse/validator.ts` | Cross-field constraints, bounds, type checking |
-| Calculation execution | NOT HERE | Delegates to existing resolvers/calculators; no execution |
-| Presentation metadata | `displayNames.ts` (existing) | Display names remain separate; never used for validation |
+| Concern                                | Location                             | Responsibility                                            |
+| -------------------------------------- | ------------------------------------ | --------------------------------------------------------- |
+| Input shape validation                 | `types.ts` + `species.ts`            | Validate species, statusId existence, parameter presence  |
+| Status-specific parameter requirements | `requirements.ts` + `horse/rules.ts` | Required/optional/conditional fields per status           |
+| Species-specific business rules        | `horse/validator.ts`                 | Cross-field constraints, bounds, type checking            |
+| Calculation execution                  | NOT HERE                             | Delegates to existing resolvers/calculators; no execution |
+| Presentation metadata                  | `displayNames.ts` (existing)         | Display names remain separate; never used for validation  |
 
 ## Source-of-Truth Ownership
 
-| Asset | Owner | Location |
-|-------|-------|----------|
-| Horse status IDs | Canonical | `packages/core/calc/animal-status/horse/definitions.ts` (`HORSE_STATUS_IDS`) |
-| Horse parameter types/bounds | Canonical | `packages/core/calc/animal-status/horse/schema.ts` (`HorseParameterSchema`) |
-| Horse conditional/cross-field rules | Canonical | `packages/core/calc/animal-status/horse/resolver.ts` |
-| Horse display names | Generated metadata | `data/horse/display-names.json` → `@vetwo/feed-data-horse` |
-| Feed material IDs | Canonical | `data/{species}/feeds.json` |
-| Diet proportions | Canonical | `data/{species}/diet-proportion.json` |
+| Asset                               | Owner              | Location                                                                     |
+| ----------------------------------- | ------------------ | ---------------------------------------------------------------------------- |
+| Horse status IDs                    | Canonical          | `packages/core/calc/animal-status/horse/definitions.ts` (`HORSE_STATUS_IDS`) |
+| Horse parameter types/bounds        | Canonical          | `packages/core/calc/animal-status/horse/schema.ts` (`HorseParameterSchema`)  |
+| Horse conditional/cross-field rules | Canonical          | `packages/core/calc/animal-status/horse/resolver.ts`                         |
+| Horse display names                 | Generated metadata | `data/horse/display-names.json` → `@vetwo/feed-data-horse`                   |
+| Feed material IDs                   | Canonical          | `data/{species}/feeds.json`                                                  |
+| Diet proportions                    | Canonical          | `data/{species}/diet-proportion.json`                                        |
 
 ## Future Integration Boundaries
 
 This validation layer plugs in before:
+
 1. `resolveAnimalStatus()` — validates animal input before status resolution
 2. `nutrientRequirement()` — validates statusId before nutrient lookup
 3. `resolveConsumptionRange()` / `calculateDailyFeedIntake()` — validates status before DFI

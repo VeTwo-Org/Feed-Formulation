@@ -109,13 +109,13 @@ From `packages/core/calc/solver/buildLPModel.ts`:
 
 For each used feed amount `kg` (kg DM):
 
-| Nutrient | Formula | Output unit |
-|----------|---------|-------------|
-| Crude protein | `CP_kg = kg * (cp_% / 100)` | kg |
-| Digestible energy | `DE = kg * de_per_kg` | Mcal |
-| Calcium | `Ca_g = kg * (ca_% / 100) * 1000` | g |
-| Phosphorus | `P_g = kg * (p_% / 100) * 1000` | g |
-| Dry matter | `dm_kg = Σ kg` over feeds | kg |
+| Nutrient          | Formula                           | Output unit |
+| ----------------- | --------------------------------- | ----------- |
+| Crude protein     | `CP_kg = kg * (cp_% / 100)`       | kg          |
+| Digestible energy | `DE = kg * de_per_kg`             | Mcal        |
+| Calcium           | `Ca_g = kg * (ca_% / 100) * 1000` | g           |
+| Phosphorus        | `P_g = kg * (p_% / 100) * 1000`   | g           |
+| Dry matter        | `dm_kg = Σ kg` over feeds         | kg          |
 
 Note `kg * % * 10` is arithmetically identical to
 `kg * (%/100) * 1000`, i.e. percentage-of-DM converted to grams.
@@ -226,14 +226,14 @@ meta share_k = component_k / dm_kg
 
 ## 3. Units & Descriptions
 
-| Quantity | Source representation | Runtime unit | Notes |
-|----------|-----------------------|--------------|-------|
-| Feed `cp`, `ca`, `p`, `dm`, other fractions | percent (`%` of DM) | % DM | Converted in LP/report formulas as shown |
-| Feed `de` | `Mcal/kg DM` | Mcal/kg DM | Multiplied by kg DM |
-| Feed amount `f_i` | decision variable | kg DM | Zeroed below `1e-6` |
-| Intake | range or scalar kg DM | resolved to `.max` kg DM | Range endpoint choice is legacy behavior |
-| Requirements | `reqCP_kg`, `reqDE_mcal`, `reqCa_g`, `reqP_g` | kg, Mcal, g, g | Total daily requirements |
-| Minerals | solver kg → report g | g | Conversion in result builder |
+| Quantity                                    | Source representation                         | Runtime unit             | Notes                                    |
+| ------------------------------------------- | --------------------------------------------- | ------------------------ | ---------------------------------------- |
+| Feed `cp`, `ca`, `p`, `dm`, other fractions | percent (`%` of DM)                           | % DM                     | Converted in LP/report formulas as shown |
+| Feed `de`                                   | `Mcal/kg DM`                                  | Mcal/kg DM               | Multiplied by kg DM                      |
+| Feed amount `f_i`                           | decision variable                             | kg DM                    | Zeroed below `1e-6`                      |
+| Intake                                      | range or scalar kg DM                         | resolved to `.max` kg DM | Range endpoint choice is legacy behavior |
+| Requirements                                | `reqCP_kg`, `reqDE_mcal`, `reqCa_g`, `reqP_g` | kg, Mcal, g, g           | Total daily requirements                 |
+| Minerals                                    | solver kg → report g                          | g                        | Conversion in result builder             |
 
 There is **no implicit moisture/as-fed conversion** in the legacy formulas;
 amounts are managed on a DM basis as consumed by the LP.

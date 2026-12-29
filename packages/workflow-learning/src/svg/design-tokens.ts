@@ -10,7 +10,7 @@
 
 export const DESIGN_TOKENS = {
   // Typography
-  fontFamily: "sans-serif",
+  fontFamily: 'sans-serif',
   fontSize: {
     title: 16,
     subtitle: 12,
@@ -30,41 +30,41 @@ export const DESIGN_TOKENS = {
     formula: 16,
   },
   color: {
-    text: "#000000",
-    textMuted: "#555555",
-    textStepId: "#666666",
-    textFormula: "#333333",
-    border: "#333333",
+    text: '#000000',
+    textMuted: '#555555',
+    textStepId: '#666666',
+    textFormula: '#333333',
+    border: '#333333',
 
     // Node fills / strokes by type
-    nodeInput: { fill: "#e6f3ff", stroke: "#0066cc" },
-    nodeProcessing: { fill: "#e6f3ff", stroke: "#0066cc" },
-    nodeLookup: { fill: "#e6ffe6", stroke: "#00aa00" },
-    nodeCalculation: { fill: "#fff0e6", stroke: "#ff6600" },
-    nodeValidation: { fill: "#fff9e6", stroke: "#ffaa00" },
-    nodeDecision: { fill: "#fff9e6", stroke: "#ffaa00" },
-    nodeOutput: { fill: "#e6ffe6", stroke: "#00aa00" },
-    nodeError: { fill: "#ffe6e6", stroke: "#cc0000" },
-    nodeTerminal: { fill: "#e6ffe6", stroke: "#00aa00" },
+    nodeInput: { fill: '#e6f3ff', stroke: '#0066cc' },
+    nodeProcessing: { fill: '#e6f3ff', stroke: '#0066cc' },
+    nodeLookup: { fill: '#e6ffe6', stroke: '#00aa00' },
+    nodeCalculation: { fill: '#fff0e6', stroke: '#ff6600' },
+    nodeValidation: { fill: '#fff9e6', stroke: '#ffaa00' },
+    nodeDecision: { fill: '#fff9e6', stroke: '#ffaa00' },
+    nodeOutput: { fill: '#e6ffe6', stroke: '#00aa00' },
+    nodeError: { fill: '#ffe6e6', stroke: '#cc0000' },
+    nodeTerminal: { fill: '#e6ffe6', stroke: '#00aa00' },
 
     // Edges
-    edgeSuccess: "#333333",
-    edgeFailure: "#cc0000",
+    edgeSuccess: '#333333',
+    edgeFailure: '#cc0000',
 
     // Input/output labels
-    inputLabel: "#0066cc",
-    outputLabel: "#00aa00",
+    inputLabel: '#0066cc',
+    outputLabel: '#00aa00',
 
     // Legend
-    legendBoxFill: "#f0f0f0",
-    legendBoxStroke: "#666666",
+    legendBoxFill: '#f0f0f0',
+    legendBoxStroke: '#666666',
 
     // Provenance category swatches
     provenance: {
-      canonical: "#0066cc",
-      generated: "#00aa00",
-      runtime: "#ffaa00",
-      derived: "#cc00cc",
+      canonical: '#0066cc',
+      generated: '#00aa00',
+      runtime: '#ffaa00',
+      derived: '#cc00cc',
     },
   },
 
@@ -93,20 +93,20 @@ export const DESIGN_TOKENS = {
 
 export function nodeTypeToCssClass(nodeType: DiagramGeneratorNodeType): string {
   switch (nodeType) {
-    case "error":
-      return "error";
-    case "lookup":
-      return "lookup";
-    case "calculation":
-      return "calculation";
-    case "validation":
-    case "decision":
-      return "validation";
-    case "terminal":
-    case "output":
-      return "terminal";
+    case 'error':
+      return 'error';
+    case 'lookup':
+      return 'lookup';
+    case 'calculation':
+      return 'calculation';
+    case 'validation':
+    case 'decision':
+      return 'validation';
+    case 'terminal':
+    case 'output':
+      return 'terminal';
     default:
-      return "box";
+      return 'box';
   }
 }
 
@@ -168,12 +168,12 @@ export function generateSvgStyleBlock(): string {
 // -----------------------------------------------------------------------------
 
 export type DiagramGeneratorNodeType =
-  | "input"
-  | "processing"
-  | "lookup"
-  | "calculation"
-  | "validation"
-  | "decision"
-  | "output"
-  | "error"
-  | "terminal";
+  | 'input'
+  | 'processing'
+  | 'lookup'
+  | 'calculation'
+  | 'validation'
+  | 'decision'
+  | 'output'
+  | 'error'
+  | 'terminal';

@@ -11,23 +11,17 @@ import {
   realHorseResult,
   selection,
 } from "../request-assembly/helpers";
-import {
-  assembleRequest,
-  syntheticFeedWith,
-} from "./helpers";
+import { assembleRequest, syntheticFeedWith } from "./helpers";
 
 describe("Phase 06 feed-level normalization", () => {
   it("converts compatible DE units (MJ/kg) without a hard-coded factor", () => {
     const result = normalizeFormulationRequest(
-      assembleRequest(
-        realHorseResult(500),
-        [
-          selection(
-            "item-0",
-            syntheticFeedWith({ de: { value: 4.184, unit: "MJ/kg" } }),
-          ),
-        ],
-      ),
+      assembleRequest(realHorseResult(500), [
+        selection(
+          "item-0",
+          syntheticFeedWith({ de: { value: 4.184, unit: "MJ/kg" } }),
+        ),
+      ]),
     );
     expect(result.ok).toBe(true);
     if (!result.ok) return;
@@ -42,15 +36,12 @@ describe("Phase 06 feed-level normalization", () => {
 
   it("accepts g/kg CP as an as-fed passthrough", () => {
     const result = normalizeFormulationRequest(
-      assembleRequest(
-        realHorseResult(500),
-        [
-          selection(
-            "item-0",
-            syntheticFeedWith({ cp: { value: 180, unit: "g/kg" } }),
-          ),
-        ],
-      ),
+      assembleRequest(realHorseResult(500), [
+        selection(
+          "item-0",
+          syntheticFeedWith({ cp: { value: 180, unit: "g/kg" } }),
+        ),
+      ]),
     );
     expect(result.ok).toBe(true);
     if (!result.ok) return;
@@ -64,12 +55,9 @@ describe("Phase 06 feed-level normalization", () => {
 
   it("rejects invalid and ambiguous feed descriptors with Phase 05 codes", () => {
     const invalid = normalizeFormulationRequest(
-      assembleRequest(
-        realHorseResult(500),
-        [
-          selection("item-0", syntheticFeedWith({ cp: { status: "invalid" } })),
-        ],
-      ),
+      assembleRequest(realHorseResult(500), [
+        selection("item-0", syntheticFeedWith({ cp: { status: "invalid" } })),
+      ]),
     );
     expect(invalid.ok).toBe(false);
     if (invalid.ok) return;
@@ -78,15 +66,9 @@ describe("Phase 06 feed-level normalization", () => {
     ).toBe(true);
 
     const ambiguous = normalizeFormulationRequest(
-      assembleRequest(
-        realHorseResult(500),
-        [
-          selection(
-            "item-0",
-            syntheticFeedWith({ de: { status: "ambiguous" } }),
-          ),
-        ],
-      ),
+      assembleRequest(realHorseResult(500), [
+        selection("item-0", syntheticFeedWith({ de: { status: "ambiguous" } })),
+      ]),
     );
     expect(ambiguous.ok).toBe(false);
     if (ambiguous.ok) return;
@@ -99,17 +81,14 @@ describe("Phase 06 feed-level normalization", () => {
 
   it("rejects unresolved feed classification", () => {
     const result = normalizeFormulationRequest(
-      assembleRequest(
-        realHorseResult(500),
-        [
-          selection(
-            "item-0",
-            syntheticFeedWith({
-              classification: { status: "unknown", diagnostics: [] },
-            }),
-          ),
-        ],
-      ),
+      assembleRequest(realHorseResult(500), [
+        selection(
+          "item-0",
+          syntheticFeedWith({
+            classification: { status: "unknown", diagnostics: [] },
+          }),
+        ),
+      ]),
     );
     expect(result.ok).toBe(false);
     if (result.ok) return;
@@ -125,13 +104,10 @@ describe("Phase 06 feed-level normalization", () => {
       identity: { ...base.identity, sourceDataset: "data/shared/feeds.json" },
     };
     const result = normalizeFormulationRequest(
-      assembleRequest(
-        realHorseResult(500),
-        [
-          selection("item-0", base),
-          selection("item-1", otherNamespace),
-        ],
-      ),
+      assembleRequest(realHorseResult(500), [
+        selection("item-0", base),
+        selection("item-1", otherNamespace),
+      ]),
     );
     expect(result.ok).toBe(true);
     if (!result.ok) return;
@@ -150,18 +126,17 @@ describe("Phase 06 feed-level normalization", () => {
       ),
     ).toBe(true);
     expect(
-      result.warnings.some((w) => w.code === "FEED_ID_SHARED_ACROSS_NAMESPACES"),
+      result.warnings.some(
+        (w) => w.code === "FEED_ID_SHARED_ACROSS_NAMESPACES",
+      ),
     ).toBe(true);
   });
 
   it("blocks conflicting scoped identities for the same feed id", () => {
-    const baseRequest = assembleRequest(
-      realHorseResult(500),
-      [
-        selection("item-0", realClassifiedFeed("oats_grain")),
-        selection("item-1", realClassifiedFeed("oats_grain")),
-      ],
-    );
+    const baseRequest = assembleRequest(realHorseResult(500), [
+      selection("item-0", realClassifiedFeed("oats_grain")),
+      selection("item-1", realClassifiedFeed("oats_grain")),
+    ]);
     const conflictingRequest = {
       ...baseRequest,
       selectedFeeds: baseRequest.selectedFeeds.map((entry, index) =>
@@ -188,14 +163,11 @@ describe("Phase 06 feed-level normalization", () => {
 
   it("preserves request order, count, and display names without enrichment", () => {
     const result = normalizeFormulationRequest(
-      assembleRequest(
-        realHorseResult(500),
-        [
-          selection("item-z", realClassifiedFeed("oats_grain")),
-          selection("item-a", realClassifiedFeed("alfalfa_hay_early_bloom")),
-          selection("item-m", realClassifiedFeed("limestone")),
-        ],
-      ),
+      assembleRequest(realHorseResult(500), [
+        selection("item-z", realClassifiedFeed("oats_grain")),
+        selection("item-a", realClassifiedFeed("alfalfa_hay_early_bloom")),
+        selection("item-m", realClassifiedFeed("limestone")),
+      ]),
     );
     expect(result.ok).toBe(true);
     if (!result.ok) return;

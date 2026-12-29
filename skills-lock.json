@@ -1,0 +1,1321 @@
+{
+  "skills": {
+    "accessibility-compliance": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "c8ad5b5f83e413bb69e7a7ad251662c91e27cdf7db7d104df68b11aab6d3c534",
+      "skillPath": "plugins/ui-design/skills/accessibility-compliance/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "ai-debt-detector": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "a093e44afab76dcaa43d872bfb9b3b455027cbaaf850c3739a672b084e97e3a2",
+      "skillPath": "plugins/skill-forge-essentials/skills/ai-debt-detector/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "airflow-dag-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "17af2ed5250a687e0a5fef396c78baef95180b57c0d4d7246340a5d105229c28",
+      "skillPath": "plugins/data-engineering/skills/airflow-dag-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "angular-migration": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "3f1adc4eda6eb6c72549c44b68daa940dba88be97a47deb79dc6a6b6c5c077c8",
+      "skillPath": "plugins/framework-migration/skills/angular-migration/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "anti-reversing-techniques": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "960a1c499cbeb438cf59c17496dce99697818b00b411a4db1f708a32a1da4a9a",
+      "skillPath": "plugins/reverse-engineering/skills/anti-reversing-techniques/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "api-design-principles": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "cd8889e86d651fbc7ec5f1cdf1920cdc0fa6bd2ca6ca01b8d93e9d2f6b54c7a6",
+      "skillPath": "plugins/backend-development/skills/api-design-principles/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "architecture-decision-records": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "91ce0d21af91eb510f2deabda57e95bb84584593a2e1ea8a873122d2a582357f",
+      "skillPath": "plugins/documentation-generation/skills/architecture-decision-records/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "architecture-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "bfd02e3b52c08838d3a93ac17def96318a41a00f77798f162bfb78669d38e713",
+      "skillPath": "plugins/backend-development/skills/architecture-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "async-python-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "d67100fd7366311244c35cc25ffccd12e950bbbda2528b91785129495269b7fd",
+      "skillPath": "plugins/python-development/skills/async-python-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "attack-tree-construction": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "30559b39efca4f2e3b870c5ab6ec18054ce3ffaf1b66b260c52afc8f3343498a",
+      "skillPath": "plugins/security-scanning/skills/attack-tree-construction/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "auth-implementation-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "c53f2130133d8e4f36ee586442d4aefd92fb356a205ee1e48c4a86f7911cbe56",
+      "skillPath": "plugins/developer-essentials/skills/auth-implementation-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "avoid-ai-writing": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "adfadc0143d848aa5a1021f0fe8a238c1b10091bf4a07dff7ef25bc3442c458a",
+      "skillPath": "plugins/avoid-ai-writing/skills/avoid-ai-writing/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "backtesting-frameworks": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "06911073e6cb32003d4057134ab32548e7efd59d87e878c9f7f8915ca06ac260",
+      "skillPath": "plugins/quantitative-trading/skills/backtesting-frameworks/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "bash-defensive-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "ef4e019e1278e21bf28219ebc715082eb42c2e019bd45d205591f2f76318f3d5",
+      "skillPath": "plugins/shell-scripting/skills/bash-defensive-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "bats-testing-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "352fe7871adc33210cbb48836c6ac5378560a9f6925be61957d21303170a0434",
+      "skillPath": "plugins/shell-scripting/skills/bats-testing-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "bazel-build-optimization": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "3284e34f6a58950a2688d3be7bd1e6352de82fa91b9234dc264e20820aee570c",
+      "skillPath": "plugins/developer-essentials/skills/bazel-build-optimization/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "before-you-build": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "2e32fee5864a438144d5fd4867cf1580cb185388b8e784faadff6122cdf137f5",
+      "skillPath": "plugins/before-you-build/skills/before-you-build/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "billing-automation": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "6a6bb6ea8c26114383af321ea89035cd18247ca2ab2720f890792aad54b705c5",
+      "skillPath": "plugins/payment-processing/skills/billing-automation/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "binary-analysis-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "e98053146672025b0223db2a594682cd2fb3775b825c619b34634702aef58d36",
+      "skillPath": "plugins/reverse-engineering/skills/binary-analysis-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "block-no-verify-hook": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "e0bf56ecc035f7a0f328268744cfe64fdad5df7b0c5e70242d0c7e5cafed140e",
+      "skillPath": "plugins/block-no-verify/skills/block-no-verify-hook/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "changelog-automation": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "01e8c2b9e3976c4f023f510be86ed89b085a71de343a84cd0836a1da8077344e",
+      "skillPath": "plugins/documentation-generation/skills/changelog-automation/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "checkpoint-promotion": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "fa1ea694b3685a87a0b9f870d64439b905859da034175e231fad80ccd83ae7d3",
+      "skillPath": "plugins/llm-finetuning/skills/checkpoint-promotion/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "code-review-excellence": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "1cc17f0cc82c1bcf1282b7a2de968ed9509f93c78f01fe511b2b4a36a79ffa08",
+      "skillPath": "plugins/developer-essentials/skills/code-review-excellence/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "competitive-landscape": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "8870a58589a4a50ffc06e58002ed2a8c0c7fd70249d7fab19d8846885047d18d",
+      "skillPath": "plugins/startup-business-analyst/skills/competitive-landscape/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "connectivity-triage": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "aa9417244a2aa74fd218ff39101fd0213683ebe9496086f9d4838d098626884c",
+      "skillPath": "plugins/incident-response/skills/connectivity-triage/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "context-driven-development": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "6ea7887e68ecb14cbfb4493d5e5b8b88b6069141d25426893fcb87ea91b4b86b",
+      "skillPath": "plugins/conductor/skills/context-driven-development/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "cost-optimization": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "82b8b32bbc4db2ab8b53c75396bb12d20856cb15e730e680c7d09946de1bb549",
+      "skillPath": "plugins/cloud-infrastructure/skills/cost-optimization/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "cqrs-implementation": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "efed1fc32e0a96b084df14e09eafced2a70447633ed178dce023cd6d6c42b2bf",
+      "skillPath": "plugins/backend-development/skills/cqrs-implementation/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "data-quality-frameworks": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "2e33633c2a7bbad0531f9dd111c7156821086f7c3ae6aae2f36005ec628276b1",
+      "skillPath": "plugins/data-engineering/skills/data-quality-frameworks/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "data-storytelling": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "ddf010accb6f29bb6c751f216b6423af74d20c025b4188762d25c1e71081af01",
+      "skillPath": "plugins/business-analytics/skills/data-storytelling/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "database-migration": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "fc0dcc47afdc6ffc37d79578fb7add5e627c650ef8a71cc6fe8484525f6e624e",
+      "skillPath": "plugins/framework-migration/skills/database-migration/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "dataset-curation": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "ef6ce66a0a0cf8e0c4370845d09633fbdcc78719e47df206f5d800fc46576bf3",
+      "skillPath": "plugins/llm-finetuning/skills/dataset-curation/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "dbt-transformation-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "572ee43ca21ccf0302e281bc06f970ede82871090e9ca0c11fbf22fa8a0e0715",
+      "skillPath": "plugins/data-engineering/skills/dbt-transformation-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "debugging-strategies": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "dde59f5960827ee0ce971e1b8c264247b8ac663ccf4406dc8c6a322a8a51d100",
+      "skillPath": "plugins/developer-essentials/skills/debugging-strategies/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "defi-protocol-templates": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "9d60dc50d4338da36f3c479dad8f91f7c569c09bef0595587b7642effce9cb9b",
+      "skillPath": "plugins/blockchain-web3/skills/defi-protocol-templates/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "dependency-upgrade": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "6e1834d1b787ac418b4a0f18186bdecccf9a7f5cf7634cf3fda104b923ea3f5a",
+      "skillPath": "plugins/framework-migration/skills/dependency-upgrade/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "deployment-pipeline-design": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "6fe94ce3210aa538ccd06c368a8905f6f463daae8ab8de345748f9c67485d3ec",
+      "skillPath": "plugins/cicd-automation/skills/deployment-pipeline-design/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "design-system-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "b2eb6f062b2b5c716eb0a33ff937559b2bf26440aaba88d0cc3d4e88517db0b1",
+      "skillPath": "plugins/ui-design/skills/design-system-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "distributed-tracing": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "1b86b330146da4e703c0ae13f7c429273ec44e6269acf0cd1024f152fe22a6f3",
+      "skillPath": "plugins/observability-monitoring/skills/distributed-tracing/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "dotnet-backend-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "afad41d2d4878462a6d49dfc9ef7844e413f58d797ecbe9fd998b84d4e68d342",
+      "skillPath": "plugins/dotnet-contribution/skills/dotnet-backend-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "e2e-testing-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "4cbd1f5464140eceee76fb75df11e3a30a4d6b3386bfc51af062688aaa425d92",
+      "skillPath": "plugins/developer-essentials/skills/e2e-testing-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "embedding-strategies": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "04fd89759d7f1e2c66f51aa7db19ae57097284d0688a31bc45c356d2a7e35a90",
+      "skillPath": "plugins/llm-application-dev/skills/embedding-strategies/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "employment-contract-templates": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "eb71289d96dc28fee4091a504bd5cec3c98beb87962972fe1b89e5f1584b4b80",
+      "skillPath": "plugins/hr-legal-compliance/skills/employment-contract-templates/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "error-handling-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "0d8261af77de6bae32b82dd28ee58975316d3bad99634699cc34c82f3cb4cb07",
+      "skillPath": "plugins/developer-essentials/skills/error-handling-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "eval-harness-first": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "0e6af8dfaffb00be15160a7941e05b032e418ca67a0c978cf3b404f1729e0896",
+      "skillPath": "plugins/llm-finetuning/skills/eval-harness-first/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "evaluation-methodology": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "976b0b26756156aeadbd9ac99f1c62b324ea4f708216807576264d3299ecca8d",
+      "skillPath": "plugins/plugin-eval/skills/evaluation-methodology/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "event-store-design": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "9284b254b5d808bdc79e044ce3d2228dcfd6e08170b0d8625cbaa7090012a97d",
+      "skillPath": "plugins/backend-development/skills/event-store-design/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "fastapi-templates": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "ff45d61c054d67cf62da1b1ce0107ac8185cf5061e80bbf38ac6156f4a5d0542",
+      "skillPath": "plugins/api-scaffolding/skills/fastapi-templates/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "file-conversion": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "77b7d4b02c2c998c7224de6d4f768334d51ffea60dcb7237e99d7f55e582d7dd",
+      "skillPath": "plugins/file-conversion/skills/file-conversion/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "finetuning-method-selection": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "e6b683f11978405bd4db8a5b3e221e774251033c6bb5c2fbc49e92d5efa68265",
+      "skillPath": "plugins/llm-finetuning/skills/finetuning-method-selection/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "forecast-audit": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "7f8d9e24d815edacab2067c9594825351d378728a224d129dde527192fcc7345",
+      "skillPath": "plugins/quantitative-trading/skills/forecast-audit/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "gdpr-data-handling": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "fc291b72266f14e4c721080a237cbb1a6ea518fb4148ea846c73a6a2e715685d",
+      "skillPath": "plugins/hr-legal-compliance/skills/gdpr-data-handling/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "git-advanced-workflows": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "7be643edc1fa9aac71bc1478e0d1c2ca035646a39b218d88fe73dd09d3de1be2",
+      "skillPath": "plugins/developer-essentials/skills/git-advanced-workflows/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "github-actions-templates": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "3f572fc61fbe7f75e7b943e1a7c1453575675d3e2c924a3b53134a73dc81dda4",
+      "skillPath": "plugins/cicd-automation/skills/github-actions-templates/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "gitlab-ci-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "b351a8fc8046d91e4d4166f2e37ee84375b8f76efc525617182e2956f8a40cf5",
+      "skillPath": "plugins/cicd-automation/skills/gitlab-ci-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "gitops-workflow": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "c07f5f785f491331baeb5c4ea31ff7dba039136220e29e4e3c9a3b6b91fed7b7",
+      "skillPath": "plugins/kubernetes-operations/skills/gitops-workflow/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "go-concurrency-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "2e5700b01f07d3469f99a60651a7205a819816145920fed75ad79256aae2345e",
+      "skillPath": "plugins/systems-programming/skills/go-concurrency-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "godot-gdscript-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "96252265687bb1e9695984a97fe5e444757535e3ccec7ba5a6d611d8899bcb40",
+      "skillPath": "plugins/game-development/skills/godot-gdscript-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "grafana-dashboards": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "dbd1d18eb7e9a3418d8178f57f35bfe116de905a383fb99fed23bf3bf9a87f26",
+      "skillPath": "plugins/observability-monitoring/skills/grafana-dashboards/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "grounded-vault": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "45e63f1060f64bece50ea7b3b7646c8c4b3709378a6aa8b499dc4f05c6bfa4f6",
+      "skillPath": "plugins/documentation-standards/skills/grounded-vault/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "grpo-rlvr-training": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "f40ad6505f700a1619dae5c44fab46469fac0034eef9410b0bdb825f52181446",
+      "skillPath": "plugins/llm-finetuning/skills/grpo-rlvr-training/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "hads": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "1ae67aff55b4592eed26dfd7a40d30af84c7846f5376bab20ffd263344d8679e",
+      "skillPath": "plugins/documentation-standards/skills/hads/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "helm-chart-scaffolding": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "1f4d52efa44e6f6aa935951007a57403b0ef400275ac09bfe2bd8492c6d0bd9d",
+      "skillPath": "plugins/kubernetes-operations/skills/helm-chart-scaffolding/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "hermes-tweet": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "cd7264d6f3275132a9f07c5b8d663d5438919b78ed5e5850da07f6827df515a5",
+      "skillPath": "plugins/hermes-tweet/skills/hermes-tweet/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "hybrid-cloud-networking": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "1876f0c81b60fb7e749c81a5e79a7ad29e355882f44b7e9e07c6900043725518",
+      "skillPath": "plugins/cloud-infrastructure/skills/hybrid-cloud-networking/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "hybrid-search-implementation": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "54b086483e9db3f34381a3fbdee433c27d091a07b9369bbda7e6b3aabb7aac22",
+      "skillPath": "plugins/llm-application-dev/skills/hybrid-search-implementation/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "incident-runbook-templates": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "746ffbea557a4e33b8c7746155da2ba24db4bcb47aed223382b5780b45894960",
+      "skillPath": "plugins/incident-response/skills/incident-runbook-templates/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "interaction-design": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "2f0c4351bcfb4b0d82edea9e01916d7388c9ac37ea5edb951b7c3a3afddf038c",
+      "skillPath": "plugins/ui-design/skills/interaction-design/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "istio-traffic-management": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "a935363d4fdbe3b2da0640bf75cec177b5e413930984e452edbc071230cad89b",
+      "skillPath": "plugins/cloud-infrastructure/skills/istio-traffic-management/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "javascript-testing-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "df9a91c014dd91ee65d7008cd23929cbe4b9e2087d67cdb31ebd0ab3831134af",
+      "skillPath": "plugins/javascript-typescript/skills/javascript-testing-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "k8s-manifest-generator": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "d947d2127c784f225571b59c6a3de432f8faf0b9e78915bdbca5d72f8fd29142",
+      "skillPath": "plugins/kubernetes-operations/skills/k8s-manifest-generator/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "k8s-security-policies": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "a2b18b960c59b0c4c806d5b9fceac25b68096d4ebfda5ff668aa8f31e3c27dc9",
+      "skillPath": "plugins/kubernetes-operations/skills/k8s-security-policies/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "kpi-dashboard-design": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "bd633c947228e2d083b32b00c79dff397bcc569a799eece4eb3c5d8520b68c71",
+      "skillPath": "plugins/business-analytics/skills/kpi-dashboard-design/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "langchain-architecture": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "1950e48184b3c51cacfadc0bc0e16e21238f3eedcbace6c50c5052777d208191",
+      "skillPath": "plugins/llm-application-dev/skills/langchain-architecture/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "linkerd-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "48a3074770245304740968fd81d8218abbd8031584f98d3aae4d77861f0dd45d",
+      "skillPath": "plugins/cloud-infrastructure/skills/linkerd-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "llm-evaluation": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "ea936faa30dd7704cc2d4ee2dbd4ceee0cb285d4fbd6359d15bf94edd83cb212",
+      "skillPath": "plugins/llm-application-dev/skills/llm-evaluation/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "lora-qlora-recipes": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "595e0fcfe800122670b375ca7326be738a11baefff403ee9090059a44ccd41e3",
+      "skillPath": "plugins/llm-finetuning/skills/lora-qlora-recipes/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "market-sizing-analysis": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "6a53eef35e41b7f59c3a022644646984c20422d001422cc9d057999812832205",
+      "skillPath": "plugins/startup-business-analyst/skills/market-sizing-analysis/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "memory-forensics": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "cea956e106de37f243d19fd1ed036375a266066dbd4a2de2aa9c503e9164c95a",
+      "skillPath": "plugins/reverse-engineering/skills/memory-forensics/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "memory-safety-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "e31d1e61407333138c87c05313abec6e8cda374f970d82b8d283156bced7ec55",
+      "skillPath": "plugins/systems-programming/skills/memory-safety-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "microservices-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "6bd575e75894f828f8c922b55d3d10a118849d37db7d69185c4fc0476372a5e8",
+      "skillPath": "plugins/backend-development/skills/microservices-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "ml-pipeline-workflow": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "df13d36e8c3b505554278b51302185d6ca0afb3c9af5a9f8a2693e05912785ed",
+      "skillPath": "plugins/machine-learning-ops/skills/ml-pipeline-workflow/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "mobile-android-design": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "55efd53301a7dedb208b426587aa66672e3450449c59f4729340f5fa1b96f7ff",
+      "skillPath": "plugins/ui-design/skills/mobile-android-design/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "mobile-ios-design": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "5570323b61733522a95d857151be5114391694884c50ede155bdad620e018f20",
+      "skillPath": "plugins/ui-design/skills/mobile-ios-design/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "modern-javascript-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "9b0a9226c7006b041f30969d055e1ed9ef8267cc1cf59819552503ff477cae36",
+      "skillPath": "plugins/javascript-typescript/skills/modern-javascript-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "modern-web-guidance": {
+      "commit": "f86bda736bdb4cf7391e097b74adb0c2c8b700d0",
+      "computedHash": "cea4e1fd92b904de76fde0c8509b57ee371872d132aedcf67ba343579371d5f9",
+      "skillPath": "skills/modern-web-guidance/SKILL.md",
+      "source": "GoogleChrome/modern-web-guidance",
+      "sourceType": "github"
+    },
+    "monorepo-management": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "5564dab4bcade8f4c61fc81220cecc5cf62802574a1c90ee30b47c830e4410c3",
+      "skillPath": "plugins/developer-essentials/skills/monorepo-management/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "mtls-configuration": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "5294b643dc80bc31424cf268a21950e5823b45152fb1ea2de5b5f6f151847be7",
+      "skillPath": "plugins/cloud-infrastructure/skills/mtls-configuration/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "multi-cloud-architecture": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "5a9e00fdf41dd48ac392df46fe47f1ad9e1b1c930a97dd8b03bcd0a190dc6fbf",
+      "skillPath": "plugins/cloud-infrastructure/skills/multi-cloud-architecture/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "multi-reviewer-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "f8d2689edf108301abf70d34e62ebc32698a356c66790d82f79bcce0fa5122e9",
+      "skillPath": "plugins/agent-teams/skills/multi-reviewer-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "nextjs-app-router-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "39b84480d3a62355fd1199173dc70b97efe1daf6dbfae560cc7b85e127934a98",
+      "skillPath": "plugins/frontend-mobile-development/skills/nextjs-app-router-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "nft-standards": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "439033e0d45a25302cb67c1e873e9e98323419fc959b66627c94563d58a27ac8",
+      "skillPath": "plugins/blockchain-web3/skills/nft-standards/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "nodejs-backend-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "e1018eab8152033903575c1235a64b440c9ab9fac5176baebab2aab0e453adfa",
+      "skillPath": "plugins/javascript-typescript/skills/nodejs-backend-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "nx-workspace-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "db6f0ed0891d3dd1dc8e5c9b02582fe79f97e1bd3069d0753596079d4945453e",
+      "skillPath": "plugins/developer-essentials/skills/nx-workspace-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "on-call-handoff-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "5b935d055ce149e70ad856c7fa2d3c0ee4634ca58223c7a1b951aeff17176b79",
+      "skillPath": "plugins/incident-response/skills/on-call-handoff-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "openapi-spec-generation": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "7d034b06630d89c13d4ac440529eb1832ac8643beddb62ba68fc05324e0a21f1",
+      "skillPath": "plugins/documentation-generation/skills/openapi-spec-generation/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "parallel-debugging": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "d331f5b01beaf8cb1c4fe0901ecff702095aeddeff586de279b03895f2dd1497",
+      "skillPath": "plugins/agent-teams/skills/parallel-debugging/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "parallel-feature-development": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "c489375f62dd7c4a4e960d69fd378fa330d21b587afbd2201ed6616ef7eecfeb",
+      "skillPath": "plugins/agent-teams/skills/parallel-feature-development/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "paypal-integration": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "5df22e6551db4cc104fd1310d9f2f2dab1c33637c7cdd3953f8c033605461af7",
+      "skillPath": "plugins/payment-processing/skills/paypal-integration/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "pci-compliance": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "0df7096d8facd67cda8220ef642d8dad8937d6c8fb114c84768e675cbdf38a04",
+      "skillPath": "plugins/payment-processing/skills/pci-compliance/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "pick-ui-library": {
+      "commit": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+      "computedHash": "d2664d0251f9999baa0476119184c5dc2bdc8fb1b9173cfff87eee62e3967a13",
+      "skillPath": "skills/pick-ui-library/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "postgresql-table-design": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "c2d9f4b5037b4320be0cc2489eeb287d3147477ae1f48b33f5f897e2c562ed06",
+      "skillPath": "plugins/database-design/skills/postgresql-table-design/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "postmortem-writing": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "43dcedb78e9c1669d81fe57214d43f8b13e5dfe28ff1ebd0ab6fee048a7a5c1e",
+      "skillPath": "plugins/incident-response/skills/postmortem-writing/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "pptx-deck-context": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "1ec94f5ed6018e1f58e5ac9fdd1d0f0398e925de48dba54cf2f68765cdf80ee8",
+      "skillPath": "plugins/pptx-deck-creation/skills/pptx-deck-context/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "pptx-quality-gates": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "6633501be957ae0b53a8c31bd8b4aa3ad08ae22dc61d61c909de7d0abdbf5a90",
+      "skillPath": "plugins/pptx-deck-creation/skills/pptx-quality-gates/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "pptx-reference-deck-analysis": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "1cb5b50551c64899b78d12cdd6543aab3661a45a66b6d03eb21bf6e896653cbf",
+      "skillPath": "plugins/pptx-deck-creation/skills/pptx-reference-deck-analysis/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "pptx-slide-specification": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "44f2ce3a9211ad0be582954c2cc2911aaaa8aeb216eaba7ee7ec3780bfe66799",
+      "skillPath": "plugins/pptx-deck-creation/skills/pptx-slide-specification/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "pptx-visual-assets": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "b8e508ab267e9f8298c6d34775a9d896ced5b91eef9d0eeeb46281b7b55948f4",
+      "skillPath": "plugins/pptx-deck-creation/skills/pptx-visual-assets/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "preference-optimization": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "2783632f188d08de7ab8f7c8fd7938ada3fdfe34c88b7cd5d57fb0a24a6491f7",
+      "skillPath": "plugins/llm-finetuning/skills/preference-optimization/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "projection-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "7e70f8ea1150e9ff9afdf92ba77becc63fd252999fa675e103c6b91d8283eb33",
+      "skillPath": "plugins/backend-development/skills/projection-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "prometheus-configuration": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "b4df09e58ce990145ce4f8a13a208da6d259a7729b31aabdf31edde38a0abeb7",
+      "skillPath": "plugins/observability-monitoring/skills/prometheus-configuration/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "prompt-engineering-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "43a132e356dc47396a0138d260c0e6d6934254a45e9582321a54b14b0667a85b",
+      "skillPath": "plugins/llm-application-dev/skills/prompt-engineering-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "protect-mcp-setup": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "01b0f37b20a6ffd50a74a8ec3ad8f43e02f16bd251f1eb7451000a94f661578b",
+      "skillPath": "plugins/protect-mcp/skills/protect-mcp-setup/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "protocol-reverse-engineering": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "9750e59b6cb9c7b59dc818167711ee2daf2f8e5e4a7fb1443c5f307ea8c5e675",
+      "skillPath": "plugins/reverse-engineering/skills/protocol-reverse-engineering/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "python-anti-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "76dd4b10b0aef675b97db8b95df14b83aff9fcdd5e978a0746a8dc3509705ec8",
+      "skillPath": "plugins/python-development/skills/python-anti-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "python-background-jobs": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "74b5aeceee7e46b51e1b9eafb082b3dc8134e71797e4aae4b049b04e0d0160b0",
+      "skillPath": "plugins/python-development/skills/python-background-jobs/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "python-code-style": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "ac7538b1ccb0e4b1cbcccfe883ff3d5e004e138af1b6830359a81a0400abc71c",
+      "skillPath": "plugins/python-development/skills/python-code-style/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "python-configuration": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "ecc7b745bf5169e8ca9c34c336a03caf28ed2ef017bb17cedb0d0248988c6b1c",
+      "skillPath": "plugins/python-development/skills/python-configuration/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "python-design-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "56d18fd6695989997d2108d02a3aa242a1eda2b1e9ce427ef5a498013bc1e548",
+      "skillPath": "plugins/python-development/skills/python-design-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "python-error-handling": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "246e47db3ed293af1543effb244da86e6c666392d87ac15fd018eb8002fe2936",
+      "skillPath": "plugins/python-development/skills/python-error-handling/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "python-observability": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "1b8c7781322aed606f23cf002d3d6b3b4e6c831c491cd1c029cd8a14b70f0c4e",
+      "skillPath": "plugins/python-development/skills/python-observability/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "python-packaging": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "4e9803c12a046de6aebda1ce337779affb69fb9cc9233fee8c944c3659ae2b0a",
+      "skillPath": "plugins/python-development/skills/python-packaging/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "python-performance-optimization": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "81a1369058d4089e208104bbfc384cd73eb6b62d654bda87cf33cb97ea296ccd",
+      "skillPath": "plugins/python-development/skills/python-performance-optimization/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "python-project-structure": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "87c846a2b5674edcae0058cfed0d72533cdcd0a2113863a31fcf39178372c68f",
+      "skillPath": "plugins/python-development/skills/python-project-structure/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "python-resilience": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "795fc383264ac059dc1590600f8afb05dccf4ef759f1d21227de047e5bfd03cc",
+      "skillPath": "plugins/python-development/skills/python-resilience/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "python-resource-management": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "beb4a78c6a5a4e9f43891fa37debcdf9a883cadec4a43c903fef60727c9f57ab",
+      "skillPath": "plugins/python-development/skills/python-resource-management/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "python-testing-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "8113c05a831d4872c9294b0df26a335c09af423ee2e23d8b9b6817b300d96796",
+      "skillPath": "plugins/python-development/skills/python-testing-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "python-type-safety": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "f993e4c721397568ebfa3f40693c768470c10bf5966fc0aa071925eaa3b61918",
+      "skillPath": "plugins/python-development/skills/python-type-safety/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "quantized-export": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "f082ddfc50fca93d60650003539f81a50a0555b93cd1da7d7d7bfadf85fe81b0",
+      "skillPath": "plugins/llm-finetuning/skills/quantized-export/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "rag-implementation": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "5c47057608d957ecf9fe4f648e1c99f6f0cbc0ad16cf2297079c0b04e78c1c18",
+      "skillPath": "plugins/llm-application-dev/skills/rag-implementation/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "react-modernization": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "19fdebe51c6550cd34d98f8c88b2a636e45bd9e99cafa7317f7eae76d4e22f65",
+      "skillPath": "plugins/framework-migration/skills/react-modernization/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "react-native-architecture": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "de069a2d3dde56002ce37ebb8feea6fb770a300b671d83d1fb50bae200babcd1",
+      "skillPath": "plugins/frontend-mobile-development/skills/react-native-architecture/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "react-native-design": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "b2fd6aef0d35018c5d7eba1e5c5a3c538f762d5b0f3e8c84eb16e9b4c8c3a06f",
+      "skillPath": "plugins/ui-design/skills/react-native-design/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "react-state-management": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "7a4b0f2a0c38d0c3873db3662a5d8943aa43acd253e5375ec3a78c055ceba63a",
+      "skillPath": "plugins/frontend-mobile-development/skills/react-state-management/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "recsys-pipeline-architect": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "be068cd0f8883385c65c4857f8caf38e43e5e8ab83a0f08b2015060bc40440f2",
+      "skillPath": "plugins/machine-learning-ops/skills/recsys-pipeline-architect/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "responsive-design": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "3ff2c1acd7067b5fbd30dc370364054f7d470d26e288cf3d454fed457478cdc0",
+      "skillPath": "plugins/ui-design/skills/responsive-design/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "review-agent-setup": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "92f1a6752e48cb6ffd8420f5258eba8341bb0628d2322de11b032591c2505a85",
+      "skillPath": "plugins/review-agent-governance/skills/review-agent-setup/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "risk-metrics-calculation": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "c9139015eef55e406260701eb355dc1ec548776fb8d91049797cdb0d7dab49de",
+      "skillPath": "plugins/quantitative-trading/skills/risk-metrics-calculation/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "rust-async-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "52c7c67b98b153f52f6a1731b29962c139fe6f721954dc4c105cc245aa757c7d",
+      "skillPath": "plugins/systems-programming/skills/rust-async-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "saga-orchestration": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "754a259e2f7596c94bdf0512d4cede547edb0a4b2b8ea94cd68b8edc548335fe",
+      "skillPath": "plugins/backend-development/skills/saga-orchestration/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "sast-configuration": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "1310c7848e693da325c204f0d5d469342aaeed3583baef7b3e215469f6255b90",
+      "skillPath": "plugins/security-scanning/skills/sast-configuration/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "scan": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "d8a96d91469ea62f90f3a62d9ae3e426775502ed5651989875cec2784254b9e7",
+      "skillPath": "plugins/ship-mate/skills/scan/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "screen-reader-testing": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "5b8887769f973f6a8d02f99bf3df15ff231606a68c480d96fb01327d11943b6b",
+      "skillPath": "plugins/accessibility-compliance/skills/screen-reader-testing/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "secrets-management": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "29151cb60e6494d6528526fc32ccef4d21758c220283c87dbcde41b406a68599",
+      "skillPath": "plugins/cicd-automation/skills/secrets-management/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "security-requirement-extraction": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "a3a9b001e28ece9a792c92d9a25530ed56c2f2651f9d1de933130edee8e94480",
+      "skillPath": "plugins/security-scanning/skills/security-requirement-extraction/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "service-mesh-observability": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "871eb96b34dd327fb1ca6f18fe0b807ba2410eb83490e7ffc75355e2c3d71e1e",
+      "skillPath": "plugins/cloud-infrastructure/skills/service-mesh-observability/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "session-guard": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "8a246e5e5505ebceb30125c948cb1c9f5e6047b8b79ee621373c53c162502be2",
+      "skillPath": "plugins/skill-forge-essentials/skills/session-guard/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "shellcheck-configuration": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "8cad94e16f1ef18f7c347945ef32ce0f82a4665745416ba511b499ed599d7e3a",
+      "skillPath": "plugins/shell-scripting/skills/shellcheck-configuration/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "shot-sheet-qc": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "9c3e4c8a812d298841a862004d4808fe5fb7e63bd4835b3db37278a68844c824",
+      "skillPath": "plugins/motion-design/skills/shot-sheet-qc/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "signed-audit-trails-recipe": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "bed5798b63d908813c8aa952f9e1378f0a6b10e084ec2ab70f9e1a4e6280013d",
+      "skillPath": "plugins/signed-audit-trails/skills/signed-audit-trails-recipe/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "similarity-search-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "a69b96df407f50311be245c513248fe2899f5e7e2913df32db5f406c1f3bc488",
+      "skillPath": "plugins/llm-application-dev/skills/similarity-search-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "slo-implementation": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "2f58edc85a25f175c860d543f772e748aad900534aa9efcb4b48331c5f5fbf16",
+      "skillPath": "plugins/observability-monitoring/skills/slo-implementation/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "social-evidence-research": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "0c30d2d5c013aa0d022819a0bbd4f49c3ccb03c59655ad3132f29210ce536665",
+      "skillPath": "plugins/content-marketing/skills/social-evidence-research/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "social-publishing": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "dfe55edd964d89af8e9d693694a824f6cb05a8dfda9bb2e4aedc5466110e2127",
+      "skillPath": "plugins/social-publishing/skills/social-publishing/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "solidity-security": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "38d17019e74718c467df0db165ee3b912b6513a9b6e3559747a0ee4275e16cc8",
+      "skillPath": "plugins/blockchain-web3/skills/solidity-security/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "spark-environment-setup": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "fc8df50c143d1a3acadd057a1e3af40dd3d28f80c8be837b32818275d8a3bfeb",
+      "skillPath": "plugins/dgx-spark-ops/skills/spark-environment-setup/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "spark-memory-thermal-ops": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "6b20d4e4b24d12fc8bdeeb4d0a7eb35325b864eb01d698058da968b5fe96a512",
+      "skillPath": "plugins/dgx-spark-ops/skills/spark-memory-thermal-ops/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "spark-optimization": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "a3b9d864225150d3d96709a6d1db3753bb9585694095d7845c558054d1271f2d",
+      "skillPath": "plugins/data-engineering/skills/spark-optimization/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "spark-training-gotchas": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "7611894624b0d6c2aaffc6e1c7553d94f8a9d9ad93770dfd0d7eef51da37aa75",
+      "skillPath": "plugins/dgx-spark-ops/skills/spark-training-gotchas/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "sql-optimization-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "99731ea4f27308d7082ae2931a08159e6e91352a5b7658b0b1f68a9e677abd4c",
+      "skillPath": "plugins/developer-essentials/skills/sql-optimization-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "startup-financial-modeling": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "fc9aae71b07cb1f6ca63661daee268952816898c0dc11fcbe52832e90b4d7693",
+      "skillPath": "plugins/startup-business-analyst/skills/startup-financial-modeling/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "startup-metrics-framework": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "1010e1de13e1df3033073fb84d713613defd00d208a668e7cf93b411c52d49cf",
+      "skillPath": "plugins/startup-business-analyst/skills/startup-metrics-framework/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "stride-analysis-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "81bf46508d4696538424d18a8816be8a5cc5d17eb2a399f792c47e8272e66f80",
+      "skillPath": "plugins/security-scanning/skills/stride-analysis-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "stripe-integration": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "e11fcaa29dc2e43e5f088818ebeca873dda8302bb7c161f9da505d7b38f6f860",
+      "skillPath": "plugins/payment-processing/skills/stripe-integration/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "superself": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "600c3b67c33111c4b4987dd8247243fffa66540e6c79e5a316211667d0d13c1b",
+      "skillPath": "plugins/superself/skills/superself/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "tailwind-design-system": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "c807f0c9619e8c389879f55846c2e395956f1073ab6d01a93fbb30b340015ab1",
+      "skillPath": "plugins/frontend-mobile-development/skills/tailwind-design-system/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "task-coordination-strategies": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "b88ec1302f0b56f0929b544993ee943c49437590528a295845fa1cd468eda503",
+      "skillPath": "plugins/agent-teams/skills/task-coordination-strategies/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "team-communication-protocols": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "2ffda61d11b9686eb0d3be04f5bcc68b7649d363f71df40d7bf85d97e08d6adb",
+      "skillPath": "plugins/agent-teams/skills/team-communication-protocols/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "team-composition-analysis": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "75c1215478054c106723b6d1647e25153131a3829e2c43c3f37eba016d7a0f6f",
+      "skillPath": "plugins/startup-business-analyst/skills/team-composition-analysis/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "team-composition-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "c90c85bb312806a470b2611b08ef73378101758d4fbe10573564775f76af274c",
+      "skillPath": "plugins/agent-teams/skills/team-composition-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "temporal-python-testing": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "0431ee8047e9b5b3a8b785939849c1c22d99f6821b086f62307d9ef0ff490ec8",
+      "skillPath": "plugins/backend-development/skills/temporal-python-testing/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "terraform-module-library": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "fb4882983958de12dfb3088662850edb033564762d5a91381f6e7b01a9559646",
+      "skillPath": "plugins/cloud-infrastructure/skills/terraform-module-library/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "threat-mitigation-mapping": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "3594154c972c2c5f1759090b5e68c9226472b480a5a6de986f3d346e9aa9e714",
+      "skillPath": "plugins/security-scanning/skills/threat-mitigation-mapping/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "trace-to-training-data": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "99e36c73e34fa281818a8300a39f964d7ab4136304f0b38c395c0b14824c4bc8",
+      "skillPath": "plugins/llm-finetuning/skills/trace-to-training-data/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "track-management": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "1844d0b4b028105da53d692dad5cc4eeb9046b7299f111f6815b1d82ff1a94ea",
+      "skillPath": "plugins/conductor/skills/track-management/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "turborepo-caching": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "6633d5553890e4aea4f7c0247467bb4b399e9e61de80ad425a8e592ec6425479",
+      "skillPath": "plugins/developer-essentials/skills/turborepo-caching/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "typescript-advanced-types": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "b5d0037172e60e7a98f18d6689e0059f247e46fc8e3f75333f5dee1042eb6b81",
+      "skillPath": "plugins/javascript-typescript/skills/typescript-advanced-types/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "unity-ecs-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "471940d7a5e2b2a74de90b5672a5602be285097f71f25087a54f36a940e7319e",
+      "skillPath": "plugins/game-development/skills/unity-ecs-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "uv-package-manager": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "adecd8faec01ee261801680942c6a97159d73c3ae9f355568cf9426edc61c1c3",
+      "skillPath": "plugins/python-development/skills/uv-package-manager/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "vector-index-tuning": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "de256b36044dc08798e1d0e692e278ab6087527d66b26e50ba34c49bd6ffd0e2",
+      "skillPath": "plugins/llm-application-dev/skills/vector-index-tuning/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "vision-sft": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "bdc36379b8ea7b685e455bc3ab42a625907479041fcbf530c3b2b694c26bc3fc",
+      "skillPath": "plugins/llm-finetuning/skills/vision-sft/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "visual-design-foundations": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "ca2bebbf7c248e5e32356bc074bc899285243c5a169782f4e163346b758fa1c9",
+      "skillPath": "plugins/ui-design/skills/visual-design-foundations/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "visual-edit-precision": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "cf8c389753b9de2f9e211b10d9ac4726df95eaea05ac20c481d0d4ec9b23f67d",
+      "skillPath": "plugins/skill-forge-essentials/skills/visual-edit-precision/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "wcag-audit-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "4a1435d5b31e5f4ef3912ccf694f724698ed946fa642fe7d564691a1fdc7dd97",
+      "skillPath": "plugins/accessibility-compliance/skills/wcag-audit-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "web-component-design": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "1bb46f75a5b8e5db5c2e572667d5ea99dd729f7c9402a797b30308bbcfaf6229",
+      "skillPath": "plugins/ui-design/skills/web-component-design/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "web3-testing": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "6e2b5e6e75deb18d0455e981f02d5d20eabccc15cd5435119dd791acfeeacf62",
+      "skillPath": "plugins/blockchain-web3/skills/web3-testing/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "workflow-orchestration-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "f3f5d723239271564c2fac2a20ca40cb9a385b4c10e15c8e971d49dce35b39e5",
+      "skillPath": "plugins/backend-development/skills/workflow-orchestration-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "workflow-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "e37ba796e9f17fc84e68d054e5f3fb0aea78ce00f22356b0e0d6e403578e414b",
+      "skillPath": "plugins/conductor/skills/workflow-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

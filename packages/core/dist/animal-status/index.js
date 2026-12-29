@@ -3261,32 +3261,38 @@ function recordCalculation(options) {
       consumingStepIds: [options.stepId].filter(Boolean)
     });
   }
-  const intermediateResultsData = options.intermediateResults?.map((ir, idx) => {
-    const valueId = `calc:${options.formulaId}:intermediate:${idx}`;
-    context.collector.addValue({
-      valueId,
-      actualValue: redactValue(context.recordingPolicy, valueId, ir.result),
-      type: typeof ir.result,
-      unit: ir.unit,
-      provenance: {
-        category: "derived",
-        sourceName: `calculation:${options.formulaId}`,
-        field: ir.label
-      },
-      producingStepId: options.stepId,
-      consumingStepIds: [options.stepId].filter(Boolean)
-    });
-    return {
-      label: ir.label,
-      expression: ir.expression,
-      result: redactValue(context.recordingPolicy, valueId, ir.result),
-      unit: ir.unit
-    };
-  });
+  const intermediateResultsData = options.intermediateResults?.map(
+    (ir, idx) => {
+      const valueId = `calc:${options.formulaId}:intermediate:${idx}`;
+      context.collector.addValue({
+        valueId,
+        actualValue: redactValue(context.recordingPolicy, valueId, ir.result),
+        type: typeof ir.result,
+        unit: ir.unit,
+        provenance: {
+          category: "derived",
+          sourceName: `calculation:${options.formulaId}`,
+          field: ir.label
+        },
+        producingStepId: options.stepId,
+        consumingStepIds: [options.stepId].filter(Boolean)
+      });
+      return {
+        label: ir.label,
+        expression: ir.expression,
+        result: redactValue(context.recordingPolicy, valueId, ir.result),
+        unit: ir.unit
+      };
+    }
+  );
   const finalValueId = `calc:${options.formulaId}:result`;
   context.collector.addValue({
     valueId: finalValueId,
-    actualValue: redactValue(context.recordingPolicy, finalValueId, options.finalResult),
+    actualValue: redactValue(
+      context.recordingPolicy,
+      finalValueId,
+      options.finalResult
+    ),
     type: typeof options.finalResult,
     unit: options.outputUnit,
     provenance: {
@@ -4054,7 +4060,11 @@ function resolveAnimalStatus(input, traceContext) {
       data: {
         stepId: "ANIMAL_STATUS-01",
         output: "validated input",
-        validatedInput: { species: vSpecies, season: vSeason, weightKg: vWeightKg }
+        validatedInput: {
+          species: vSpecies,
+          season: vSeason,
+          weightKg: vWeightKg
+        }
       }
     });
     traceContext.collector.add({
@@ -4071,7 +4081,11 @@ function resolveAnimalStatus(input, traceContext) {
       data: {
         stepId: "ANIMAL_STATUS-02",
         title: "Validate six-field contract fields",
-        input: { age: rawInput.age, sex: rawInput.sex, working: rawInput.working }
+        input: {
+          age: rawInput.age,
+          sex: rawInput.sex,
+          working: rawInput.working
+        }
       }
     });
   }
@@ -4828,89 +4842,89 @@ function buildError(data) {
 
 // ../feed-data-horse/dist/index.js
 var displayNames = {
-  "adult_average": "Adult (Average Maintenance)",
-  "adult_high": "Adult (High Maintenance)",
-  "adult_minimum": "Adult (Minimum Maintenance)",
-  "growing_12m": "Growing (12 Months)",
-  "growing_18m": "Growing (18 Months)",
-  "growing_18m_light": "Growing (18 Months, Light Work)",
-  "growing_18m_moderate": "Growing (18 Months, Moderate Work)",
-  "growing_24m": "Growing (24 Months)",
-  "growing_24m_heavy": "Growing (24 Months, Heavy Work)",
-  "growing_24m_light": "Growing (24 Months, Light Work)",
-  "growing_24m_moderate": "Growing (24 Months, Moderate Work)",
-  "growing_24m_very_heavy": "Growing (24 Months, Very Heavy Work)",
-  "growing_4m": "Growing (4 Months)",
-  "growing_6m": "Growing (6 Months)",
-  "lactating_1m": "Lactating (1 Month)",
-  "lactating_2m": "Lactating (2 Months)",
-  "lactating_3m": "Lactating (3 Months)",
-  "lactating_4m": "Lactating (4 Months)",
-  "lactating_5m": "Lactating (5 Months)",
-  "lactating_6m": "Lactating (6 Months)",
-  "pregnant_10m": "Pregnant (10 Months)",
-  "pregnant_11m": "Pregnant (11 Months)",
-  "pregnant_1m": "Pregnant (1 Month)",
-  "pregnant_2m": "Pregnant (2 Months)",
-  "pregnant_3m": "Pregnant (3 Months)",
-  "pregnant_4m": "Pregnant (4 Months)",
-  "pregnant_5m": "Pregnant (5 Months)",
-  "pregnant_6m": "Pregnant (6 Months)",
-  "pregnant_7m": "Pregnant (7 Months)",
-  "pregnant_8m": "Pregnant (8 Months)",
-  "pregnant_9m": "Pregnant (9 Months)",
-  "stallions_breeding": "Stallion (Breeding)",
-  "stallions_nonbreeding": "Stallion (Non-Breeding)",
-  "working_heavy": "Working (Heavy)",
-  "working_light": "Working (Light)",
-  "working_moderate": "Working (Moderate)",
-  "working_very_heavy": "Working (Very Heavy)"
+  adult_average: "Adult (Average Maintenance)",
+  adult_high: "Adult (High Maintenance)",
+  adult_minimum: "Adult (Minimum Maintenance)",
+  growing_12m: "Growing (12 Months)",
+  growing_18m: "Growing (18 Months)",
+  growing_18m_light: "Growing (18 Months, Light Work)",
+  growing_18m_moderate: "Growing (18 Months, Moderate Work)",
+  growing_24m: "Growing (24 Months)",
+  growing_24m_heavy: "Growing (24 Months, Heavy Work)",
+  growing_24m_light: "Growing (24 Months, Light Work)",
+  growing_24m_moderate: "Growing (24 Months, Moderate Work)",
+  growing_24m_very_heavy: "Growing (24 Months, Very Heavy Work)",
+  growing_4m: "Growing (4 Months)",
+  growing_6m: "Growing (6 Months)",
+  lactating_1m: "Lactating (1 Month)",
+  lactating_2m: "Lactating (2 Months)",
+  lactating_3m: "Lactating (3 Months)",
+  lactating_4m: "Lactating (4 Months)",
+  lactating_5m: "Lactating (5 Months)",
+  lactating_6m: "Lactating (6 Months)",
+  pregnant_10m: "Pregnant (10 Months)",
+  pregnant_11m: "Pregnant (11 Months)",
+  pregnant_1m: "Pregnant (1 Month)",
+  pregnant_2m: "Pregnant (2 Months)",
+  pregnant_3m: "Pregnant (3 Months)",
+  pregnant_4m: "Pregnant (4 Months)",
+  pregnant_5m: "Pregnant (5 Months)",
+  pregnant_6m: "Pregnant (6 Months)",
+  pregnant_7m: "Pregnant (7 Months)",
+  pregnant_8m: "Pregnant (8 Months)",
+  pregnant_9m: "Pregnant (9 Months)",
+  stallions_breeding: "Stallion (Breeding)",
+  stallions_nonbreeding: "Stallion (Non-Breeding)",
+  working_heavy: "Working (Heavy)",
+  working_light: "Working (Light)",
+  working_moderate: "Working (Moderate)",
+  working_very_heavy: "Working (Very Heavy)"
 };
 
 // ../feed-data-rabbit/dist/index.js
 var displayNames2 = {
-  "gestation": "Gestation",
-  "growth": "Growth",
-  "lactation": "Lactation",
-  "maintenance": "Maintenance"
+  gestation: "Gestation",
+  growth: "Growth",
+  lactation: "Lactation",
+  maintenance: "Maintenance"
 };
 
 // ../feed-data-goat/dist/index.js
 var displayNames3 = {
-  "growth_weight_gain": "Growth (Weight Gain)",
-  "late_pregnancy": "Late Pregnancy",
-  "maintenance_only": "Maintenance Only",
-  "maintenance_plus_high_activity": "Maintenance, High Activity",
-  "maintenance_plus_low_activity": "Maintenance, Low Activity",
-  "maintenance_plus_medium_activity": "Maintenance, Medium Activity",
-  "milk_production_per_kg": "Milk Production"
+  growth_weight_gain: "Growth (Weight Gain)",
+  late_pregnancy: "Late Pregnancy",
+  maintenance_only: "Maintenance Only",
+  maintenance_plus_high_activity: "Maintenance, High Activity",
+  maintenance_plus_low_activity: "Maintenance, Low Activity",
+  maintenance_plus_medium_activity: "Maintenance, Medium Activity",
+  milk_production_per_kg: "Milk Production"
 };
 
 // ../feed-data-sheep/dist/index.js
 var displayNames4 = {
-  "first_lambs_gestation_early": "First Lambs, Gestation, Early",
-  "first_lambs_gestation_late": "First Lambs, Gestation, Late",
-  "first_lambs_lactation_singles": "First Lambs, Lactation, Singles",
-  "first_lambs_lactation_twins": "First Lambs, Lactation, Twins",
-  "flushing": "Flushing",
-  "gestation_early": "Gestation, Early",
-  "gestation_late_singles": "Gestation, Late, Singles",
-  "lactation_early_singles": "Lactation, Early, Singles",
-  "lactation_early_twins": "Lactation, Early, Twins",
-  "lactation_late_singles": "Lactation, Late, Singles",
-  "lactation_late_twins": "Lactation, Late, Twins",
-  "lambs_early_weaned_moderate": "Lambs, Early Weaned, Moderate",
-  "lambs_early_weaned_rapid": "Lambs, Early Weaned, Rapid",
-  "lambs_finishing": "Lambs, Finishing",
-  "maintenance": "Maintenance",
-  "replacement_ewe_lambs": "Replacement Ewe Lambs",
-  "replacement_ram_lambs": "Replacement Ram Lambs"
+  first_lambs_gestation_early: "First Lambs, Gestation, Early",
+  first_lambs_gestation_late: "First Lambs, Gestation, Late",
+  first_lambs_lactation_singles: "First Lambs, Lactation, Singles",
+  first_lambs_lactation_twins: "First Lambs, Lactation, Twins",
+  flushing: "Flushing",
+  gestation_early: "Gestation, Early",
+  gestation_late_singles: "Gestation, Late, Singles",
+  lactation_early_singles: "Lactation, Early, Singles",
+  lactation_early_twins: "Lactation, Early, Twins",
+  lactation_late_singles: "Lactation, Late, Singles",
+  lactation_late_twins: "Lactation, Late, Twins",
+  lambs_early_weaned_moderate: "Lambs, Early Weaned, Moderate",
+  lambs_early_weaned_rapid: "Lambs, Early Weaned, Rapid",
+  lambs_finishing: "Lambs, Finishing",
+  maintenance: "Maintenance",
+  replacement_ewe_lambs: "Replacement Ewe Lambs",
+  replacement_ram_lambs: "Replacement Ram Lambs"
 };
 
 // ../feed-data-dairy/dist/index.js
 var displayNames5 = {
-  "maintenance_mature_lactating_cows": "Maintenance, Mature Lactating Cows",
-  "maintenance_plus_last_2_months_gestation": "Maintenance (Late Gestation)"
+  maintenance_mature_lactating_cows: "Maintenance, Mature Lactating Cows",
+  maintenance_plus_last_2_months_gestation: "Maintenance (Late Gestation)"
 };
 
 // ../feed-data-beef/dist/index.js

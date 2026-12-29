@@ -79,523 +79,190 @@ var InvalidConsumptionWeightError = class extends ConsumptionError {
 
 // ../feed-data-horse/dist/index.js
 var consumption = {
-  "adult_average": {
-    "concentrate": [
-      0,
-      0.5
-    ],
-    "forage": [
-      1.5,
-      2
-    ],
-    "total": [
-      1.5,
-      2
-    ]
+  adult_average: {
+    concentrate: [0, 0.5],
+    forage: [1.5, 2],
+    total: [1.5, 2]
   },
-  "adult_high": {
-    "concentrate": [
-      0.25,
-      0.75
-    ],
-    "forage": [
-      1.5,
-      2
-    ],
-    "total": [
-      1.75,
-      2.25
-    ]
+  adult_high: {
+    concentrate: [0.25, 0.75],
+    forage: [1.5, 2],
+    total: [1.75, 2.25]
   },
-  "adult_minimum": {
-    "concentrate": [
-      0,
-      0
-    ],
-    "forage": [
-      1.5,
-      1.75
-    ],
-    "total": [
-      1.5,
-      1.75
-    ]
+  adult_minimum: {
+    concentrate: [0, 0],
+    forage: [1.5, 1.75],
+    total: [1.5, 1.75]
   },
-  "growing_12m": {
-    "concentrate": [
-      1,
-      2
-    ],
-    "forage": [
-      1,
-      1.5
-    ],
-    "total": [
-      2,
-      3
-    ]
+  growing_12m: {
+    concentrate: [1, 2],
+    forage: [1, 1.5],
+    total: [2, 3]
   },
-  "growing_18m": {
-    "concentrate": [
-      1,
-      1.5
-    ],
-    "forage": [
-      1,
-      1.5
-    ],
-    "total": [
-      2,
-      2.5
-    ]
+  growing_18m: {
+    concentrate: [1, 1.5],
+    forage: [1, 1.5],
+    total: [2, 2.5]
   },
-  "growing_18m_light": {
-    "concentrate": [
-      1,
-      1.75
-    ],
-    "forage": [
-      1,
-      1.5
-    ],
-    "total": [
-      2,
-      2.75
-    ]
+  growing_18m_light: {
+    concentrate: [1, 1.75],
+    forage: [1, 1.5],
+    total: [2, 2.75]
   },
-  "growing_18m_moderate": {
-    "concentrate": [
-      1.25,
-      2
-    ],
-    "forage": [
-      1,
-      1.5
-    ],
-    "total": [
-      2.25,
-      3
-    ]
+  growing_18m_moderate: {
+    concentrate: [1.25, 2],
+    forage: [1, 1.5],
+    total: [2.25, 3]
   },
-  "growing_24m": {
-    "concentrate": [
-      1,
-      1.5
-    ],
-    "forage": [
-      1,
-      1.5
-    ],
-    "total": [
-      1.75,
-      2.5
-    ]
+  growing_24m: {
+    concentrate: [1, 1.5],
+    forage: [1, 1.5],
+    total: [1.75, 2.5]
   },
-  "growing_24m_heavy": {
-    "concentrate": [
-      1.25,
-      2
-    ],
-    "forage": [
-      1,
-      1.5
-    ],
-    "total": [
-      2.25,
-      3
-    ]
+  growing_24m_heavy: {
+    concentrate: [1.25, 2],
+    forage: [1, 1.5],
+    total: [2.25, 3]
   },
-  "growing_24m_light": {
-    "concentrate": [
-      1,
-      1.5
-    ],
-    "forage": [
-      1,
-      1.5
-    ],
-    "total": [
-      2,
-      2.5
-    ]
+  growing_24m_light: {
+    concentrate: [1, 1.5],
+    forage: [1, 1.5],
+    total: [2, 2.5]
   },
-  "growing_24m_moderate": {
-    "concentrate": [
-      1,
-      1.75
-    ],
-    "forage": [
-      1,
-      1.5
-    ],
-    "total": [
-      2,
-      2.75
-    ]
+  growing_24m_moderate: {
+    concentrate: [1, 1.75],
+    forage: [1, 1.5],
+    total: [2, 2.75]
   },
-  "growing_24m_very_heavy": {
-    "concentrate": [
-      1.5,
-      2.25
-    ],
-    "forage": [
-      0.75,
-      1.25
-    ],
-    "total": [
-      2.25,
-      3.25
-    ]
+  growing_24m_very_heavy: {
+    concentrate: [1.5, 2.25],
+    forage: [0.75, 1.25],
+    total: [2.25, 3.25]
   },
-  "growing_4m": {
-    "concentrate": [
-      2,
-      3
-    ],
-    "forage": [
-      0.5,
-      1
-    ],
-    "total": [
-      2.5,
-      3.5
-    ]
+  growing_4m: {
+    concentrate: [2, 3],
+    forage: [0.5, 1],
+    total: [2.5, 3.5]
   },
-  "growing_6m": {
-    "concentrate": [
-      1.5,
-      3
-    ],
-    "forage": [
-      0.5,
-      1
-    ],
-    "total": [
-      2,
-      3.5
-    ]
+  growing_6m: {
+    concentrate: [1.5, 3],
+    forage: [0.5, 1],
+    total: [2, 3.5]
   },
-  "lactating_1m": {
-    "concentrate": [
-      1,
-      2
-    ],
-    "forage": [
-      1,
-      2
-    ],
-    "total": [
-      2,
-      3.25
-    ]
+  lactating_1m: {
+    concentrate: [1, 2],
+    forage: [1, 2],
+    total: [2, 3.25]
   },
-  "lactating_2m": {
-    "concentrate": [
-      1,
-      2
-    ],
-    "forage": [
-      1,
-      2
-    ],
-    "total": [
-      2,
-      3.25
-    ]
+  lactating_2m: {
+    concentrate: [1, 2],
+    forage: [1, 2],
+    total: [2, 3.25]
   },
-  "lactating_3m": {
-    "concentrate": [
-      0.5,
-      1.5
-    ],
-    "forage": [
-      1,
-      2
-    ],
-    "total": [
-      2,
-      2.75
-    ]
+  lactating_3m: {
+    concentrate: [0.5, 1.5],
+    forage: [1, 2],
+    total: [2, 2.75]
   },
-  "lactating_4m": {
-    "concentrate": [
-      0.25,
-      1.25
-    ],
-    "forage": [
-      1.25,
-      2
-    ],
-    "total": [
-      1.75,
-      2.5
-    ]
+  lactating_4m: {
+    concentrate: [0.25, 1.25],
+    forage: [1.25, 2],
+    total: [1.75, 2.5]
   },
-  "lactating_5m": {
-    "concentrate": [
-      0.25,
-      1
-    ],
-    "forage": [
-      1.25,
-      2
-    ],
-    "total": [
-      1.75,
-      2.25
-    ]
+  lactating_5m: {
+    concentrate: [0.25, 1],
+    forage: [1.25, 2],
+    total: [1.75, 2.25]
   },
-  "lactating_6m": {
-    "concentrate": [
-      0,
-      0.75
-    ],
-    "forage": [
-      1.5,
-      2
-    ],
-    "total": [
-      1.5,
-      2.25
-    ]
+  lactating_6m: {
+    concentrate: [0, 0.75],
+    forage: [1.5, 2],
+    total: [1.5, 2.25]
   },
-  "pregnant_10m": {
-    "concentrate": [
-      0.5,
-      1
-    ],
-    "forage": [
-      1,
-      1.5
-    ],
-    "total": [
-      1.5,
-      2
-    ]
+  pregnant_10m: {
+    concentrate: [0.5, 1],
+    forage: [1, 1.5],
+    total: [1.5, 2]
   },
-  "pregnant_11m": {
-    "concentrate": [
-      0.75,
-      1.25
-    ],
-    "forage": [
-      1,
-      1.25
-    ],
-    "total": [
-      1.75,
-      2.25
-    ]
+  pregnant_11m: {
+    concentrate: [0.75, 1.25],
+    forage: [1, 1.25],
+    total: [1.75, 2.25]
   },
-  "pregnant_1m": {
-    "concentrate": [
-      0,
-      0.5
-    ],
-    "forage": [
-      1.5,
-      2
-    ],
-    "total": [
-      1.5,
-      2
-    ]
+  pregnant_1m: {
+    concentrate: [0, 0.5],
+    forage: [1.5, 2],
+    total: [1.5, 2]
   },
-  "pregnant_2m": {
-    "concentrate": [
-      0,
-      0.5
-    ],
-    "forage": [
-      1.5,
-      2
-    ],
-    "total": [
-      1.5,
-      2
-    ]
+  pregnant_2m: {
+    concentrate: [0, 0.5],
+    forage: [1.5, 2],
+    total: [1.5, 2]
   },
-  "pregnant_3m": {
-    "concentrate": [
-      0,
-      0.5
-    ],
-    "forage": [
-      1.5,
-      2
-    ],
-    "total": [
-      1.5,
-      2
-    ]
+  pregnant_3m: {
+    concentrate: [0, 0.5],
+    forage: [1.5, 2],
+    total: [1.5, 2]
   },
-  "pregnant_4m": {
-    "concentrate": [
-      0,
-      0.5
-    ],
-    "forage": [
-      1.5,
-      2
-    ],
-    "total": [
-      1.5,
-      2
-    ]
+  pregnant_4m: {
+    concentrate: [0, 0.5],
+    forage: [1.5, 2],
+    total: [1.5, 2]
   },
-  "pregnant_5m": {
-    "concentrate": [
-      0.25,
-      0.5
-    ],
-    "forage": [
-      1.25,
-      1.75
-    ],
-    "total": [
-      1.5,
-      2
-    ]
+  pregnant_5m: {
+    concentrate: [0.25, 0.5],
+    forage: [1.25, 1.75],
+    total: [1.5, 2]
   },
-  "pregnant_6m": {
-    "concentrate": [
-      0.25,
-      0.5
-    ],
-    "forage": [
-      1.25,
-      1.75
-    ],
-    "total": [
-      1.5,
-      2
-    ]
+  pregnant_6m: {
+    concentrate: [0.25, 0.5],
+    forage: [1.25, 1.75],
+    total: [1.5, 2]
   },
-  "pregnant_7m": {
-    "concentrate": [
-      0.25,
-      0.75
-    ],
-    "forage": [
-      1.25,
-      1.75
-    ],
-    "total": [
-      1.75,
-      2.25
-    ]
+  pregnant_7m: {
+    concentrate: [0.25, 0.75],
+    forage: [1.25, 1.75],
+    total: [1.75, 2.25]
   },
-  "pregnant_8m": {
-    "concentrate": [
-      0.25,
-      0.75
-    ],
-    "forage": [
-      1.25,
-      1.75
-    ],
-    "total": [
-      1.75,
-      2.25
-    ]
+  pregnant_8m: {
+    concentrate: [0.25, 0.75],
+    forage: [1.25, 1.75],
+    total: [1.75, 2.25]
   },
-  "pregnant_9m": {
-    "concentrate": [
-      0.5,
-      1
-    ],
-    "forage": [
-      1,
-      1.5
-    ],
-    "total": [
-      1.5,
-      2
-    ]
+  pregnant_9m: {
+    concentrate: [0.5, 1],
+    forage: [1, 1.5],
+    total: [1.5, 2]
   },
-  "stallions_breeding": {
-    "concentrate": [
-      0.5,
-      1.25
-    ],
-    "forage": [
-      1.25,
-      2
-    ],
-    "total": [
-      1.75,
-      2.5
-    ]
+  stallions_breeding: {
+    concentrate: [0.5, 1.25],
+    forage: [1.25, 2],
+    total: [1.75, 2.5]
   },
-  "stallions_nonbreeding": {
-    "concentrate": [
-      0,
-      0.5
-    ],
-    "forage": [
-      1.5,
-      2
-    ],
-    "total": [
-      1.5,
-      2
-    ]
+  stallions_nonbreeding: {
+    concentrate: [0, 0.5],
+    forage: [1.5, 2],
+    total: [1.5, 2]
   },
-  "working_heavy": {
-    "concentrate": [
-      1,
-      2
-    ],
-    "forage": [
-      0.75,
-      1.5
-    ],
-    "total": [
-      2,
-      3
-    ]
+  working_heavy: {
+    concentrate: [1, 2],
+    forage: [0.75, 1.5],
+    total: [2, 3]
   },
-  "working_light": {
-    "concentrate": [
-      0.5,
-      1
-    ],
-    "forage": [
-      1,
-      2
-    ],
-    "total": [
-      1.5,
-      2.5
-    ]
+  working_light: {
+    concentrate: [0.5, 1],
+    forage: [1, 2],
+    total: [1.5, 2.5]
   },
-  "working_moderate": {
-    "concentrate": [
-      0.75,
-      1.5
-    ],
-    "forage": [
-      1,
-      2
-    ],
-    "total": [
-      1.75,
-      2.5
-    ]
+  working_moderate: {
+    concentrate: [0.75, 1.5],
+    forage: [1, 2],
+    total: [1.75, 2.5]
   },
-  "working_very_heavy": {
-    "concentrate": [
-      1.5,
-      2.25
-    ],
-    "forage": [
-      0.75,
-      1.25
-    ],
-    "total": [
-      2.25,
-      3.25
-    ]
+  working_very_heavy: {
+    concentrate: [1.5, 2.25],
+    forage: [0.75, 1.25],
+    total: [2.25, 3.25]
   }
 };
 
@@ -889,32 +556,38 @@ function recordCalculation(options) {
       consumingStepIds: [options.stepId].filter(Boolean)
     });
   }
-  const intermediateResultsData = options.intermediateResults?.map((ir, idx) => {
-    const valueId = `calc:${options.formulaId}:intermediate:${idx}`;
-    context.collector.addValue({
-      valueId,
-      actualValue: redactValue(context.recordingPolicy, valueId, ir.result),
-      type: typeof ir.result,
-      unit: ir.unit,
-      provenance: {
-        category: "derived",
-        sourceName: `calculation:${options.formulaId}`,
-        field: ir.label
-      },
-      producingStepId: options.stepId,
-      consumingStepIds: [options.stepId].filter(Boolean)
-    });
-    return {
-      label: ir.label,
-      expression: ir.expression,
-      result: redactValue(context.recordingPolicy, valueId, ir.result),
-      unit: ir.unit
-    };
-  });
+  const intermediateResultsData = options.intermediateResults?.map(
+    (ir, idx) => {
+      const valueId = `calc:${options.formulaId}:intermediate:${idx}`;
+      context.collector.addValue({
+        valueId,
+        actualValue: redactValue(context.recordingPolicy, valueId, ir.result),
+        type: typeof ir.result,
+        unit: ir.unit,
+        provenance: {
+          category: "derived",
+          sourceName: `calculation:${options.formulaId}`,
+          field: ir.label
+        },
+        producingStepId: options.stepId,
+        consumingStepIds: [options.stepId].filter(Boolean)
+      });
+      return {
+        label: ir.label,
+        expression: ir.expression,
+        result: redactValue(context.recordingPolicy, valueId, ir.result),
+        unit: ir.unit
+      };
+    }
+  );
   const finalValueId = `calc:${options.formulaId}:result`;
   context.collector.addValue({
     valueId: finalValueId,
-    actualValue: redactValue(context.recordingPolicy, finalValueId, options.finalResult),
+    actualValue: redactValue(
+      context.recordingPolicy,
+      finalValueId,
+      options.finalResult
+    ),
     type: typeof options.finalResult,
     unit: options.outputUnit,
     provenance: {
@@ -1252,7 +925,11 @@ function dailyFeedIntake(input, traceContext) {
         category: "step",
         type: "step.failed",
         status: "failed",
-        data: { stepId: "HORSE_DFI-01", reason: "unsupported species", species },
+        data: {
+          stepId: "HORSE_DFI-01",
+          reason: "unsupported species",
+          species
+        },
         error: {
           category: "validation",
           code: "UNSUPPORTED_SPECIES",
@@ -1280,8 +957,15 @@ function dailyFeedIntake(input, traceContext) {
       data: { stepId: "HORSE_DFI-01", result: "species cleared: horse" }
     });
   }
-  const consumptionRange = resolveConsumptionRange({ species, status }, void 0, traceContext);
-  const dfi = calculateDailyFeedIntake({ range: consumptionRange, weightKg }, traceContext);
+  const consumptionRange = resolveConsumptionRange(
+    { species, status },
+    void 0,
+    traceContext
+  );
+  const dfi = calculateDailyFeedIntake(
+    { range: consumptionRange, weightKg },
+    traceContext
+  );
   if (enabled) {
     traceContext.collector.add({
       eventId: crypto.randomUUID(),

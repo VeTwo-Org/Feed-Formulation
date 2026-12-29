@@ -25,16 +25,16 @@ the core strict requirements normalizers (`packages/core/calc/requirements/loade
 misread an in-structure `displayName` as a nutrient (horse/rabbit) or weight
 (dairy/goat/sheep). This keeps requirement records byte-identical to before.
 
-| File | Entries | Notes |
-|---|---|---|
-| `data/horse/display-names.json` | 37 | resolver + requirements |
-| `data/rabbit/display-names.json` | 4 | top-level categories |
-| `data/goat/display-names.json` | 7 | `goat_requirements` + `additional_requirements` |
-| `data/sheep/display-names.json` | 17 | `.requirements` only (excludes `concentrationsPercent` view) |
-| `data/dairy/display-names.json` | 2 | top-level weight-keyed |
-| `data/beef/display-names.json` | 0 | no explicit status IDs |
-| `data/poultry/display-names.json` | 0 | empty `requirements.json` |
-| **Total** | **67** | |
+| File                              | Entries | Notes                                                        |
+| --------------------------------- | ------- | ------------------------------------------------------------ |
+| `data/horse/display-names.json`   | 37      | resolver + requirements                                      |
+| `data/rabbit/display-names.json`  | 4       | top-level categories                                         |
+| `data/goat/display-names.json`    | 7       | `goat_requirements` + `additional_requirements`              |
+| `data/sheep/display-names.json`   | 17      | `.requirements` only (excludes `concentrationsPercent` view) |
+| `data/dairy/display-names.json`   | 2       | top-level weight-keyed                                       |
+| `data/beef/display-names.json`    | 0       | no explicit status IDs                                       |
+| `data/poultry/display-names.json` | 0       | empty `requirements.json`                                    |
+| **Total**                         | **67**  |                                                              |
 
 `data/{species}/meta.json`: added `"display-names"` to `requiredDatasets` for all 7
 species (Horse retains `diet-proportion`). Generator `scripts/data/generator/species.ts`
@@ -59,22 +59,22 @@ counts: horse 37, sheep 17, goat 7, dairy 2, rabbit 4, beef 0, poultry 0 (67 tot
 
 ## Verification (all green)
 
-| Gate | Result |
-|---|---|
-| `pnpm data:test` | 317/317 pass |
-| `pnpm data:validate` | PASS (7 species) |
-| `pnpm data:check` | PASS (packages synchronized) |
-| core `check-types` | PASS |
-| core `test` | 1038/1038 pass |
-| `workflow:audit` | PASS (0 ERROR / 0 WARNING / 0 INFO) |
-| Bazel `//packages/core:vitest` | PASS |
-| Bazel `//packages/core:vitest //packages/workflow-learning:vitest` build | SUCCESS |
-| `git diff --check` | clean |
-| Prettier on changed files | clean (all my files formatted) |
+| Gate                                                                     | Result                              |
+| ------------------------------------------------------------------------ | ----------------------------------- |
+| `pnpm data:test`                                                         | 317/317 pass                        |
+| `pnpm data:validate`                                                     | PASS (7 species)                    |
+| `pnpm data:check`                                                        | PASS (packages synchronized)        |
+| core `check-types`                                                       | PASS                                |
+| core `test`                                                              | 1038/1038 pass                      |
+| `workflow:audit`                                                         | PASS (0 ERROR / 0 WARNING / 0 INFO) |
+| Bazel `//packages/core:vitest`                                           | PASS                                |
+| Bazel `//packages/core:vitest //packages/workflow-learning:vitest` build | SUCCESS                             |
+| `git diff --check`                                                       | clean                               |
+| Prettier on changed files                                                | clean (all my files formatted)      |
 
 ## Pre-existing / Out-of-Scope Observations (not caused by Task 02)
 
-- `packages/core` `format:check` flags 33 files (trace/*, docs/educational/*,
+- `packages/core` `format:check` flags 33 files (trace/_, docs/educational/_,
   pdf-generator, publishing-model, animal-status-e2e-runner, trace.test). None are
   Task 02 files and all are unmodified (`git status` clean for them). Pre-existing.
 - `bazel build //...` fails on a `node_modules/@vetwo/feed-core` symlink parsing issue

@@ -35,20 +35,20 @@ Canonical data/  ──►  generated @vetwo/feed-data-* packages
 
 ## 2. Component Responsibilities
 
-| Layer | Responsibility | Exists today? | Boundary rules |
-|-------|----------------|---------------|----------------|
-| Canonical data (`data/`) | Authoritative species datasets | Yes | Read-only during migration; never edited by docs |
-| Generated feed-data packages | Typed immutable data exports | Yes (7) | Regenerated only via data pipeline; `data:check` must stay green |
-| Animal status/condition | Species-agnostic resolution via registered resolvers | Yes (Horse registered) | Minimum 4-month formulation age enforced centrally; species schema/resolver per species |
-| Requirements | Provider/resolver + unit normalization | Yes (7-species data, gaps documented) | Requirement values preserve original units and attach source provenance |
-| Consumption / DFI | Intake range validation and `% → kg/day` conversion | Yes (Horse only) | No invented intake formulas for species without data |
-| Business-input validation | Structural, animal, feed eligibility, guarded pipeline | Partial (Horse implemented) | Deterministic, non-throwing validation results; typed error codes |
-| Formulation domain layer | Translate validated domain inputs + feed data into `OptimizationModel` | **No (Phase 06)** | Must not emit solver-specific strings or call HiGHS directly |
-| `@vetwo/optimization-core` | Model types, validation, adapter contract, normalized result | Yes | Zero domain/feed/solver dependencies |
-| Solver adapters | Protocol translation, singleton/mutex, time limit, disposal | Yes (`highs`, `glpk`) | Swap-able behind `SolverAdapter`; capabilities declared |
-| Result normalization | Nutrient totals, unit outputs, mineral conversions, warnings, meta shares | Legacy only inside `buildResult`/`buildWarning` (**Phase 07**) | Must preserve verified legacy formulas/thresholds unless decision changes them |
-| Workflow-learning | Educational definitions, diagrams, PDF/web, traces, audit | Yes (extracted package) | One-way dependency on core; core must not import rendering |
-| Compatibility wrappers | Preserve current public subpaths during transition | Planned Phase 08/10 | Old APIs delegate to new paths; signatures/types preserved until retire decision |
+| Layer                        | Responsibility                                                            | Exists today?                                                  | Boundary rules                                                                          |
+| ---------------------------- | ------------------------------------------------------------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Canonical data (`data/`)     | Authoritative species datasets                                            | Yes                                                            | Read-only during migration; never edited by docs                                        |
+| Generated feed-data packages | Typed immutable data exports                                              | Yes (7)                                                        | Regenerated only via data pipeline; `data:check` must stay green                        |
+| Animal status/condition      | Species-agnostic resolution via registered resolvers                      | Yes (Horse registered)                                         | Minimum 4-month formulation age enforced centrally; species schema/resolver per species |
+| Requirements                 | Provider/resolver + unit normalization                                    | Yes (7-species data, gaps documented)                          | Requirement values preserve original units and attach source provenance                 |
+| Consumption / DFI            | Intake range validation and `% → kg/day` conversion                       | Yes (Horse only)                                               | No invented intake formulas for species without data                                    |
+| Business-input validation    | Structural, animal, feed eligibility, guarded pipeline                    | Partial (Horse implemented)                                    | Deterministic, non-throwing validation results; typed error codes                       |
+| Formulation domain layer     | Translate validated domain inputs + feed data into `OptimizationModel`    | **No (Phase 06)**                                              | Must not emit solver-specific strings or call HiGHS directly                            |
+| `@vetwo/optimization-core`   | Model types, validation, adapter contract, normalized result              | Yes                                                            | Zero domain/feed/solver dependencies                                                    |
+| Solver adapters              | Protocol translation, singleton/mutex, time limit, disposal               | Yes (`highs`, `glpk`)                                          | Swap-able behind `SolverAdapter`; capabilities declared                                 |
+| Result normalization         | Nutrient totals, unit outputs, mineral conversions, warnings, meta shares | Legacy only inside `buildResult`/`buildWarning` (**Phase 07**) | Must preserve verified legacy formulas/thresholds unless decision changes them          |
+| Workflow-learning            | Educational definitions, diagrams, PDF/web, traces, audit                 | Yes (extracted package)                                        | One-way dependency on core; core must not import rendering                              |
+| Compatibility wrappers       | Preserve current public subpaths during transition                        | Planned Phase 08/10                                            | Old APIs delegate to new paths; signatures/types preserved until retire decision        |
 
 ## 3. Target Public API Shape
 

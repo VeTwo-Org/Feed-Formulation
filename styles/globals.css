@@ -1,5 +1,5 @@
-@import "tailwindcss" source(none);
-@import "../tokens/tokens.css";
+@import 'tailwindcss' source(none);
+@import '../tokens/tokens.css';
 
 @source "../app";
 @source "../components";
@@ -51,11 +51,9 @@
   --color-species-7: var(--species-accent-7);
   --color-species-8: var(--species-accent-8);
 
-  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-fraunces), "Iowan Old Style", "Palatino Linotype",
-    Georgia, serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo,
-    monospace;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-geist), 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --radius-sm: calc(var(--radius) - 2px);
   --radius-md: var(--radius);
@@ -143,6 +141,31 @@
     height: 0;
   }
 }
+
+/* Hero entrance animations — staggered fade-and-slide-up */
+@keyframes hero-rise-keyframes {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-rise {
+  animation: hero-rise-keyframes 420ms ease-out both;
+}
+
+.hero-rise-delay {
+  animation: hero-rise-keyframes 420ms ease-out 120ms both;
+}
+
+.hero-rise-late {
+  animation: hero-rise-keyframes 420ms ease-out 240ms both;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -152,7 +175,7 @@
     @apply font-sans;
     -webkit-tap-highlight-color: transparent;
     text-rendering: optimizeLegibility;
-    font-feature-settings: "kern", "liga", "calt";
+    font-feature-settings: 'kern', 'liga', 'calt';
   }
 
   body {
@@ -172,7 +195,7 @@
   }
 
   body::before {
-    content: "";
+    content: '';
     position: fixed;
     inset: 0;
     z-index: 60;
@@ -182,7 +205,7 @@
   }
 
   button:not(:disabled),
-  [role="button"]:not(:disabled) {
+  [role='button']:not(:disabled) {
     cursor: pointer;
   }
 
@@ -200,8 +223,21 @@
   }
 
   :focus-visible {
-    outline: 2px solid color-mix(in oklch, var(--ring) 75%, transparent);
-    outline-offset: 2px;
+    outline: var(--focus-ring-width, 2px) solid color-mix(in oklch, var(--ring) 75%, transparent);
+    outline-offset: var(--focus-ring-offset, 2px);
+  }
+
+  @media (forced-colors: active) {
+    :focus-visible {
+      outline: 2px solid CanvasText;
+      outline-offset: 2px;
+    }
+    button,
+    input,
+    select,
+    textarea {
+      border: 1px solid ButtonBorder;
+    }
   }
 
   * {
@@ -273,9 +309,7 @@
   .paper-panel {
     background-color: var(--card);
     border: 1px solid var(--border);
-    box-shadow:
-      0 1px 2px color-mix(in oklch, var(--foreground) 4%, transparent),
-      0 12px 32px -24px color-mix(in oklch, var(--foreground) 28%, transparent);
+    box-shadow: var(--shadow-card), var(--shadow-elevated);
   }
 
   .draw-line {
@@ -289,6 +323,345 @@
 
   .workflow-body ul:not([class]) {
     max-width: 68ch;
+  }
+
+  /* Consistent prose reading column */
+  .reading-column {
+    max-width: var(--reading-max-width, 840px);
+  }
+}
+
+/* ==========================================================================
+   Engine plate — animated engine-to-table explainer (home hero)
+   Monochrome, token-driven SVG motion. Every value in the plate comes from
+   the documented 500 kg adult_average horse example; see EnginePlate.tsx.
+   ========================================================================== */
+.engine-plate .ep-card {
+  fill: var(--card);
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.engine-plate .ep-card-highlight {
+  fill: var(--foreground);
+  fill-opacity: 0.045;
+  stroke: var(--foreground);
+  stroke-width: 1;
+  opacity: 0;
+}
+
+.engine-plate .ep-divider {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.engine-plate .ep-chip {
+  fill: var(--card);
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.engine-plate .ep-connector {
+  stroke: var(--foreground);
+  stroke-opacity: 0.32;
+  stroke-width: 1;
+  stroke-dasharray: 2 5;
+}
+
+.engine-plate .ep-arrow {
+  fill: none;
+  stroke: var(--foreground);
+  stroke-opacity: 0.5;
+  stroke-width: 1;
+}
+
+.engine-plate .ep-stage-label {
+  fill: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.engine-plate .ep-stage-label-strong {
+  fill: var(--foreground);
+}
+
+.engine-plate .ep-sans {
+  fill: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+.engine-plate .ep-title {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.engine-plate .ep-inline-mono {
+  fill: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.engine-plate .ep-inline-mono-small {
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.engine-plate .ep-chip-text {
+  fill: var(--foreground);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+
+.engine-plate .ep-connector-label {
+  fill: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.engine-plate .ep-constraint-label {
+  fill: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+.engine-plate .ep-constraint-value {
+  fill: var(--foreground);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.engine-plate .ep-constraint-sub {
+  fill: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+}
+
+.engine-plate .ep-status {
+  fill: var(--foreground);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.engine-plate .ep-table-head {
+  fill: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.engine-plate .ep-feed-name {
+  fill: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 13px;
+}
+
+.engine-plate .ep-data {
+  fill: var(--foreground);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.engine-plate .ep-pulse {
+  fill: var(--foreground);
+  opacity: 0;
+}
+
+.engine-plate .ep-sweep {
+  fill: var(--foreground);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+
+/* 9s authored loop: inputs → pulse → model → pulse → table rows → rest */
+.engine-plate .ep-hl-1 {
+  animation: ep-card-1 9s linear infinite;
+}
+.engine-plate .ep-hl-2 {
+  animation: ep-card-2 9s linear infinite;
+}
+.engine-plate .ep-hl-3 {
+  animation: ep-card-3 9s linear infinite;
+}
+.engine-plate .ep-pulse-1 {
+  animation: ep-pulse-1 9s linear infinite;
+}
+.engine-plate .ep-pulse-2 {
+  animation: ep-pulse-2 9s linear infinite;
+}
+.engine-plate .ep-sweep-1 {
+  animation: ep-sweep-1 9s linear infinite;
+}
+.engine-plate .ep-sweep-2 {
+  animation: ep-sweep-2 9s linear infinite;
+}
+.engine-plate .ep-sweep-3 {
+  animation: ep-sweep-3 9s linear infinite;
+}
+
+@keyframes ep-card-1 {
+  0% {
+    opacity: 0;
+  }
+  1%,
+  14% {
+    opacity: 1;
+  }
+  17%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes ep-card-2 {
+  0%,
+  22% {
+    opacity: 0;
+  }
+  25%,
+  42% {
+    opacity: 1;
+  }
+  46%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes ep-card-3 {
+  0%,
+  52% {
+    opacity: 0;
+  }
+  55%,
+  82% {
+    opacity: 1;
+  }
+  86%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes ep-pulse-1 {
+  0%,
+  16% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  17.5%,
+  20.5% {
+    opacity: 0.9;
+  }
+  22%,
+  100% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes ep-pulse-2 {
+  0%,
+  46% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  47.5%,
+  50.5% {
+    opacity: 0.9;
+  }
+  52%,
+  100% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes ep-sweep-1 {
+  0%,
+  54% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  55%,
+  61% {
+    opacity: 0.07;
+  }
+  62% {
+    opacity: 0.07;
+    transform: scaleX(1);
+  }
+  64%,
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes ep-sweep-2 {
+  0%,
+  61% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  62%,
+  68% {
+    opacity: 0.07;
+  }
+  69% {
+    opacity: 0.07;
+    transform: scaleX(1);
+  }
+  71%,
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes ep-sweep-3 {
+  0%,
+  68% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  69%,
+  75% {
+    opacity: 0.07;
+  }
+  76% {
+    opacity: 0.07;
+    transform: scaleX(1);
+  }
+  78%,
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+
+/* Pause the loop while the plate is offscreen or the tab is hidden */
+.engine-plate[data-play='off'] .ep-anim {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .engine-plate .ep-anim {
+    animation: none !important;
   }
 }
 
@@ -305,4 +678,195 @@
   .draw-line {
     stroke-dashoffset: 0;
   }
+}
+
+/* ==========================================================================
+   Project explainer — animated SVG cards (home page system map)
+   Monochrome, token-driven diagrams. Values/labels come from the canonical
+   species list and the documented engine pipeline; see ProjectExplainer.tsx.
+   ========================================================================== */
+.xp-card .xp-data-node,
+.xp-card .xp-pipe-box,
+.xp-card .xp-trace-row {
+  fill: var(--card);
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.xp-card .xp-data-node {
+  animation: xp-node-glow 4.8s ease-in-out infinite;
+}
+
+.xp-card .xp-pipe-box {
+  animation: xp-box-glow 2.8s ease-in-out infinite;
+}
+
+.xp-card .xp-trace-row {
+  animation: xp-box-glow 2.7s ease-in-out infinite;
+}
+
+.xp-card .xp-node-label {
+  fill: var(--foreground);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.xp-card .xp-mono {
+  fill: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.xp-card .xp-sans-strong {
+  fill: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.xp-card .xp-data-bar {
+  fill: color-mix(in oklch, var(--foreground) 4%, var(--card));
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.xp-card .xp-flow-line {
+  stroke: var(--foreground);
+  stroke-opacity: 0.28;
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+  animation: xp-dash 1.6s linear infinite;
+}
+
+.xp-card .xp-arrow {
+  fill: none;
+  stroke: var(--foreground);
+  stroke-opacity: 0.55;
+  stroke-width: 1;
+}
+
+.xp-card .xp-trace-dot {
+  fill: var(--foreground);
+  animation: xp-dot 2.7s ease-in-out infinite;
+}
+
+@keyframes xp-node-glow {
+  0%,
+  100% {
+    stroke: var(--border);
+    fill: var(--card);
+  }
+  20%,
+  35% {
+    stroke: var(--foreground);
+    fill: color-mix(in oklch, var(--foreground) 6%, var(--card));
+  }
+}
+
+@keyframes xp-box-glow {
+  0%,
+  100% {
+    stroke: var(--border);
+    fill: var(--card);
+  }
+  50% {
+    stroke: var(--foreground);
+    fill: color-mix(in oklch, var(--foreground) 5%, var(--card));
+  }
+}
+
+@keyframes xp-dot {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes xp-dash {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xp-card .xp-data-node,
+  .xp-card .xp-pipe-box,
+  .xp-card .xp-trace-row,
+  .xp-card .xp-trace-dot,
+  .xp-card .xp-flow-line {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   Cipher reveal — headline decodes out of scrambled glyphs on mount.
+   Glyph spans reserve the final character's width so line breaks stay stable;
+   the visual layer is aria-hidden and the full copy lives in sr-only.
+   ========================================================================== */
+.cipher-glyph {
+  transition: opacity 120ms linear;
+  will-change: opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cipher-glyph {
+    transition: none;
+  }
+}
+
+/* Floating carousel prints — quiet vertical drift around the active image */
+.hero-float {
+  animation: hero-float-drift 6.5s ease-in-out infinite;
+}
+
+.hero-float-1 {
+  animation-delay: -0.8s;
+}
+
+.hero-float-2 {
+  animation-delay: -2.6s;
+  animation-duration: 7.4s;
+}
+
+.hero-float-3 {
+  animation-delay: -4.1s;
+  animation-duration: 8.1s;
+}
+
+.hero-float-4 {
+  animation-delay: -1.7s;
+  animation-duration: 7s;
+}
+
+@keyframes hero-float-drift {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-float {
+    animation: none !important;
+  }
+}
+
+/* Hide native scrollbar on the carousel track in all browsers */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
 }

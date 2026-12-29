@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata } from 'next';
 
-import { SpeciesView } from "@/components/SpeciesView";
-import { dairy } from "@/lib/species";
+import { SpeciesView } from '@/components/SpeciesView';
+import { dairy } from '@/lib/species';
 
 export const metadata: Metadata = {
-  title: "Dairy | Nutrix",
+  title: 'Dairy | Nutrix',
   description: dairy.description,
 };
 

@@ -1,16 +1,15 @@
-"use client";
+'use client';
 
-import * as React from "react";
-import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes";
-import { gsap } from "gsap";
-import { Moon, Sun } from "lucide-react";
+import * as React from 'react';
+import { useGSAP } from '@gsap/react';
+import { ThemeProvider as NextThemesProvider, useTheme } from 'next-themes';
+import { gsap } from 'gsap';
+import { Moon, Sun } from 'lucide-react';
 
-import { Button } from "@/components/ui/button";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { Button } from '@/components/ui/button';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+
+gsap.registerPlugin(useGSAP);
 
 export function ThemeProvider({
   children,
@@ -20,57 +19,57 @@ export function ThemeProvider({
 }
 
 export function ThemeToggle() {
-  const { resolvedTheme, setTheme } = useTheme();
+  const { theme, resolvedTheme, setTheme } = useTheme();
   const mounted = React.useSyncExternalStore(
     () => () => {},
     () => true,
     () => false
   );
 
-  const isDark = resolvedTheme === "dark";
+  const isDark = resolvedTheme === 'dark';
   const iconRef = React.useRef<HTMLSpanElement>(null);
   const previousModeRef = React.useRef<boolean | null>(null);
 
-  React.useEffect(() => {
-    const icon = iconRef.current;
-    if (!icon) return;
+  useGSAP(
+    () => {
+      const icon = iconRef.current;
+      if (!icon) return;
 
-    if (previousModeRef.current === null) {
-      gsap.set(icon, { autoAlpha: 1, scale: 1, rotation: 0 });
-    } else if (previousModeRef.current !== isDark) {
-      gsap.fromTo(
-        icon,
-        { autoAlpha: 0.45, scale: 0.72, rotation: isDark ? -45 : 45 },
-        {
-          autoAlpha: 1,
-          scale: 1,
-          rotation: 0,
-          duration: 0.36,
-          ease: "back.out(1.8)",
-          overwrite: true,
-        },
-      );
-    }
-    previousModeRef.current = isDark;
-  }, [isDark]);
+      if (previousModeRef.current === null) {
+        gsap.set(icon, { autoAlpha: 1, scale: 1, rotation: 0, willChange: 'transform, opacity' });
+      } else if (previousModeRef.current !== isDark) {
+        gsap.fromTo(
+          icon,
+          { autoAlpha: 0.45, scale: 0.72, rotation: isDark ? -45 : 45, willChange: 'transform, opacity' },
+          {
+            autoAlpha: 1,
+            scale: 1,
+            rotation: 0,
+            duration: 0.36,
+            ease: 'back.out(1.8)',
+            overwrite: true,
+          }
+        );
+      }
+      previousModeRef.current = isDark;
+    },
+    { dependencies: [isDark], scope: iconRef }
+  );
 
   // Render a stable placeholder during SSR to avoid hydration mismatch
   // (server renders the default light theme, client may have a stored preference).
   if (!mounted) {
-    return (
-      <Button
-        variant="ghost"
-        size="icon-sm"
-        aria-label="Toggle color theme"
-        disabled
-      />
-    );
+    return <Button variant="ghost" size="icon-sm" aria-label="Toggle color theme" disabled />;
   }
 
   const toggleTheme = () => {
-    const nextTheme = isDark ? "light" : "dark";
-    setTheme(nextTheme);
+    const next =
+      theme === 'light' ? 'dark' : theme === 'dark' ? 'system' : 'light';
+    setTheme(next);
   };
+
+  const modeLabel =
+    theme === 'system' ? 'system' : theme === 'dark' ? 'dark' : 'light';
 
   return (
     <Tooltip>
@@ -79,7 +78,7 @@ export function ThemeToggle() {
           variant="ghost"
           size="icon-sm"
           onClick={toggleTheme}
-          aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
+          aria-label={`Theme: ${modeLabel}. Click to change`}
           className="text-muted-foreground hover:text-foreground"
         >
           <span ref={iconRef} className="inline-flex">
@@ -92,7 +91,11 @@ export function ThemeToggle() {
         </Button>
       </TooltipTrigger>
       <TooltipContent side="bottom">
-        {isDark ? "Switch to light mode" : "Switch to dark mode"}
+        {modeLabel === 'dark'
+          ? 'Dark mode (click for system)'
+          : modeLabel === 'light'
+            ? 'Light mode (click for dark)'
+            : 'System mode (click for light)'}
       </TooltipContent>
     </Tooltip>
   );

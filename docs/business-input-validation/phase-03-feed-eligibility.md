@@ -10,7 +10,7 @@ File: `packages/core/calc/validation/business-input/feed/validator.ts:85`
 export function validateFeedEligibility(
   species: string,
   statusId: string,
-  feedId: string,
+  feedId: string
 ): FeedEligibilityResult;
 ```
 
@@ -38,7 +38,7 @@ File: `packages/core/calc/validation/business-input/feed/validator.ts:287`
 export function evaluateCandidateFeeds(
   species: string,
   statusId: string,
-  feedIds: readonly string[],
+  feedIds: readonly string[]
 ): CandidateListResult;
 ```
 
@@ -72,7 +72,7 @@ export interface ValidatedFeedEligibility {
   readonly statusId: string;
   readonly feedId: string;
   readonly feedType: string; // canonical feed type from catalog
-  readonly feedGroup: "hay" | "conc"; // resolved diet group
+  readonly feedGroup: 'hay' | 'conc'; // resolved diet group
   readonly enabled: boolean; // true iff all checks pass
   readonly proportion: {
     // canonical diet proportions

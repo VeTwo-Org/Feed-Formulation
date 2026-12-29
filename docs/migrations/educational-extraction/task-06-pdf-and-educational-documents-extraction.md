@@ -19,13 +19,14 @@ Extracted the PDF study-guide generator and the educational Markdown document ge
 
 Copied `packages/core/scripts/pdf-generator.ts` → `src/pdf/pdf-generator.ts`, adapted to import `buildPublishingModel`/types from `../publishing/publishing-model` and workflow/educational definitions from `../definitions`/`../educational`. New package PDF API (`src/pdf/index.ts`):
 
-| Export | Purpose |
-|---|---|
-| `generatePdf(workflowId, level, outputDir, options?)` | Generate a single PDF study guide |
-| `generateAllPdfs` (removed) | Replaced by explicit per-workflow/level loops in callers |
-| `PdfFonts`, `generatePdf` library API + CLI | `tsx src/pdf/pdf-generator.ts <workflowId\|all> <level> <outputDir> [--trace]` |
+| Export                                                | Purpose                                                                        |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `generatePdf(workflowId, level, outputDir, options?)` | Generate a single PDF study guide                                              |
+| `generateAllPdfs` (removed)                           | Replaced by explicit per-workflow/level loops in callers                       |
+| `PdfFonts`, `generatePdf` library API + CLI           | `tsx src/pdf/pdf-generator.ts <workflowId\|all> <level> <outputDir> [--trace]` |
 
 Key behaviors preserved:
+
 - US Letter, embedded Noto Sans (Regular/Bold/Italic/BoldItalic) via `@pdf-lib/fontkit` (base-14 Helvetica cannot encode Unicode → × – →).
 - Fonts embedded per-document via a document-scoped cache (module-wide font cache is invalid because pdf-lib fonts are document-scoped).
 - Two-pass accurate TOC; conditional Formulas/Trace sections (ANIMAL_STATUS and NUTRIENT_REQUIREMENTS are procedural → no Formulas section; no trace data → no Runtime Trace section).
@@ -43,14 +44,15 @@ Tests: `packages/workflow-learning/test/pdf-generator.test.ts` (model validation
 
 Copied `packages/core/scripts/educational-doc-generator.ts` → `src/educational-docs/educational-doc-generator.ts`, adapted to import canonical definitions (`../definitions`), educational metadata (`../educational`), and the validator (`../validation/validator`). New package API (`src/educational-docs/index.ts`):
 
-| Export | Purpose |
-|---|---|
-| `generateEducationalDocument(workflowId, level, outputDir)` | Generate one overview/standard/deep-dive Markdown doc |
-| `generateAllEducationalDocuments(outputDir)` | Generate all workflows × levels |
-| `validateEducationalAgainstCanonical` | Cross-check educational step IDs/order/formulas against canonical definitions |
-| `EducationalDocGenerator` (if exported) | Orchestrator |
+| Export                                                      | Purpose                                                                       |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `generateEducationalDocument(workflowId, level, outputDir)` | Generate one overview/standard/deep-dive Markdown doc                         |
+| `generateAllEducationalDocuments(outputDir)`                | Generate all workflows × levels                                               |
+| `validateEducationalAgainstCanonical`                       | Cross-check educational step IDs/order/formulas against canonical definitions |
+| `EducationalDocGenerator` (if exported)                     | Orchestrator                                                                  |
 
 Key behaviors preserved:
+
 - Three explanation levels (`overview` / `standard` / `deep-dive`); deep-dive adds input values, intermediate calculations, and provenance.
 - Per-step `### Formula` sections with substitution/variables/intermediate-results tables (not a top-level "Formulas and Calculations" heading).
 - `REPO_ROOT` resolved as 4 levels up from the module (so output paths are stable); `main()` guarded so it only runs on direct CLI invocation (not on import) — prevents side effects under Bazel/vitest.
@@ -64,13 +66,13 @@ Tests: `packages/workflow-learning/test/educational-doc-generator.test.ts` (all 
 
 ## 4. Verification Summary
 
-| Check | Result |
-|---|---|
-| `pnpm --dir packages/workflow-learning run test` | 58 passed (5 files: index, workflow-extraction, svg-diagram, pdf-generator, educational-doc-generator) |
-| `pnpm --dir packages/workflow-learning run build` | ESM build OK (4 entries: index, svg, pdf, educational-docs) |
-| PDF byte-reproducibility | confirmed byte-identical across repeated builds |
-| Educational doc integrity/completeness | `complete`, 0 integrity issues for all 3 workflows |
-| ESM import of `./pdf` and `./educational-docs` subpaths | verified |
+| Check                                                   | Result                                                                                                 |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `pnpm --dir packages/workflow-learning run test`        | 58 passed (5 files: index, workflow-extraction, svg-diagram, pdf-generator, educational-doc-generator) |
+| `pnpm --dir packages/workflow-learning run build`       | ESM build OK (4 entries: index, svg, pdf, educational-docs)                                            |
+| PDF byte-reproducibility                                | confirmed byte-identical across repeated builds                                                        |
+| Educational doc integrity/completeness                  | `complete`, 0 integrity issues for all 3 workflows                                                     |
+| ESM import of `./pdf` and `./educational-docs` subpaths | verified                                                                                               |
 
 ---
 

@@ -1,13 +1,8 @@
-"use client";
+'use client';
 
-import { memo, useMemo, useState, useEffect, useId, useRef } from "react";
-import { cn } from "@/lib/utils";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { memo, useMemo, useState, useEffect, useRef } from 'react';
+import { cn } from '@/lib/utils';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -29,7 +24,7 @@ export type ThemeColors = {
   level4: string;
 };
 
-export type CellShape = "rounded" | "circle";
+export type CellShape = 'rounded' | 'circle';
 
 export type GithubCalendarProps = {
   username?: string; // GitHub username
@@ -40,7 +35,7 @@ export type GithubCalendarProps = {
   cellSize?: number;
   cellGap?: number;
   cellShape?: CellShape; //Rounded | Circle
-  theme?: "github" | "blue" | "sunset" | "purple" | "gray" | ThemeColors;
+  theme?: 'github' | 'blue' | 'sunset' | 'purple' | 'gray' | ThemeColors;
   showMonthLabels?: boolean; // Want the month labels on top
   showStats?: boolean;
   showLegend?: boolean;
@@ -51,84 +46,84 @@ export type GithubCalendarProps = {
 
 const THEMES: Record<string, ThemeColors> = {
   github: {
-    level0: "#ebedf0",
-    level1: "#9be9a8",
-    level2: "#40c463",
-    level3: "#30a14e",
-    level4: "#216e39",
+    level0: '#ebedf0',
+    level1: '#9be9a8',
+    level2: '#40c463',
+    level3: '#30a14e',
+    level4: '#216e39',
   },
   blue: {
-    level0: "#eff6ff",
-    level1: "#bfdbfe",
-    level2: "#60a5fa",
-    level3: "#2563eb",
-    level4: "#1e3a8a",
+    level0: '#eff6ff',
+    level1: '#bfdbfe',
+    level2: '#60a5fa',
+    level3: '#2563eb',
+    level4: '#1e3a8a',
   },
   sunset: {
-    level0: "#fff7ed",
-    level1: "#fed7aa",
-    level2: "#fb923c",
-    level3: "#ea580c",
-    level4: "#7c2d12",
+    level0: '#fff7ed',
+    level1: '#fed7aa',
+    level2: '#fb923c',
+    level3: '#ea580c',
+    level4: '#7c2d12',
   },
   purple: {
-    level0: "#faf5ff",
-    level1: "#e9d5ff",
-    level2: "#a855f7",
-    level3: "#7e22ce",
-    level4: "#3b0764",
+    level0: '#faf5ff',
+    level1: '#e9d5ff',
+    level2: '#a855f7',
+    level3: '#7e22ce',
+    level4: '#3b0764',
   },
   gray: {
-    level0: "#f3f4f6",
-    level1: "#d1d5db",
-    level2: "#9ca3af",
-    level3: "#4b5563",
-    level4: "#111827",
+    level0: '#f3f4f6',
+    level1: '#d1d5db',
+    level2: '#9ca3af',
+    level3: '#4b5563',
+    level4: '#111827',
   },
 };
 
 const DARK_THEMES: Record<string, ThemeColors> = {
   github: {
-    level0: "#161b22",
-    level1: "#0e4429",
-    level2: "#006d32",
-    level3: "#26a641",
-    level4: "#39d353",
+    level0: '#161b22',
+    level1: '#0e4429',
+    level2: '#006d32',
+    level3: '#26a641',
+    level4: '#39d353',
   },
   blue: {
-    level0: "#161e2b",
-    level1: "#1e3a5f",
-    level2: "#1d4ed8",
-    level3: "#3b82f6",
-    level4: "#93c5fd",
+    level0: '#161e2b',
+    level1: '#1e3a5f',
+    level2: '#1d4ed8',
+    level3: '#3b82f6',
+    level4: '#93c5fd',
   },
   sunset: {
-    level0: "#261a13",
-    level1: "#7c2d12",
-    level2: "#c2410c",
-    level3: "#f97316",
-    level4: "#fdba74",
+    level0: '#261a13',
+    level1: '#7c2d12',
+    level2: '#c2410c',
+    level3: '#f97316',
+    level4: '#fdba74',
   },
   purple: {
-    level0: "#191124",
-    level1: "#3b0764",
-    level2: "#6b21a8",
-    level3: "#a855f7",
-    level4: "#d8b4fe",
+    level0: '#191124',
+    level1: '#3b0764',
+    level2: '#6b21a8',
+    level3: '#a855f7',
+    level4: '#d8b4fe',
   },
   gray: {
-    level0: "#13181f",
-    level1: "#374151",
-    level2: "#6b7280",
-    level3: "#9ca3af",
-    level4: "#e5e7eb",
+    level0: '#13181f',
+    level1: '#374151',
+    level2: '#6b7280',
+    level3: '#9ca3af',
+    level4: '#e5e7eb',
   },
 };
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
 function parseDate(dateStr: string): Date {
-  const parts = dateStr.split("-").map(Number);
+  const parts = dateStr.split('-').map(Number);
   const y = parts[0] ?? 0;
   const m = parts[1] ?? 1;
   const d = parts[2] ?? 1;
@@ -137,8 +132,8 @@ function parseDate(dateStr: string): Date {
 
 function formatDate(date: Date): string {
   const y = date.getFullYear();
-  const m = String(date.getMonth() + 1).padStart(2, "0");
-  const d = String(date.getDate()).padStart(2, "0");
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
   return `${y}-${m}-${d}`;
 }
 
@@ -149,18 +144,18 @@ function addDays(date: Date, days: number): Date {
 }
 
 const MONTH_NAMES = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec",
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
 ];
 
 // ─── API fetch ────────────────────────────────────────────────────────────────
@@ -171,13 +166,9 @@ type APIResponse = {
 };
 
 async function fetchContributions(username: string): Promise<ContributionData> {
-  const res = await fetch(
-    `https://github-contributions-api.jogruber.de/v4/${username}`,
-  );
+  const res = await fetch(`https://github-contributions-api.jogruber.de/v4/${username}`);
   if (!res.ok) {
-    throw new Error(
-      `Could not fetch contributions for "${username}" (${res.status})`,
-    );
+    throw new Error(`Could not fetch contributions for "${username}" (${res.status})`);
   }
   const json: APIResponse = await res.json();
 
@@ -196,7 +187,7 @@ async function fetchContributions(username: string): Promise<ContributionData> {
 function buildGrid(
   startDate: string,
   endDate: string,
-  startsOnSunday: boolean,
+  startsOnSunday: boolean
 ): {
   weeks: (string | null)[][];
   monthLabels: { label: string; weekIndex: number }[];
@@ -217,10 +208,7 @@ function buildGrid(
   let weekIndex = 0;
   let lastMonth = -1;
 
-  while (
-    current <= end ||
-    (weeks.length > 0 && (weeks[weeks.length - 1]?.length ?? 0) < 7)
-  ) {
+  while (current <= end || (weeks.length > 0 && (weeks[weeks.length - 1]?.length ?? 0) < 7)) {
     const week: (string | null)[] = [];
 
     for (let d = 0; d < 7; d++) {
@@ -245,10 +233,7 @@ function buildGrid(
     if (
       current > end &&
       weeks.length > 0 &&
-      (weeks[weeks.length - 1]?.every(
-        (d) => d === null || parseDate(d) > end,
-      ) ??
-        false)
+      (weeks[weeks.length - 1]?.every((d) => d === null || parseDate(d) > end) ?? false)
     )
       break;
   }
@@ -282,7 +267,7 @@ function CalendarSkeleton({
   const weeks = 53;
   const days = 7;
   return (
-    <div className={cn("w-fit mx-auto space-y-3 animate-pulse", className)}>
+    <div className={cn('w-fit mx-auto space-y-3 animate-pulse', className)}>
       <div className="flex gap-6">
         <div className="h-4 w-32 rounded bg-muted" />
         <div className="h-4 w-20 rounded bg-muted" />
@@ -305,7 +290,7 @@ function CalendarSkeleton({
                 rx={cellSize * 0.2}
                 className="fill-muted"
               />
-            )),
+            ))
           )}
         </svg>
       </div>
@@ -323,14 +308,13 @@ export const GithubCalendar = memo(function GithubCalendar({
   startsOnSunday = true,
   cellSize = 12,
   cellGap = 3,
-  cellShape = "rounded",
-  theme = "github",
+  cellShape = 'rounded',
+  theme = 'github',
   showMonthLabels = true,
   showStats = true,
   showLegend = true,
   className,
 }: GithubCalendarProps) {
-  const id = useId();
   // Scroll ref — used to auto-scroll to most recent months on compact viewports
   const scrollRef = useRef<HTMLDivElement>(null);
   const [isDark, setIsDark] = useState(false);
@@ -338,15 +322,15 @@ export const GithubCalendar = memo(function GithubCalendar({
   useEffect(() => {
     const checkDark = () => {
       setIsDark(
-        document.documentElement.classList.contains("dark") ||
-          document.body.classList.contains("dark"),
+        document.documentElement.classList.contains('dark') ||
+          document.body.classList.contains('dark')
       );
     };
 
     checkDark();
 
     const observer = new MutationObserver(checkDark);
-    const opts = { attributes: true, attributeFilter: ["class"] };
+    const opts = { attributes: true, attributeFilter: ['class'] };
     observer.observe(document.documentElement, opts);
     observer.observe(document.body, opts);
 
@@ -354,21 +338,45 @@ export const GithubCalendar = memo(function GithubCalendar({
   }, []);
 
   // ── Fetch state ────────────────────────────────────────────────────────
-  const [fetchedData, setFetchedData] = useState<ContributionData | null>(null);
-  const [loading, setLoading] = useState(!!username);
-  const [fetchError, setFetchError] = useState<string | null>(null);
+  // The result carries the username it belongs to so a username change is
+  // derived as "loading" without synchronously resetting state in the effect.
+  const [fetchState, setFetchState] = useState<{
+    username: string | null;
+    data: ContributionData | null;
+    error: string | null;
+    loading: boolean;
+  }>({ username: null, data: null, error: null, loading: false });
 
   useEffect(() => {
     if (!username) return;
-    setFetchedData(null);
-    setFetchError(null);
-    setLoading(true);
+    let cancelled = false;
 
     fetchContributions(username)
-      .then((d) => setFetchedData(d))
-      .catch((e) => setFetchError(e instanceof Error ? e.message : String(e)))
-      .finally(() => setLoading(false));
+      .then((d) => {
+        if (!cancelled) {
+          setFetchState({ username, data: d, error: null, loading: false });
+        }
+      })
+      .catch((e) => {
+        if (!cancelled) {
+          setFetchState({
+            username,
+            data: null,
+            error: e instanceof Error ? e.message : String(e),
+            loading: false,
+          });
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, [username]);
+
+  const fetchIsCurrent = fetchState.username === username;
+  const fetchedData = fetchIsCurrent ? fetchState.data : null;
+  const loading = !!username && (!fetchIsCurrent || fetchState.loading);
+  const fetchError = fetchIsCurrent ? fetchState.error : null;
 
   // ── Choose data source ─────────────────────────────────────────────────
   const data: ContributionData = dataProp ?? fetchedData ?? {};
@@ -385,18 +393,16 @@ export const GithubCalendar = memo(function GithubCalendar({
 
   // ── Resolve theme colors ───────────────────────────────────────────────
   const lightColors: ThemeColors =
-    typeof theme === "object" ? theme : (THEMES[theme] ?? THEMES.github!);
+    typeof theme === 'object' ? theme : (THEMES[theme] ?? THEMES.github!);
   const darkColors: ThemeColors =
-    typeof theme === "object"
-      ? theme
-      : (DARK_THEMES[theme] ?? DARK_THEMES.github!);
+    typeof theme === 'object' ? theme : (DARK_THEMES[theme] ?? DARK_THEMES.github!);
 
   const activeColors = isDark ? darkColors : lightColors;
 
   // ── Tooltip state ──────────────────────────────────────────────────────
   const [tooltip, setTooltip] = useState<TooltipState>({
     visible: false,
-    date: "",
+    date: '',
     count: undefined,
     label: undefined,
     x: 0,
@@ -406,16 +412,13 @@ export const GithubCalendar = memo(function GithubCalendar({
   // ── Build grid ─────────────────────────────────────────────────────────
   const { weeks, monthLabels, gridStart } = useMemo(
     () => buildGrid(resolvedStart, resolvedEnd, startsOnSunday),
-    [resolvedStart, resolvedEnd, startsOnSunday],
+    [resolvedStart, resolvedEnd, startsOnSunday]
   );
 
   // ── Stats ──────────────────────────────────────────────────────────────
   const stats = useMemo(() => {
     const entries = Object.entries(data);
-    const total = entries.reduce(
-      (sum, [, v]) => sum + (v.count ?? (v.level > 0 ? 1 : 0)),
-      0,
-    );
+    const total = entries.reduce((sum, [, v]) => sum + (v.count ?? (v.level > 0 ? 1 : 0)), 0);
     const activeDays = entries.filter(([, v]) => v.level > 0).length;
     const maxStreak = (() => {
       let max = 0;
@@ -458,21 +461,15 @@ export const GithubCalendar = memo(function GithubCalendar({
 
   // ── Loading / error states ───────────────────────────
   if (loading) {
-    return (
-      <CalendarSkeleton
-        cellSize={cellSize}
-        cellGap={cellGap}
-        className={className}
-      />
-    );
+    return <CalendarSkeleton cellSize={cellSize} cellGap={cellGap} className={className} />;
   }
 
   if (fetchError) {
     return (
       <div
         className={cn(
-          "w-fit mx-auto flex items-center gap-2 rounded-md border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive",
-          className,
+          'w-fit mx-auto flex items-center gap-2 rounded-md border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive',
+          className
         )}
       >
         <svg
@@ -495,20 +492,18 @@ export const GithubCalendar = memo(function GithubCalendar({
     );
   }
 
-  const cellRx = cellShape === "circle" ? cellSize / 2 : cellSize * 0.2;
+  const cellRx = cellShape === 'circle' ? cellSize / 2 : cellSize * 0.2;
 
   return (
-    <div
-      className={cn("w-full overflow-x-hidden border rounded-sm", className)}
-    >
+    <div className={cn('w-full overflow-x-hidden border rounded-sm', className)}>
       <div className="w-fit mx-auto max-w-full flex flex-col gap-3 p-3">
         <div
           ref={scrollRef}
           className="relative overflow-x-auto"
           style={
             {
-              scrollbarWidth: "none",
-              msOverflowStyle: "none",
+              scrollbarWidth: 'none',
+              msOverflowStyle: 'none',
             } as React.CSSProperties
           }
         >
@@ -522,23 +517,19 @@ export const GithubCalendar = memo(function GithubCalendar({
             {showMonthLabels &&
               (() => {
                 const byWeek = new Map<number, string>();
-                monthLabels.forEach(({ label, weekIndex }) =>
-                  byWeek.set(weekIndex, label),
-                );
-                return Array.from(byWeek.entries()).map(
-                  ([weekIndex, label]) => (
-                    <text
-                      key={`${label}-${weekIndex}`}
-                      x={weekIndex * step}
-                      y={10}
-                      fontSize={14}
-                      fill={isDark ? "#fafafa" : "#0a0a0a"}
-                      fontFamily="inherit"
-                    >
-                      {label}
-                    </text>
-                  ),
-                );
+                monthLabels.forEach(({ label, weekIndex }) => byWeek.set(weekIndex, label));
+                return Array.from(byWeek.entries()).map(([weekIndex, label]) => (
+                  <text
+                    key={`${label}-${weekIndex}`}
+                    x={weekIndex * step}
+                    y={10}
+                    fontSize={14}
+                    fill={isDark ? '#fafafa' : '#0a0a0a'}
+                    fontFamily="inherit"
+                  >
+                    {label}
+                  </text>
+                ));
               })()}
 
             {/* cells */}
@@ -550,9 +541,7 @@ export const GithubCalendar = memo(function GithubCalendar({
                 const cellTopY = monthLabelHeight + di * step;
 
                 if (!date) {
-                  const cellDate = formatDate(
-                    addDays(parseDate(gridStart), wi * 7 + di),
-                  );
+                  const cellDate = formatDate(addDays(parseDate(gridStart), wi * 7 + di));
                   if (cellDate > resolvedEnd) return null;
                 }
 
@@ -565,7 +554,7 @@ export const GithubCalendar = memo(function GithubCalendar({
                     height={cellSize}
                     rx={cellRx}
                     fill={activeColors[`level${level}` as keyof ThemeColors]}
-                    style={{ transition: "opacity 0.1s" }}
+                    style={{ transition: 'opacity 0.1s' }}
                     onMouseEnter={() => {
                       if (!date) return;
                       setTooltip({
@@ -577,12 +566,10 @@ export const GithubCalendar = memo(function GithubCalendar({
                         y: cellTopY,
                       });
                     }}
-                    onMouseLeave={() =>
-                      setTooltip((t) => ({ ...t, visible: false }))
-                    }
+                    onMouseLeave={() => setTooltip((t) => ({ ...t, visible: false }))}
                   />
                 );
-              }),
+              })
             )}
           </svg>
 
@@ -606,10 +593,10 @@ export const GithubCalendar = memo(function GithubCalendar({
                     {tooltip.label
                       ? tooltip.label
                       : tooltip.count !== undefined
-                        ? `${tooltip.count} contribution${tooltip.count !== 1 ? "s" : ""}`
+                        ? `${tooltip.count} contribution${tooltip.count !== 1 ? 's' : ''}`
                         : data[tooltip.date]?.level !== undefined
                           ? `Level ${data[tooltip.date]?.level}`
-                          : "No contributions"}
+                          : 'No contributions'}
                   </div>
                   <div className="text-muted">{tooltip.date}</div>
                 </TooltipContent>
@@ -640,15 +627,9 @@ export const GithubCalendar = memo(function GithubCalendar({
           {/* stats line (right) */}
           {showStats && (
             <div className="flex flex-1 flex-wrap justify-end gap-x-1 text-sm text-muted-foreground ml-auto">
-              {username && (
-                <span className="font-semibold text-foreground">
-                  @{username}
-                </span>
-              )}
+              {username && <span className="font-semibold text-foreground">@{username}</span>}
               <span>contributed</span>
-              <span className="font-semibold text-foreground">
-                {stats.total.toLocaleString()}
-              </span>
+              <span className="font-semibold text-foreground">{stats.total.toLocaleString()}</span>
               <span>this year on</span>
               <a
                 href={`https://github.com/${username}`}
@@ -664,4 +645,4 @@ export const GithubCalendar = memo(function GithubCalendar({
   );
 });
 
-GithubCalendar.displayName = "GithubCalendar";
+GithubCalendar.displayName = 'GithubCalendar';

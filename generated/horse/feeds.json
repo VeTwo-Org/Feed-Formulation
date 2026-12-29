@@ -452,10 +452,7 @@
     "cf": 0,
     "ca": 22,
     "p": 19.03,
-    "type": [
-      "mineral_phosphorus",
-      "mineral_calcium"
-    ],
+    "type": ["mineral_phosphorus", "mineral_calcium"],
     "displayName": "Dicalcium Phosphate"
   },
   "limestone": {

@@ -1,49 +1,49 @@
-"use client"
+'use client';
 
-import { useState } from "react"
-import { cva, type VariantProps } from "class-variance-authority"
+import { useState } from 'react';
+import { cva, type VariantProps } from 'class-variance-authority';
 
-import { cn } from "@/lib/utils"
-import { StarIcon } from "lucide-react"
+import { cn } from '@/lib/utils';
+import { StarIcon } from 'lucide-react';
 
-const ratingVariants = cva("flex items-center", {
+const ratingVariants = cva('flex items-center', {
   variants: {
     size: {
-      sm: "gap-2",
-      default: "gap-2.5",
-      lg: "gap-3",
+      sm: 'gap-2',
+      default: 'gap-2.5',
+      lg: 'gap-3',
     },
   },
   defaultVariants: {
-    size: "default",
+    size: 'default',
   },
-})
+});
 
-const starVariants = cva("", {
+const starVariants = cva('', {
   variants: {
     size: {
-      sm: "w-4 h-4",
-      default: "w-5 h-5",
-      lg: "w-6 h-6",
+      sm: 'w-4 h-4',
+      default: 'w-5 h-5',
+      lg: 'w-6 h-6',
     },
   },
   defaultVariants: {
-    size: "default",
+    size: 'default',
   },
-})
+});
 
-const valueVariants = cva("text-muted-foreground w-5", {
+const valueVariants = cva('text-muted-foreground w-5', {
   variants: {
     size: {
-      sm: "text-xs",
-      default: "text-sm",
-      lg: "text-base",
+      sm: 'text-xs',
+      default: 'text-sm',
+      lg: 'text-base',
     },
   },
   defaultVariants: {
-    size: "default",
+    size: 'default',
   },
-})
+});
 
 function Rating({
   rating,
@@ -55,112 +55,105 @@ function Rating({
   editable = false,
   onRatingChange,
   ...props
-}: React.ComponentProps<"div"> &
+}: React.ComponentProps<'div'> &
   VariantProps<typeof ratingVariants> & {
     /**
      * Current rating value (supports decimal values for partial stars)
      */
-    rating: number
+    rating: number;
     /**
      * Maximum rating value (number of stars to show)
      */
-    maxRating?: number
+    maxRating?: number;
     /**
      * Whether to show the numeric rating value
      */
-    showValue?: boolean
+    showValue?: boolean;
     /**
      * Class name for the value span
      */
-    starClassName?: string
+    starClassName?: string;
     /**
      * Whether the rating is editable (clickable)
      */
-    editable?: boolean
+    editable?: boolean;
     /**
      * Callback function called when rating changes
      */
-    onRatingChange?: (rating: number) => void
+    onRatingChange?: (rating: number) => void;
   }) {
-  const [hoveredRating, setHoveredRating] = useState<number | null>(null)
-  const displayRating =
-    editable && hoveredRating !== null ? hoveredRating : rating
+  const [hoveredRating, setHoveredRating] = useState<number | null>(null);
+  const displayRating = editable && hoveredRating !== null ? hoveredRating : rating;
 
   const handleStarClick = (starRating: number) => {
     if (editable && onRatingChange) {
-      onRatingChange(starRating)
+      onRatingChange(starRating);
     }
-  }
+  };
 
   const handleStarMouseEnter = (starRating: number) => {
     if (editable) {
-      setHoveredRating(starRating)
+      setHoveredRating(starRating);
     }
-  }
+  };
 
   const handleStarMouseLeave = () => {
     if (editable) {
-      setHoveredRating(null)
+      setHoveredRating(null);
     }
-  }
+  };
 
   const renderStars = () => {
-    const stars = []
+    const stars = [];
 
     for (let i = 1; i <= maxRating; i++) {
-      const filled = displayRating >= i
-      const partiallyFilled = displayRating > i - 1 && displayRating < i
-      const fillPercentage = partiallyFilled
-        ? (displayRating - (i - 1)) * 100
-        : 0
+      const filled = displayRating >= i;
+      const partiallyFilled = displayRating > i - 1 && displayRating < i;
+      const fillPercentage = partiallyFilled ? (displayRating - (i - 1)) * 100 : 0;
 
       stars.push(
         <div
           key={i}
-          className={cn("relative", editable && "cursor-pointer")}
+          className={cn('relative', editable && 'cursor-pointer')}
           onClick={() => handleStarClick(i)}
           onMouseEnter={() => handleStarMouseEnter(i)}
           onMouseLeave={handleStarMouseLeave}
         >
           {/* Background star (empty) */}
-          <StarIcon data-slot="rating-star-empty" className={cn(starVariants({ size }), "text-muted-foreground/30")} />
+          <StarIcon
+            data-slot="rating-star-empty"
+            className={cn(starVariants({ size }), 'text-muted-foreground/30')}
+          />
 
           {/* Filled star */}
           <div
             className="absolute inset-0 overflow-hidden"
             style={{
-              width: filled ? "100%" : `${fillPercentage}%`,
+              width: filled ? '100%' : `${fillPercentage}%`,
             }}
           >
-            <StarIcon data-slot="rating-star-filled" className={cn(
-                                  starVariants({ size }),
-                                  "fill-foreground text-foreground"
-                                )} />
+            <StarIcon
+              data-slot="rating-star-filled"
+              className={cn(starVariants({ size }), 'fill-foreground text-foreground')}
+            />
           </div>
         </div>
-      )
+      );
     }
 
-    return stars
-  }
+    return stars;
+  };
 
   return (
-    <div
-      data-slot="rating"
-      className={cn(ratingVariants({ size }), className)}
-      {...props}
-    >
+    <div data-slot="rating" className={cn(ratingVariants({ size }), className)} {...props}>
       <div className="flex items-center">{renderStars()}</div>
       {showValue && (
-        <span
-          data-slot="rating-value"
-          className={cn(valueVariants({ size }), starClassName)}
-        >
+        <span data-slot="rating-value" className={cn(valueVariants({ size }), starClassName)}>
           {displayRating.toFixed(1)}
         </span>
       )}
     </div>
-  )
+  );
 }
 
-export { Rating }
+export { Rating };

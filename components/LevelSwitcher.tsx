@@ -1,29 +1,27 @@
-"use client";
+'use client';
 
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname, useRouter } from 'next/navigation';
 
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 const LEVELS = [
-  { value: "overview", label: "Overview" },
-  { value: "standard", label: "Standard" },
-  { value: "deep-dive", label: "Deep Dive" },
+  { value: 'overview', label: 'Overview' },
+  { value: 'standard', label: 'Standard' },
+  { value: 'deep-dive', label: 'Deep Dive' },
 ];
 
 export function LevelSwitcher({ level }: { level: string }) {
   const router = useRouter();
   const pathname = usePathname();
-  const active = LEVELS.some((item) => item.value === level)
-    ? level
-    : "overview";
+  const active = LEVELS.some((item) => item.value === level) ? level : 'overview';
 
   function handleValueChange(value: string) {
     const params = new URLSearchParams();
-    if (value !== "overview") {
-      params.set("level", value);
+    if (value !== 'overview') {
+      params.set('level', value);
     }
     const query = params.toString();
-    router.push(`${pathname}${query ? `?${query}` : ""}`, { scroll: false });
+    router.push(`${pathname}${query ? `?${query}` : ''}`, { scroll: false });
   }
 
   return (

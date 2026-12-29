@@ -50,5 +50,4 @@ export interface DecisionVariableGenerationFailure {
 }
 
 export type DecisionVariableGenerationResult =
-  | DecisionVariableGenerationSuccess
-  | DecisionVariableGenerationFailure;
+  DecisionVariableGenerationSuccess | DecisionVariableGenerationFailure;

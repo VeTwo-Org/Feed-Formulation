@@ -7,10 +7,7 @@ import { resolveConsumptionRange } from "./resolver";
 import { calculateDailyFeedIntake } from "./calculator";
 import type { ConsumptionRange, DailyFeedIntakeCalculation } from "./types";
 import { UnsupportedConsumptionSpeciesError } from "./errors";
-import {
-  isTracingEnabled,
-  type TraceContext,
-} from "../workflow/trace";
+import { isTracingEnabled, type TraceContext } from "../workflow/trace";
 
 // -----------------------------------------------------------------------------
 // Types
@@ -127,7 +124,11 @@ export function dailyFeedIntake(
         category: "step",
         type: "step.failed",
         status: "failed",
-        data: { stepId: "HORSE_DFI-01", reason: "unsupported species", species },
+        data: {
+          stepId: "HORSE_DFI-01",
+          reason: "unsupported species",
+          species,
+        },
         error: {
           category: "validation",
           code: "UNSUPPORTED_SPECIES",
@@ -158,11 +159,18 @@ export function dailyFeedIntake(
   }
 
   // Step 2: Resolve the total consumption range for the resolved status.
-  const consumptionRange = resolveConsumptionRange({ species, status }, undefined, traceContext);
+  const consumptionRange = resolveConsumptionRange(
+    { species, status },
+    undefined,
+    traceContext,
+  );
 
   // Step 3: Calculate the daily feed intake range from the resolved range
   // and the actual animal weight.
-  const dfi = calculateDailyFeedIntake({ range: consumptionRange, weightKg }, traceContext);
+  const dfi = calculateDailyFeedIntake(
+    { range: consumptionRange, weightKg },
+    traceContext,
+  );
 
   if (enabled) {
     traceContext!.collector.add({

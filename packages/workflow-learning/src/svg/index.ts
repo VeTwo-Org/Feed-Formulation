@@ -10,7 +10,7 @@ export {
   nodeTypeToCssClass,
   nodeTypeToStyle,
   type DiagramGeneratorNodeType,
-} from "./design-tokens";
+} from './design-tokens';
 
 export {
   buildDiagramModel,
@@ -22,15 +22,15 @@ export {
   type DiagramEdge,
   type DiagramModel,
   type GenerateDiagramOptions,
-} from "./diagram-generator";
+} from './diagram-generator';
 
 import {
   ANIMAL_STATUS_WORKFLOW,
   HORSE_DFI_WORKFLOW,
   NUTRIENT_REQUIREMENTS_WORKFLOW,
-} from "../definitions";
-import type { WorkflowDefinition } from "../schema";
-import { generateDiagram } from "./diagram-generator";
+} from '../definitions';
+import type { WorkflowDefinition } from '../schema';
+import { generateDiagram } from './diagram-generator';
 
 const DEFAULT_DEFINITIONS: WorkflowDefinition[] = [
   ANIMAL_STATUS_WORKFLOW,

@@ -13,9 +13,9 @@ export type {
   PublishingModel,
   BuildPublishingModelOptions,
   PublishabilityCheck,
-} from "./publishing-model";
+} from './publishing-model';
 export {
   buildPublishingModel,
   validatePublishingModel,
   listPublishableWorkflows,
-} from "./publishing-model";
+} from './publishing-model';

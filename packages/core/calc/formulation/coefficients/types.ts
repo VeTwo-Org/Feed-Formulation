@@ -55,7 +55,9 @@ export interface NutrientCoefficientGenerationSuccess {
   readonly ok: true;
   readonly quantityBasis: CoefficientQuantityBasis;
   readonly feeds: ReadonlyArray<FeedNutrientCoefficients>;
-  readonly diagnostics: ReadonlyArray<import("../errors").FormulationErrorEntry>;
+  readonly diagnostics: ReadonlyArray<
+    import("../errors").FormulationErrorEntry
+  >;
   readonly blocking: ReadonlyArray<import("../errors").FormulationErrorEntry>;
   readonly warnings: ReadonlyArray<import("../errors").FormulationErrorEntry>;
   readonly metadata: NutrientCoefficientGenerationMetadata;
@@ -65,14 +67,15 @@ export interface NutrientCoefficientGenerationFailure {
   readonly ok: false;
   readonly quantityBasis: CoefficientQuantityBasis | null;
   readonly feeds: null;
-  readonly diagnostics: ReadonlyArray<import("../errors").FormulationErrorEntry>;
+  readonly diagnostics: ReadonlyArray<
+    import("../errors").FormulationErrorEntry
+  >;
   readonly blocking: ReadonlyArray<import("../errors").FormulationErrorEntry>;
   readonly warnings: ReadonlyArray<import("../errors").FormulationErrorEntry>;
   readonly metadata: NutrientCoefficientGenerationMetadata | null;
 }
 
 export type NutrientCoefficientGenerationResult =
-  | NutrientCoefficientGenerationSuccess
-  | NutrientCoefficientGenerationFailure;
+  NutrientCoefficientGenerationSuccess | NutrientCoefficientGenerationFailure;
 
 export type { NormalizedFormulationInput };

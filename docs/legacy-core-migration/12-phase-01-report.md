@@ -11,6 +11,7 @@ Complete a forensic, read-only audit of the legacy core calculation layer
 produce a safe, traceable migration roadmap under `docs/legacy-core-migration/`.
 
 Explicitly out of scope and not performed:
+
 - No production source, scientific formula, unit, canonical data, generated
   package, public API, dependency, version, or lockfile changes.
 - No file deletion/moving of legacy code.
@@ -21,43 +22,44 @@ Explicitly out of scope and not performed:
 
 ## 2. Deliverables Produced
 
-| Doc | Content | State |
-|-----|---------|-------|
-| `README.md` | Index, status, mandatory future-agent migration protocol | Updated |
-| `01-repository-baseline.md` | Tooling/package baseline, exact read-only commands & exit codes, pre-existing failures | Complete |
-| `02-legacy-core-inventory.md` | File/symbol inventory of `calc/`, engine/solver/validation/horse/data layers, public API boundary, data coverage | Complete |
-| `03-calc-deep-dive.md` | Verified legacy pipeline, formulas, units, validation/failure paths, quirks/hazards | Complete |
-| `04-current-calculation-flows.md` | Current legacy flow, validation failure flow, implemented new-component flows, proposed future flow (Mermaid) | Complete |
-| `05-new-architecture-capabilities.md` | Verified capabilities/limitations of optimization stack, units/nutrition-units, requirements, consumption, status/condition, guided-feed, business-input validation, workflow-learning, species data matrix | Complete |
-| `06-legacy-to-new-migration-matrix.md` | Symbol-level matrix with statuses (`KEEP`, `REUSE_NEW`, `ADAPT`, `SPLIT`, `REIMPLEMENT`, `DEFER`, `REMOVE_AFTER_PARITY`, `BLOCKED`) and missing replacements | Complete |
-| `07-target-architecture.md` | Target layer boundaries, public API shape, species extensibility rules | Complete |
-| `08-scientific-and-numerical-compatibility.md` | Four-way provenance, units/basis, formula parity register, tolerance/determinism, missing-data behavior | Complete |
-| `09-test-and-parity-strategy.md` | Characterization, oracle, differential, property/edge, integration, API, UI tests and gates | Complete |
-| `10-phased-migration-roadmap.md` | Phases 02–11 scope, dependencies, exit criteria, gate checklist | Complete |
-| `11-risks-and-open-decisions.md` | Scientific/data/technical risks and decisions needing domain/toolchain ownership | Complete |
-| `12-phase-01-report.md` | This report | Complete |
+| Doc                                            | Content                                                                                                                                                                                                     | State    |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| `README.md`                                    | Index, status, mandatory future-agent migration protocol                                                                                                                                                    | Updated  |
+| `01-repository-baseline.md`                    | Tooling/package baseline, exact read-only commands & exit codes, pre-existing failures                                                                                                                      | Complete |
+| `02-legacy-core-inventory.md`                  | File/symbol inventory of `calc/`, engine/solver/validation/horse/data layers, public API boundary, data coverage                                                                                            | Complete |
+| `03-calc-deep-dive.md`                         | Verified legacy pipeline, formulas, units, validation/failure paths, quirks/hazards                                                                                                                         | Complete |
+| `04-current-calculation-flows.md`              | Current legacy flow, validation failure flow, implemented new-component flows, proposed future flow (Mermaid)                                                                                               | Complete |
+| `05-new-architecture-capabilities.md`          | Verified capabilities/limitations of optimization stack, units/nutrition-units, requirements, consumption, status/condition, guided-feed, business-input validation, workflow-learning, species data matrix | Complete |
+| `06-legacy-to-new-migration-matrix.md`         | Symbol-level matrix with statuses (`KEEP`, `REUSE_NEW`, `ADAPT`, `SPLIT`, `REIMPLEMENT`, `DEFER`, `REMOVE_AFTER_PARITY`, `BLOCKED`) and missing replacements                                                | Complete |
+| `07-target-architecture.md`                    | Target layer boundaries, public API shape, species extensibility rules                                                                                                                                      | Complete |
+| `08-scientific-and-numerical-compatibility.md` | Four-way provenance, units/basis, formula parity register, tolerance/determinism, missing-data behavior                                                                                                     | Complete |
+| `09-test-and-parity-strategy.md`               | Characterization, oracle, differential, property/edge, integration, API, UI tests and gates                                                                                                                 | Complete |
+| `10-phased-migration-roadmap.md`               | Phases 02–11 scope, dependencies, exit criteria, gate checklist                                                                                                                                             | Complete |
+| `11-risks-and-open-decisions.md`               | Scientific/data/technical risks and decisions needing domain/toolchain ownership                                                                                                                            | Complete |
+| `12-phase-01-report.md`                        | This report                                                                                                                                                                                                 | Complete |
 
 Governance updates: `AGENTS.md` migration protocol/status and `ROADMAP.md`
 Phase 01 entry synchronized with actual outcome.
 
 ## 3. Baseline Verification Executed (read-only)
 
-| Check | Exit | Result |
-|-------|------|--------|
-| `pnpm --dir packages/core check-types` | 0 | Pass |
-| `pnpm --dir packages/core test` | 0 | 31 files, 1228/1228 pass |
-| `pnpm data:validate` | 0 | All 7 species valid |
-| `pnpm data:check` | 0 | Generated packages match canonical data |
-| `pnpm --dir packages/core workflow:audit` | 0 | 3 workflows, 0/0/0, PASS |
-| `pnpm --dir packages/optimization-core test` | 0 | 1 pass |
-| `pnpm --dir packages/optimization-highs test` | 0 | 6 pass |
-| `pnpm --dir packages/optimization-glpk test` | 0 | 6 pass |
-| `pnpm --dir packages/optimization-bench test` | 0 | 1 pass |
-| `pnpm --dir packages/workflow-learning test` | 0 | 7 files, 73 pass |
-| `pnpm --dir packages/workflow-learning workflow:audit` | 0 | 3 workflows, 0/0/0, PASS |
-| `git diff --check` | 0 | Clean |
+| Check                                                  | Exit | Result                                  |
+| ------------------------------------------------------ | ---- | --------------------------------------- |
+| `pnpm --dir packages/core check-types`                 | 0    | Pass                                    |
+| `pnpm --dir packages/core test`                        | 0    | 31 files, 1228/1228 pass                |
+| `pnpm data:validate`                                   | 0    | All 7 species valid                     |
+| `pnpm data:check`                                      | 0    | Generated packages match canonical data |
+| `pnpm --dir packages/core workflow:audit`              | 0    | 3 workflows, 0/0/0, PASS                |
+| `pnpm --dir packages/optimization-core test`           | 0    | 1 pass                                  |
+| `pnpm --dir packages/optimization-highs test`          | 0    | 6 pass                                  |
+| `pnpm --dir packages/optimization-glpk test`           | 0    | 6 pass                                  |
+| `pnpm --dir packages/optimization-bench test`          | 0    | 1 pass                                  |
+| `pnpm --dir packages/workflow-learning test`           | 0    | 7 files, 73 pass                        |
+| `pnpm --dir packages/workflow-learning workflow:audit` | 0    | 3 workflows, 0/0/0, PASS                |
+| `git diff --check`                                     | 0    | Clean                                   |
 
 Pre-existing out-of-scope failures recorded in doc `01`:
+
 - `pnpm --dir packages/workflow-learning run verify` exit 2 at `check-types`
   (missing `@vetwo/feed-core/workflow` declarations; implicitly-any fallout).
 - `pnpm exec tsc --noEmit` exit 1 (142 root TS errors, unrelated components/data scripts).
@@ -68,7 +70,7 @@ Pre-existing out-of-scope failures recorded in doc `01`:
 
 1. **Legacy pipeline is rigid and solver-coupled**: `formulate()` chains
    `validateDietInput → prepareContext → buildObjective → buildLPModel →
-   solveModel → extractSolution → buildWarnings → buildResult`, using a HiGHS
+solveModel → extractSolution → buildWarnings → buildResult`, using a HiGHS
    WASM singleton and raw LP text strings.
 2. **Verified numerical conventions** include CP equality with deviation
    variables, DE floor, Ca/P interval formula with `tol%` and min/max limits,
@@ -118,6 +120,7 @@ Pre-existing out-of-scope failures recorded in doc `01`:
 ## 6. Conditions for Phase 02
 
 Before refactoring, Phase 02 must:
+
 1. Preserve all pre-existing working-tree changes; no commits without
    authorization.
 2. Build characterization fixtures/tests for current legacy behavior (including

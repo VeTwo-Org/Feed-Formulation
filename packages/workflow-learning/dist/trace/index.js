@@ -18,20 +18,20 @@ var EducationalTraceAdapter = class {
             inputs: [],
             outputs: [],
             actualValues: [],
-            errors: []
+            errors: [],
           });
           stepOrder.push(event.stepId);
         }
         const step = byStep.get(event.stepId);
         step.events.push(this.eventToPresentation(event));
         step.status = this.mergeStepStatus(step.status, event.status);
-        if (event.type === "error.occurred" && event.error) {
+        if (event.type === 'error.occurred' && event.error) {
           step.errors.push(this.errorToPresentation(event));
         }
-        if (event.category === "input") {
+        if (event.category === 'input') {
           step.inputs.push(...this.valuesToPresentations(event.values));
         }
-        if (event.category === "output") {
+        if (event.category === 'output') {
           step.outputs.push(...this.valuesToPresentations(event.values));
         }
       }
@@ -48,7 +48,7 @@ var EducationalTraceAdapter = class {
         inputs: m.inputs,
         outputs: m.outputs,
         actualValues: m.actualValues,
-        errors: m.errors
+        errors: m.errors,
       };
     });
     const values = trace.values.map((v) => this.valueToPresentation(v));
@@ -58,7 +58,7 @@ var EducationalTraceAdapter = class {
       relationship: l.relationship,
       stepId: l.stepId,
       fromValue: values.find((v) => v.valueId === l.fromValueId),
-      toValue: values.find((v) => v.valueId === l.toValueId)
+      toValue: values.find((v) => v.valueId === l.toValueId),
     }));
     return {
       traceId: trace.traceId,
@@ -73,23 +73,21 @@ var EducationalTraceAdapter = class {
       values,
       lineage,
       instrumentationErrors: trace.instrumentationErrors.map((e) => ({
-        eventId: "",
+        eventId: '',
         code: e.code,
         category: e.category,
         message: e.message ?? void 0,
         stepId: e.stepId ?? void 0,
-        terminated: e.terminated
+        terminated: e.terminated,
       })),
-      isActualExecution: true
+      isActualExecution: true,
     };
   }
   /** Build a lineage chain (source -> retrieved -> validated -> operand ->
    *  derived -> output) for a given final value, suitable for worked-example
    *  rendering. Returns links ordered from origin to final use. */
   lineageChainFor(trace, finalValueId) {
-    const valuePresentations = trace.values.map(
-      (v) => this.valueToPresentation(v)
-    );
+    const valuePresentations = trace.values.map((v) => this.valueToPresentation(v));
     const getPres = (id) => valuePresentations.find((v) => v.valueId === id);
     const chain = [];
     const visited = /* @__PURE__ */ new Set();
@@ -106,7 +104,7 @@ var EducationalTraceAdapter = class {
         relationship: link.relationship,
         stepId: link.stepId,
         fromValue: getPres(link.fromValueId),
-        toValue: getPres(link.toValueId)
+        toValue: getPres(link.toValueId),
       });
       current = link.fromValueId;
     }
@@ -130,31 +128,31 @@ var EducationalTraceAdapter = class {
   }
   inferStepStatus(status) {
     switch (status) {
-      case "started":
-        return "started";
-      case "completed":
-        return "completed";
-      case "failed":
-        return "failed";
-      case "skipped":
-        return "skipped";
-      case "rejected":
-        return "rejected";
-      case "cancelled":
-        return "cancelled";
+      case 'started':
+        return 'started';
+      case 'completed':
+        return 'completed';
+      case 'failed':
+        return 'failed';
+      case 'skipped':
+        return 'skipped';
+      case 'rejected':
+        return 'rejected';
+      case 'cancelled':
+        return 'cancelled';
       default:
-        return "not-executed";
+        return 'not-executed';
     }
   }
   mergeStepStatus(current, eventStatus) {
     const priority = {
-      "not-executed": 0,
+      'not-executed': 0,
       started: 1,
       completed: 2,
       skipped: 2,
       rejected: 3,
       failed: 4,
-      cancelled: 4
+      cancelled: 4,
     };
     const currentPriority = priority[current] ?? 0;
     const eventPriority = priority[eventStatus] ?? 0;
@@ -170,7 +168,7 @@ var EducationalTraceAdapter = class {
       status: event.status,
       data: event.data,
       unmappedOperation: event.unmappedOperation,
-      diagnostic: event.diagnostic
+      diagnostic: event.diagnostic,
     };
   }
   valueToPresentation(value) {
@@ -184,7 +182,7 @@ var EducationalTraceAdapter = class {
       lookupKey: value.provenance.lookupKey,
       field: value.provenance.field,
       producingStepId: value.producingStepId,
-      isActual: true
+      isActual: true,
     };
   }
   valuesToPresentations(values) {
@@ -193,15 +191,13 @@ var EducationalTraceAdapter = class {
   errorToPresentation(event) {
     return {
       eventId: event.eventId,
-      code: event.error?.code ?? "UNKNOWN",
-      category: event.error?.category ?? "error",
+      code: event.error?.code ?? 'UNKNOWN',
+      category: event.error?.category ?? 'error',
       message: event.error?.message,
       stepId: event.error?.stepId ?? event.stepId,
-      terminated: event.error?.terminated ?? true
+      terminated: event.error?.terminated ?? true,
     };
   }
 };
-export {
-  EducationalTraceAdapter
-};
+export { EducationalTraceAdapter };
 //# sourceMappingURL=index.js.map

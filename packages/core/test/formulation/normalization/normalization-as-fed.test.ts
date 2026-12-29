@@ -14,11 +14,7 @@ import {
   realHorseResult,
   selection,
 } from "../request-assembly/helpers";
-import {
-  assembleRequest,
-  real500Request,
-  syntheticFeedWith,
-} from "./helpers";
+import { assembleRequest, real500Request, syntheticFeedWith } from "./helpers";
 
 function horseResultFor(
   statusId: string,
@@ -31,7 +27,8 @@ function horseResultFor(
     weightKg,
     ...extra,
   });
-  if (!resolved.success) throw new Error(`status resolution failed: ${statusId}`);
+  if (!resolved.success)
+    throw new Error(`status resolution failed: ${statusId}`);
   return adaptHorseRequirements({ statusResult: resolved, weightKg });
 }
 
@@ -114,18 +111,15 @@ describe("Phase 06 as-fed normalization", () => {
   });
 
   it("preserves non-integer CP precision and zero vs missing", () => {
-    const request = assembleRequest(
-      realHorseResult(500),
-      [
-        selection(
-          "item-0",
-          syntheticFeedWith({
-            cp: { value: 5.1 },
-            de: { value: 0 },
-          }),
-        ),
-      ],
-    );
+    const request = assembleRequest(realHorseResult(500), [
+      selection(
+        "item-0",
+        syntheticFeedWith({
+          cp: { value: 5.1 },
+          de: { value: 0 },
+        }),
+      ),
+    ]);
     const result = normalizeFormulationRequest(request);
     expect(result.ok).toBe(true);
     if (!result.ok) return;
@@ -134,13 +128,10 @@ describe("Phase 06 as-fed normalization", () => {
   });
 
   it("preserves repeated selections with distinct item ids", () => {
-    const request = assembleRequest(
-      realHorseResult(500),
-      [
-        selection("item-a", realClassifiedFeed("alfalfa_hay_early_bloom")),
-        selection("item-b", realClassifiedFeed("alfalfa_hay_early_bloom")),
-      ],
-    );
+    const request = assembleRequest(realHorseResult(500), [
+      selection("item-a", realClassifiedFeed("alfalfa_hay_early_bloom")),
+      selection("item-b", realClassifiedFeed("alfalfa_hay_early_bloom")),
+    ]);
     const result = normalizeFormulationRequest(request);
     expect(result.ok).toBe(true);
     if (!result.ok) return;
@@ -154,9 +145,9 @@ describe("Phase 06 as-fed normalization", () => {
     expect(
       result.normalized.deCoefficients.map((coefficient) => coefficient.value),
     ).toEqual([2.24, 2.24]);
-    expect(result.warnings.some((w) => w.code === "DUPLICATE_SOURCE_FEED_IDENTITY")).toBe(
-      true,
-    );
+    expect(
+      result.warnings.some((w) => w.code === "DUPLICATE_SOURCE_FEED_IDENTITY"),
+    ).toBe(true);
   });
 
   it("aligns feeds, CP coefficients, and DE coefficients by index/itemId", () => {

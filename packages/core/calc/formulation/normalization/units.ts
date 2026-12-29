@@ -47,10 +47,7 @@ const PARSED_SOURCE_UNITS: ReadonlyMap<"cp" | "de", Unit | null> = new Map([
   ["de", parseUnitSafe(FEED_UNITS.de)],
 ]);
 
-function expectCompatible(
-  unit: string,
-  nutrient: "cp" | "de",
-): Unit {
+function expectCompatible(unit: string, nutrient: "cp" | "de"): Unit {
   const parsed = parseUnitSafe(unit);
   const expected = PARSED_SOURCE_UNITS.get(nutrient);
   if (
@@ -88,9 +85,8 @@ export function cpToGPerKgAsFed(value: number, unit: string): number {
   }
   expectCompatible(unit, "cp");
   try {
-    return Quantity.of(value, unit)
-      .multiply(Quantity.of(1, "kg"))
-      .to("g").value;
+    return Quantity.of(value, unit).multiply(Quantity.of(1, "kg")).to("g")
+      .value;
   } catch {
     throw new NormalizationConversionError(
       "INCOMPATIBLE_UNIT_CONVERSION",
@@ -146,10 +142,12 @@ export function requireDmFraction(value: number, unit: string): number {
   if (!isDmFractionUsable(value, unit)) {
     throw new NormalizationConversionError(
       "INVALID_DRY_MATTER_FRACTION",
-      `Dry matter fraction must be a usable percent value in 0..100 for "%", received ${JSON.stringify({
-        value,
-        unit,
-      })}.`,
+      `Dry matter fraction must be a usable percent value in 0..100 for "%", received ${JSON.stringify(
+        {
+          value,
+          unit,
+        },
+      )}.`,
     );
   }
   return value / 100;

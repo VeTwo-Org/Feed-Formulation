@@ -44,23 +44,23 @@ User input → ValidatedFormulationBuilder (client)
 
 ## Files Changed
 
-| File | Action |
-|------|--------|
-| `package.json` | Added `@vetwo/feed-core: workspace:*` dependency |
-| `packages/core/package.json` | Added `./validation` subpath export |
-| `packages/core/tsup.config.ts` | Added `calc/validation/index.ts` entry |
-| `packages/core/calc/validation/index.ts` | Created re-export barrel |
-| `packages/core/dist/validation/index.d.ts` | Created type stub (pre-existing DTS build workaround) |
-| `packages/core/dist/animal-status/index.d.ts` | Created type stub |
-| `packages/core/dist/consumption/index.d.ts` | Created type stub |
-| `packages/core/dist/main.d.ts` | Created type stub |
-| `tsconfig.json` | Added `types: ["node"]` |
-| `lib/validation.ts` | Rewrote as client-safe adapter (no core imports) |
-| `app/actions/validation.ts` | Created server actions wrapping core validation |
-| `components/ValidatedFormulationBuilder.tsx` | Created validated Horse form component |
-| `components/SpeciesFormulationStartPage.tsx` | Conditionally uses ValidatedFormulationBuilder for Horse |
-| `AGENTS.md` | Added phase-05 doc references |
-| `ROADMAP.md` | Added Task 05 section |
+| File                                          | Action                                                   |
+| --------------------------------------------- | -------------------------------------------------------- |
+| `package.json`                                | Added `@vetwo/feed-core: workspace:*` dependency         |
+| `packages/core/package.json`                  | Added `./validation` subpath export                      |
+| `packages/core/tsup.config.ts`                | Added `calc/validation/index.ts` entry                   |
+| `packages/core/calc/validation/index.ts`      | Created re-export barrel                                 |
+| `packages/core/dist/validation/index.d.ts`    | Created type stub (pre-existing DTS build workaround)    |
+| `packages/core/dist/animal-status/index.d.ts` | Created type stub                                        |
+| `packages/core/dist/consumption/index.d.ts`   | Created type stub                                        |
+| `packages/core/dist/main.d.ts`                | Created type stub                                        |
+| `tsconfig.json`                               | Added `types: ["node"]`                                  |
+| `lib/validation.ts`                           | Rewrote as client-safe adapter (no core imports)         |
+| `app/actions/validation.ts`                   | Created server actions wrapping core validation          |
+| `components/ValidatedFormulationBuilder.tsx`  | Created validated Horse form component                   |
+| `components/SpeciesFormulationStartPage.tsx`  | Conditionally uses ValidatedFormulationBuilder for Horse |
+| `AGENTS.md`                                   | Added phase-05 doc references                            |
+| `ROADMAP.md`                                  | Added Task 05 section                                    |
 
 ## Tests
 
@@ -75,4 +75,4 @@ User input → ValidatedFormulationBuilder (client)
 - Core tsup DTS build fails due to pre-existing `calc/workflow/validator.ts:59` issue (documented in AGENTS.md). Worked around with `.d.ts` stubs.
 - 32 lint errors in `components/reui/data-grid/` and `components/examples/` (pre-existing, unrelated)
 - 12 typecheck errors in `scripts/data/` (pre-existing zod issues, documented)
-EOF
+  EOF

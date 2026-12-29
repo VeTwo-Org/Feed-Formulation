@@ -1,21 +1,17 @@
-"use client";
+'use client';
 
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useSyncExternalStore,
-} from "react";
-import { createPortal } from "react-dom";
-import { Moon, Sun } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { useCallback, useEffect, useRef } from 'react';
+import { useTheme } from 'next-themes';
+import { createPortal } from 'react-dom';
+import { Moon, Sun } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
-export type Theme = "light" | "dark";
+export type Theme = 'light' | 'dark';
 
 export interface ThemeTogglerProps {
-  direction?: "vertical" | "horizontal";
+  direction?: 'vertical' | 'horizontal';
   duration?: number;
   defaultTheme?: Theme;
   onThemeChange?: (theme: Theme) => void;
@@ -24,27 +20,27 @@ export interface ThemeTogglerProps {
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
-const EASING = "cubic-bezier(0.76, 0, 0.24, 1)";
+const EASING = 'cubic-bezier(0.76, 0, 0.24, 1)';
 
 function peekNextThemeBg(): string {
   const html = document.documentElement;
-  html.classList.toggle("dark");
+  html.classList.toggle('dark');
   const bg = getComputedStyle(document.body).backgroundColor;
-  html.classList.toggle("dark");
-  return bg || getComputedStyle(document.body).color || "currentColor";
+  html.classList.toggle('dark');
+  return bg || getComputedStyle(document.body).color || 'currentColor';
 }
 
 function subscribeToTheme(onStoreChange: () => void): () => void {
   const observer = new MutationObserver(onStoreChange);
   observer.observe(document.documentElement, {
     attributes: true,
-    attributeFilter: ["class"],
+    attributeFilter: ['class'],
   });
   return () => observer.disconnect();
 }
 
 function getThemeSnapshot(): Theme {
-  return document.documentElement.classList.contains("dark") ? "dark" : "light";
+  return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
 }
 
 const subscribeToMounted = () => () => {};
@@ -54,35 +50,24 @@ const getServerMountedSnapshot = () => false;
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export function ThemeToggler({
-  direction = "vertical",
+  direction = 'vertical',
   duration = 550,
-  defaultTheme = "light",
+  defaultTheme = 'light',
   onThemeChange,
   className,
 }: ThemeTogglerProps) {
-  const mounted = useSyncExternalStore(
-    subscribeToMounted,
-    getMountedSnapshot,
-    getServerMountedSnapshot
-  );
-  const getServerThemeSnapshot = useCallback((): Theme => defaultTheme, [
-    defaultTheme,
-  ]);
-  const theme = useSyncExternalStore(
-    subscribeToTheme,
-    getThemeSnapshot,
-    getServerThemeSnapshot
-  );
-  const isDark = theme === "dark";
+  const { resolvedTheme, setTheme: setNextTheme } = useTheme();
+  const mounted = typeof window !== 'undefined';
+  const isDark = resolvedTheme === 'dark';
   const curtainRef = useRef<HTMLDivElement>(null);
   const timersRef = useRef<number[]>([]);
   const transitionIdRef = useRef(0);
 
-  const isV = direction === "vertical";
-  const scale0 = isV ? "scaleY(0)" : "scaleX(0)";
-  const scale1 = isV ? "scaleY(1)" : "scaleX(1)";
-  const originIn = isV ? "top center" : "left center";
-  const originOut = isV ? "bottom center" : "right center";
+  const isV = direction === 'vertical';
+  const scale0 = isV ? 'scaleY(0)' : 'scaleX(0)';
+  const scale1 = isV ? 'scaleY(1)' : 'scaleX(1)';
+  const originIn = isV ? 'top center' : 'left center';
+  const originOut = isV ? 'bottom center' : 'right center';
 
   useEffect(
     () => () => {
@@ -99,10 +84,10 @@ export function ThemeToggler({
     timersRef.current = [];
 
     const transitionId = ++transitionIdRef.current;
-    const next: Theme = isDark ? "light" : "dark";
+    const next: Theme = isDark ? 'light' : 'dark';
     curtain.style.background = peekNextThemeBg();
 
-    curtain.style.transition = "none";
+    curtain.style.transition = 'none';
     curtain.style.transformOrigin = originIn;
     curtain.style.transform = scale0;
 
@@ -112,7 +97,7 @@ export function ThemeToggler({
 
     const switchTimer = window.setTimeout(() => {
       if (transitionIdRef.current !== transitionId) return;
-      document.documentElement.classList.toggle("dark", next === "dark");
+      setNextTheme(next);
       onThemeChange?.(next);
 
       curtain.style.transformOrigin = originOut;
@@ -124,12 +109,15 @@ export function ThemeToggler({
       });
     }, duration);
 
-    const resetTimer = window.setTimeout(() => {
-      if (transitionIdRef.current !== transitionId) return;
-      curtain.style.transition = "none";
-      curtain.style.transform = scale0;
-      curtain.style.transformOrigin = originIn;
-    }, duration * 2 + 100);
+    const resetTimer = window.setTimeout(
+      () => {
+        if (transitionIdRef.current !== transitionId) return;
+        curtain.style.transition = 'none';
+        curtain.style.transform = scale0;
+        curtain.style.transformOrigin = originIn;
+      },
+      duration * 2 + 100
+    );
 
     timersRef.current = [switchTimer, resetTimer];
   };
@@ -151,10 +139,10 @@ export function ThemeToggler({
         type="button"
         onClick={toggle}
         className={cn(
-          "w-9 h-9 bg-muted text-muted-foreground border border-border flex items-center justify-center rounded-full cursor-pointer outline-none hover:bg-muted/50 transition-colors",
+          'w-9 h-9 bg-muted text-muted-foreground border border-border flex items-center justify-center rounded-full cursor-pointer transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-2',
           className
         )}
-        aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+        aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
       >
         {isDark ? <Sun size={20} /> : <Moon size={20} />}
       </button>

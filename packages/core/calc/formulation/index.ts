@@ -381,3 +381,21 @@ export {
   buildFormulationPresentation,
   defaultPresentationFormat,
 } from "./presentation";
+
+// -----------------------------------------------------------------------------
+// Server-side web integration pipeline (Horse, feasibility-only)
+// -----------------------------------------------------------------------------
+
+export type {
+  FormulationPipelineInput,
+  FormulationPipelineResult,
+  FormulationPipelineStage,
+  FormulationPipelineSuccess,
+  FormulationPipelineFailure,
+} from "./formulationPipeline";
+
+export {
+  DEFAULT_SOLVER_TIME_LIMIT_SECONDS,
+  PRODUCTION_NUMERICAL_POLICY,
+  runFormulationPipeline,
+} from "./formulationPipeline";

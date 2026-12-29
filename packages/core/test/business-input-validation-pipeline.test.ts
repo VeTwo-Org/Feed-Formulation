@@ -9,7 +9,6 @@ import { describe, expect, it, vi, beforeEach } from "vitest";
 import {
   validateBusinessInput,
   validateAndCalculateDailyFeedIntake,
-  validateAndFormulate,
   type PipelineInput,
   type PipelineResult,
 } from "../calc/validation/business-input";
@@ -32,27 +31,7 @@ vi.mock("../calc/consumption/workflow", () => ({
   dailyFeedIntake: vi.fn(),
 }));
 
-vi.mock("../calc/main", () => ({
-  formulate: vi.fn(
-    async () =>
-      ({
-        rows: [],
-        feedAmounts: {},
-        minerals: {},
-        totals: { cp_kg: 0, de_mcal: 0, ca_g: 0, p_g: 0, dm_kg: 0 },
-        status: "Optimal",
-        meta: {
-          forageFraction: 0,
-          concentrateFraction: 0,
-          mineralFraction: 0,
-          warnings: [],
-        },
-      }) as any,
-  ),
-}));
-
 import { dailyFeedIntake } from "../calc/consumption/workflow";
-import { formulate } from "../calc/main";
 
 //==========================================================================================//
 //  Test helpers                                                                            //
@@ -569,90 +548,6 @@ describe("Guarded — validateAndCalculateDailyFeedIntake", () => {
       { species: "horse", status: ADULT_HIGH, weightKg: 500 },
       traceContext,
     );
-  });
-});
-
-//==========================================================================================//
-//  GUARDED — validateAndFormulate                                                          //
-//==========================================================================================//
-
-describe("Guarded — validateAndFormulate", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-  });
-
-  it("invalid pipeline → valid: false, formulate NOT called", async () => {
-    const result = await validateAndFormulate(
-      baseInput({ statusId: "nonexistent_status" }),
-      {
-        species: "horse",
-        feedDatabase: {},
-        roughages: [],
-        concentrates: [],
-        animal: {} as any,
-      },
-      { mode: "soft" },
-    );
-    isFail(result);
-    expect(formulate).not.toHaveBeenCalled();
-  });
-
-  it("missing ageInMonths → formulate NOT called", async () => {
-    const result = await validateAndFormulate(
-      baseInput({ parameters: {} }),
-      {
-        species: "horse",
-        feedDatabase: {},
-        roughages: [],
-        concentrates: [],
-        animal: {} as any,
-      },
-      { mode: "soft" },
-    );
-    isFail(result);
-    expect(formulate).not.toHaveBeenCalled();
-  });
-
-  it("valid pipeline → formulate called exactly once with pipeline species", async () => {
-    const mockResult = {
-      rows: [],
-      feedAmounts: {},
-      minerals: {},
-      totals: { cp_kg: 0, de_mcal: 0, ca_g: 0, p_g: 0, dm_kg: 0 },
-      status: "Optimal",
-      meta: {
-        forageFraction: 0,
-        concentrateFraction: 0,
-        mineralFraction: 0,
-        warnings: [],
-      },
-    } as any;
-    vi.mocked(formulate).mockResolvedValue(mockResult);
-
-    const formulationInput = {
-      species: "horse",
-      feedDatabase: {},
-      roughages: [{ name: ROUGHAGE_FEED }],
-      concentrates: [{ name: ENERGY_FEED }],
-      animal: {
-        totalIntakeKg: 10,
-        reqCP_kg: 1,
-        reqDE_mcal: 20,
-        reqCa_g: 20,
-        reqP_g: 10,
-      },
-    } as any;
-
-    const result = await validateAndFormulate(baseInput(), formulationInput, {
-      mode: "soft",
-    });
-    const ok = isOk(result);
-    expect(formulate).toHaveBeenCalledTimes(1);
-    expect(formulate).toHaveBeenCalledWith(
-      { ...formulationInput, species: "horse" },
-      { mode: "soft" },
-    );
-    expect(ok).toBe(mockResult);
   });
 });
 

@@ -13,11 +13,13 @@ Implemented `displayName` propagation through the generator, rebuilt all 7 feed-
 ### Generator Changes (`scripts/data/generator/`)
 
 **`merge.ts`**:
+
 - `FeedCatalogFeed` interface extended with `readonly displayName: string`
 - `buildDisplayNameLookup(model)` builds a Map from feed ID → displayName
 - `effectiveFeedCatalog()` returns feeds with `{ id, name, displayName }`
 
 **`validate.ts`**:
+
 - `displayName` validated only when `exportName === "feeds"`
 - Rules: non-empty string, no leading/trailing whitespace
 - Constraint entries not validated for `displayName` (scoped to feeds)
@@ -44,19 +46,20 @@ packages/feed-data-{species}/dist/index.js + index.d.ts
 
 ## Verification
 
-| Check | Result |
-|-------|--------|
-| `pnpm data:generate:all` | 7 packages, 169 files, 25 CSVs, 8 SQL scripts, SQLite |
-| `pnpm data:validate` | PASS (7 species) |
-| `pnpm data:check` | PASS (packages synchronized) |
-| `pnpm data:test` | 317/317 pass |
-| `pnpm --dir packages/core run check-types` | PASS |
-| `pnpm --dir packages/core run test` | 1038/1038 pass |
-| `pnpm --dir packages/core workflow:audit` | PASS (0/0/0) |
+| Check                                      | Result                                                |
+| ------------------------------------------ | ----------------------------------------------------- |
+| `pnpm data:generate:all`                   | 7 packages, 169 files, 25 CSVs, 8 SQL scripts, SQLite |
+| `pnpm data:validate`                       | PASS (7 species)                                      |
+| `pnpm data:check`                          | PASS (packages synchronized)                          |
+| `pnpm data:test`                           | 317/317 pass                                          |
+| `pnpm --dir packages/core run check-types` | PASS                                                  |
+| `pnpm --dir packages/core run test`        | 1038/1038 pass                                        |
+| `pnpm --dir packages/core workflow:audit`  | PASS (0/0/0)                                          |
 
 ## Test Coverage (`gen-display-names.test.ts`)
 
 12 tests covering:
+
 1. All 107 feeds have non-empty displayName
 2. Shared feeds (66) all have displayName
 3. Horse feeds (41) all have displayName

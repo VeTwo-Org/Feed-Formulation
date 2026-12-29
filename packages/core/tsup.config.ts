@@ -2,9 +2,6 @@ import { defineConfig } from "tsup";
 
 export default defineConfig({
   entry: [
-    "calc/main.ts",
-    "calc/forceDynamicFormulation.ts",
-    "calc/softDynamicFormulation.ts",
     "calc/requirements/index.ts",
     "calc/consumption/index.ts",
     "calc/workflow/index.ts",

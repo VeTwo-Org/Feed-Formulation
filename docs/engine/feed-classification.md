@@ -7,6 +7,7 @@ Reads authoritative horse feed data, preserves feed identity/provenance, and map
 ## Scope
 
 **In scope:**
+
 - Read horse feed records from `@vetwo/feed-data-horse` public exports (feeds record keyed by canonical snake_case feedId).
 - Classify each feed using its structured `type` field only — never from feed names.
 - Map CP (`cp`), DE (`de`), and DM (`dm`) source fields with original units and measurement bases preserved.
@@ -14,6 +15,7 @@ Reads authoritative horse feed data, preserves feed identity/provenance, and map
 - Guarantee input immutability; every input feed accounted for exactly once.
 
 **Non-goals (explicitly excluded from Phase 02):**
+
 - No unit conversion or DM-basis normalization.
 - No nutrient requirement calculation.
 - No LP coefficient construction or solver invocation.
@@ -46,31 +48,31 @@ classifyFeedCatalog(records) → ClassifiedFeedCatalogResult
 
 ## Classification states
 
-| Status | Meaning | Example feed |
-|---|---|---|
-| `known` | `type` field present and value recognized | alfalfa_hay_early_bloom → `"roughage"` |
-| `unknown` | `type` field present but value not recognized | synthetic `"byproduct"` |
-| `missing` | No `type` field on record | synthetic record without `type` |
+| Status        | Meaning                                                     | Example feed                                                      |
+| ------------- | ----------------------------------------------------------- | ----------------------------------------------------------------- |
+| `known`       | `type` field present and value recognized                   | alfalfa_hay_early_bloom → `"roughage"`                            |
+| `unknown`     | `type` field present but value not recognized               | synthetic `"byproduct"`                                           |
+| `missing`     | No `type` field on record                                   | synthetic record without `type`                                   |
 | `conflicting` | `type` is an array with multiple distinct recognized values | dicalcium_phosphate → `["mineral_phosphorus", "mineral_calcium"]` |
 
 ## Nutrient source statuses
 
-| Status | Meaning |
-|---|---|
-| `present` | Value is a finite, non-negative number |
-| `missing` | Field absent from record |
-| `invalid` | Value non-numeric, non-finite, or negative |
+| Status      | Meaning                                                           |
+| ----------- | ----------------------------------------------------------------- |
+| `present`   | Value is a finite, non-negative number                            |
+| `missing`   | Field absent from record                                          |
+| `invalid`   | Value non-numeric, non-finite, or negative                        |
 | `ambiguous` | Reserved for future multi-source selection (not used in Phase 02) |
 
 Zero values (e.g. `cp: 0`, `de: 0`, `dm: 0` for mineral feeds) are **present**, not missing or invalid.
 
 ## CP/DE/DM source mapping (verified)
 
-| Nutrient | Source field | Unit | Basis | Source |
-|---|---|---|---|---|
-| CP | `cp` | `%` | as-fed | `data/shared/units.json` feed.asFed.cp |
-| DE | `de` | `Mcal/kg` | as-fed | `data/shared/units.json` feed.asFed.de |
-| DM | `dm` | `%` | as-fed | `data/shared/units.json` feed.asFed.dm |
+| Nutrient | Source field | Unit      | Basis  | Source                                 |
+| -------- | ------------ | --------- | ------ | -------------------------------------- |
+| CP       | `cp`         | `%`       | as-fed | `data/shared/units.json` feed.asFed.cp |
+| DE       | `de`         | `Mcal/kg` | as-fed | `data/shared/units.json` feed.asFed.de |
+| DM       | `dm`         | `%`       | as-fed | `data/shared/units.json` feed.asFed.dm |
 
 All values read from `data/horse/feeds.json` via `@vetwo/feed-data-horse` exports.
 

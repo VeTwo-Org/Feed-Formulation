@@ -4,26 +4,13 @@
 //  and optional W5 runtime traces into a single validated content model.                   //
 //  Canonical home: @vetwo/feed-workflow-learning                                           //
 //==========================================================================================//
-import { ANIMAL_STATUS_WORKFLOW } from "../definitions/animal-status";
-import { HORSE_DFI_WORKFLOW } from "../definitions/horse-dfi";
-import { NUTRIENT_REQUIREMENTS_WORKFLOW } from "../definitions/nutrient-requirements";
-import type {
-  WorkflowDefinition,
-  WorkflowStep,
-  StepId,
-  WorkflowId,
-  FormulaId,
-} from "../schema";
-import type {
-  EducationalWorkflow,
-  EducationalStep,
-  ExplanationLevel,
-} from "../educational/schema";
-import {
-  getEducationalWorkflow,
-  listEducationalWorkflows,
-} from "../educational/index";
-import type { ExecutionTrace } from "@vetwo/feed-core/workflow";
+import { ANIMAL_STATUS_WORKFLOW } from '../definitions/animal-status';
+import { HORSE_DFI_WORKFLOW } from '../definitions/horse-dfi';
+import { NUTRIENT_REQUIREMENTS_WORKFLOW } from '../definitions/nutrient-requirements';
+import type { WorkflowDefinition, WorkflowStep, StepId, WorkflowId, FormulaId } from '../schema';
+import type { EducationalWorkflow, EducationalStep, ExplanationLevel } from '../educational/schema';
+import { getEducationalWorkflow, listEducationalWorkflows } from '../educational/index';
+import type { ExecutionTrace } from '@vetwo/feed-core/workflow';
 
 // -----------------------------------------------------------------------------
 // Publishing Model Types
@@ -75,7 +62,7 @@ export interface StepPresentation {
   inputOrigins: string[];
   logicalExplanation: string;
   dataSource?: {
-    category: "canonical" | "generated" | "runtime" | "derived";
+    category: 'canonical' | 'generated' | 'runtime' | 'derived';
     sourceName: string;
     sourcePath?: string;
     lookupKey?: string;
@@ -90,9 +77,9 @@ export interface StepPresentation {
   failureConditions: string[];
   commonMistakes?: string[];
   relationshipWithNextStep?: string;
-  completeness: "complete" | "incomplete";
+  completeness: 'complete' | 'incomplete';
   missingFields?: string[];
-  operationType: WorkflowStep["operationType"];
+  operationType: WorkflowStep['operationType'];
   successTransitions: StepId[];
   failureTransitions: StepId[];
 }
@@ -111,7 +98,7 @@ export interface WorkflowPresentation {
   glossary: Array<{ term: string; definition: string }>;
   relatedWorkflows: WorkflowId[];
   references: string[];
-  completeness: "complete" | "incomplete";
+  completeness: 'complete' | 'incomplete';
   missingFields?: string[];
   supportedSpecies?: string[];
   entryPoints: StepId[];
@@ -122,7 +109,7 @@ export interface TraceStepView {
   stepId: string;
   stepNumber: number;
   title: string;
-  status: "started" | "completed" | "failed" | "skipped" | "rejected";
+  status: 'started' | 'completed' | 'failed' | 'skipped' | 'rejected';
   events: Array<{
     type: string;
     category: string;
@@ -138,7 +125,7 @@ export interface TracePresentation {
   traceId: string;
   executionId: string;
   workflowId: WorkflowId;
-  status: "complete" | "partial" | "failed" | "interrupted";
+  status: 'complete' | 'partial' | 'failed' | 'interrupted';
   truncated: boolean;
   truncationDiagnostic?: string;
   steps: TraceStepView[];
@@ -147,7 +134,7 @@ export interface TracePresentation {
     actualValue: unknown;
     type: string;
     unit?: string;
-    category: "canonical" | "generated" | "runtime" | "derived";
+    category: 'canonical' | 'generated' | 'runtime' | 'derived';
     sourceName: string;
     field?: string;
   }>;
@@ -209,15 +196,8 @@ export interface PublishabilityCheck {
  * renderers. Web and PDF must not maintain independent copies of educational
  * facts.
  */
-export function buildPublishingModel(
-  options: BuildPublishingModelOptions,
-): PublishingModel {
-  const {
-    workflowId,
-    level = "overview",
-    trace,
-    includeTrace = false,
-  } = options;
+export function buildPublishingModel(options: BuildPublishingModelOptions): PublishingModel {
+  const { workflowId, level = 'overview', trace, includeTrace = false } = options;
 
   const workflowDef = getWorkflowDefinition(workflowId);
   const educational = getEducationalWorkflow(workflowId);
@@ -232,7 +212,7 @@ export function buildPublishingModel(
 
   if (!educational) {
     warnings.push(
-      `No educational metadata found for workflow ${workflowId}; publishing with canonical definition only.`,
+      `No educational metadata found for workflow ${workflowId}; publishing with canonical definition only.`
     );
   }
 
@@ -248,9 +228,9 @@ export function buildPublishingModel(
   missingFields.push(...integrity.missingFields);
 
   const publishable =
-    educational?.completeness === "complete" &&
+    educational?.completeness === 'complete' &&
     missingFields.length === 0 &&
-    workflowDef.status === "verified";
+    workflowDef.status === 'verified';
 
   // Build trace presentation if available and requested
   let tracePresentation: TracePresentation | undefined;
@@ -271,11 +251,11 @@ export function buildPublishingModel(
       overview: educational?.overview ?? workflowDef.description,
       diagramReference: educational?.diagramReference,
       steps,
-      summary: educational?.summary ?? "",
+      summary: educational?.summary ?? '',
       glossary: educational?.glossary ?? [],
       relatedWorkflows: workflowDef.relatedWorkflows as WorkflowId[],
       references: educational?.references ?? [],
-      completeness: educational?.completeness ?? "incomplete",
+      completeness: educational?.completeness ?? 'incomplete',
       missingFields: educational?.missingFields,
       supportedSpecies: workflowDef.supportedSpecies as string[],
       entryPoints: workflowDef.entryPoints as StepId[],
@@ -291,10 +271,7 @@ export function buildPublishingModel(
 }
 
 /** Build a step presentation from a canonical step and optional educational step. */
-function buildStepPresentation(
-  step: WorkflowStep,
-  eduStep?: EducationalStep,
-): StepPresentation {
+function buildStepPresentation(step: WorkflowStep, eduStep?: EducationalStep): StepPresentation {
   return {
     stepId: step.stepId as StepId,
     stepNumber: step.order,
@@ -350,7 +327,7 @@ function buildStepPresentation(
     failureConditions: eduStep?.failureConditions ?? [],
     commonMistakes: eduStep?.commonMistakes,
     relationshipWithNextStep: eduStep?.relationshipWithNextStep,
-    completeness: eduStep?.completeness ?? "incomplete",
+    completeness: eduStep?.completeness ?? 'incomplete',
     missingFields: eduStep?.missingFields,
     operationType: step.operationType,
     successTransitions: step.successTransitions as StepId[],
@@ -359,10 +336,7 @@ function buildStepPresentation(
 }
 
 /** Build a trace presentation from an ExecutionTrace. */
-function buildTracePresentation(
-  trace: ExecutionTrace,
-  workflowId: WorkflowId,
-): TracePresentation {
+function buildTracePresentation(trace: ExecutionTrace, workflowId: WorkflowId): TracePresentation {
   const stepsById = new Map<string, TraceStepView>();
 
   for (const event of trace.events) {
@@ -370,11 +344,9 @@ function buildTracePresentation(
     if (!stepsById.has(event.stepId)) {
       stepsById.set(event.stepId, {
         stepId: event.stepId,
-        stepNumber: parseInt(event.stepId.split("-").pop() ?? "0", 10) || 0,
+        stepNumber: parseInt(event.stepId.split('-').pop() ?? '0', 10) || 0,
         title: String(event.data.title ?? event.type),
-        status:
-          (event.status as TracePresentation["steps"][number]["status"]) ??
-          "completed",
+        status: (event.status as TracePresentation['steps'][number]['status']) ?? 'completed',
         events: [],
         inputs: [],
         outputs: [],
@@ -388,28 +360,28 @@ function buildTracePresentation(
       timestamp: event.timestamp,
       data: event.data,
     });
-    if (event.type === "error.occurred" && event.error) {
+    if (event.type === 'error.occurred' && event.error) {
       step.errors.push({
         code: event.error.code,
-        message: event.error.message ?? "",
+        message: event.error.message ?? '',
         stepId: event.stepId!,
       });
     }
-    if (event.category === "input") {
+    if (event.category === 'input') {
       step.inputs.push(
         ...(event.values ?? []).map((v) => ({
           name: String(v.valueId),
           value: v.actualValue,
           source: v.provenance.sourceName,
-        })),
+        }))
       );
     }
-    if (event.category === "output") {
+    if (event.category === 'output') {
       step.outputs.push(
         ...(event.values ?? []).map((v) => ({
           name: String(v.valueId),
           value: v.actualValue,
-        })),
+        }))
       );
     }
   }
@@ -418,15 +390,10 @@ function buildTracePresentation(
     traceId: trace.traceId,
     executionId: trace.executionId,
     workflowId,
-    status:
-      trace.status === "invalid"
-        ? "partial"
-        : (trace.status as TracePresentation["status"]),
+    status: trace.status === 'invalid' ? 'partial' : (trace.status as TracePresentation['status']),
     truncated: trace.truncated,
     truncationDiagnostic: trace.truncationDiagnostic,
-    steps: Array.from(stepsById.values()).sort(
-      (a, b) => a.stepNumber - b.stepNumber,
-    ),
+    steps: Array.from(stepsById.values()).sort((a, b) => a.stepNumber - b.stepNumber),
     values: trace.values.map((v) => ({
       valueId: v.valueId,
       actualValue: v.actualValue,
@@ -444,7 +411,7 @@ function buildTracePresentation(
     })),
     instrumentationErrors: trace.instrumentationErrors.map((e) => ({
       code: e.code,
-      message: e.message ?? "",
+      message: e.message ?? '',
       category: e.category,
     })),
     isActualExecution: true,
@@ -455,14 +422,14 @@ function buildTracePresentation(
 function checkPublishingIntegrity(
   workflowDef: WorkflowDefinition,
   educational: EducationalWorkflow | undefined,
-  steps: StepPresentation[],
+  steps: StepPresentation[]
 ): PublishabilityCheck {
   const warnings: string[] = [];
   const missingFields: string[] = [];
 
   if (!educational) {
     warnings.push(
-      `Workflow ${workflowDef.workflowId} has no educational metadata; some sections will be empty.`,
+      `Workflow ${workflowDef.workflowId} has no educational metadata; some sections will be empty.`
     );
     return { publishable: false, warnings, missingFields };
   }
@@ -480,9 +447,7 @@ function checkPublishingIntegrity(
   // Every educational step must reference a canonical step
   for (const sid of eduStepIds) {
     if (!canonicalStepIds.has(sid)) {
-      warnings.push(
-        `Educational step ${sid} has no canonical definition counterpart`,
-      );
+      warnings.push(`Educational step ${sid} has no canonical definition counterpart`);
     }
   }
 
@@ -491,19 +456,19 @@ function checkPublishingIntegrity(
     const eduStep = educational.steps.find((s) => s.stepId === step.stepId);
     if (eduStep && eduStep.stepNumber !== step.stepNumber) {
       warnings.push(
-        `Step ${step.stepId} order mismatch: canonical=${step.stepNumber}, educational=${eduStep.stepNumber}`,
+        `Step ${step.stepId} order mismatch: canonical=${step.stepNumber}, educational=${eduStep.stepNumber}`
       );
     }
   }
 
   // Formula integrity: formulas in educational metadata must reference declared formula IDs
   const canonicalFormulaIds = new Set(
-    workflowDef.steps.flatMap((s) => s.formulas.map((f) => f.formulaId)),
+    workflowDef.steps.flatMap((s) => s.formulas.map((f) => f.formulaId))
   );
   for (const step of steps) {
     if (step.formula && !canonicalFormulaIds.has(step.formula.formulaId)) {
       warnings.push(
-        `Formula ${step.formula.formulaId} in step ${step.stepId} is not declared in canonical definition`,
+        `Formula ${step.formula.formulaId} in step ${step.stepId} is not declared in canonical definition`
       );
     }
   }
@@ -515,18 +480,14 @@ function checkPublishingIntegrity(
 function computeSourceHash(
   workflowDef: WorkflowDefinition,
   educational: EducationalWorkflow | undefined,
-  trace?: ExecutionTrace,
+  trace?: ExecutionTrace
 ): string {
   const parts = [
     workflowDef.workflowId,
-    workflowDef.version ?? "1.0.0",
-    JSON.stringify(
-      workflowDef.steps.map((s) => ({ stepId: s.stepId, order: s.order })),
-    ),
-    educational
-      ? JSON.stringify(educational.steps.map((s) => s.stepId))
-      : "no-edu",
-    trace ? `trace:${trace.traceId}:${trace.executionId}` : "no-trace",
+    workflowDef.version ?? '1.0.0',
+    JSON.stringify(workflowDef.steps.map((s) => ({ stepId: s.stepId, order: s.order }))),
+    educational ? JSON.stringify(educational.steps.map((s) => s.stepId)) : 'no-edu',
+    trace ? `trace:${trace.traceId}:${trace.executionId}` : 'no-trace',
   ];
   // Simple deterministic hash (not cryptographic)
   let hash = 0;
@@ -554,10 +515,7 @@ function loadWorkflowDefinitions(): Map<string, WorkflowDefinition> {
   const map = new Map<string, WorkflowDefinition>();
   map.set(ANIMAL_STATUS_WORKFLOW.workflowId, ANIMAL_STATUS_WORKFLOW);
   map.set(HORSE_DFI_WORKFLOW.workflowId, HORSE_DFI_WORKFLOW);
-  map.set(
-    NUTRIENT_REQUIREMENTS_WORKFLOW.workflowId,
-    NUTRIENT_REQUIREMENTS_WORKFLOW,
-  );
+  map.set(NUTRIENT_REQUIREMENTS_WORKFLOW.workflowId, NUTRIENT_REQUIREMENTS_WORKFLOW);
 
   workflowDefinitionsCache = map;
   return map;
@@ -576,9 +534,7 @@ function loadEducationalWorkflows(): Map<string, EducationalWorkflow> {
   return map;
 }
 
-function getWorkflowDefinition(
-  workflowId: WorkflowId,
-): WorkflowDefinition | undefined {
+function getWorkflowDefinition(workflowId: WorkflowId): WorkflowDefinition | undefined {
   return loadWorkflowDefinitions().get(workflowId);
 }
 
@@ -607,13 +563,13 @@ export function validatePublishingModel(model: PublishingModel): {
   const { workflow } = model;
 
   if (!workflow.workflowId) {
-    errors.push("Publishing model missing workflowId");
+    errors.push('Publishing model missing workflowId');
   }
   if (!workflow.title) {
-    errors.push("Publishing model missing workflow title");
+    errors.push('Publishing model missing workflow title');
   }
   if (workflow.steps.length === 0) {
-    errors.push("Publishing model has no steps");
+    errors.push('Publishing model has no steps');
   }
 
   // Step IDs must be unique
@@ -637,12 +593,10 @@ export function validatePublishingModel(model: PublishingModel): {
   for (const step of workflow.steps) {
     if (step.formula) {
       for (const inputValue of step.formula.inputValues) {
-        const symbolDefined = step.formula.symbols.some(
-          (s) => s.name === inputValue.symbol,
-        );
+        const symbolDefined = step.formula.symbols.some((s) => s.name === inputValue.symbol);
         if (!symbolDefined) {
           warnings.push(
-            `Formula input value for symbol "${inputValue.symbol}" has no symbol definition in step ${step.stepId}`,
+            `Formula input value for symbol "${inputValue.symbol}" has no symbol definition in step ${step.stepId}`
           );
         }
       }
@@ -652,14 +606,8 @@ export function validatePublishingModel(model: PublishingModel): {
   // Trace data classification check
   if (model.trace) {
     for (const value of model.trace.values) {
-      if (
-        !["canonical", "generated", "runtime", "derived"].includes(
-          value.category,
-        )
-      ) {
-        errors.push(
-          `Invalid provenance category "${value.category}" for value ${value.valueId}`,
-        );
+      if (!['canonical', 'generated', 'runtime', 'derived'].includes(value.category)) {
+        errors.push(`Invalid provenance category "${value.category}" for value ${value.valueId}`);
       }
     }
     // Synthetic examples must not be mixed into actual trace data

@@ -5,17 +5,17 @@
 //  Consumes the publishing model (src/publishing). PDF library deps: pdf-lib, fontkit.     //
 //==========================================================================================//
 
-import { PDFDocument, PDFFont, rgb } from "pdf-lib";
-import fontkit from "@pdf-lib/fontkit";
-import fs from "fs";
-import path from "path";
-import { fileURLToPath } from "url";
+import { PDFDocument, PDFFont, rgb } from 'pdf-lib';
+import fontkit from '@pdf-lib/fontkit';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import {
   buildPublishingModel,
   listPublishableWorkflows,
   type PublishingModel,
-} from "../publishing/publishing-model";
-import type { WorkflowId } from "../schema";
+} from '../publishing/publishing-model';
+import type { WorkflowId } from '../schema';
 
 // -----------------------------------------------------------------------------
 // Page dimensions (US Letter)
@@ -39,30 +39,25 @@ type PdfFonts = {
 
 const fontsByDoc = new WeakMap<PDFDocument, Promise<PdfFonts>>();
 
-const DEFAULT_FONT_DIR = "/usr/share/fonts/truetype/noto";
+const DEFAULT_FONT_DIR = '/usr/share/fonts/truetype/noto';
 
-async function getFonts(
-  doc: PDFDocument,
-  fontDir = DEFAULT_FONT_DIR,
-): Promise<PdfFonts> {
+async function getFonts(doc: PDFDocument, fontDir = DEFAULT_FONT_DIR): Promise<PdfFonts> {
   const cached = fontsByDoc.get(doc);
   if (cached) return cached;
   const promise = (async () => {
     const regular = await doc.embedFont(
-      fs.readFileSync(path.join(fontDir, "NotoSans-Regular.ttf")),
-      { subset: true },
+      fs.readFileSync(path.join(fontDir, 'NotoSans-Regular.ttf')),
+      { subset: true }
     );
-    const bold = await doc.embedFont(
-      fs.readFileSync(path.join(fontDir, "NotoSans-Bold.ttf")),
-      { subset: true },
-    );
-    const italic = await doc.embedFont(
-      fs.readFileSync(path.join(fontDir, "NotoSans-Italic.ttf")),
-      { subset: true },
-    );
+    const bold = await doc.embedFont(fs.readFileSync(path.join(fontDir, 'NotoSans-Bold.ttf')), {
+      subset: true,
+    });
+    const italic = await doc.embedFont(fs.readFileSync(path.join(fontDir, 'NotoSans-Italic.ttf')), {
+      subset: true,
+    });
     const boldItalic = await doc.embedFont(
-      fs.readFileSync(path.join(fontDir, "NotoSans-BoldItalic.ttf")),
-      { subset: true },
+      fs.readFileSync(path.join(fontDir, 'NotoSans-BoldItalic.ttf')),
+      { subset: true }
     );
     return { regular, bold, italic, boldItalic };
   })();
@@ -74,15 +69,10 @@ async function getFonts(
 // Text helpers
 // -----------------------------------------------------------------------------
 
-function wrapText(
-  text: string,
-  font: PDFFont,
-  fontSize: number,
-  maxWidth: number,
-): string[] {
+function wrapText(text: string, font: PDFFont, fontSize: number, maxWidth: number): string[] {
   const words = text.split(/\s+/);
   const lines: string[] = [];
-  let currentLine = "";
+  let currentLine = '';
 
   for (const word of words) {
     const testLine = currentLine ? `${currentLine} ${word}` : word;
@@ -98,18 +88,10 @@ function wrapText(
   return lines;
 }
 
-function truncateToWidth(
-  text: string,
-  font: PDFFont,
-  fontSize: number,
-  maxWidth: number,
-): string {
+function truncateToWidth(text: string, font: PDFFont, fontSize: number, maxWidth: number): string {
   if (font.widthOfTextAtSize(text, fontSize) <= maxWidth) return text;
   let truncated = text;
-  while (
-    truncated.length > 0 &&
-    font.widthOfTextAtSize(`${truncated}…`, fontSize) > maxWidth
-  ) {
+  while (truncated.length > 0 && font.widthOfTextAtSize(`${truncated}…`, fontSize) > maxWidth) {
     truncated = truncated.slice(0, -1);
   }
   return `${truncated}…`;
@@ -172,7 +154,7 @@ function drawHeading({
 
 export interface GeneratePdfOptions {
   workflowId: WorkflowId;
-  level?: "overview" | "standard" | "deep-dive";
+  level?: 'overview' | 'standard' | 'deep-dive';
   outputPath: string;
   includeTrace?: boolean;
   /** Font directory containing NotoSans-{Regular,Bold,Italic,BoldItalic}.ttf. */
@@ -202,7 +184,7 @@ interface SectionPages {
 async function computeSectionPages(
   model: PublishingModel,
   includeTrace: boolean,
-  fontDir: string,
+  fontDir: string
 ): Promise<SectionPages> {
   const scratch = await PDFDocument.create();
   scratch.registerFontkit(fontkit);
@@ -256,7 +238,7 @@ async function drawTableOfContentsPlaceholder(
   _doc: PDFDocument,
   _model: PublishingModel,
   _bold: PDFFont,
-  _regular: PDFFont,
+  _regular: PDFFont
 ): Promise<void> {
   _doc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
 }
@@ -269,7 +251,7 @@ async function drawTableOfContentsPlaceholder(
 export async function generatePdf(options: GeneratePdfOptions): Promise<void> {
   const {
     workflowId,
-    level = "overview",
+    level = 'overview',
     outputPath,
     includeTrace = false,
     fontDir = DEFAULT_FONT_DIR,
@@ -293,14 +275,7 @@ export async function generatePdf(options: GeneratePdfOptions): Promise<void> {
 
   // Table of contents (accurate page numbers)
   const tocPage = doc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
-  await drawTableOfContents(
-    tocPage,
-    model,
-    sectionPages,
-    includeTrace,
-    bold,
-    regular,
-  );
+  await drawTableOfContents(tocPage, model, sectionPages, includeTrace, bold, regular);
 
   // Content pages
   await drawIntroductionPage(doc, model, regular, bold);
@@ -323,11 +298,9 @@ export async function generatePdf(options: GeneratePdfOptions): Promise<void> {
   // from the publishing model's sourceHash so repeated builds produce stable
   // document headers regardless of wall-clock time. Base-14 fonts cannot
   // encode Unicode; Noto Sans is embedded via fontkit (see fonts section).
-  const sourceHashHex = String(model.sourceHash).split(":").pop() ?? "0";
+  const sourceHashHex = String(model.sourceHash).split(':').pop() ?? '0';
   const sourceHashInt = parseInt(sourceHashHex, 16) | 0;
-  const deterministicDate = new Date(
-    1767225600000 + (sourceHashInt % (365 * 24 * 60 * 60 * 1000)),
-  ); // anchored 2026-01-01 plus a sourceHash-derived offset (<1 year)
+  const deterministicDate = new Date(1767225600000 + (sourceHashInt % (365 * 24 * 60 * 60 * 1000))); // anchored 2026-01-01 plus a sourceHash-derived offset (<1 year)
   doc.setCreationDate(deterministicDate);
   doc.setModificationDate(deterministicDate);
 
@@ -346,7 +319,7 @@ async function drawCoverPage(
   model: PublishingModel,
   regular: PDFFont,
   bold: PDFFont,
-  italic: PDFFont,
+  italic: PDFFont
 ): Promise<void> {
   const page = doc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
   const { workflow } = model;
@@ -387,7 +360,7 @@ async function drawCoverPage(
   y -= 40;
   y = drawHeading({
     page,
-    text: "Feed Formulation — Workflow Learning Series",
+    text: 'Feed Formulation — Workflow Learning Series',
     x: MARGIN,
     y,
     font: bold,
@@ -450,12 +423,12 @@ async function drawTableOfContents(
   sectionPages: SectionPages,
   includeTrace: boolean,
   bold: PDFFont,
-  regular: PDFFont,
+  regular: PDFFont
 ): Promise<void> {
   let y = PAGE_HEIGHT - MARGIN;
   y = drawHeading({
     page,
-    text: "Contents",
+    text: 'Contents',
     x: MARGIN,
     y,
     font: bold,
@@ -463,27 +436,27 @@ async function drawTableOfContents(
   });
 
   const entries: Array<{ label: string; page: number }> = [
-    { label: "Introduction", page: sectionPages.introduction },
-    { label: "Workflow Diagram", page: sectionPages.diagram },
-    { label: "Step-by-Step Explanation", page: sectionPages.steps },
+    { label: 'Introduction', page: sectionPages.introduction },
+    { label: 'Workflow Diagram', page: sectionPages.diagram },
+    { label: 'Step-by-Step Explanation', page: sectionPages.steps },
   ];
 
   // Only list the formulas section when the workflow actually has formulas.
   if (model.workflow.steps.some((s) => s.formula)) {
     entries.push({
-      label: "Formulas & Calculations",
+      label: 'Formulas & Calculations',
       page: sectionPages.formulas,
     });
   }
 
   entries.push(
-    { label: "Data Sources & Provenance", page: sectionPages.dataSources },
-    { label: "Summary", page: sectionPages.summary },
-    { label: "Glossary", page: sectionPages.glossary },
-    { label: "References", page: sectionPages.references },
+    { label: 'Data Sources & Provenance', page: sectionPages.dataSources },
+    { label: 'Summary', page: sectionPages.summary },
+    { label: 'Glossary', page: sectionPages.glossary },
+    { label: 'References', page: sectionPages.references }
   );
   if (model.trace && includeTrace) {
-    entries.push({ label: "Runtime Trace", page: sectionPages.trace });
+    entries.push({ label: 'Runtime Trace', page: sectionPages.trace });
   }
 
   y -= 30;
@@ -507,7 +480,7 @@ async function drawIntroductionPage(
   doc: PDFDocument,
   model: PublishingModel,
   regular: PDFFont,
-  bold: PDFFont,
+  bold: PDFFont
 ): Promise<void> {
   const page = doc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
   const { workflow } = model;
@@ -515,7 +488,7 @@ async function drawIntroductionPage(
 
   y = drawHeading({
     page,
-    text: "Introduction",
+    text: 'Introduction',
     x: MARGIN,
     y,
     font: bold,
@@ -537,7 +510,7 @@ async function drawIntroductionPage(
   y -= 20;
   y = drawHeading({
     page,
-    text: "Learning Objectives",
+    text: 'Learning Objectives',
     x: MARGIN,
     y,
     font: bold,
@@ -556,7 +529,7 @@ async function drawIntroductionPage(
     y -= 10;
     y = drawHeading({
       page,
-      text: "Prerequisites",
+      text: 'Prerequisites',
       x: MARGIN,
       y,
       font: bold,
@@ -585,19 +558,16 @@ async function drawDiagramPage(
   doc: PDFDocument,
   model: PublishingModel,
   regular: PDFFont,
-  bold: PDFFont,
+  bold: PDFFont
 ): Promise<void> {
   if (!model.workflow.diagramReference) return;
 
   const page = doc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
-  const diagramPath = path.resolve(
-    process.cwd(),
-    model.workflow.diagramReference,
-  );
+  const diagramPath = path.resolve(process.cwd(), model.workflow.diagramReference);
 
   let image;
   try {
-    const pngBuffer = fs.readFileSync(diagramPath.replace(/\.svg$/, ".png"));
+    const pngBuffer = fs.readFileSync(diagramPath.replace(/\.svg$/, '.png'));
     image = await doc.embedPng(pngBuffer);
   } catch {
     try {
@@ -641,14 +611,14 @@ async function drawStepsPages(
   model: PublishingModel,
   regular: PDFFont,
   bold: PDFFont,
-  italic: PDFFont,
+  italic: PDFFont
 ): Promise<void> {
   let page = doc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
   let y = PAGE_HEIGHT - MARGIN;
 
   y = drawHeading({
     page,
-    text: "Step-by-Step Explanation",
+    text: 'Step-by-Step Explanation',
     x: MARGIN,
     y,
     font: bold,
@@ -706,7 +676,7 @@ async function drawStepsPages(
     if (step.inputs.length > 0) {
       y = drawHeading({
         page,
-        text: "Inputs",
+        text: 'Inputs',
         x: MARGIN,
         y,
         font: bold,
@@ -736,19 +706,16 @@ async function drawStepsPages(
 }
 
 function estimateStepHeight(
-  step: NonNullable<PublishingModel["workflow"]["steps"][number]>,
+  step: NonNullable<PublishingModel['workflow']['steps'][number]>,
   regular: PDFFont,
   _bold: PDFFont,
-  _italic: PDFFont,
+  _italic: PDFFont
 ): number {
   let h = 20 + 16; // heading + gap
   h += wrapText(step.purpose, regular, 11, CONTENT_WIDTH).length * 11 * 1.5;
   h += 10;
   if (step.logicalExplanation) {
-    h +=
-      wrapText(step.logicalExplanation, regular, 10.5, CONTENT_WIDTH).length *
-      10.5 *
-      1.5;
+    h += wrapText(step.logicalExplanation, regular, 10.5, CONTENT_WIDTH).length * 10.5 * 1.5;
     h += 10;
   }
   if (step.inputs.length > 0) {
@@ -767,7 +734,7 @@ async function drawFormulasPages(
   model: PublishingModel,
   regular: PDFFont,
   bold: PDFFont,
-  italic: PDFFont,
+  italic: PDFFont
 ): Promise<void> {
   const stepsWithFormulas = model.workflow.steps.filter((s) => s.formula);
   if (stepsWithFormulas.length === 0) return;
@@ -777,7 +744,7 @@ async function drawFormulasPages(
 
   y = drawHeading({
     page,
-    text: "Formulas & Calculations",
+    text: 'Formulas & Calculations',
     x: MARGIN,
     y,
     font: bold,
@@ -828,7 +795,7 @@ async function drawFormulasPages(
 
     // Substitution (may contain newlines for multi-line results)
     const subLines = formula.substitution
-      .split("\n")
+      .split('\n')
       .flatMap((l) => wrapText(l, regular, 10, CONTENT_WIDTH));
     for (const line of subLines) {
       page.drawText(line, { x: MARGIN, y, size: 10, font: regular });
@@ -837,7 +804,7 @@ async function drawFormulasPages(
     y -= 6;
 
     // Symbols table
-    page.drawText("Symbols:", { x: MARGIN, y, size: 10, font: bold });
+    page.drawText('Symbols:', { x: MARGIN, y, size: 10, font: bold });
     y -= 14;
     for (const sym of formula.symbols) {
       page.drawText(`  ${sym.name}`, { x: MARGIN, y, size: 10, font: regular });
@@ -847,7 +814,7 @@ async function drawFormulasPages(
         size: 10,
         font: regular,
       });
-      page.drawText(`  ${sym.unit ?? ""}`, {
+      page.drawText(`  ${sym.unit ?? ''}`, {
         x: MARGIN + 330,
         y,
         size: 10,
@@ -858,7 +825,7 @@ async function drawFormulasPages(
     y -= 6;
 
     // Input values table
-    page.drawText("Input values:", { x: MARGIN, y, size: 10, font: bold });
+    page.drawText('Input values:', { x: MARGIN, y, size: 10, font: bold });
     y -= 14;
     for (const iv of formula.inputValues) {
       page.drawText(`  ${iv.symbol}`, {
@@ -885,7 +852,7 @@ async function drawFormulasPages(
 
     // Intermediate results
     if (formula.intermediateResults.length > 0) {
-      page.drawText("Intermediate results:", {
+      page.drawText('Intermediate results:', {
         x: MARGIN,
         y,
         size: 10,
@@ -905,7 +872,7 @@ async function drawFormulasPages(
           size: 10,
           font: regular,
         });
-        page.drawText(`  = ${ir.result}${ir.unit ? ` ${ir.unit}` : ""}`, {
+        page.drawText(`  = ${ir.result}${ir.unit ? ` ${ir.unit}` : ''}`, {
           x: MARGIN + 330,
           y,
           size: 10,
@@ -918,7 +885,7 @@ async function drawFormulasPages(
 
     y = drawParagraph({
       page,
-      text: `Result: ${formula.finalResult}${formula.finalUnit ? ` ${formula.finalUnit}` : ""}`,
+      text: `Result: ${formula.finalResult}${formula.finalUnit ? ` ${formula.finalUnit}` : ''}`,
       x: MARGIN,
       y,
       font: regular,
@@ -953,11 +920,9 @@ async function drawFormulasPages(
 }
 
 function estimateFormulaHeight(
-  formula: NonNullable<
-    NonNullable<PublishingModel["workflow"]["steps"][number]["formula"]>
-  >,
+  formula: NonNullable<NonNullable<PublishingModel['workflow']['steps'][number]['formula']>>,
   regular: PDFFont,
-  _bold: PDFFont,
+  _bold: PDFFont
 ): number {
   const bodySize = 10;
   const lineH = bodySize * 1.4;
@@ -965,16 +930,12 @@ function estimateFormulaHeight(
   h += wrapText(formula.purpose, regular, 10, CONTENT_WIDTH).length * lineH; // purpose
   h += 6;
   h +=
-    wrapText(
-      `General formula: ${formula.expression}`,
-      regular,
-      bodySize,
-      CONTENT_WIDTH,
-    ).length * lineH;
+    wrapText(`General formula: ${formula.expression}`, regular, bodySize, CONTENT_WIDTH).length *
+    lineH;
   h += 4;
   // substitution may contain newlines; wrap each line
   const subLines = formula.substitution
-    .split("\n")
+    .split('\n')
     .flatMap((l) => wrapText(l, regular, bodySize, CONTENT_WIDTH));
   h += subLines.length * lineH;
   h += 6;
@@ -989,10 +950,10 @@ function estimateFormulaHeight(
   h += 6;
   h +=
     wrapText(
-      `Result: ${formula.finalResult}${formula.finalUnit ? ` ${formula.finalUnit}` : ""}`,
+      `Result: ${formula.finalResult}${formula.finalUnit ? ` ${formula.finalUnit}` : ''}`,
       regular,
       bodySize,
-      CONTENT_WIDTH,
+      CONTENT_WIDTH
     ).length * lineH;
   h += 6;
   if (formula.ranges && formula.ranges.length > 0) {
@@ -1001,12 +962,8 @@ function estimateFormulaHeight(
   }
   if (formula.interpretation) {
     h +=
-      wrapText(
-        `Interpretation: ${formula.interpretation}`,
-        regular,
-        bodySize,
-        CONTENT_WIDTH,
-      ).length * lineH;
+      wrapText(`Interpretation: ${formula.interpretation}`, regular, bodySize, CONTENT_WIDTH)
+        .length * lineH;
   }
   h += 16; // block gap
   return h;
@@ -1020,7 +977,7 @@ async function drawDataSourcesPages(
   doc: PDFDocument,
   model: PublishingModel,
   regular: PDFFont,
-  bold: PDFFont,
+  bold: PDFFont
 ): Promise<void> {
   const stepsWithSources = model.workflow.steps.filter((s) => s.dataSource);
   if (stepsWithSources.length === 0) return;
@@ -1030,7 +987,7 @@ async function drawDataSourcesPages(
 
   y = drawHeading({
     page,
-    text: "Data Sources & Provenance",
+    text: 'Data Sources & Provenance',
     x: MARGIN,
     y,
     font: bold,
@@ -1057,8 +1014,8 @@ async function drawDataSourcesPages(
     y -= 10;
 
     page.drawText(
-      `Category: ${source.category} ${source.lookupKey ? `• Lookup: ${source.lookupKey}` : ""}`,
-      { x: MARGIN, y, size: 9, font: regular },
+      `Category: ${source.category} ${source.lookupKey ? `• Lookup: ${source.lookupKey}` : ''}`,
+      { x: MARGIN, y, size: 9, font: regular }
     );
     y -= 14;
 
@@ -1077,14 +1034,14 @@ async function drawSummaryPage(
   doc: PDFDocument,
   model: PublishingModel,
   regular: PDFFont,
-  bold: PDFFont,
+  bold: PDFFont
 ): Promise<void> {
   const page = doc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
   let y = PAGE_HEIGHT - MARGIN;
 
   y = drawHeading({
     page,
-    text: "Summary",
+    text: 'Summary',
     x: MARGIN,
     y,
     font: bold,
@@ -1111,7 +1068,7 @@ async function drawGlossaryPage(
   doc: PDFDocument,
   model: PublishingModel,
   regular: PDFFont,
-  bold: PDFFont,
+  bold: PDFFont
 ): Promise<void> {
   if (model.workflow.glossary.length === 0) return;
 
@@ -1120,7 +1077,7 @@ async function drawGlossaryPage(
 
   y = drawHeading({
     page,
-    text: "Glossary",
+    text: 'Glossary',
     x: MARGIN,
     y,
     font: bold,
@@ -1150,7 +1107,7 @@ async function drawReferencesPage(
   doc: PDFDocument,
   model: PublishingModel,
   regular: PDFFont,
-  bold: PDFFont,
+  bold: PDFFont
 ): Promise<void> {
   if (model.workflow.references.length === 0) return;
 
@@ -1159,7 +1116,7 @@ async function drawReferencesPage(
 
   y = drawHeading({
     page,
-    text: "References",
+    text: 'References',
     x: MARGIN,
     y,
     font: bold,
@@ -1180,16 +1137,16 @@ async function drawReferencesPage(
 
 async function drawTracePage(
   doc: PDFDocument,
-  trace: NonNullable<PublishingModel["trace"]>,
+  trace: NonNullable<PublishingModel['trace']>,
   regular: PDFFont,
-  bold: PDFFont,
+  bold: PDFFont
 ): Promise<void> {
   const page = doc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
   let y = PAGE_HEIGHT - MARGIN;
 
   y = drawHeading({
     page,
-    text: "Actual Execution Trace",
+    text: 'Actual Execution Trace',
     x: MARGIN,
     y,
     font: bold,
@@ -1256,14 +1213,14 @@ async function drawBackMatterPage(
   model: PublishingModel,
   regular: PDFFont,
   bold: PDFFont,
-  italic: PDFFont,
+  italic: PDFFont
 ): Promise<void> {
   const page = doc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
   let y = PAGE_HEIGHT - MARGIN;
 
   y = drawHeading({
     page,
-    text: "Publication Information",
+    text: 'Publication Information',
     x: MARGIN,
     y,
     font: bold,
@@ -1289,10 +1246,12 @@ async function drawBackMatterPage(
     size: 11,
     font: regular,
   });
-  page.drawText(
-    `Source: Canonical W2 workflow definition + W4 educational metadata`,
-    { x: MARGIN, y: y - 45, size: 10, font: regular },
-  );
+  page.drawText(`Source: Canonical W2 workflow definition + W4 educational metadata`, {
+    x: MARGIN,
+    y: y - 45,
+    size: 10,
+    font: regular,
+  });
   page.drawText(`Diagrams: W3 Educational Design System`, {
     x: MARGIN,
     y: y - 60,
@@ -1314,26 +1273,20 @@ async function drawBackMatterPage(
 async function main(): Promise<void> {
   const args = process.argv.slice(2);
   const workflowId = args[0] as WorkflowId | undefined;
-  const level =
-    (args[1] as "overview" | "standard" | "deep-dive") ?? "overview";
-  const outputDir = args[2] ?? "docs/pdf";
-  const includeTrace = args.includes("--trace");
+  const level = (args[1] as 'overview' | 'standard' | 'deep-dive') ?? 'overview';
+  const outputDir = args[2] ?? 'docs/pdf';
+  const includeTrace = args.includes('--trace');
   const fontDir = process.env.FEED_FLOWFONT_DIR ?? DEFAULT_FONT_DIR;
 
   if (!workflowId) {
-    console.error(
-      "Usage: tsx pdf-generator.ts <workflowId|all> [level] [outputDir] [--trace]",
-    );
+    console.error('Usage: tsx pdf-generator.ts <workflowId|all> [level] [outputDir] [--trace]');
     process.exit(1);
   }
 
-  if (workflowId === "all") {
+  if (workflowId === 'all') {
     const publishable = listPublishableWorkflows();
     for (const wf of publishable) {
-      const outputPath = path.join(
-        outputDir,
-        `${wf}-${level}${includeTrace ? "-trace" : ""}.pdf`,
-      );
+      const outputPath = path.join(outputDir, `${wf}-${level}${includeTrace ? '-trace' : ''}.pdf`);
       await generatePdf({
         workflowId: wf,
         level,
@@ -1354,7 +1307,7 @@ async function main(): Promise<void> {
 
   const outputPath = path.join(
     outputDir,
-    `${workflowId}-${level}${includeTrace ? "-trace" : ""}.pdf`,
+    `${workflowId}-${level}${includeTrace ? '-trace' : ''}.pdf`
   );
   await generatePdf({
     workflowId,
@@ -1367,7 +1320,7 @@ async function main(): Promise<void> {
 }
 
 const isDirectRun =
-  typeof process !== "undefined" &&
+  typeof process !== 'undefined' &&
   process.argv[1] !== undefined &&
   fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
 

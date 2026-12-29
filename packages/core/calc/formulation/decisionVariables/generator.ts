@@ -41,11 +41,19 @@ export function generateDecisionVariables(
 ): DecisionVariableGenerationResult {
   const entries: FormulationErrorEntry[] = [];
 
-  if (!coefficientResult || typeof coefficientResult !== "object" || coefficientResult.ok !== true) {
+  if (
+    !coefficientResult ||
+    typeof coefficientResult !== "object" ||
+    coefficientResult.ok !== true
+  ) {
     entries.push(
-      fatalError("INVALID_REQUEST_STRUCTURE", "Decision variable generation requires a successful coefficient-generation result.", {
-        fieldPath: "coefficientResult",
-      }),
+      fatalError(
+        "INVALID_REQUEST_STRUCTURE",
+        "Decision variable generation requires a successful coefficient-generation result.",
+        {
+          fieldPath: "coefficientResult",
+        },
+      ),
     );
     return failure(entries, null, null);
   }
@@ -56,7 +64,10 @@ export function generateDecisionVariables(
       fatalError(
         "NORMALIZATION_BASIS_CONFLICT",
         `Decision variable generation requires canonical basis "kgAsFedPerDay", received ${JSON.stringify(quantityBasis)}.`,
-        { fieldPath: "coefficientResult.quantityBasis", source: { value: quantityBasis } },
+        {
+          fieldPath: "coefficientResult.quantityBasis",
+          source: { value: quantityBasis },
+        },
       ),
     );
     return failure(entries, null, null);
@@ -66,9 +77,13 @@ export function generateDecisionVariables(
 
   if (!Array.isArray(feeds) || feeds.length === 0) {
     entries.push(
-      fatalError("EMPTY_FEED_LIST", "Decision variable generation requires at least one selected feed.", {
-        fieldPath: "coefficientResult.feeds",
-      }),
+      fatalError(
+        "EMPTY_FEED_LIST",
+        "Decision variable generation requires at least one selected feed.",
+        {
+          fieldPath: "coefficientResult.feeds",
+        },
+      ),
     );
     return failure(entries, "kgAsFedPerDay", null);
   }
@@ -81,7 +96,10 @@ export function generateDecisionVariables(
         fatalError(
           "DUPLICATE_SELECTED_ITEM_ID",
           `Duplicate selected item id "${feed.selectedItemId}" in the coefficient set.`,
-          { fieldPath: "coefficientResult.feeds", source: { value: feed.selectedItemId } },
+          {
+            fieldPath: "coefficientResult.feeds",
+            source: { value: feed.selectedItemId },
+          },
         ),
       );
     }
@@ -105,17 +123,28 @@ export function generateDecisionVariables(
     const selectedItemId = feed.selectedItemId;
     if (typeof selectedItemId !== "string" || selectedItemId.trim() === "") {
       entries.push(
-        fatalError("INVALID_SELECTED_ITEM_ID", "Selected item id is missing or invalid.", {
-          fieldPath: "coefficientResult.feeds.selectedItemId",
-        }),
+        fatalError(
+          "INVALID_SELECTED_ITEM_ID",
+          "Selected item id is missing or invalid.",
+          {
+            fieldPath: "coefficientResult.feeds.selectedItemId",
+          },
+        ),
       );
       continue;
     }
-    if (typeof feed.sourceFeedId !== "string" || feed.sourceFeedId.trim() === "") {
+    if (
+      typeof feed.sourceFeedId !== "string" ||
+      feed.sourceFeedId.trim() === ""
+    ) {
       entries.push(
-        fatalError("INVALID_SOURCE_FEED_IDENTITY", "Source feed id is missing or invalid.", {
-          fieldPath: "coefficientResult.feeds.sourceFeedId",
-        }),
+        fatalError(
+          "INVALID_SOURCE_FEED_IDENTITY",
+          "Source feed id is missing or invalid.",
+          {
+            fieldPath: "coefficientResult.feeds.sourceFeedId",
+          },
+        ),
       );
       continue;
     }
@@ -123,7 +152,12 @@ export function generateDecisionVariables(
     // Validate coefficient units/basis.
     const cp = feed.cp;
     const de = feed.de;
-    if (!cp || cp.coefficientUnit !== "g/kg" || cp.basis !== "asFed" || cp.denominatorUnit !== "kg") {
+    if (
+      !cp ||
+      cp.coefficientUnit !== "g/kg" ||
+      cp.basis !== "asFed" ||
+      cp.denominatorUnit !== "kg"
+    ) {
       entries.push(
         fatalError(
           "INCOMPATIBLE_UNIT_CONVERSION",
@@ -133,7 +167,12 @@ export function generateDecisionVariables(
       );
       continue;
     }
-    if (!de || de.coefficientUnit !== "Mcal/kg" || de.basis !== "asFed" || de.denominatorUnit !== "kg") {
+    if (
+      !de ||
+      de.coefficientUnit !== "Mcal/kg" ||
+      de.basis !== "asFed" ||
+      de.denominatorUnit !== "kg"
+    ) {
       entries.push(
         fatalError(
           "INCOMPATIBLE_UNIT_CONVERSION",
@@ -150,7 +189,10 @@ export function generateDecisionVariables(
         fatalError(
           "DUPLICATE_SELECTED_ITEM_ID",
           `Logical variable id collision for "${variableId}".`,
-          { fieldPath: "coefficientResult.feeds", source: { value: variableId } },
+          {
+            fieldPath: "coefficientResult.feeds",
+            source: { value: variableId },
+          },
         ),
       );
       continue;

@@ -9,7 +9,7 @@
 // Explanation depth levels
 // -----------------------------------------------------------------------------
 
-export type ExplanationLevel = "overview" | "standard" | "deep-dive";
+export type ExplanationLevel = 'overview' | 'standard' | 'deep-dive';
 
 // -----------------------------------------------------------------------------
 // Input explanation
@@ -30,12 +30,12 @@ export interface EducationalInput {
   required: boolean;
   /** Origin of the input value. */
   source:
-    | "user"
-    | "previous-step"
-    | "canonical-data"
-    | "generated-data"
-    | "runtime-data"
-    | "derived-data";
+    | 'user'
+    | 'previous-step'
+    | 'canonical-data'
+    | 'generated-data'
+    | 'runtime-data'
+    | 'derived-data';
   /** Validation constraints on the input. */
   validation?: string;
   /** How the input is used in this step's operation. */
@@ -110,7 +110,7 @@ export interface EducationalFormula {
 
 export interface EducationalDataSource {
   /** Provenance category. */
-  category: "canonical" | "generated" | "runtime" | "derived";
+  category: 'canonical' | 'generated' | 'runtime' | 'derived';
   /** Human-readable source name. */
   sourceName: string;
   /** File path or resource reference when known. */
@@ -171,7 +171,7 @@ export interface EducationalStep {
   /** How this step's output feeds into the next step. */
   relationshipWithNextStep?: string;
   /** Whether the explanation is complete or missing information. */
-  completeness: "complete" | "incomplete";
+  completeness: 'complete' | 'incomplete';
   /** Fields that are missing when completeness is "incomplete". */
   missingFields?: string[];
 }
@@ -208,7 +208,7 @@ export interface EducationalWorkflow {
   /** References for further reading. */
   references: string[];
   /** Whether the workflow explanation is complete. */
-  completeness: "complete" | "incomplete";
+  completeness: 'complete' | 'incomplete';
   /** Fields missing when completeness is "incomplete". */
   missingFields?: string[];
 }
@@ -221,7 +221,7 @@ export interface GenerationResult {
   workflowId: string;
   level: ExplanationLevel;
   document: string;
-  completeness: "complete" | "incomplete";
+  completeness: 'complete' | 'incomplete';
   missingFields: string[];
   warnings: string[];
 }

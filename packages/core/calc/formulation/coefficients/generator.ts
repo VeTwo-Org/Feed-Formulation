@@ -3,7 +3,11 @@
 //  Solver-independent per-feed CP/DE coefficients on the Phase 06 as-fed basis.             //
 //==========================================================================================//
 
-import { fatalError, warningError, type FormulationErrorEntry } from "../errors";
+import {
+  fatalError,
+  warningError,
+  type FormulationErrorEntry,
+} from "../errors";
 import { collectDiagnostics } from "../validation/diagnostics";
 import type { NormalizedFormulationInput } from "../types";
 import {
@@ -66,27 +70,50 @@ export function generateNutrientCoefficients(
       fatalError(
         "NORMALIZATION_BASIS_CONFLICT",
         `Coefficient generation requires the canonical as-fed basis "kgAsFedPerDay", received ${JSON.stringify(normalized.quantityBasis)}.`,
-        { fieldPath: "normalized.quantityBasis", source: { value: normalized.quantityBasis } },
+        {
+          fieldPath: "normalized.quantityBasis",
+          source: { value: normalized.quantityBasis },
+        },
       ),
     );
     return failure(entries, null, null);
   }
 
   interface SelectedFeed {
-  readonly itemId: string;
-  readonly feedId: string;
-  readonly displayName?: string;
-}
+    readonly itemId: string;
+    readonly feedId: string;
+    readonly displayName?: string;
+  }
 
-const feeds = (Array.isArray(normalized.feeds) ? normalized.feeds : []) as SelectedFeed[];
-const cpCoefficients = (Array.isArray(normalized.cpCoefficients) ? normalized.cpCoefficients : []) as ReadonlyArray<{ value: unknown; unit: unknown; basis: unknown; traceability: unknown }>;
-const deCoefficients = (Array.isArray(normalized.deCoefficients) ? normalized.deCoefficients : []) as ReadonlyArray<{ value: unknown; unit: unknown; basis: unknown; traceability: unknown }>;
+  const feeds = (
+    Array.isArray(normalized.feeds) ? normalized.feeds : []
+  ) as SelectedFeed[];
+  const cpCoefficients = (
+    Array.isArray(normalized.cpCoefficients) ? normalized.cpCoefficients : []
+  ) as ReadonlyArray<{
+    value: unknown;
+    unit: unknown;
+    basis: unknown;
+    traceability: unknown;
+  }>;
+  const deCoefficients = (
+    Array.isArray(normalized.deCoefficients) ? normalized.deCoefficients : []
+  ) as ReadonlyArray<{
+    value: unknown;
+    unit: unknown;
+    basis: unknown;
+    traceability: unknown;
+  }>;
 
   if (feeds.length === 0) {
     entries.push(
-      fatalError("EMPTY_FEED_LIST", "Coefficient generation requires at least one selected feed.", {
-        fieldPath: "normalized.feeds",
-      }),
+      fatalError(
+        "EMPTY_FEED_LIST",
+        "Coefficient generation requires at least one selected feed.",
+        {
+          fieldPath: "normalized.feeds",
+        },
+      ),
     );
     return failure(entries, "kgAsFedPerDay", null);
   }
@@ -109,7 +136,10 @@ const deCoefficients = (Array.isArray(normalized.deCoefficients) ? normalized.de
     return failure(entries, "kgAsFedPerDay", null);
   }
 
-  if (cpCoefficients.length !== feeds.length || deCoefficients.length !== feeds.length) {
+  if (
+    cpCoefficients.length !== feeds.length ||
+    deCoefficients.length !== feeds.length
+  ) {
     entries.push(
       fatalError(
         "INCONSISTENT_REQUEST_COMPLETENESS",
@@ -127,19 +157,31 @@ const deCoefficients = (Array.isArray(normalized.deCoefficients) ? normalized.de
     const cp = cpCoefficients[index]!;
     const de = deCoefficients[index]!;
 
-    if (!isPlainObject(feed) || typeof feed.itemId !== "string" || feed.itemId.trim() === "") {
+    if (
+      !isPlainObject(feed) ||
+      typeof feed.itemId !== "string" ||
+      feed.itemId.trim() === ""
+    ) {
       entries.push(
-        fatalError("INVALID_SELECTED_ITEM_ID", `Selected item id at index ${index} is missing or invalid.`, {
-          fieldPath: `normalized.feeds[${index}].itemId`,
-        }),
+        fatalError(
+          "INVALID_SELECTED_ITEM_ID",
+          `Selected item id at index ${index} is missing or invalid.`,
+          {
+            fieldPath: `normalized.feeds[${index}].itemId`,
+          },
+        ),
       );
       continue;
     }
     if (typeof feed.feedId !== "string" || feed.feedId.trim() === "") {
       entries.push(
-        fatalError("INVALID_SOURCE_FEED_IDENTITY", `Source feed id at index ${index} is missing or invalid.`, {
-          fieldPath: `normalized.feeds[${index}].feedId`,
-        }),
+        fatalError(
+          "INVALID_SOURCE_FEED_IDENTITY",
+          `Source feed id at index ${index} is missing or invalid.`,
+          {
+            fieldPath: `normalized.feeds[${index}].feedId`,
+          },
+        ),
       );
       continue;
     }
@@ -148,7 +190,11 @@ const deCoefficients = (Array.isArray(normalized.deCoefficients) ? normalized.de
     const cpValue = (cp as { value?: unknown }).value;
     const cpUnit = (cp as { unit?: unknown }).unit;
     const cpBasis = (cp as { basis?: unknown }).basis;
-    if (typeof cpValue !== "number" || !Number.isFinite(cpValue) || cpValue < 0) {
+    if (
+      typeof cpValue !== "number" ||
+      !Number.isFinite(cpValue) ||
+      cpValue < 0
+    ) {
       entries.push(
         fatalError(
           "INVALID_FEED_NUTRIENT_ANALYSIS",
@@ -192,7 +238,11 @@ const deCoefficients = (Array.isArray(normalized.deCoefficients) ? normalized.de
     const deValue = (de as { value?: unknown }).value;
     const deUnit = (de as { unit?: unknown }).unit;
     const deBasis = (de as { basis?: unknown }).basis;
-    if (typeof deValue !== "number" || !Number.isFinite(deValue) || deValue < 0) {
+    if (
+      typeof deValue !== "number" ||
+      !Number.isFinite(deValue) ||
+      deValue < 0
+    ) {
       entries.push(
         fatalError(
           "INVALID_FEED_NUTRIENT_ANALYSIS",

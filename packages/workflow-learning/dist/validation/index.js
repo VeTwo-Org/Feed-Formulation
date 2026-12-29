@@ -1,48 +1,39 @@
 // src/schema.ts
-import { z } from "zod";
-var WorkflowIdSchema = z.string().min(1, "Workflow ID must be a non-empty string.").regex(
-  /^[A-Z][A-Z0-9_]*$/,
-  "Workflow ID must be uppercase alphanumeric with underscores (e.g. ANIMAL_STATUS)."
-);
-var StepIdSchema = z.string().min(1, "Step ID must be a non-empty string.").regex(
-  /^[A-Z][A-Z0-9_]*-\d{2}$/,
-  "Step ID must match WORKFLOW_ID-NN format (e.g. ANIMAL_STATUS-01)."
-);
-var FormulaIdSchema = z.string().min(1, "Formula ID must be a non-empty string.").regex(
-  /^[A-Z][A-Z0-9_]*(-FORMULA-\d{2})?$/,
-  "Formula ID must match WORKFLOW_ID or WORKFLOW_ID-FORMULA-NN format."
-);
+import { z } from 'zod';
+var WorkflowIdSchema = z
+  .string()
+  .min(1, 'Workflow ID must be a non-empty string.')
+  .regex(
+    /^[A-Z][A-Z0-9_]*$/,
+    'Workflow ID must be uppercase alphanumeric with underscores (e.g. ANIMAL_STATUS).'
+  );
+var StepIdSchema = z
+  .string()
+  .min(1, 'Step ID must be a non-empty string.')
+  .regex(
+    /^[A-Z][A-Z0-9_]*-\d{2}$/,
+    'Step ID must match WORKFLOW_ID-NN format (e.g. ANIMAL_STATUS-01).'
+  );
+var FormulaIdSchema = z
+  .string()
+  .min(1, 'Formula ID must be a non-empty string.')
+  .regex(
+    /^[A-Z][A-Z0-9_]*(-FORMULA-\d{2})?$/,
+    'Formula ID must match WORKFLOW_ID or WORKFLOW_ID-FORMULA-NN format.'
+  );
 var InputIdSchema = z.string().min(1).max(64);
 var OutputIdSchema = z.string().min(1).max(64);
-var ProvenanceCategorySchema = z.enum([
-  "canonical",
-  "generated",
-  "runtime",
-  "derived"
-]);
+var ProvenanceCategorySchema = z.enum(['canonical', 'generated', 'runtime', 'derived']);
 var OperationTypeSchema = z.enum([
-  "validation",
-  "lookup",
-  "calculation",
-  "orchestration",
-  "transformation",
-  "error"
+  'validation',
+  'lookup',
+  'calculation',
+  'orchestration',
+  'transformation',
+  'error',
 ]);
-var WorkflowStatusSchema = z.enum([
-  "draft",
-  "incomplete",
-  "verified",
-  "deprecated"
-]);
-var SpeciesIdSchema = z.enum([
-  "horse",
-  "dairy",
-  "beef",
-  "goat",
-  "sheep",
-  "rabbit",
-  "poultry"
-]);
+var WorkflowStatusSchema = z.enum(['draft', 'incomplete', 'verified', 'deprecated']);
+var SpeciesIdSchema = z.enum(['horse', 'dairy', 'beef', 'goat', 'sheep', 'rabbit', 'poultry']);
 var DataProvenanceSchema = z.object({
   /** Provenance category: canonical, generated, runtime, or derived. */
   category: ProvenanceCategorySchema,
@@ -65,13 +56,13 @@ var DataProvenanceSchema = z.object({
   /** Unit of the data value. */
   unit: z.string().optional(),
   /** Description of the data source and its role. */
-  description: z.string().min(1)
+  description: z.string().min(1),
 });
 var FormulaVariableSchema = z.object({
   name: z.string().min(1),
   unit: z.string().optional(),
   description: z.string().min(1),
-  source: z.string().optional()
+  source: z.string().optional(),
   // origin of the variable value
 });
 var FormulaConversionSchema = z.object({
@@ -79,7 +70,7 @@ var FormulaConversionSchema = z.object({
   toUnit: z.string().min(1),
   operation: z.string().min(1),
   // e.g. "toBaseFactor 0.01", "divide by weight"
-  description: z.string().min(1)
+  description: z.string().min(1),
 });
 var FormulaMetadataSchema = z.object({
   formulaId: FormulaIdSchema,
@@ -95,7 +86,7 @@ var FormulaMetadataSchema = z.object({
   conversions: z.array(FormulaConversionSchema).default([]),
   precision: z.number().int().nonnegative().optional(),
   roundingPolicy: z.string().optional(),
-  explanation: z.string().optional()
+  explanation: z.string().optional(),
 });
 var StepInputSchema = z.object({
   inputId: InputIdSchema,
@@ -107,7 +98,7 @@ var StepInputSchema = z.object({
   required: z.boolean().default(true),
   /** Origin of the input (e.g. "caller", "previous-step", "resolved-status"). */
   source: z.string().min(1),
-  validation: z.string().optional()
+  validation: z.string().optional(),
 });
 var StepOutputSchema = z.object({
   outputId: OutputIdSchema,
@@ -118,7 +109,7 @@ var StepOutputSchema = z.object({
   /** Origin of the output (e.g. "computed", "looked-up", "passed-through"). */
   origin: z.string().min(1),
   /** Consumer step ID or next-step reference when known. */
-  consumerStepId: StepIdSchema.optional()
+  consumerStepId: StepIdSchema.optional(),
 });
 var ImplementationReferenceSchema = z.object({
   /** Package name (e.g. "@vetwo/feed-core"). */
@@ -132,7 +123,7 @@ var ImplementationReferenceSchema = z.object({
   /** Specific method when the export is a class. */
   methodName: z.string().optional(),
   /** Whether the reference has been statically verified against the repository. */
-  verified: z.boolean().default(false)
+  verified: z.boolean().default(false),
 });
 var WorkflowStepSchema = z.object({
   stepId: StepIdSchema,
@@ -160,7 +151,7 @@ var WorkflowStepSchema = z.object({
   /** Related step IDs (non-sequential relationships). */
   relatedSteps: z.array(StepIdSchema).default([]),
   /** Educational explanation for documentation generators. */
-  educationalExplanation: z.string().optional()
+  educationalExplanation: z.string().optional(),
 });
 var WorkflowDefinitionSchema = z.object({
   workflowId: WorkflowIdSchema,
@@ -168,13 +159,13 @@ var WorkflowDefinitionSchema = z.object({
   description: z.string().min(1),
   /** Domain or category (e.g. "animal-status", "nutrient-requirements", "consumption"). */
   domain: z.string().min(1),
-  version: z.string().min(1).default("1.0.0"),
+  version: z.string().min(1).default('1.0.0'),
   /** Species this workflow supports. Empty array means species-agnostic. */
   supportedSpecies: z.array(SpeciesIdSchema).default([]),
   /** Completeness status of this definition. */
-  status: WorkflowStatusSchema.default("draft"),
+  status: WorkflowStatusSchema.default('draft'),
   /** Ordered steps of the workflow. */
-  steps: z.array(WorkflowStepSchema).min(1, "Workflow must have at least one step."),
+  steps: z.array(WorkflowStepSchema).min(1, 'Workflow must have at least one step.'),
   /** Entry point step IDs. */
   entryPoints: z.array(StepIdSchema).default([]),
   /** Terminal/exit step IDs. */
@@ -182,11 +173,13 @@ var WorkflowDefinitionSchema = z.object({
   /** Related workflow IDs. */
   relatedWorkflows: z.array(WorkflowIdSchema).default([]),
   /** Documentation metadata. */
-  documentationMetadata: z.object({
-    phase: z.string().optional(),
-    reportPath: z.string().optional(),
-    lastReviewed: z.string().optional()
-  }).optional()
+  documentationMetadata: z
+    .object({
+      phase: z.string().optional(),
+      reportPath: z.string().optional(),
+      lastReviewed: z.string().optional(),
+    })
+    .optional(),
 });
 var ValidationErrorSchema = z.object({
   code: z.string().min(1),
@@ -194,12 +187,12 @@ var ValidationErrorSchema = z.object({
   stepId: z.string().optional(),
   field: z.string().optional(),
   message: z.string().min(1),
-  severity: z.enum(["error", "warning"]).default("error"),
-  context: z.record(z.string(), z.unknown()).optional()
+  severity: z.enum(['error', 'warning']).default('error'),
+  context: z.record(z.string(), z.unknown()).optional(),
 });
 var ValidationResultSchema = z.object({
   valid: z.boolean(),
-  errors: z.array(ValidationErrorSchema)
+  errors: z.array(ValidationErrorSchema),
 });
 function validateWorkflowDefinition(unknownValue) {
   const result = WorkflowDefinitionSchema.safeParse(unknownValue);
@@ -207,11 +200,11 @@ function validateWorkflowDefinition(unknownValue) {
     return {
       valid: false,
       errors: result.error.issues.map((issue) => ({
-        code: "SCHEMA_VALIDATION_ERROR",
-        field: issue.path.join(".") || void 0,
+        code: 'SCHEMA_VALIDATION_ERROR',
+        field: issue.path.join('.') || void 0,
         message: issue.message,
-        severity: "error"
-      }))
+        severity: 'error',
+      })),
     };
   }
   return { valid: true, errors: [] };
@@ -220,39 +213,39 @@ function validateWorkflowDefinition(unknownValue) {
 // src/validation/validator.ts
 var ValidationErrorCodeConst = {
   // Structural
-  DUPLICATE_WORKFLOW_ID: "DUPLICATE_WORKFLOW_ID",
-  DUPLICATE_STEP_ID: "DUPLICATE_STEP_ID",
-  INVALID_STEP_ID_FORMAT: "INVALID_STEP_ID_FORMAT",
-  INVALID_WORKFLOW_ID_FORMAT: "INVALID_WORKFLOW_ID_FORMAT",
-  INVALID_FORMULA_ID_FORMAT: "INVALID_FORMULA_ID_FORMAT",
+  DUPLICATE_WORKFLOW_ID: 'DUPLICATE_WORKFLOW_ID',
+  DUPLICATE_STEP_ID: 'DUPLICATE_STEP_ID',
+  INVALID_STEP_ID_FORMAT: 'INVALID_STEP_ID_FORMAT',
+  INVALID_WORKFLOW_ID_FORMAT: 'INVALID_WORKFLOW_ID_FORMAT',
+  INVALID_FORMULA_ID_FORMAT: 'INVALID_FORMULA_ID_FORMAT',
   // Semantic — step order / references
-  STEP_ORDER_GAP: "STEP_ORDER_GAP",
-  STEP_ORDER_DUPLICATE: "STEP_ORDER_DUPLICATE",
-  MISSING_ENTRY_POINT: "MISSING_ENTRY_POINT",
-  MISSING_EXIT_POINT: "MISSING_EXIT_POINT",
-  INVALID_SUCCESS_TRANSITION: "INVALID_SUCCESS_TRANSITION",
-  INVALID_FAILURE_TRANSITION: "INVALID_FAILURE_TRANSITION",
-  INVALID_CONSUMER_STEP: "INVALID_CONSUMER_STEP",
-  INVALID_RELATED_STEP: "INVALID_RELATED_STEP",
-  UNREACHABLE_STEP: "UNREACHABLE_STEP",
-  CYCLE_DETECTED: "CYCLE_DETECTED",
+  STEP_ORDER_GAP: 'STEP_ORDER_GAP',
+  STEP_ORDER_DUPLICATE: 'STEP_ORDER_DUPLICATE',
+  MISSING_ENTRY_POINT: 'MISSING_ENTRY_POINT',
+  MISSING_EXIT_POINT: 'MISSING_EXIT_POINT',
+  INVALID_SUCCESS_TRANSITION: 'INVALID_SUCCESS_TRANSITION',
+  INVALID_FAILURE_TRANSITION: 'INVALID_FAILURE_TRANSITION',
+  INVALID_CONSUMER_STEP: 'INVALID_CONSUMER_STEP',
+  INVALID_RELATED_STEP: 'INVALID_RELATED_STEP',
+  UNREACHABLE_STEP: 'UNREACHABLE_STEP',
+  CYCLE_DETECTED: 'CYCLE_DETECTED',
   // Semantic — inputs / outputs / formulas
-  DUPLICATE_INPUT_ID: "DUPLICATE_INPUT_ID",
-  DUPLICATE_OUTPUT_ID: "DUPLICATE_OUTPUT_ID",
-  UNREFERENCED_INPUT: "UNREFERENCED_INPUT",
-  UNREFERENCED_OUTPUT: "UNREFERENCED_OUTPUT",
-  DUPLICATE_FORMULA_ID: "DUPLICATE_FORMULA_ID",
-  FORMULA_INPUT_NOT_DECLARED: "FORMULA_INPUT_NOT_DECLARED",
-  FORMULA_OUTPUT_NOT_DECLARED: "FORMULA_OUTPUT_NOT_DECLARED",
+  DUPLICATE_INPUT_ID: 'DUPLICATE_INPUT_ID',
+  DUPLICATE_OUTPUT_ID: 'DUPLICATE_OUTPUT_ID',
+  UNREFERENCED_INPUT: 'UNREFERENCED_INPUT',
+  UNREFERENCED_OUTPUT: 'UNREFERENCED_OUTPUT',
+  DUPLICATE_FORMULA_ID: 'DUPLICATE_FORMULA_ID',
+  FORMULA_INPUT_NOT_DECLARED: 'FORMULA_INPUT_NOT_DECLARED',
+  FORMULA_OUTPUT_NOT_DECLARED: 'FORMULA_OUTPUT_NOT_DECLARED',
   // Semantic — data provenance
-  INVALID_PROVENANCE_CATEGORY: "INVALID_PROVENANCE_CATEGORY",
-  MISSING_PROVENANCE_DESCRIPTION: "MISSING_PROVENANCE_DESCRIPTION",
+  INVALID_PROVENANCE_CATEGORY: 'INVALID_PROVENANCE_CATEGORY',
+  MISSING_PROVENANCE_DESCRIPTION: 'MISSING_PROVENANCE_DESCRIPTION',
   // Semantic — species
-  INVALID_SPECIES: "INVALID_SPECIES",
+  INVALID_SPECIES: 'INVALID_SPECIES',
   // Semantic — status
-  INVALID_WORKFLOW_STATUS: "INVALID_WORKFLOW_STATUS",
+  INVALID_WORKFLOW_STATUS: 'INVALID_WORKFLOW_STATUS',
   // Schema
-  SCHEMA_VALIDATION_ERROR: "SCHEMA_VALIDATION_ERROR"
+  SCHEMA_VALIDATION_ERROR: 'SCHEMA_VALIDATION_ERROR',
 };
 function error(code, params) {
   return {
@@ -261,8 +254,8 @@ function error(code, params) {
     stepId: params.stepId,
     field: params.field,
     message: params.message,
-    severity: params.severity ?? "error",
-    context: params.context
+    severity: params.severity ?? 'error',
+    context: params.context,
   };
 }
 function validateWorkflow(definition) {
@@ -271,36 +264,32 @@ function validateWorkflow(definition) {
   const structural = validateWorkflowDefinition(definition);
   for (const e of structural.errors) {
     errors.push(
-      error("SCHEMA_VALIDATION_ERROR", {
+      error('SCHEMA_VALIDATION_ERROR', {
         workflowId,
         field: e.field,
         message: e.message,
-        severity: e.severity
+        severity: e.severity,
       })
     );
   }
   const stepIds = definition.steps.map((s) => s.stepId);
-  const duplicateStepIds = stepIds.filter(
-    (id, index) => stepIds.indexOf(id) !== index
-  );
+  const duplicateStepIds = stepIds.filter((id, index) => stepIds.indexOf(id) !== index);
   for (const dupId of new Set(duplicateStepIds)) {
     errors.push(
-      error("DUPLICATE_STEP_ID", {
+      error('DUPLICATE_STEP_ID', {
         workflowId,
         stepId: dupId,
-        message: `Step ID "${dupId}" is declared more than once.`
+        message: `Step ID "${dupId}" is declared more than once.`,
       })
     );
   }
   const orders = definition.steps.map((s) => s.order);
-  const duplicateOrders = orders.filter(
-    (o, index) => orders.indexOf(o) !== index
-  );
+  const duplicateOrders = orders.filter((o, index) => orders.indexOf(o) !== index);
   for (const dupOrder of new Set(duplicateOrders)) {
     errors.push(
-      error("STEP_ORDER_DUPLICATE", {
+      error('STEP_ORDER_DUPLICATE', {
         workflowId,
-        message: `Step order ${dupOrder} is assigned to multiple steps.`
+        message: `Step order ${dupOrder} is assigned to multiple steps.`,
       })
     );
   }
@@ -308,9 +297,9 @@ function validateWorkflow(definition) {
   for (let i = 0; i < sortedOrders.length; i++) {
     if (sortedOrders[i] !== i + 1) {
       errors.push(
-        error("STEP_ORDER_GAP", {
+        error('STEP_ORDER_GAP', {
           workflowId,
-          message: `Step order gap: expected order ${i + 1}, found ${sortedOrders[i]}.`
+          message: `Step order gap: expected order ${i + 1}, found ${sortedOrders[i]}.`,
         })
       );
       break;
@@ -324,10 +313,10 @@ function validateWorkflow(definition) {
   for (const ep of definition.entryPoints) {
     if (!allStepIds.has(ep)) {
       errors.push(
-        error("MISSING_ENTRY_POINT", {
+        error('MISSING_ENTRY_POINT', {
           workflowId,
           stepId: ep,
-          message: `Entry point "${ep}" does not reference an existing step.`
+          message: `Entry point "${ep}" does not reference an existing step.`,
         })
       );
     }
@@ -335,10 +324,10 @@ function validateWorkflow(definition) {
   for (const xp of definition.exitPoints) {
     if (!allStepIds.has(xp)) {
       errors.push(
-        error("MISSING_EXIT_POINT", {
+        error('MISSING_EXIT_POINT', {
           workflowId,
           stepId: xp,
-          message: `Exit point "${xp}" does not reference an existing step.`
+          message: `Exit point "${xp}" does not reference an existing step.`,
         })
       );
     }
@@ -354,53 +343,48 @@ function validateWorkflow(definition) {
     detectUnreachableSteps(definition, allStepIds, errors);
   }
   const validSpecies = /* @__PURE__ */ new Set([
-    "horse",
-    "dairy",
-    "beef",
-    "goat",
-    "sheep",
-    "rabbit",
-    "poultry"
+    'horse',
+    'dairy',
+    'beef',
+    'goat',
+    'sheep',
+    'rabbit',
+    'poultry',
   ]);
   for (const species of definition.supportedSpecies) {
     if (!validSpecies.has(species)) {
       errors.push(
-        error("INVALID_SPECIES", {
+        error('INVALID_SPECIES', {
           workflowId,
-          message: `Species "${species}" is not a recognized species ID.`
+          message: `Species "${species}" is not a recognized species ID.`,
         })
       );
     }
   }
-  const validStatuses = /* @__PURE__ */ new Set([
-    "draft",
-    "incomplete",
-    "verified",
-    "deprecated"
-  ]);
+  const validStatuses = /* @__PURE__ */ new Set(['draft', 'incomplete', 'verified', 'deprecated']);
   if (!validStatuses.has(definition.status)) {
     errors.push(
-      error("INVALID_WORKFLOW_STATUS", {
+      error('INVALID_WORKFLOW_STATUS', {
         workflowId,
-        message: `Workflow status "${definition.status}" is not valid.`
+        message: `Workflow status "${definition.status}" is not valid.`,
       })
     );
   }
-  const errorCount = errors.filter((e) => e.severity === "error").length;
+  const errorCount = errors.filter((e) => e.severity === 'error').length;
   return {
     valid: errorCount === 0,
-    errors
+    errors,
   };
 }
 function validateStepReferences(step, workflowId, allStepIds, errors) {
   for (const target of step.successTransitions) {
     if (!allStepIds.has(target)) {
       errors.push(
-        error("INVALID_SUCCESS_TRANSITION", {
+        error('INVALID_SUCCESS_TRANSITION', {
           workflowId,
           stepId: step.stepId,
-          field: "successTransitions",
-          message: `Success transition targets unknown step "${target}".`
+          field: 'successTransitions',
+          message: `Success transition targets unknown step "${target}".`,
         })
       );
     }
@@ -408,11 +392,11 @@ function validateStepReferences(step, workflowId, allStepIds, errors) {
   for (const target of step.failureTransitions) {
     if (!allStepIds.has(target)) {
       errors.push(
-        error("INVALID_FAILURE_TRANSITION", {
+        error('INVALID_FAILURE_TRANSITION', {
           workflowId,
           stepId: step.stepId,
-          field: "failureTransitions",
-          message: `Failure transition targets unknown step "${target}".`
+          field: 'failureTransitions',
+          message: `Failure transition targets unknown step "${target}".`,
         })
       );
     }
@@ -420,11 +404,11 @@ function validateStepReferences(step, workflowId, allStepIds, errors) {
   for (const target of step.relatedSteps) {
     if (!allStepIds.has(target)) {
       errors.push(
-        error("INVALID_RELATED_STEP", {
+        error('INVALID_RELATED_STEP', {
           workflowId,
           stepId: step.stepId,
-          field: "relatedSteps",
-          message: `Related step references unknown step "${target}".`
+          field: 'relatedSteps',
+          message: `Related step references unknown step "${target}".`,
         })
       );
     }
@@ -433,11 +417,11 @@ function validateStepReferences(step, workflowId, allStepIds, errors) {
     for (const output of step.outputs) {
       if (output.consumerStepId && !allStepIds.has(output.consumerStepId)) {
         errors.push(
-          error("INVALID_CONSUMER_STEP", {
+          error('INVALID_CONSUMER_STEP', {
             workflowId,
             stepId: step.stepId,
-            field: "outputs",
-            message: `Output "${output.outputId}" references unknown consumer step "${output.consumerStepId}".`
+            field: 'outputs',
+            message: `Output "${output.outputId}" references unknown consumer step "${output.consumerStepId}".`,
           })
         );
       }
@@ -446,28 +430,24 @@ function validateStepReferences(step, workflowId, allStepIds, errors) {
 }
 function validateStepInputsOutputs(step, errors) {
   const inputIds = step.inputs.map((i) => i.inputId);
-  const duplicateInputs = inputIds.filter(
-    (id, index) => inputIds.indexOf(id) !== index
-  );
+  const duplicateInputs = inputIds.filter((id, index) => inputIds.indexOf(id) !== index);
   for (const dup of new Set(duplicateInputs)) {
     errors.push(
-      error("DUPLICATE_INPUT_ID", {
+      error('DUPLICATE_INPUT_ID', {
         stepId: step.stepId,
-        field: "inputs",
-        message: `Input ID "${dup}" is declared more than once in step "${step.stepId}".`
+        field: 'inputs',
+        message: `Input ID "${dup}" is declared more than once in step "${step.stepId}".`,
       })
     );
   }
   const outputIds = step.outputs.map((o) => o.outputId);
-  const duplicateOutputs = outputIds.filter(
-    (id, index) => outputIds.indexOf(id) !== index
-  );
+  const duplicateOutputs = outputIds.filter((id, index) => outputIds.indexOf(id) !== index);
   for (const dup of new Set(duplicateOutputs)) {
     errors.push(
-      error("DUPLICATE_OUTPUT_ID", {
+      error('DUPLICATE_OUTPUT_ID', {
         stepId: step.stepId,
-        field: "outputs",
-        message: `Output ID "${dup}" is declared more than once in step "${step.stepId}".`
+        field: 'outputs',
+        message: `Output ID "${dup}" is declared more than once in step "${step.stepId}".`,
       })
     );
   }
@@ -476,15 +456,13 @@ function validateStepFormulas(step, errors) {
   const stepInputIds = new Set(step.inputs.map((i) => i.inputId));
   const stepOutputIds = new Set(step.outputs.map((o) => o.outputId));
   const formulaIds = step.formulas.map((f) => f.formulaId);
-  const duplicateFormulas = formulaIds.filter(
-    (id, index) => formulaIds.indexOf(id) !== index
-  );
+  const duplicateFormulas = formulaIds.filter((id, index) => formulaIds.indexOf(id) !== index);
   for (const dup of new Set(duplicateFormulas)) {
     errors.push(
-      error("DUPLICATE_FORMULA_ID", {
+      error('DUPLICATE_FORMULA_ID', {
         stepId: step.stepId,
-        field: "formulas",
-        message: `Formula ID "${dup}" is declared more than once in step "${step.stepId}".`
+        field: 'formulas',
+        message: `Formula ID "${dup}" is declared more than once in step "${step.stepId}".`,
       })
     );
   }
@@ -492,10 +470,10 @@ function validateStepFormulas(step, errors) {
     for (const inputRef of formula.inputRefs) {
       if (!stepInputIds.has(inputRef)) {
         errors.push(
-          error("FORMULA_INPUT_NOT_DECLARED", {
+          error('FORMULA_INPUT_NOT_DECLARED', {
             stepId: step.stepId,
-            field: "formulas",
-            message: `Formula "${formula.formulaId}" references undeclared input "${inputRef}".`
+            field: 'formulas',
+            message: `Formula "${formula.formulaId}" references undeclared input "${inputRef}".`,
           })
         );
       }
@@ -503,10 +481,10 @@ function validateStepFormulas(step, errors) {
     for (const outputRef of formula.outputRefs) {
       if (!stepOutputIds.has(outputRef)) {
         errors.push(
-          error("FORMULA_OUTPUT_NOT_DECLARED", {
+          error('FORMULA_OUTPUT_NOT_DECLARED', {
             stepId: step.stepId,
-            field: "formulas",
-            message: `Formula "${formula.formulaId}" references undeclared output "${outputRef}".`
+            field: 'formulas',
+            message: `Formula "${formula.formulaId}" references undeclared output "${outputRef}".`,
           })
         );
       }
@@ -514,28 +492,23 @@ function validateStepFormulas(step, errors) {
   }
 }
 function validateStepProvenance(step, errors) {
-  const validCategories = /* @__PURE__ */ new Set([
-    "canonical",
-    "generated",
-    "runtime",
-    "derived"
-  ]);
+  const validCategories = /* @__PURE__ */ new Set(['canonical', 'generated', 'runtime', 'derived']);
   for (const source of step.dataSources) {
     if (!validCategories.has(source.category)) {
       errors.push(
-        error("INVALID_PROVENANCE_CATEGORY", {
+        error('INVALID_PROVENANCE_CATEGORY', {
           stepId: step.stepId,
-          field: "dataSources",
-          message: `Data source "${source.sourceName}" has invalid category "${source.category}".`
+          field: 'dataSources',
+          message: `Data source "${source.sourceName}" has invalid category "${source.category}".`,
         })
       );
     }
     if (!source.description || source.description.trim().length === 0) {
       errors.push(
-        error("MISSING_PROVENANCE_DESCRIPTION", {
+        error('MISSING_PROVENANCE_DESCRIPTION', {
           stepId: step.stepId,
-          field: "dataSources",
-          message: `Data source "${source.sourceName}" is missing a description.`
+          field: 'dataSources',
+          message: `Data source "${source.sourceName}" is missing a description.`,
         })
       );
     }
@@ -564,10 +537,10 @@ function detectCycles(definition, allStepIds, errors) {
           const cycleStart = path.indexOf(next);
           const cycle = path.slice(cycleStart).concat([next]);
           errors.push(
-            error("CYCLE_DETECTED", {
+            error('CYCLE_DETECTED', {
               workflowId: definition.workflowId,
               stepId: nodeId,
-              message: `Cycle detected in success transitions: ${cycle.join(" -> ")}.`
+              message: `Cycle detected in success transitions: ${cycle.join(' -> ')}.`,
             })
           );
           return true;
@@ -607,11 +580,11 @@ function detectUnreachableSteps(definition, allStepIds, errors) {
   for (const id of allStepIds) {
     if (!reachable.has(id)) {
       errors.push(
-        error("UNREACHABLE_STEP", {
+        error('UNREACHABLE_STEP', {
           workflowId: definition.workflowId,
           stepId: id,
           message: `Step "${id}" is not reachable from any entry point.`,
-          severity: "warning"
+          severity: 'warning',
         })
       );
     }
@@ -629,25 +602,21 @@ function validateWorkflowBatch(definitions) {
     }
     if (workflowIds.has(def.workflowId)) {
       allErrors.push(
-        error("DUPLICATE_WORKFLOW_ID", {
+        error('DUPLICATE_WORKFLOW_ID', {
           workflowId: def.workflowId,
-          message: `Workflow ID "${def.workflowId}" is defined more than once.`
+          message: `Workflow ID "${def.workflowId}" is defined more than once.`,
         })
       );
     } else {
       workflowIds.add(def.workflowId);
     }
   }
-  const errorCount = allErrors.filter((e) => e.severity === "error").length;
+  const errorCount = allErrors.filter((e) => e.severity === 'error').length;
   return {
     valid: errorCount === 0,
     errors: allErrors,
-    results
+    results,
   };
 }
-export {
-  ValidationErrorCodeConst,
-  validateWorkflow,
-  validateWorkflowBatch
-};
+export { ValidationErrorCodeConst, validateWorkflow, validateWorkflowBatch };
 //# sourceMappingURL=index.js.map

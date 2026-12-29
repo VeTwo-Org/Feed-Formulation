@@ -23,15 +23,15 @@ bounds, convert to DM, mutate inputs, or generate solver metadata.
 
 ## Upstream dependencies
 
-| Phase | Artifact used | Contract |
-| --- | --- | --- |
-| 03 | Horse requirement snapshot and DFI | CP/DE requirement entries and daily DFI bounds |
-| 04 | `FormulationRequest` | Selected feeds, horse reference, settings |
-| 05 | `validateFormulationRequest` | Readiness gate; never bypassed by Phase 10 |
-| 06 | `NormalizedFormulationInput` | `kgAsFedPerDay`; feeds with `itemId`/`feedId`; `cpRequirement`/`deRequirement` |
-| 07 | `FeedNutrientCoefficients` | CP `g/kg` as-fed, DE `Mcal/kg` as-fed, source traceability |
-| 08 | `DecisionVariable` set | `kgAsFedPerDay`; `selectedItemId`, `sourceFeedId`, `variableId` |
-| 09 | DFI constraint | Separate immutable builder; Phase 10 does not read or alter it |
+| Phase | Artifact used                      | Contract                                                                       |
+| ----- | ---------------------------------- | ------------------------------------------------------------------------------ |
+| 03    | Horse requirement snapshot and DFI | CP/DE requirement entries and daily DFI bounds                                 |
+| 04    | `FormulationRequest`               | Selected feeds, horse reference, settings                                      |
+| 05    | `validateFormulationRequest`       | Readiness gate; never bypassed by Phase 10                                     |
+| 06    | `NormalizedFormulationInput`       | `kgAsFedPerDay`; feeds with `itemId`/`feedId`; `cpRequirement`/`deRequirement` |
+| 07    | `FeedNutrientCoefficients`         | CP `g/kg` as-fed, DE `Mcal/kg` as-fed, source traceability                     |
+| 08    | `DecisionVariable` set             | `kgAsFedPerDay`; `selectedItemId`, `sourceFeedId`, `variableId`                |
+| 09    | DFI constraint                     | Separate immutable builder; Phase 10 does not read or alter it                 |
 
 The Phase 10 input is:
 

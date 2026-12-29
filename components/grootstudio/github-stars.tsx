@@ -1,23 +1,18 @@
-import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { cva, type VariantProps } from 'class-variance-authority';
+import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
-const githubStarsVariants = cva("gap-1.5 pr-1.5 pl-2", {
+const githubStarsVariants = cva('gap-1.5 pr-1.5 pl-2', {
   variants: {
     size: {
-      default: "h-9 text-sm",
-      sm: "h-8 text-xs",
-      lg: "h-10 text-base pr-2 pl-2.5",
+      default: 'h-9 text-sm',
+      sm: 'h-8 text-xs',
+      lg: 'h-10 text-base pr-2 pl-2.5',
     },
   },
   defaultVariants: {
-    size: "default",
+    size: 'default',
   },
 });
 
@@ -44,15 +39,15 @@ async function getStarCount(repo: string): Promise<number> {
 
 export async function GitHubStars({
   repo, // GitHub repository in `owner/repo` format.
-  locales = "en-US", // Optional locales for number formatting
+  locales = 'en-US', // Optional locales for number formatting
   className, // Optional class name for Styling
   size, // Optional size for the button
 }: GitHubStarsProps) {
   const count = await getStarCount(repo);
 
   const formatted = new Intl.NumberFormat(locales, {
-    notation: "compact",
-    compactDisplay: "short",
+    notation: 'compact',
+    compactDisplay: 'short',
   })
     .format(count)
     .toLowerCase();
@@ -66,17 +61,13 @@ export async function GitHubStars({
           <Button
             className={cn(
               githubStarsVariants({ size }),
-              "border-border dark:border-input hover:bg-input",
-              className,
+              'border-border dark:border-input hover:bg-input',
+              className
             )}
             variant="ghost"
             asChild
           >
-            <a
-              href={`https://github.com/${repo}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href={`https://github.com/${repo}`} target="_blank" rel="noopener noreferrer">
               <svg
                 className="-translate-y-px"
                 viewBox="0 0 24 24"

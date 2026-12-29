@@ -1,4 +1,4 @@
-export type VariableType = "continuous" | "integer" | "binary";
+export type VariableType = 'continuous' | 'integer' | 'binary';
 
 export interface Variable {
   id: string;
@@ -13,7 +13,7 @@ export interface ObjectiveTerm {
 }
 
 export interface Objective {
-  sense: "min" | "max";
+  sense: 'min' | 'max';
   terms: ObjectiveTerm[];
   constant?: number;
 }

@@ -3,22 +3,15 @@
 //  Entry point for the educational web experience. Lists all publishable workflows.        //
 //==========================================================================================//
 
-import Link from "next/link";
-import {
-  ArrowRight,
-  BookOpen,
-  Calculator,
-  Home,
-  Microscope,
-  Scale,
-} from "lucide-react";
+import Link from 'next/link';
+import { ArrowRight, BookOpen, Calculator, Home, Microscope, Scale } from 'lucide-react';
 
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@/components/ui/accordion";
+} from '@/components/ui/accordion';
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -26,80 +19,76 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
-import { Button } from "@/components/ui/button";
+} from '@/components/ui/breadcrumb';
+import { Button } from '@/components/ui/button';
 
 const WORKFLOWS = [
   {
-    id: "ANIMAL_STATUS",
-    title: "Animal Status Resolution",
-    domain: "Animal Status",
+    id: 'ANIMAL_STATUS',
+    title: 'Animal Status Resolution',
+    domain: 'Animal Status',
     description:
       "Resolve an animal's nutritional status from species, age, weight, and production stage. Supports horse with built-in resolver.",
     icon: Microscope,
     steps: 7,
-    levels: ["overview", "standard", "deep-dive"],
-    species: ["horse"],
+    levels: ['overview', 'standard', 'deep-dive'] as const,
+    species: ['horse'],
+    // This is the logical entry point before NUTRIENT_REQUIREMENTS
+    recommended: true,
   },
   {
-    id: "NUTRIENT_REQUIREMENTS",
-    title: "Nutrient Requirements Resolution",
-    domain: "Nutrition",
+    id: 'NUTRIENT_REQUIREMENTS',
+    title: 'Nutrient Requirements Resolution',
+    domain: 'Nutrition',
     description:
-      "Look up nutrient requirements for all seven species. Handles weight-based lookups, units, and species-specific data gaps.",
+      'Look up nutrient requirements for all seven species. Handles weight-based lookups, units, and species-specific data gaps.',
     icon: Scale,
     steps: 3,
-    levels: ["overview", "standard", "deep-dive"],
-    species: [
-      "horse",
-      "dairy",
-      "beef",
-      "goat",
-      "sheep",
-      "rabbit",
-      "poultry",
-    ],
+    levels: ['overview', 'standard', 'deep-dive'] as const,
+    species: ['horse', 'dairy', 'beef', 'goat', 'sheep', 'rabbit', 'poultry'],
+    recommended: false,
   },
   {
-    id: "HORSE_DFI",
-    title: "Horse Daily Feed Intake",
-    domain: "Consumption",
+    id: 'HORSE_DFI',
+    title: 'Horse Daily Feed Intake',
+    domain: 'Consumption',
     description:
-      "Calculate daily feed intake range for horses from consumption percentage and body weight using the DFI formula.",
+      'Calculate daily feed intake range for horses from consumption percentage and body weight using the DFI formula.',
     icon: Calculator,
     steps: 4,
-    levels: ["overview", "standard", "deep-dive"],
-    species: ["horse"],
+    levels: ['overview', 'standard', 'deep-dive'] as const,
+    species: ['horse'],
+    recommended: false,
   },
 ];
 
 const GUIDE_STEPS = [
   {
-    value: "level",
-    title: "1. Choose a level",
-    body: "Overview for orientation, Standard for step-by-step detail, Deep Dive for implementation references and provenance.",
+    value: 'level',
+    title: '1. Choose a level',
+    body: 'Overview for orientation, Standard for step-by-step detail, Deep Dive for implementation references and provenance.',
   },
   {
-    value: "diagram",
-    title: "2. Follow the diagram",
-    body: "Each workflow opens with an SVG diagram showing the execution flow. Click nodes to jump to step explanations.",
+    value: 'diagram',
+    title: '2. Follow the diagram',
+    body: 'Each workflow opens with an SVG diagram showing the execution flow. Click nodes to jump to step explanations.',
   },
   {
-    value: "formulas",
-    title: "3. Study formulas and traces",
-    body: "Worked calculations show symbol definitions, substitutions, and intermediate results. Runtime traces show actual execution data where available.",
+    value: 'formulas',
+    title: '3. Study formulas and traces',
+    body: 'Worked calculations show symbol definitions, substitutions, and intermediate results. Runtime traces show actual execution data where available.',
   },
 ];
 
 export const metadata = {
-  title: "Learning — Nutrix",
+  title: 'Learning — Nutrix',
   description:
-    "Educational workflow guides for animal feed formulation: animal status, nutrient requirements, and daily feed intake.",
+    'Educational workflow guides for animal feed formulation: animal status, nutrient requirements, and daily feed intake.',
 };
 
 export default function LearningHub() {
   return (
-    <div className="mx-auto w-full max-w-[1240px] px-5 py-8 sm:px-8 lg:py-12">
+    <div className="mx-auto w-full max-w-[var(--content-max-width)] px-5 py-8 sm:px-8 lg:py-12">
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
@@ -119,13 +108,12 @@ export default function LearningHub() {
 
       <header className="hero-rise mt-10 max-w-4xl">
         <h1 className="font-display text-[clamp(2.8rem,5.5vw,4.8rem)] leading-[0.96] font-semibold tracking-[-0.035em] text-balance">
-          Learn feed formulation{" "}
-          <span className="font-normal text-accent italic">workflows</span>
+          Learn feed formulation <span className="font-normal text-accent italic">workflows</span>
         </h1>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-          Step-by-step educational guides for each feed formulation workflow.
-          Every page is generated from verified canonical definitions, with
-          formulas, data provenance, and optional runtime trace evidence.
+        <p className="reading-column mt-5 text-lg leading-relaxed text-muted-foreground">
+          Step-by-step educational guides for each feed formulation workflow. Every page is
+          generated from verified canonical definitions, with formulas, data provenance, and
+          optional runtime trace evidence.
         </p>
         <div className="mt-7 flex flex-wrap items-center gap-3">
           <Button asChild variant="outline">
@@ -172,14 +160,18 @@ export default function LearningHub() {
               </h2>
             </div>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Each workflow page is organised the same way, so you can move
-              between guides without relearning the layout.
+              Each workflow page is organised the same way, so you can move between guides without
+              relearning the layout.
             </p>
 
+            {/*
+              All three items pre-expanded — the content is short (one sentence
+              each) and collapsing it hides orientation help from new students.
+              Using Accordion type="multiple" with all values open by default.
+            */}
             <Accordion
-              type="single"
-              collapsible
-              defaultValue="level"
+              type="multiple"
+              defaultValue={GUIDE_STEPS.map((s) => s.value)}
               className="mt-5 border-t border-border"
             >
               {GUIDE_STEPS.map((step) => (
@@ -200,8 +192,8 @@ export default function LearningHub() {
           </div>
 
           <p className="mt-5 px-1 text-xs leading-relaxed text-muted-foreground">
-            Web and PDF study guides share one publishing model, so every
-            formula, source, and trace stays consistent across formats.
+            Web and PDF study guides share one publishing model, so every formula, source, and trace
+            stays consistent across formats.
           </p>
         </aside>
       </div>
@@ -225,9 +217,13 @@ function WorkflowRow({ wf }: { wf: (typeof WORKFLOWS)[number] }) {
             <span className="text-muted-foreground/40" aria-hidden>
               /
             </span>
-            <span className="editorial-label text-muted-foreground">
-              {wf.steps} steps
-            </span>
+            <span className="editorial-label text-muted-foreground">{wf.steps} steps</span>
+            {/* "Start here" signal for the recommended entry-point workflow */}
+            {wf.recommended && (
+              <span className="editorial-label rounded-[2px] border border-accent/35 bg-accent/8 px-2 py-0.5 text-accent">
+                Start here
+              </span>
+            )}
           </div>
 
           <h3 className="mt-2 font-display text-2xl leading-tight font-semibold tracking-[-0.02em] sm:text-3xl">
@@ -243,24 +239,21 @@ function WorkflowRow({ wf }: { wf: (typeof WORKFLOWS)[number] }) {
             {wf.description}
           </p>
 
+          {/* Level chips are now links — users can jump to a specific depth */}
           <div className="mt-4 flex flex-wrap items-center gap-2">
             {wf.levels.map((level) => (
-              <span
+              <Link
                 key={level}
-                className="border border-border px-2 py-1 font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase"
+                href={`/learn/${wf.id}${level !== 'overview' ? `?level=${level}` : ''}`}
+                className="border border-border px-2 py-1 font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase transition-colors hover:border-accent/50 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
               >
-                {level.replace("-", " ")}
-              </span>
+                {level.replace('-', ' ')}
+              </Link>
             ))}
           </div>
         </div>
 
-        <Button
-          asChild
-          variant="outline"
-          size="sm"
-          className="mt-1 w-fit sm:justify-self-end"
-        >
+        <Button asChild variant="outline" size="sm" className="mt-1 w-fit sm:justify-self-end">
           <Link href={`/learn/${wf.id}`}>
             Open workflow
             <ArrowRight

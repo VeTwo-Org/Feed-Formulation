@@ -146,7 +146,10 @@ export class TraceValidator {
           severity: "error",
         });
       }
-      if (event.executionId !== trace.executionId && event.executionId !== trace.parentExecutionId) {
+      if (
+        event.executionId !== trace.executionId &&
+        event.executionId !== trace.parentExecutionId
+      ) {
         // Allow nested execution IDs but flag if unrelated
         errors.push({
           code: "EXECUTION_ID_MISMATCH",
@@ -175,7 +178,10 @@ export class TraceValidator {
       }
 
       // Sequence ordering
-      if (previousSequence !== undefined && event.sequence <= previousSequence) {
+      if (
+        previousSequence !== undefined &&
+        event.sequence <= previousSequence
+      ) {
         errors.push({
           code: "INVALID_EVENT_SEQUENCE",
           eventId: event.eventId,
@@ -188,12 +194,31 @@ export class TraceValidator {
 
       // Category/type pairing
       const validPairings: Record<string, string[]> = {
-        workflow: ["workflow.started", "workflow.completed", "workflow.failed", "workflow.stopped"],
-        step: ["step.started", "step.completed", "step.failed", "step.skipped", "step.rejected"],
+        workflow: [
+          "workflow.started",
+          "workflow.completed",
+          "workflow.failed",
+          "workflow.stopped",
+        ],
+        step: [
+          "step.started",
+          "step.completed",
+          "step.failed",
+          "step.skipped",
+          "step.rejected",
+        ],
         input: ["input.received", "input.validated"],
-        dataRetrieval: ["dataRetrieval.started", "dataRetrieval.completed", "dataRetrieval.failed"],
+        dataRetrieval: [
+          "dataRetrieval.started",
+          "dataRetrieval.completed",
+          "dataRetrieval.failed",
+        ],
         validation: ["validation.applied", "validation.failed"],
-        calculation: ["calculation.started", "calculation.completed", "calculation.failed"],
+        calculation: [
+          "calculation.started",
+          "calculation.completed",
+          "calculation.failed",
+        ],
         output: ["output.produced"],
         error: ["error.occurred"],
       };
@@ -279,7 +304,9 @@ export class TraceValidator {
       valueIds.add(value.valueId);
 
       // Provenance category validity
-      const provParse = ProvenanceCategorySchema.safeParse(value.provenance.category);
+      const provParse = ProvenanceCategorySchema.safeParse(
+        value.provenance.category,
+      );
       if (!provParse.success) {
         errors.push({
           code: "INVALID_PROVENANCE_CATEGORY",

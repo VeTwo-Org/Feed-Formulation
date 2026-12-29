@@ -23,7 +23,13 @@ describe("Phase 08 decision variables", () => {
     const single = {
       ...coeffs,
       feeds: [coeffs.feeds[0]!],
-      metadata: { ...coeffs.metadata, feedCount: 1, coefficientCount: 2, cpCoefficientCount: 1, deCoefficientCount: 1 },
+      metadata: {
+        ...coeffs.metadata,
+        feedCount: 1,
+        coefficientCount: 2,
+        cpCoefficientCount: 1,
+        deCoefficientCount: 1,
+      },
     };
     const result = generateDecisionVariables(single);
     expect(result.ok).toBe(true);
@@ -121,7 +127,9 @@ describe("Phase 08 decision variables", () => {
     const result = generateDecisionVariables(dup);
     expect(result.ok).toBe(false);
     if (result.ok) return;
-    expect(result.blocking.some((b) => b.code === "DUPLICATE_SELECTED_ITEM_ID")).toBe(true);
+    expect(
+      result.blocking.some((b) => b.code === "DUPLICATE_SELECTED_ITEM_ID"),
+    ).toBe(true);
   });
 
   it("fails on empty feeds", () => {
@@ -130,7 +138,9 @@ describe("Phase 08 decision variables", () => {
     const result = generateDecisionVariables(empty);
     expect(result.ok).toBe(false);
     if (result.ok) return;
-    expect(result.blocking.some((b) => b.code === "EMPTY_FEED_LIST")).toBe(true);
+    expect(result.blocking.some((b) => b.code === "EMPTY_FEED_LIST")).toBe(
+      true,
+    );
   });
 
   it("Case J: mathematical association (test-only)", () => {
@@ -147,7 +157,8 @@ describe("Phase 08 decision variables", () => {
     const de = 2 * ca.de.value + 3 * cb.de.value;
     expect(cp).toBe(2 * 180 + 3 * 118);
     expect(de).toBeCloseTo(2 * ca.de.value + 3 * cb.de.value, 10);
-    void a; void b;
+    void a;
+    void b;
   });
 
   it("does not mutate input", () => {
@@ -171,7 +182,9 @@ describe("Phase 08 decision variables", () => {
     if (!result.ok) return;
     for (const v of result.variables) {
       expect((v as Record<string, unknown>).columnIndex).toBeUndefined();
-      expect((v as Record<string, unknown>).objectiveCoefficient).toBeUndefined();
+      expect(
+        (v as Record<string, unknown>).objectiveCoefficient,
+      ).toBeUndefined();
     }
   });
 

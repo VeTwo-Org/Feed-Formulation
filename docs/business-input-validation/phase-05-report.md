@@ -6,16 +6,16 @@ Integrated the business input validation pipeline (Tasks 01–04) into the web a
 
 ## Verification Results
 
-| Check | Result |
-|-------|--------|
-| Core typecheck (`tsc --noEmit`) | PASS (0 errors) |
-| Core tests (`vitest run`) | PASS (1228 tests across 31 files) |
-| Web typecheck (`tsc --noEmit`) | PASS (0 errors in new files) |
-| Web build (`next build`) | PASS |
+| Check                                  | Result                                                                  |
+| -------------------------------------- | ----------------------------------------------------------------------- |
+| Core typecheck (`tsc --noEmit`)        | PASS (0 errors)                                                         |
+| Core tests (`vitest run`)              | PASS (1228 tests across 31 files)                                       |
+| Web typecheck (`tsc --noEmit`)         | PASS (0 errors in new files)                                            |
+| Web build (`next build`)               | PASS                                                                    |
 | Web lint (`eslint app components lib`) | PASS (0 errors in new files; 32 pre-existing errors in unrelated files) |
-| Data validation (`pnpm data:validate`) | PASS (7 species) |
-| Workflow audit (`pnpm workflow:audit`) | PASS (0/0/0) |
-| git diff --check | PASS |
+| Data validation (`pnpm data:validate`) | PASS (7 species)                                                        |
+| Workflow audit (`pnpm workflow:audit`) | PASS (0/0/0)                                                            |
+| git diff --check                       | PASS                                                                    |
 
 ## Implemented Behavior
 

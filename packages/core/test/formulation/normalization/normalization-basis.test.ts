@@ -12,11 +12,7 @@ import {
   realHorseResult,
   selection,
 } from "../request-assembly/helpers";
-import {
-  assembleRequest,
-  real500Request,
-  syntheticFeedWith,
-} from "./helpers";
+import { assembleRequest, real500Request, syntheticFeedWith } from "./helpers";
 
 const DM_BASIS: FormulationSettings = { quantityBasis: "kgDMPerDay" };
 
@@ -37,12 +33,7 @@ describe("Phase 06 basis and DM policy", () => {
     const result = normalizeFormulationRequest(
       assembleRequest(
         realHorseResult(500),
-        [
-          selection(
-            "item-0",
-            realClassifiedFeed("alfalfa_hay_early_bloom"),
-          ),
-        ],
+        [selection("item-0", realClassifiedFeed("alfalfa_hay_early_bloom"))],
         { quantityBasis: "kgAsFedPerDay" },
       ),
     );
@@ -59,10 +50,7 @@ describe("Phase 06 basis and DM policy", () => {
       assembleRequest(
         realHorseResult(500),
         [
-          selection(
-            "item-0",
-            realClassifiedFeed("alfalfa_hay_early_bloom"),
-          ),
+          selection("item-0", realClassifiedFeed("alfalfa_hay_early_bloom")),
           selection("item-1", realClassifiedFeed("oats_grain")),
         ],
         DM_BASIS,
@@ -71,23 +59,20 @@ describe("Phase 06 basis and DM policy", () => {
     expect(result.ok).toBe(false);
     if (result.ok) return;
     expect(result.normalized).toBeNull();
-    expect(result.blocking.some((b) => b.code === "UNSUPPORTED_QUANTITY_BASIS")).toBe(
-      true,
-    );
+    expect(
+      result.blocking.some((b) => b.code === "UNSUPPORTED_QUANTITY_BASIS"),
+    ).toBe(true);
     expect(result.stoppedAtCode).toBe("UNSUPPORTED_QUANTITY_BASIS");
   });
 
   it("allows missing DM as a warning for as-fed but not DM basis", () => {
     const asFed = normalizeFormulationRequest(
-      assembleRequest(
-        realHorseResult(500),
-        [
-          selection(
-            "item-0",
-            syntheticFeedWith({ dryMatter: { status: "missing" } }),
-          ),
-        ],
-      ),
+      assembleRequest(realHorseResult(500), [
+        selection(
+          "item-0",
+          syntheticFeedWith({ dryMatter: { status: "missing" } }),
+        ),
+      ]),
     );
     expect(asFed.ok).toBe(true);
     if (asFed.ok) {
@@ -132,15 +117,9 @@ describe("Phase 06 basis and DM policy", () => {
 
   it("rejects missing CP/DE and DFI with Phase 05 blocking codes", () => {
     const missingCp = normalizeFormulationRequest(
-      assembleRequest(
-        realHorseResult(500),
-        [
-          selection(
-            "item-0",
-            syntheticFeedWith({ cp: { status: "missing" } }),
-          ),
-        ],
-      ),
+      assembleRequest(realHorseResult(500), [
+        selection("item-0", syntheticFeedWith({ cp: { status: "missing" } })),
+      ]),
     );
     expect(missingCp.ok).toBe(false);
     if (missingCp.ok) return;
@@ -149,15 +128,9 @@ describe("Phase 06 basis and DM policy", () => {
     ).toBe(true);
 
     const missingDe = normalizeFormulationRequest(
-      assembleRequest(
-        realHorseResult(500),
-        [
-          selection(
-            "item-0",
-            syntheticFeedWith({ de: { status: "missing" } }),
-          ),
-        ],
-      ),
+      assembleRequest(realHorseResult(500), [
+        selection("item-0", syntheticFeedWith({ de: { status: "missing" } })),
+      ]),
     );
     expect(missingDe.ok).toBe(false);
     if (missingDe.ok) return;
@@ -185,15 +158,12 @@ describe("Phase 06 basis and DM policy", () => {
 
   it("rejects non-finite CP and incompatible units", () => {
     const nonFinite = normalizeFormulationRequest(
-      assembleRequest(
-        realHorseResult(500),
-        [
-          selection(
-            "item-0",
-            syntheticFeedWith({ cp: { value: Number.POSITIVE_INFINITY } }),
-          ),
-        ],
-      ),
+      assembleRequest(realHorseResult(500), [
+        selection(
+          "item-0",
+          syntheticFeedWith({ cp: { value: Number.POSITIVE_INFINITY } }),
+        ),
+      ]),
     );
     expect(nonFinite.ok).toBe(false);
     if (nonFinite.ok) return;
@@ -206,15 +176,9 @@ describe("Phase 06 basis and DM policy", () => {
     ).toBe(true);
 
     const badUnit = normalizeFormulationRequest(
-      assembleRequest(
-        realHorseResult(500),
-        [
-          selection(
-            "item-0",
-            syntheticFeedWith({ cp: { unit: "Mcal" } }),
-          ),
-        ],
-      ),
+      assembleRequest(realHorseResult(500), [
+        selection("item-0", syntheticFeedWith({ cp: { unit: "Mcal" } })),
+      ]),
     );
     expect(badUnit.ok).toBe(false);
     if (badUnit.ok) return;
@@ -225,15 +189,9 @@ describe("Phase 06 basis and DM policy", () => {
 
   it("rejects a DM-basis CP descriptor with valid DM (deferred conversion)", () => {
     const result = normalizeFormulationRequest(
-      assembleRequest(
-        realHorseResult(500),
-        [
-          selection(
-            "item-0",
-            syntheticFeedWith({ cp: { basis: "DM" } }),
-          ),
-        ],
-      ),
+      assembleRequest(realHorseResult(500), [
+        selection("item-0", syntheticFeedWith({ cp: { basis: "DM" } })),
+      ]),
     );
     expect(result.ok).toBe(false);
     if (result.ok) return;
@@ -245,18 +203,15 @@ describe("Phase 06 basis and DM policy", () => {
 
   it("rejects a DM-basis CP descriptor with missing DM", () => {
     const result = normalizeFormulationRequest(
-      assembleRequest(
-        realHorseResult(500),
-        [
-          selection(
-            "item-0",
-            syntheticFeedWith({
-              cp: { basis: "DM" },
-              dryMatter: { status: "missing" },
-            }),
-          ),
-        ],
-      ),
+      assembleRequest(realHorseResult(500), [
+        selection(
+          "item-0",
+          syntheticFeedWith({
+            cp: { basis: "DM" },
+            dryMatter: { status: "missing" },
+          }),
+        ),
+      ]),
     );
     expect(result.ok).toBe(false);
     if (result.ok) return;
@@ -267,15 +222,9 @@ describe("Phase 06 basis and DM policy", () => {
 
   it("does not treat out-of-range DM as blocking for as-fed", () => {
     const result = normalizeFormulationRequest(
-      assembleRequest(
-        realHorseResult(500),
-        [
-          selection(
-            "item-0",
-            syntheticFeedWith({ dryMatter: { value: 110 } }),
-          ),
-        ],
-      ),
+      assembleRequest(realHorseResult(500), [
+        selection("item-0", syntheticFeedWith({ dryMatter: { value: 110 } })),
+      ]),
     );
     expect(result.ok).toBe(true);
     if (!result.ok) return;

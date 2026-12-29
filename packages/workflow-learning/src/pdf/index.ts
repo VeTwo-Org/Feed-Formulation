@@ -4,4 +4,4 @@
 //  Consumes the shared publishing model (src/publishing).                                   //
 //==========================================================================================//
 
-export { generatePdf, type GeneratePdfOptions } from "./pdf-generator";
+export { generatePdf, type GeneratePdfOptions } from './pdf-generator';

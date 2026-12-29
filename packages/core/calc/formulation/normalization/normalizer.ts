@@ -141,7 +141,12 @@ export function normalizeFormulationRequest(
       return failure(
         validation,
         [cp.entry, ...warnings],
-        buildMetadata(request, validation.completeness, conversionOperationCount, feeds.length),
+        buildMetadata(
+          request,
+          validation.completeness,
+          conversionOperationCount,
+          feeds.length,
+        ),
         false,
         cp.entry.code,
       );
@@ -159,7 +164,12 @@ export function normalizeFormulationRequest(
       return failure(
         validation,
         [de.entry, ...warnings],
-        buildMetadata(request, validation.completeness, conversionOperationCount, feeds.length),
+        buildMetadata(
+          request,
+          validation.completeness,
+          conversionOperationCount,
+          feeds.length,
+        ),
         false,
         de.entry.code,
       );
@@ -192,7 +202,12 @@ export function normalizeFormulationRequest(
     return failure(
       validation,
       [snapshotCheck, ...warnings],
-      buildMetadata(request, validation.completeness, conversionOperationCount, feeds.length),
+      buildMetadata(
+        request,
+        validation.completeness,
+        conversionOperationCount,
+        feeds.length,
+      ),
       false,
       snapshotCheck.code,
     );
@@ -209,15 +224,23 @@ export function normalizeFormulationRequest(
     semantics: cpRequirement.semantics,
     value: cpRequirement.value,
     unit: cpRequirement.unit,
-    ...(cpRequirement.basis !== undefined ? { basis: cpRequirement.basis } : {}),
-    ...(cpRequirement.source !== undefined ? { source: cpRequirement.source } : {}),
+    ...(cpRequirement.basis !== undefined
+      ? { basis: cpRequirement.basis }
+      : {}),
+    ...(cpRequirement.source !== undefined
+      ? { source: cpRequirement.source }
+      : {}),
   };
   const deRequirementOutput: Requirement<number> = {
     semantics: deRequirement.semantics,
     value: deRequirement.value,
     unit: deRequirement.unit,
-    ...(deRequirement.basis !== undefined ? { basis: deRequirement.basis } : {}),
-    ...(deRequirement.source !== undefined ? { source: deRequirement.source } : {}),
+    ...(deRequirement.basis !== undefined
+      ? { basis: deRequirement.basis }
+      : {}),
+    ...(deRequirement.source !== undefined
+      ? { source: deRequirement.source }
+      : {}),
   };
 
   const cpRequirementTraceability = requirementTraceability(
@@ -233,16 +256,8 @@ export function normalizeFormulationRequest(
     request,
   );
 
-  const dfiLowerTraceability = dfiTraceability(
-    dfiLower,
-    "minimum",
-    request,
-  );
-  const dfiUpperTraceability = dfiTraceability(
-    dfiUpper,
-    "maximum",
-    request,
-  );
+  const dfiLowerTraceability = dfiTraceability(dfiLower, "minimum", request);
+  const dfiUpperTraceability = dfiTraceability(dfiUpper, "maximum", request);
 
   const dfiLowerBound: NormalizedFormulationInput["dfiLower"] = {
     value: dfiLower.value,
@@ -285,16 +300,18 @@ export function normalizeFormulationRequest(
     ],
   });
 
-  const diagnostics = collectDiagnostics(
-    validation.diagnostics,
-    warnings,
-  );
+  const diagnostics = collectDiagnostics(validation.diagnostics, warnings);
   const blocking = diagnostics.filter((entry) => entry.blocksProgression);
   if (blocking.length > 0) {
     return failure(
       validation,
       [...warnings],
-      buildMetadata(request, validation.completeness, conversionOperationCount, feeds.length),
+      buildMetadata(
+        request,
+        validation.completeness,
+        conversionOperationCount,
+        feeds.length,
+      ),
       false,
       blocking[0]!.code,
     );
@@ -336,7 +353,8 @@ interface NormalizedNutrientFailure {
   readonly entry: FormulationErrorEntry;
 }
 
-type NormalizedNutrientOutcome = NormalizedNutrientValue | NormalizedNutrientFailure;
+type NormalizedNutrientOutcome =
+  NormalizedNutrientValue | NormalizedNutrientFailure;
 
 function normalizeFeedNutrient(
   descriptor: NutrientSourceDescriptor,
@@ -471,9 +489,13 @@ function assertHorseSnapshot(
   request: { readonly horse: { readonly observations: unknown } },
 ): FormulationErrorEntry | undefined {
   if (snapshot == null || typeof snapshot !== "object") {
-    return fatalError("INCOMPLETE_HORSE_SNAPSHOT", "Horse requirement snapshot is missing.", {
-      fieldPath: "horse.snapshot",
-    });
+    return fatalError(
+      "INCOMPLETE_HORSE_SNAPSHOT",
+      "Horse requirement snapshot is missing.",
+      {
+        fieldPath: "horse.snapshot",
+      },
+    );
   }
   const cp = assertDailyRequirement(
     snapshot.cp,
@@ -665,8 +687,7 @@ function dfiTraceability(
   request: { readonly horse: { readonly observations: unknown } },
 ): NormalizationTraceability {
   const observations = request.horse.observations as
-    | { readonly dfi?: unknown }
-    | undefined;
+    { readonly dfi?: unknown } | undefined;
   const dfi = observations?.dfi;
   const consumption =
     dfi != null && typeof dfi === "object"
@@ -715,10 +736,7 @@ function failure(
   stoppedEarly: boolean,
   stoppedAtCode?: FormulationErrorCode,
 ): FormulationNormalizationResult {
-  const diagnostics = collectDiagnostics(
-    validation.diagnostics,
-    extra,
-  );
+  const diagnostics = collectDiagnostics(validation.diagnostics, extra);
   const blocking = diagnostics.filter((entry) => entry.blocksProgression);
   const warnings = diagnostics.filter((entry) => !entry.blocksProgression);
   return {

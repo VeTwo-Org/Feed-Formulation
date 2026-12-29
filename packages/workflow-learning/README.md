@@ -24,7 +24,7 @@ pnpm install
 ## Usage
 
 ```ts
-import { getPackageInfo } from "@vetwo/feed-workflow-learning";
+import { getPackageInfo } from '@vetwo/feed-workflow-learning';
 
 console.log(getPackageInfo());
 ```

@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import { useState, type FormEvent } from "react";
-import { Plus, Trash2 } from "lucide-react";
+import { useState, type FormEvent } from 'react';
+import { Plus, Trash2 } from 'lucide-react';
 
-import { Button } from "@/components/ui/button";
+import { Button } from '@/components/ui/button';
 
 type DraftFeed = {
   id: number;
@@ -18,22 +18,19 @@ export function MockFormulationBuilder({
   speciesName: string;
   availableFeeds: string[];
 }) {
-  const [age, setAge] = useState("");
-  const [sex, setSex] = useState("");
-  const [weight, setWeight] = useState("");
-  const [feedName, setFeedName] = useState(availableFeeds[0] ?? "");
-  const [amount, setAmount] = useState("");
+  const [age, setAge] = useState('');
+  const [sex, setSex] = useState('');
+  const [weight, setWeight] = useState('');
+  const [feedName, setFeedName] = useState(availableFeeds[0] ?? '');
+  const [amount, setAmount] = useState('');
   const [draftFeeds, setDraftFeeds] = useState<DraftFeed[]>([]);
 
   function addFeed(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!feedName || !amount || Number(amount) <= 0) return;
 
-    setDraftFeeds((current) => [
-      ...current,
-      { id: Date.now(), name: feedName, amount },
-    ]);
-    setAmount("");
+    setDraftFeeds((current) => [...current, { id: Date.now(), name: feedName, amount }]);
+    setAmount('');
   }
 
   function removeFeed(id: number) {
@@ -41,7 +38,7 @@ export function MockFormulationBuilder({
   }
 
   const fieldClassName =
-    "mt-2 h-11 w-full rounded-sm border border-input bg-background px-3 text-sm text-foreground outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30";
+    'mt-2 h-11 w-full rounded-sm border border-input bg-background px-3 text-sm text-foreground outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30';
 
   return (
     <div className="mt-10 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
@@ -113,12 +110,15 @@ export function MockFormulationBuilder({
           Add feeds to the draft
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          Choose from the {speciesName.toLowerCase()} feed catalog and enter a
-          draft amount. You can add or remove rows freely.
+          Choose from the {speciesName.toLowerCase()} feed catalog and enter a draft amount. You can
+          add or remove rows freely.
         </p>
 
         {availableFeeds.length > 0 ? (
-          <form onSubmit={addFeed} className="mt-6 grid gap-4 sm:grid-cols-[1fr_10rem_auto] sm:items-end">
+          <form
+            onSubmit={addFeed}
+            className="mt-6 grid gap-4 sm:grid-cols-[1fr_10rem_auto] sm:items-end"
+          >
             <label className="text-sm font-medium">
               Feed
               <select
@@ -164,17 +164,14 @@ export function MockFormulationBuilder({
           <div className="flex items-center justify-between gap-3">
             <h3 className="font-display text-lg font-semibold">Draft feeds</h3>
             <span className="editorial-label text-muted-foreground">
-              {draftFeeds.length} {draftFeeds.length === 1 ? "item" : "items"}
+              {draftFeeds.length} {draftFeeds.length === 1 ? 'item' : 'items'}
             </span>
           </div>
 
           {draftFeeds.length ? (
             <ul className="mt-3 divide-y divide-border">
               {draftFeeds.map((feed) => (
-                <li
-                  key={feed.id}
-                  className="flex items-center justify-between gap-4 py-3"
-                >
+                <li key={feed.id} className="flex items-center justify-between gap-4 py-3">
                   <div className="min-w-0">
                     <p className="truncate text-sm font-medium">{feed.name}</p>
                     <p className="mt-0.5 text-xs tabular-nums text-muted-foreground">
@@ -200,9 +197,8 @@ export function MockFormulationBuilder({
         </div>
 
         <p className="mt-5 border-l-2 border-accent pl-3 text-xs leading-relaxed text-muted-foreground">
-          Demo workspace: this page stores a draft in the current browser view. It
-          does not balance nutrients, validate requirements, or calculate a
-          recommendation.
+          Demo workspace: this page stores a draft in the current browser view. It does not balance
+          nutrients, validate requirements, or calculate a recommendation.
         </p>
       </section>
     </div>

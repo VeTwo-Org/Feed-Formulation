@@ -9,11 +9,7 @@
 //  @vetwo/feed-core — Core owns the neutral capture infrastructure.                        //
 //==========================================================================================//
 
-import type {
-  ExecutionTrace,
-  TraceEvent,
-  TraceValue,
-} from "@vetwo/feed-core/workflow";
+import type { ExecutionTrace, TraceEvent, TraceValue } from '@vetwo/feed-core/workflow';
 
 // -----------------------------------------------------------------------------
 // Presentation model
@@ -25,13 +21,7 @@ export interface TraceStepPresentation {
   readonly title: string;
   readonly category: string;
   readonly status:
-    | "started"
-    | "completed"
-    | "failed"
-    | "skipped"
-    | "rejected"
-    | "cancelled"
-    | "not-executed";
+    'started' | 'completed' | 'failed' | 'skipped' | 'rejected' | 'cancelled' | 'not-executed';
   readonly events: readonly TraceEventPresentation[];
   readonly inputs: readonly TraceValuePresentation[];
   readonly outputs: readonly TraceValuePresentation[];
@@ -105,16 +95,13 @@ export interface TraceLineagePresentation {
 export class EducationalTraceAdapter {
   /** Convert an execution trace into a presentation model. All values are
    *  actual recorded runtime values (never synthetic). */
-  toPresentation(
-    trace: ExecutionTrace,
-    workflowName?: string,
-  ): TraceWorkflowPresentation {
+  toPresentation(trace: ExecutionTrace, workflowName?: string): TraceWorkflowPresentation {
     interface MutableStep {
       readonly stepId: string;
       readonly stepNumber: number;
       readonly title: string;
       readonly category: string;
-      status: TraceStepPresentation["status"];
+      status: TraceStepPresentation['status'];
       events: TraceEventPresentation[];
       inputs: TraceValuePresentation[];
       outputs: TraceValuePresentation[];
@@ -146,13 +133,13 @@ export class EducationalTraceAdapter {
         step.events.push(this.eventToPresentation(event));
         // Track latest status per step
         step.status = this.mergeStepStatus(step.status, event.status);
-        if (event.type === "error.occurred" && event.error) {
+        if (event.type === 'error.occurred' && event.error) {
           step.errors.push(this.errorToPresentation(event));
         }
-        if (event.category === "input") {
+        if (event.category === 'input') {
           step.inputs.push(...this.valuesToPresentations(event.values));
         }
-        if (event.category === "output") {
+        if (event.category === 'output') {
           step.outputs.push(...this.valuesToPresentations(event.values));
         }
       }
@@ -201,7 +188,7 @@ export class EducationalTraceAdapter {
       values,
       lineage,
       instrumentationErrors: trace.instrumentationErrors.map((e) => ({
-        eventId: "",
+        eventId: '',
         code: e.code,
         category: e.category,
         message: e.message ?? undefined,
@@ -215,15 +202,9 @@ export class EducationalTraceAdapter {
   /** Build a lineage chain (source -> retrieved -> validated -> operand ->
    *  derived -> output) for a given final value, suitable for worked-example
    *  rendering. Returns links ordered from origin to final use. */
-  lineageChainFor(
-    trace: ExecutionTrace,
-    finalValueId: string,
-  ): TraceLineagePresentation[] {
-    const valuePresentations = trace.values.map((v) =>
-      this.valueToPresentation(v),
-    );
-    const getPres = (id: string) =>
-      valuePresentations.find((v) => v.valueId === id);
+  lineageChainFor(trace: ExecutionTrace, finalValueId: string): TraceLineagePresentation[] {
+    const valuePresentations = trace.values.map((v) => this.valueToPresentation(v));
+    const getPres = (id: string) => valuePresentations.find((v) => v.valueId === id);
 
     // Walk backwards from the final value following incoming links.
     const chain: TraceLineagePresentation[] = [];
@@ -272,31 +253,31 @@ export class EducationalTraceAdapter {
     return String(event.data.title ?? event.type);
   }
 
-  private inferStepStatus(status: string): TraceStepPresentation["status"] {
+  private inferStepStatus(status: string): TraceStepPresentation['status'] {
     switch (status) {
-      case "started":
-        return "started";
-      case "completed":
-        return "completed";
-      case "failed":
-        return "failed";
-      case "skipped":
-        return "skipped";
-      case "rejected":
-        return "rejected";
-      case "cancelled":
-        return "cancelled";
+      case 'started':
+        return 'started';
+      case 'completed':
+        return 'completed';
+      case 'failed':
+        return 'failed';
+      case 'skipped':
+        return 'skipped';
+      case 'rejected':
+        return 'rejected';
+      case 'cancelled':
+        return 'cancelled';
       default:
-        return "not-executed";
+        return 'not-executed';
     }
   }
 
   private mergeStepStatus(
-    current: TraceStepPresentation["status"],
-    eventStatus: string,
-  ): TraceStepPresentation["status"] {
+    current: TraceStepPresentation['status'],
+    eventStatus: string
+  ): TraceStepPresentation['status'] {
     const priority: Record<string, number> = {
-      "not-executed": 0,
+      'not-executed': 0,
       started: 1,
       completed: 2,
       skipped: 2,
@@ -307,7 +288,7 @@ export class EducationalTraceAdapter {
     const currentPriority = priority[current] ?? 0;
     const eventPriority = priority[eventStatus] ?? 0;
     return eventPriority > currentPriority
-      ? (eventStatus as TraceStepPresentation["status"])
+      ? (eventStatus as TraceStepPresentation['status'])
       : current;
   }
 
@@ -340,17 +321,15 @@ export class EducationalTraceAdapter {
     };
   }
 
-  private valuesToPresentations(
-    values: readonly TraceValue[],
-  ): TraceValuePresentation[] {
+  private valuesToPresentations(values: readonly TraceValue[]): TraceValuePresentation[] {
     return values.map((v) => this.valueToPresentation(v));
   }
 
   private errorToPresentation(event: TraceEvent): TraceErrorPresentation {
     return {
       eventId: event.eventId,
-      code: event.error?.code ?? "UNKNOWN",
-      category: event.error?.category ?? "error",
+      code: event.error?.code ?? 'UNKNOWN',
+      category: event.error?.category ?? 'error',
       message: event.error?.message,
       stepId: event.error?.stepId ?? event.stepId,
       terminated: event.error?.terminated ?? true,

@@ -59,5 +59,4 @@ export interface DfiConstraintGenerationFailure {
 }
 
 export type DfiConstraintGenerationResult =
-  | DfiConstraintGenerationSuccess
-  | DfiConstraintGenerationFailure;
+  DfiConstraintGenerationSuccess | DfiConstraintGenerationFailure;

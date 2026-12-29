@@ -1,5 +1,11 @@
 # Phase 03 — Semantic Tokens and Theme Architecture
 
+> **HISTORICAL / SUPERSEDED (2026-12-29, Roadmap Phase A).** The
+> `@vetwo/design-tokens` package and this JSON schema are retired. Current runtime
+> tokens live in `tokens/Color.css` + `tokens/tokens.css`; see
+> [`../ui/design-system.md`](../ui/design-system.md) and
+> [`../ui/token-governance-decision.md`](../ui/token-governance-decision.md).
+>
 > **Package location:** the later extraction documented in
 > [`package-extraction.md`](package-extraction.md) moved the canonical JSON to
 > `packages/design-tokens/design-tokens.json` and validation to

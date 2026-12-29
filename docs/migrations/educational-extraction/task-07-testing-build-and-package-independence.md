@@ -17,20 +17,21 @@ Completed Task 07: wired up quality gates, Bazel, audit CLI, and an isolated con
 
 ## 2. Quality Gates
 
-| Gate | Command | Result |
-|---|---|---|
-| Typecheck | `pnpm --dir packages/workflow-learning run check-types` (`tsc -p tsconfig.test.json --noEmit`, src+test) | Clean |
-| Declarations | `pnpm --dir packages/workflow-learning run build:types` (`tsc -p tsconfig.build-types.json`) | Clean |
-| ESM Build | `pnpm --dir packages/workflow-learning run build` (`tsup`) | 9 ESM entries (index, svg, pdf, educational-docs, definitions, validation, trace, publishing, audit) + `.d.ts` |
-| Tests | `pnpm --dir packages/workflow-learning run test` (vitest) | 73 passed across 7 files |
-| Lint | `pnpm --dir packages/workflow-learning run lint` (flat `eslint.config.mjs`, `eslint src test`) | 0 errors |
-| Format | `pnpm --dir packages/workflow-learning run format:check` (prettier) | Clean |
-| Full Verify | `pnpm --dir packages/workflow-learning run verify` (`check-types && test && build && lint`) | EXIT 0 |
-| Audit | `pnpm --dir packages/workflow-learning run workflow:audit` | PASS (0 ERRORs, 0 WARNINGs, 0 INFOs) |
+| Gate         | Command                                                                                                  | Result                                                                                                         |
+| ------------ | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Typecheck    | `pnpm --dir packages/workflow-learning run check-types` (`tsc -p tsconfig.test.json --noEmit`, src+test) | Clean                                                                                                          |
+| Declarations | `pnpm --dir packages/workflow-learning run build:types` (`tsc -p tsconfig.build-types.json`)             | Clean                                                                                                          |
+| ESM Build    | `pnpm --dir packages/workflow-learning run build` (`tsup`)                                               | 9 ESM entries (index, svg, pdf, educational-docs, definitions, validation, trace, publishing, audit) + `.d.ts` |
+| Tests        | `pnpm --dir packages/workflow-learning run test` (vitest)                                                | 73 passed across 7 files                                                                                       |
+| Lint         | `pnpm --dir packages/workflow-learning run lint` (flat `eslint.config.mjs`, `eslint src test`)           | 0 errors                                                                                                       |
+| Format       | `pnpm --dir packages/workflow-learning run format:check` (prettier)                                      | Clean                                                                                                          |
+| Full Verify  | `pnpm --dir packages/workflow-learning run verify` (`check-types && test && build && lint`)              | EXIT 0                                                                                                         |
+| Audit        | `pnpm --dir packages/workflow-learning run workflow:audit`                                               | PASS (0 ERRORs, 0 WARNINGs, 0 INFOs)                                                                           |
 
 The audit migrates `packages/core/scripts/workflow-audit.ts` into `src/audit/workflow-audit.ts` (package-relative imports, `repoRoot` override, `DEFAULT_REPO_ROOT` resolved from `import.meta.dirname`). Scripts `workflow:audit` and `workflow:audit:update` wired in `package.json`. Covers completeness, freshness (STALE/NOT_RECORDED/MISSING/MANIFEST_MISSING), duplicate workflow/step IDs, invalid provenance, missing diagrams/educational docs/PDFs, custom `repoRoot`, and `updateManifest`→recheck.
 
 Test type errors fixed:
+
 - `test/workflow-extraction.test.ts`: `formulas[0]!` non-null assertion; two `validateWorkflow(bad)` calls cast via `Parameters<typeof validateWorkflow>[0]`; dropped 2nd `toBe` message arg.
 - `test/pdf-generator.test.ts`: `"ANIMAL_STATUS" as WorkflowId` casts; `testTimeout: 180000` on slow PDF tests.
 - `test/svg-diagram.test.ts`: `formulaSteps[0]!` non-null assertion.
@@ -47,6 +48,7 @@ Unused-variable cleanup across `src/` (validator imports, trace-adapter imports/
 - `bazel test //packages/workflow-learning:vitest` — PASSED (73 tests)
 
 Changes:
+
 - `vitest.config.ts`: added `forceExit: true`.
 - `BUILD.bazel`: changed `size = "small"` → `size = "large"` to match Core's vitest target (Bazel default `small` timeout is 60s; vitest keeps the process open after completing).
 - No external dependency wiring needed beyond `//:node_modules/zod` (already declared); `@vetwo/feed-core/workflow` types resolve via the workspace symlink at runtime.
@@ -65,11 +67,11 @@ Temp TS/ESM project at `/tmp/kilo/consumer/` symlinking `packages/workflow-learn
 
 ## 5. Dependency Classification
 
-| Direction | Status |
-|---|---|
-| `@vetwo/feed-core` → `@vetwo/feed-workflow-learning` | FORBIDDEN (not present) |
-| `@vetwo/feed-workflow-learning` → `@vetwo/feed-core` | ALLOWED (`workspace:*`, type-only trace imports via `@vetwo/feed-core/workflow`) |
-| New package deps | `@vetwo/feed-core:workspace:*`, `pdf-lib`, `@pdf-lib/fontkit`, `zod` (all declared in `package.json`) |
+| Direction                                            | Status                                                                                                |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `@vetwo/feed-core` → `@vetwo/feed-workflow-learning` | FORBIDDEN (not present)                                                                               |
+| `@vetwo/feed-workflow-learning` → `@vetwo/feed-core` | ALLOWED (`workspace:*`, type-only trace imports via `@vetwo/feed-core/workflow`)                      |
+| New package deps                                     | `@vetwo/feed-core:workspace:*`, `pdf-lib`, `@pdf-lib/fontkit`, `zod` (all declared in `package.json`) |
 
 Root `package.json` has `"@vetwo/feed-workflow-learning": "workspace:*"`; `pnpm-workspace.yaml` has `typescript-eslint: 8.76.0` catalog entry; `pnpm install` ran cleanly.
 
@@ -87,14 +89,14 @@ Root `package.json` has `"@vetwo/feed-workflow-learning": "workspace:*"`; `pnpm-
 
 ## 7. Verification Summary
 
-| Check | Result |
-|---|---|
-| `pnpm --dir packages/workflow-learning run verify` | EXIT 0 (typecheck + test + build + lint) |
-| `format:check` | All files Prettier-clean |
-| `workflow:audit` | PASS (0/0/0) |
-| Bazel `build` + `test` //packages/workflow-learning:vitest | PASSED (73 tests) |
-| Isolated consumer (TS typecheck + ESM + TS runtime) | All entrypoints resolve; smoke OK |
-| Core regression (`packages/core run verify`) | Tests 1038/1038 pass; only pre-existing tsup DTS error |
+| Check                                                      | Result                                                 |
+| ---------------------------------------------------------- | ------------------------------------------------------ |
+| `pnpm --dir packages/workflow-learning run verify`         | EXIT 0 (typecheck + test + build + lint)               |
+| `format:check`                                             | All files Prettier-clean                               |
+| `workflow:audit`                                           | PASS (0/0/0)                                           |
+| Bazel `build` + `test` //packages/workflow-learning:vitest | PASSED (73 tests)                                      |
+| Isolated consumer (TS typecheck + ESM + TS runtime)        | All entrypoints resolve; smoke OK                      |
+| Core regression (`packages/core run verify`)               | Tests 1038/1038 pass; only pre-existing tsup DTS error |
 
 ---
 

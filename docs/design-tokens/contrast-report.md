@@ -1,5 +1,11 @@
 # Design Token Contrast Report
 
+> **HISTORICAL / SUPERSEDED (2026-12-29, Roadmap Phase A).** This report was produced
+> by the retired `@vetwo/design-tokens` package and old JSON schema. It is not the
+> current contrast evidence. See [`../ui/design-system.md`](../ui/design-system.md),
+> [`../ui/token-governance-decision.md`](../ui/token-governance-decision.md), and run
+> `pnpm tokens:check -- --matrix` for the current runtime WCAG 2.2 matrix.
+
 Standard: WCAG 2.2. Generated deterministically by `@vetwo/design-tokens validate`.
 
 Summary: 64 PASS, 0 FAIL, 8 ADVISORY.

@@ -35,26 +35,26 @@ A display name was marked **Needs review** when:
 
 ### Review Flags (18)
 
-| Feed ID | Reason |
-|---------|--------|
-| `lime_stone` | Suspected typo for `limestone` |
-| `oystershell` | Compound term; may be `oyster_shell_ground` |
-| `corn_stove` | Ambiguous; may be `corn_stover` |
-| `dl_methionine_analog86_ca` | Contains spec grade and Ca form |
-| `alfalfa_meal_40_cp` | CP percentage qualifier |
-| `alfalfa_meal_15_cp` | CP percentage qualifier |
-| `alfalfa_meal_17_cp` | CP percentage qualifier |
-| `alfalfa_meal_19_cp` | CP percentage qualifier |
-| `alfalfa_meal_22_cp` | CP percentage qualifier |
-| `alfalfa_meal_24_cp` | CP percentage qualifier |
-| `alfalfa_meal_26_cp` | CP percentage qualifier |
-| `alfalfa_meal_28_cp` | CP percentage qualifier |
-| `alfalfa_meal_30_cp` | CP percentage qualifier |
-| `alfalfa_meal_32_cp` | CP percentage qualifier |
-| `alfalfa_meal_34_cp` | CP percentage qualifier |
-| `alfalfa_meal_36_cp` | CP percentage qualifier |
-| `alfalfa_meal_38_cp` | CP percentage qualifier |
-| `alfalfa_meal_42_cp` | CP percentage qualifier |
+| Feed ID                     | Reason                                      |
+| --------------------------- | ------------------------------------------- |
+| `lime_stone`                | Suspected typo for `limestone`              |
+| `oystershell`               | Compound term; may be `oyster_shell_ground` |
+| `corn_stove`                | Ambiguous; may be `corn_stover`             |
+| `dl_methionine_analog86_ca` | Contains spec grade and Ca form             |
+| `alfalfa_meal_40_cp`        | CP percentage qualifier                     |
+| `alfalfa_meal_15_cp`        | CP percentage qualifier                     |
+| `alfalfa_meal_17_cp`        | CP percentage qualifier                     |
+| `alfalfa_meal_19_cp`        | CP percentage qualifier                     |
+| `alfalfa_meal_22_cp`        | CP percentage qualifier                     |
+| `alfalfa_meal_24_cp`        | CP percentage qualifier                     |
+| `alfalfa_meal_26_cp`        | CP percentage qualifier                     |
+| `alfalfa_meal_28_cp`        | CP percentage qualifier                     |
+| `alfalfa_meal_30_cp`        | CP percentage qualifier                     |
+| `alfalfa_meal_32_cp`        | CP percentage qualifier                     |
+| `alfalfa_meal_34_cp`        | CP percentage qualifier                     |
+| `alfalfa_meal_36_cp`        | CP percentage qualifier                     |
+| `alfalfa_meal_38_cp`        | CP percentage qualifier                     |
+| `alfalfa_meal_42_cp`        | CP percentage qualifier                     |
 
 The `alfalfa_meal_*_cp` series has a gap at 40 (covered by `alfalfa_meal_40_cp` above).
 

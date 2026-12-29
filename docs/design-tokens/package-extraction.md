@@ -1,5 +1,11 @@
 # Design Token Package Extraction
 
+> **HISTORICAL / SUPERSEDED (2026-12-29, Roadmap Phase A).** `@vetwo/design-tokens` /
+> `packages/design-tokens/` has been formally retired (it is deleted in the working
+> tree and is not restored). The current token flow and validator are documented in
+> [`../ui/design-system.md`](../ui/design-system.md) and
+> [`../ui/token-governance-decision.md`](../ui/token-governance-decision.md).
+
 ## Result
 
 The canonical VeTwo token definition is now owned by the workspace package

@@ -4,7 +4,7 @@
 //  Canonical home: @vetwo/feed-workflow-learning                                           //
 //==========================================================================================//
 
-export { EducationalTraceAdapter } from "./educational-trace-adapter";
+export { EducationalTraceAdapter } from './educational-trace-adapter';
 export type {
   TraceStepPresentation,
   TraceEventPresentation,
@@ -12,4 +12,4 @@ export type {
   TraceErrorPresentation,
   TraceWorkflowPresentation,
   TraceLineagePresentation,
-} from "./educational-trace-adapter";
+} from './educational-trace-adapter';

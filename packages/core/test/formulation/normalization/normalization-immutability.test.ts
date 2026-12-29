@@ -76,7 +76,9 @@ describe("Phase 06 immutability and determinism", () => {
     if (!first.ok || !second.ok) return;
     expect(second.normalized).toEqual(first.normalized);
     expect(second.metadata).toEqual(first.metadata);
-    expect(JSON.stringify(second.normalized)).toBe(JSON.stringify(first.normalized));
+    expect(JSON.stringify(second.normalized)).toBe(
+      JSON.stringify(first.normalized),
+    );
   });
 
   it("contains no clock, randomness, or generated identifiers", () => {

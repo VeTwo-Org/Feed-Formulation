@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import {
   AnimatePresence,
@@ -7,18 +7,15 @@ import {
   useReducedMotion,
   useScroll,
   useSpring,
-} from "motion/react";
-import { useEffect, useState } from "react";
+} from 'motion/react';
+import { useEffect, useState } from 'react';
 
 type Props = {
   activationThreshold?: number;
   hideThreshold?: number;
 };
 
-export function RulerScrollProgress({
-  activationThreshold = 2,
-  hideThreshold = 0.5,
-}: Props) {
+export function RulerScrollProgress({ activationThreshold = 2, hideThreshold = 0.5 }: Props) {
   const shouldReduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const springValue = useSpring(scrollYProgress, {
@@ -34,20 +31,20 @@ export function RulerScrollProgress({
 
   useEffect(() => {
     const root = document.documentElement;
-    const updateDirection = () => setIsRtl(root.getAttribute("dir") === "rtl");
+    const updateDirection = () => setIsRtl(root.getAttribute('dir') === 'rtl');
     updateDirection();
     const observer = new MutationObserver(updateDirection);
-    observer.observe(root, { attributes: true, attributeFilter: ["dir"] });
+    observer.observe(root, { attributes: true, attributeFilter: ['dir'] });
     return () => observer.disconnect();
   }, []);
 
-  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
     const percent = latest * 100;
     if (percent >= activationThreshold) setVisible(true);
     else if (percent <= hideThreshold) setVisible(false);
   });
 
-  useMotionValueEvent(value, "change", (latest) => {
+  useMotionValueEvent(value, 'change', (latest) => {
     setProgress(Math.min(100, Math.max(0, latest * 100)));
   });
 
@@ -71,7 +68,7 @@ export function RulerScrollProgress({
             className="h-full rounded-full bg-accent"
             style={{
               scaleX: progress / 100,
-              transformOrigin: isRtl ? "right" : "left",
+              transformOrigin: isRtl ? 'right' : 'left',
             }}
           />
         </motion.div>

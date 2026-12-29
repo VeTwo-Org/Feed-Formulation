@@ -113,9 +113,13 @@ export function buildDailyFeedIntakeConstraint(
 
   if (!Array.isArray(variables) || variables.length === 0) {
     entries.push(
-      fatalError("EMPTY_FEED_LIST", "DFI constraint requires at least one decision variable.", {
-        fieldPath: "variables",
-      }),
+      fatalError(
+        "EMPTY_FEED_LIST",
+        "DFI constraint requires at least one decision variable.",
+        {
+          fieldPath: "variables",
+        },
+      ),
     );
     return failure(entries, null);
   }
@@ -129,9 +133,13 @@ export function buildDailyFeedIntakeConstraint(
     const variable = variables[index]!;
     if (!variable || typeof variable !== "object") {
       entries.push(
-        fatalError("INVALID_REQUEST_STRUCTURE", `Variable at index ${index} is missing or invalid.`, {
-          fieldPath: `variables[${index}]`,
-        }),
+        fatalError(
+          "INVALID_REQUEST_STRUCTURE",
+          `Variable at index ${index} is missing or invalid.`,
+          {
+            fieldPath: `variables[${index}]`,
+          },
+        ),
       );
       variablesOk = false;
       continue;
@@ -140,9 +148,13 @@ export function buildDailyFeedIntakeConstraint(
     const variableId = (variable as { variableId?: unknown }).variableId;
     if (typeof variableId !== "string" || variableId.trim() === "") {
       entries.push(
-        fatalError("INVALID_REQUEST_STRUCTURE", `Variable at index ${index} is missing a variable id.`, {
-          fieldPath: `variables[${index}].variableId`,
-        }),
+        fatalError(
+          "INVALID_REQUEST_STRUCTURE",
+          `Variable at index ${index} is missing a variable id.`,
+          {
+            fieldPath: `variables[${index}].variableId`,
+          },
+        ),
       );
       variablesOk = false;
     } else if (seenVariableIds.has(variableId)) {
@@ -150,7 +162,10 @@ export function buildDailyFeedIntakeConstraint(
         fatalError(
           "DUPLICATE_SELECTED_ITEM_ID",
           `Duplicate variable id "${variableId}" in the decision variable set.`,
-          { fieldPath: `variables[${index}].variableId`, source: { value: variableId } },
+          {
+            fieldPath: `variables[${index}].variableId`,
+            source: { value: variableId },
+          },
         ),
       );
       variablesOk = false;
@@ -158,12 +173,17 @@ export function buildDailyFeedIntakeConstraint(
       seenVariableIds.add(variableId);
     }
 
-    const selectedItemId = (variable as { selectedItemId?: unknown }).selectedItemId;
+    const selectedItemId = (variable as { selectedItemId?: unknown })
+      .selectedItemId;
     if (typeof selectedItemId !== "string" || selectedItemId.trim() === "") {
       entries.push(
-        fatalError("INVALID_REQUEST_STRUCTURE", `Variable "${variableId}" is missing a selected-item id.`, {
-          fieldPath: `variables[${index}].selectedItemId`,
-        }),
+        fatalError(
+          "INVALID_REQUEST_STRUCTURE",
+          `Variable "${variableId}" is missing a selected-item id.`,
+          {
+            fieldPath: `variables[${index}].selectedItemId`,
+          },
+        ),
       );
       variablesOk = false;
     } else if (seenSelectedIds.has(selectedItemId)) {
@@ -171,7 +191,10 @@ export function buildDailyFeedIntakeConstraint(
         fatalError(
           "DUPLICATE_SELECTED_ITEM_ID",
           `Duplicate selected-item id "${selectedItemId}" in the decision variable set.`,
-          { fieldPath: `variables[${index}].selectedItemId`, source: { value: selectedItemId } },
+          {
+            fieldPath: `variables[${index}].selectedItemId`,
+            source: { value: selectedItemId },
+          },
         ),
       );
       variablesOk = false;
@@ -185,19 +208,26 @@ export function buildDailyFeedIntakeConstraint(
         fatalError(
           "INCOMPATIBLE_UNIT_CONVERSION",
           `Variable "${variableId}" quantity unit must be "${CANONICAL_QUANTITY_UNIT}", received ${JSON.stringify(quantityUnit)}.`,
-          { fieldPath: `variables[${index}].quantityUnit`, source: { value: quantityUnit } },
+          {
+            fieldPath: `variables[${index}].quantityUnit`,
+            source: { value: quantityUnit },
+          },
         ),
       );
       variablesOk = false;
     }
 
-    const quantityBasis = (variable as { quantityBasis?: unknown }).quantityBasis;
+    const quantityBasis = (variable as { quantityBasis?: unknown })
+      .quantityBasis;
     if (quantityBasis !== CANONICAL_QUANTITY_BASIS) {
       entries.push(
         fatalError(
           "NORMALIZATION_BASIS_CONFLICT",
           `Variable "${variableId}" quantity basis must be "${CANONICAL_QUANTITY_BASIS}", received ${JSON.stringify(quantityBasis)}.`,
-          { fieldPath: `variables[${index}].quantityBasis`, source: { value: quantityBasis } },
+          {
+            fieldPath: `variables[${index}].quantityBasis`,
+            source: { value: quantityBasis },
+          },
         ),
       );
       variablesOk = false;

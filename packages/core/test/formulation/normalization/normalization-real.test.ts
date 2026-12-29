@@ -16,10 +16,7 @@ import {
   realHorseResultMissingCp,
   selection,
 } from "../request-assembly/helpers";
-import {
-  assembleRequest,
-  real500Request,
-} from "./helpers";
+import { assembleRequest, real500Request } from "./helpers";
 
 const CASES: Array<{ label: string; extra: Record<string, unknown> }> = [
   {
@@ -92,7 +89,11 @@ const CASES: Array<{ label: string; extra: Record<string, unknown> }> = [
 const WEIGHTS = [200, 400, 500] as const;
 
 describe("Phase 06 real-data normalization", () => {
-  it.each(CASES.flatMap((testCase) => WEIGHTS.map((weightKg) => [testCase.label, weightKg] as const)))(
+  it.each(
+    CASES.flatMap((testCase) =>
+      WEIGHTS.map((weightKg) => [testCase.label, weightKg] as const),
+    ),
+  )(
     "%s @ %i kg normalizes CP/DE/DFI exactly from upstream",
     async (label, weightKg) => {
       const resolved = resolveAnimalStatus({
@@ -183,12 +184,9 @@ describe("Phase 06 real-data normalization", () => {
   });
 
   it("fails without output for a partial horse snapshot", () => {
-    const request = assembleRequest(
-      realHorseResultMissingCp(500),
-      [
-        selection("item-0", realClassifiedFeed("alfalfa_hay_early_bloom")),
-      ],
-    );
+    const request = assembleRequest(realHorseResultMissingCp(500), [
+      selection("item-0", realClassifiedFeed("alfalfa_hay_early_bloom")),
+    ]);
     const result = normalizeFormulationRequest(request);
     expect(result.ok).toBe(false);
     if (result.ok) return;

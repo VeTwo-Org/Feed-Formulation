@@ -9,26 +9,26 @@ TypeScript `<6.1.0`). See `dependency-upgrade-latest.md` for the full rationale.
 
 ## Current TypeScript State
 
-| Item | Value | Location |
-|------|-------|----------|
-| Root TypeScript version | 6.0.3 (catalog) | `pnpm-workspace.yaml` catalog |
-| Bazel TypeScript version | 5.9.3 | `MODULE.bazel` |
-| Root tsconfig target | ES2017 | `tsconfig.json` |
-| Base tsconfig target | ES2022 | `tsconfig.base.json` |
-| Root tsconfig module | esnext | `tsconfig.json` |
-| Base tsconfig module | ESNext | `tsconfig.base.json` |
-| Root tsconfig moduleResolution | bundler | `tsconfig.json` |
-| Base tsconfig moduleResolution | Bundler | `tsconfig.base.json` |
-| Root tsconfig strict | true | `tsconfig.json` |
-| Base tsconfig strict | true | `tsconfig.base.json` |
-| Root tsconfig noEmit | true | `tsconfig.json` |
-| Base tsconfig declaration | true | `tsconfig.base.json` |
-| Root tsconfig isolatedModules | true | `tsconfig.json` |
-| Base tsconfig verbatimModuleSyntax | true | `tsconfig.base.json` |
-| Root tsconfig exclude | node_modules, bazel-*, packages | `tsconfig.json` |
-| Core tsconfig extends | ../../tsconfig.base.json | `packages/core/tsconfig.json` |
-| Core tsconfig outDir | dist | `packages/core/tsconfig.json` |
-| Core tsconfig rootDir | . | `packages/core/tsconfig.json` |
+| Item                               | Value                           | Location                      |
+| ---------------------------------- | ------------------------------- | ----------------------------- |
+| Root TypeScript version            | 6.0.3 (catalog)                 | `pnpm-workspace.yaml` catalog |
+| Bazel TypeScript version           | 5.9.3                           | `MODULE.bazel`                |
+| Root tsconfig target               | ES2017                          | `tsconfig.json`               |
+| Base tsconfig target               | ES2022                          | `tsconfig.base.json`          |
+| Root tsconfig module               | esnext                          | `tsconfig.json`               |
+| Base tsconfig module               | ESNext                          | `tsconfig.base.json`          |
+| Root tsconfig moduleResolution     | bundler                         | `tsconfig.json`               |
+| Base tsconfig moduleResolution     | Bundler                         | `tsconfig.base.json`          |
+| Root tsconfig strict               | true                            | `tsconfig.json`               |
+| Base tsconfig strict               | true                            | `tsconfig.base.json`          |
+| Root tsconfig noEmit               | true                            | `tsconfig.json`               |
+| Base tsconfig declaration          | true                            | `tsconfig.base.json`          |
+| Root tsconfig isolatedModules      | true                            | `tsconfig.json`               |
+| Base tsconfig verbatimModuleSyntax | true                            | `tsconfig.base.json`          |
+| Root tsconfig exclude              | node_modules, bazel-*, packages | `tsconfig.json`               |
+| Core tsconfig extends              | ../../tsconfig.base.json        | `packages/core/tsconfig.json` |
+| Core tsconfig outDir               | dist                            | `packages/core/tsconfig.json` |
+| Core tsconfig rootDir              | .                               | `packages/core/tsconfig.json` |
 
 ## TypeScript 7 Compatibility Considerations
 
@@ -45,49 +45,49 @@ TypeScript 7 may introduce breaking changes affecting:
 
 ### Files Using TypeScript Compiler API
 
-| File | Usage | Risk |
-|------|-------|------|
-| None found | — | Low |
+| File       | Usage | Risk |
+| ---------- | ----- | ---- |
+| None found | —     | Low  |
 
 No repository code directly uses TypeScript's compiler API. All type checking is via `tsc --noEmit` or `tsup --dts`.
 
 ### Project References
 
-| File | References | Status |
-|------|-----------|--------|
+| File                          | References                         | Status                                          |
+| ----------------------------- | ---------------------------------- | ----------------------------------------------- |
 | `packages/core/tsconfig.json` | Extends `../../tsconfig.base.json` | Simple extends, no composite project references |
-| Root `tsconfig.json` | Standalone, excludes `packages/` | Root and package configs are separate |
+| Root `tsconfig.json`          | Standalone, excludes `packages/`   | Root and package configs are separate           |
 
 No complex project reference graph exists. TypeScript 7 migration should be straightforward from a project references perspective.
 
 ### Declaration Generation
 
-| Package | Declaration Output | Location |
-|---------|-------------------|----------|
+| Package            | Declaration Output                                                                                                                                                                   | Location     |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------ |
 | `@vetwo/feed-core` | `dist/main.d.ts`, `dist/forceDynamicFormulation.d.ts`, `dist/softDynamicFormulation.d.ts`, `dist/requirements/index.d.ts`, `dist/consumption/index.d.ts`, `dist/workflow/index.d.ts` | `tsup --dts` |
 
 TypeScript 7 must produce declaration output compatible with the existing `exports` map in `packages/core/package.json`.
 
 ### TSConfig Files Inventory
 
-| File | Purpose |
-|------|---------|
-| `tsconfig.json` | Root typecheck config (excludes `packages/`) |
-| `tsconfig.base.json` | Base config extended by packages |
-| `packages/core/tsconfig.json` | Core package typecheck + build config |
-| `packages/core/tsconfig.test.json` | Core test typecheck config |
+| File                               | Purpose                                      |
+| ---------------------------------- | -------------------------------------------- |
+| `tsconfig.json`                    | Root typecheck config (excludes `packages/`) |
+| `tsconfig.base.json`               | Base config extended by packages             |
+| `packages/core/tsconfig.json`      | Core package typecheck + build config        |
+| `packages/core/tsconfig.test.json` | Core test typecheck config                   |
 
 ### Readiness Assessment
 
-| Area | Readiness | Notes |
-|------|-----------|-------|
-| tsconfig compatibility | HIGH | Simple configs, no complex project references |
-| Declaration generation | MEDIUM | tsup `--dts` output must remain compatible |
-| Compiler API usage | HIGH | No direct compiler API usage |
-| Target/lib settings | MEDIUM | ES2017/ES2022 may need review for TS 7 |
-| `verbatimModuleSyntax` | HIGH | Already enabled; likely compatible |
-| `isolatedModules` | HIGH | Already enabled; likely compatible |
-| Bazel TypeScript integration | MEDIUM | `aspect_rules_ts` 3.5.3 pinned in MODULE.bazel; TS 7 may require rule update |
+| Area                         | Readiness | Notes                                                                        |
+| ---------------------------- | --------- | ---------------------------------------------------------------------------- |
+| tsconfig compatibility       | HIGH      | Simple configs, no complex project references                                |
+| Declaration generation       | MEDIUM    | tsup `--dts` output must remain compatible                                   |
+| Compiler API usage           | HIGH      | No direct compiler API usage                                                 |
+| Target/lib settings          | MEDIUM    | ES2017/ES2022 may need review for TS 7                                       |
+| `verbatimModuleSyntax`       | HIGH      | Already enabled; likely compatible                                           |
+| `isolatedModules`            | HIGH      | Already enabled; likely compatible                                           |
+| Bazel TypeScript integration | MEDIUM    | `aspect_rules_ts` 3.5.3 pinned in MODULE.bazel; TS 7 may require rule update |
 
 ## TypeScript 7 Deferral (2026-12-21)
 

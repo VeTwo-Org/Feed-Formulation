@@ -19,16 +19,16 @@ material names or their pending reviews were touched.
 
 Source of truth: generated `packages/feed-data-{species}/requirements.json`.
 
-| Species | Scope | Explicit status IDs | Mapped | Ready | Needs review | Notes |
-|---|---|---|---|---|---|---|
-| Horse | resolver + requirements.json | 37 | 37 | 37 | 0 | IDs agree with legacy `animal-condition/types.ts` and `horse/resolver.ts` |
-| Rabbit | `.gestation/.growth/.lactation/.maintenance` | 4 | 4 | 4 | 0 | top-level categories |
-| Goat | `.goat_requirements` (4) + `.additional_requirements` (3) | 7 | 7 | 6 | 1 | `milk_production_per_kg` Needs review |
-| Sheep | `.requirements` | 17 | 17 | 17 | 0 | `.concentrationsPercent` repeats 6 as a view (not additional) |
-| Dairy | top-level | 2 | 2 | 1 | 1 | `maintenance_plus_last_2_months_gestation` Needs review |
-| Beef | `.heifer/.steer` | 0 | 0 | 0 | 0 | no explicit IDs; numeric class indices are array entries by `daily_gain` |
-| Poultry | requirements.json | 0 | 0 | 0 | 0 | empty `{}` |
-| **Total** | | **67** | **67** | **65** | **2** | 5 species contribute |
+| Species   | Scope                                                     | Explicit status IDs | Mapped | Ready  | Needs review | Notes                                                                     |
+| --------- | --------------------------------------------------------- | ------------------- | ------ | ------ | ------------ | ------------------------------------------------------------------------- |
+| Horse     | resolver + requirements.json                              | 37                  | 37     | 37     | 0            | IDs agree with legacy `animal-condition/types.ts` and `horse/resolver.ts` |
+| Rabbit    | `.gestation/.growth/.lactation/.maintenance`              | 4                   | 4      | 4      | 0            | top-level categories                                                      |
+| Goat      | `.goat_requirements` (4) + `.additional_requirements` (3) | 7                   | 7      | 6      | 1            | `milk_production_per_kg` Needs review                                     |
+| Sheep     | `.requirements`                                           | 17                  | 17     | 17     | 0            | `.concentrationsPercent` repeats 6 as a view (not additional)             |
+| Dairy     | top-level                                                 | 2                   | 2      | 1      | 1            | `maintenance_plus_last_2_months_gestation` Needs review                   |
+| Beef      | `.heifer/.steer`                                          | 0                   | 0      | 0      | 0            | no explicit IDs; numeric class indices are array entries by `daily_gain`  |
+| Poultry   | requirements.json                                         | 0                   | 0      | 0      | 0            | empty `{}`                                                                |
+| **Total** |                                                           | **67**              | **67** | **65** | **2**        | 5 species contribute                                                      |
 
 Coverage check: every selectable canonical status appears exactly once in
 `task-01-mapping.md` within its scope. Internal-only keys (Goat modifiers/buckets,
@@ -83,6 +83,7 @@ on storage shape (additive field vs parallel map); decision on Beef/Poultry UI s
 (no statuses).
 
 **Affected files (not modified in Task 01):**
+
 - `packages/core/calc/animal-status/**` — types/schemas if additive field adopted;
   `horse/definitions.ts`, `horse/index.ts`.
 - `scripts/data/generator/merge.ts`, `validate.ts` — scoped to statuses.

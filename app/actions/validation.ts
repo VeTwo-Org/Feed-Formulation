@@ -1,12 +1,12 @@
-"use server";
+'use server';
 
 import {
   validateBusinessInput,
   getStatusInputRequirements,
   classifySpecies,
   evaluateCandidateFeeds,
-} from "@vetwo/feed-core/validation";
-import { getStatusOptions } from "@vetwo/feed-core/animal-status";
+} from '@vetwo/feed-core/validation';
+import { getStatusOptions } from '@vetwo/feed-core/animal-status';
 
 export async function serverValidateBusinessInput(input: {
   species: string;
@@ -18,15 +18,15 @@ export async function serverValidateBusinessInput(input: {
 }
 
 export async function serverGetStatusOptions() {
-  return getStatusOptions("horse");
+  return getStatusOptions('horse');
 }
 
 export async function serverGetStatusRequirements(statusId: string) {
-  return getStatusInputRequirements("horse", statusId);
+  return getStatusInputRequirements('horse', statusId);
 }
 
 export async function serverEvaluateFeeds(statusId: string, feedIds: readonly string[]) {
-  return evaluateCandidateFeeds("horse", statusId, feedIds);
+  return evaluateCandidateFeeds('horse', statusId, feedIds);
 }
 
 export async function serverClassifySpecies(species: string) {

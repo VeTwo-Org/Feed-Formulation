@@ -10,60 +10,60 @@ Implemented Phase 02 of the Formulation Engine: a deterministic feed catalog cla
 
 ### Implementation
 
-| File | Purpose |
-|---|---|
-| `packages/core/calc/formulation/classification/types.ts` | Discriminated unions: ClassificationStatus, NutrientSourceStatus, ClassifiedFeedRecord, NutrientSourceDescriptor, FeedClassificationResult, SourceFeedRecord |
-| `packages/core/calc/formulation/classification/classifier.ts` | Pure functions: classifyFeedRecord(), classifyFeedCatalog() |
-| `packages/core/calc/formulation/classification/feedDataAdapter.ts` | Thin adapter over @vetwo/feed-data-horse: loadFeeds(), loadFeedUnits(), getFeedCatalog(), getFeedById(), FEED_UNITS |
-| `packages/core/calc/formulation/classification/index.ts` | Barrel export for classification module |
+| File                                                               | Purpose                                                                                                                                                      |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `packages/core/calc/formulation/classification/types.ts`           | Discriminated unions: ClassificationStatus, NutrientSourceStatus, ClassifiedFeedRecord, NutrientSourceDescriptor, FeedClassificationResult, SourceFeedRecord |
+| `packages/core/calc/formulation/classification/classifier.ts`      | Pure functions: classifyFeedRecord(), classifyFeedCatalog()                                                                                                  |
+| `packages/core/calc/formulation/classification/feedDataAdapter.ts` | Thin adapter over @vetwo/feed-data-horse: loadFeeds(), loadFeedUnits(), getFeedCatalog(), getFeedById(), FEED_UNITS                                          |
+| `packages/core/calc/formulation/classification/index.ts`           | Barrel export for classification module                                                                                                                      |
 
 ### Modified
 
-| File | Change |
-|---|---|
+| File                                      | Change                                                           |
+| ----------------------------------------- | ---------------------------------------------------------------- |
 | `packages/core/calc/formulation/index.ts` | Added Phase 02 type + runtime re-exports from `./classification` |
 
 ### Tests (4 files, 72 tests)
 
-| File | Coverage |
-|---|---|
-| `packages/core/test/formulation/classification/classifier.test.ts` | Classification states (known/unknown/missing/conflicting), identity preservation, nutrient descriptors |
-| `packages/core/test/formulation/classification/nutrient-mapping.test.ts` | CP/DE/DM source mapping, units/bases, zero-value handling, missing/invalid values |
-| `packages/core/test/formulation/classification/integration.test.ts` | Real-data integration against @vetwo/feed-data-horse (41 feeds), all statuses, dicalcium_phosphate conflicting |
-| `packages/core/test/formulation/classification/immutability.test.ts` | Input immutability guarantees |
+| File                                                                     | Coverage                                                                                                       |
+| ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| `packages/core/test/formulation/classification/classifier.test.ts`       | Classification states (known/unknown/missing/conflicting), identity preservation, nutrient descriptors         |
+| `packages/core/test/formulation/classification/nutrient-mapping.test.ts` | CP/DE/DM source mapping, units/bases, zero-value handling, missing/invalid values                              |
+| `packages/core/test/formulation/classification/integration.test.ts`      | Real-data integration against @vetwo/feed-data-horse (41 feeds), all statuses, dicalcium_phosphate conflicting |
+| `packages/core/test/formulation/classification/immutability.test.ts`     | Input immutability guarantees                                                                                  |
 
 ### Documentation
 
-| File | Purpose |
-|---|---|
-| `docs/engine/feed-classification.md` | Responsibilities, data flow, classification states, API, preservation guarantees |
-| `docs/engine/feed-source-mapping.md` | Verified source field evidence, unit declarations, mapping examples, traceability |
-| `docs/engine/phases/phase-02-feed-classification.md` | This report |
+| File                                                 | Purpose                                                                           |
+| ---------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `docs/engine/feed-classification.md`                 | Responsibilities, data flow, classification states, API, preservation guarantees  |
+| `docs/engine/feed-source-mapping.md`                 | Verified source field evidence, unit declarations, mapping examples, traceability |
+| `docs/engine/phases/phase-02-feed-classification.md` | This report                                                                       |
 
 ## Classification states implemented
 
-| Status | Trigger | Example |
-|---|---|---|
-| `known` | Single recognized type value | `roughage`, `energy`, `protein`, `mineral_calcium`, `mineral_phosphorus` |
-| `unknown` | Type value not recognized | synthetic `"byproduct"` |
-| `missing` | No type field | synthetic record without `type` |
-| `conflicting` | Array with multiple distinct recognized values | `dicalcium_phosphate`: `["mineral_phosphorus", "mineral_calcium"]` |
+| Status        | Trigger                                        | Example                                                                  |
+| ------------- | ---------------------------------------------- | ------------------------------------------------------------------------ |
+| `known`       | Single recognized type value                   | `roughage`, `energy`, `protein`, `mineral_calcium`, `mineral_phosphorus` |
+| `unknown`     | Type value not recognized                      | synthetic `"byproduct"`                                                  |
+| `missing`     | No type field                                  | synthetic record without `type`                                          |
+| `conflicting` | Array with multiple distinct recognized values | `dicalcium_phosphate`: `["mineral_phosphorus", "mineral_calcium"]`       |
 
 ## Nutrient source statuses implemented
 
-| Status | Trigger |
-|---|---|
+| Status    | Trigger                                   |
+| --------- | ----------------------------------------- |
 | `present` | Finite, non-negative number (including 0) |
-| `missing` | Field absent |
-| `invalid` | Non-numeric, non-finite, or negative |
+| `missing` | Field absent                              |
+| `invalid` | Non-numeric, non-finite, or negative      |
 
 ## CP/DE/DM source mapping (verified)
 
-| Nutrient | Field | Unit | Basis |
-|---|---|---|---|
-| CP | `cp` | `%` | as-fed |
-| DE | `de` | `Mcal/kg` | as-fed |
-| DM | `dm` | `%` | as-fed |
+| Nutrient | Field | Unit      | Basis  |
+| -------- | ----- | --------- | ------ |
+| CP       | `cp`  | `%`       | as-fed |
+| DE       | `de`  | `Mcal/kg` | as-fed |
+| DM       | `dm`  | `%`       | as-fed |
 
 Zero values are **present** (not missing/invalid) — mineral feeds legitimately have cp=0, de=0, dm=0.
 

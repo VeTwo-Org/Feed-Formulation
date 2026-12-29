@@ -1,44 +1,36 @@
-import type { Metadata, Viewport } from "next";
-import { Fraunces, IBM_Plex_Mono, Instrument_Sans } from "next/font/google";
-import "@/styles/globals.css";
-import designTokens from "@/tokens/design-tokens.json";
-import { SmoothScrollProvider } from "@/components/providers/SmoothScrolling";
-import { PageTransition } from "@/components/PageTransition";
-import { ThemeProvider } from "@/components/providers/ThemeProvider";
-import { SiteHeader } from "@/components/SiteHeader";
-import { SiteFooter } from "@/components/SiteFooter";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { cn } from "@/lib/utils";
+import type { Metadata, Viewport } from 'next';
+import { Geist, Geist_Mono } from 'next/font/google';
+import '@/styles/globals.css';
+import designTokens from '@/tokens/design-tokens.json';
+import { SmoothScrollProvider } from '@/components/providers/SmoothScrolling';
+import { PageTransition } from '@/components/PageTransition';
+import { ThemeProvider } from '@/components/providers/ThemeProvider';
+import { SiteChrome } from '@/components/SiteChrome';
+import { TooltipProvider } from '@/components/ui/tooltip';
+import { cn } from '@/lib/utils';
 
-const instrument = Instrument_Sans({
-  subsets: ["latin"],
-  variable: "--font-instrument",
-  display: "swap",
+const geist = Geist({
+  subsets: ['latin'],
+  variable: '--font-geist',
+  display: 'swap',
 });
 
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  variable: "--font-fraunces",
-  display: "swap",
-});
-
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-plex-mono",
-  display: "swap",
+const geistMono = Geist_Mono({
+  subsets: ['latin'],
+  variable: '--font-geist-mono',
+  display: 'swap',
 });
 
 export const metadata: Metadata = {
-  title: "Nutrix",
-  applicationName: "Nutrix",
+  title: 'Nutrix',
+  applicationName: 'Nutrix',
   description:
-    "Species-specific feed formulation references and transparent workflow guides for veterinary students.",
+    'Species-specific feed formulation references and transparent workflow guides for veterinary students.',
 };
 
 export const viewport: Viewport = {
   themeColor: designTokens.colorLight.background,
-  colorScheme: "light dark",
+  colorScheme: 'light dark',
 };
 
 export default function RootLayout({
@@ -49,19 +41,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn(
-        instrument.variable,
-        fraunces.variable,
-        plexMono.variable,
-        "font-sans"
-      )}
+      className={cn(geist.variable, geistMono.variable, 'font-sans')}
       suppressHydrationWarning
     >
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
-          enableSystem={false}
+          enableSystem={true}
           disableTransitionOnChange
         >
           <TooltipProvider>
@@ -73,11 +60,7 @@ export default function RootLayout({
                 >
                   Skip to content
                 </a>
-                <SiteHeader />
-                <main id="main-content" className="min-h-[60vh]">
-                  {children}
-                </main>
-                <SiteFooter />
+                <SiteChrome>{children}</SiteChrome>
               </PageTransition>
             </SmoothScrollProvider>
           </TooltipProvider>

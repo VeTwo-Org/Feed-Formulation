@@ -1,28 +1,65 @@
-import Link from "next/link";
-import Image from "next/image";
-import { ArrowLeft, Info, Wheat } from "lucide-react";
+import Link from 'next/link';
+import Image from 'next/image';
+import { ArrowLeft, Home, Info, Wheat } from 'lucide-react';
 
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { SpeciesCard } from "@/components/SpeciesCard";
+import { Badge } from '@/components/ui/badge';
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '@/components/ui/breadcrumb';
+import { Button } from '@/components/ui/button';
+import { SpeciesCard } from '@/components/SpeciesCard';
+import { getFormulationData } from '@/lib/formulation';
 import {
   accentColors,
   accentStyles,
+  formulationReadinessLabels,
+  getFormulationCtaLabel,
+  getFormulationReadiness,
+  getFormulationStudioHref,
   speciesList,
   type Species,
-} from "@/lib/species";
+} from '@/lib/species';
 
 export function SpeciesView({ species }: { species: Species }) {
   const accent = accentStyles[species.accent];
   const accentColor = accentColors[species.accent];
+  const hasFeedData = Object.keys(getFormulationData(species.route) ?? {}).length > 0;
+  const readiness = getFormulationReadiness(species.route, hasFeedData);
   const index = speciesList.findIndex((item) => item.route === species.route) + 1;
-  const otherSpecies = speciesList.filter((item) => item.route !== species.route);
+
+  // Cap "More species" to 3 cards to keep page length reasonable
+  const otherSpecies = speciesList.filter((item) => item.route !== species.route).slice(0, 3);
+  const totalOthers = speciesList.length - 1;
 
   return (
-    <div className="mx-auto w-full max-w-[1240px] px-5 py-8 sm:px-8 lg:py-12">
+    <div className="mx-auto w-full max-w-[var(--content-max-width)] px-5 py-8 sm:px-8 lg:py-12">
+      {/* Breadcrumb — orientation for direct-landing visitors */}
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink asChild>
+              <Link href="/" className="inline-flex items-center gap-1.5">
+                <Home className="size-3.5" aria-hidden />
+                Home
+              </Link>
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>{species.name}</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+
+      {/* Legacy back-link kept for keyboard/screen-reader users who prefer it */}
       <Link
         href="/"
-        className="link-underline inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground"
+        className="link-underline mt-4 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground"
       >
         <ArrowLeft className="size-4" aria-hidden />
         All species
@@ -44,13 +81,16 @@ export function SpeciesView({ species }: { species: Species }) {
             >
               {species.category}
             </Badge>
+            <Badge variant="outline" className="normal-case tracking-normal">
+              {formulationReadinessLabels[readiness]}
+            </Badge>
             <span className="editorial-label text-muted-foreground">
-              Species {String(index).padStart(2, "0")} /{" "}
-              {String(speciesList.length).padStart(2, "0")}
+              Species {String(index).padStart(2, '0')} /{' '}
+              {String(speciesList.length).padStart(2, '0')}
             </span>
           </div>
 
-          <p className="hero-rise-delay mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+          <p className="hero-rise-delay reading-column mt-6 text-lg leading-relaxed text-muted-foreground">
             {species.description}
           </p>
         </div>
@@ -64,16 +104,12 @@ export function SpeciesView({ species }: { species: Species }) {
             key={fact.label}
             className={
               factIndex > 0
-                ? "border-t border-border py-5 sm:border-t-0 sm:border-l sm:px-6"
-                : "py-5 sm:pr-6"
+                ? 'border-t border-border py-5 sm:border-t-0 sm:border-l sm:px-6'
+                : 'py-5 sm:pr-6'
             }
           >
-            <dt className="editorial-label text-muted-foreground">
-              {fact.label}
-            </dt>
-            <dd className="mt-2 font-display text-xl leading-snug font-medium">
-              {fact.value}
-            </dd>
+            <dt className="editorial-label text-muted-foreground">{fact.label}</dt>
+            <dd className="mt-2 font-display text-xl leading-snug font-medium">{fact.value}</dd>
           </div>
         ))}
       </dl>
@@ -97,7 +133,8 @@ export function SpeciesView({ species }: { species: Species }) {
           </ul>
         </div>
 
-        <aside className="paper-panel p-6 sm:p-8">
+        {/* Feed types aside — sticky on desktop so the CTA stays reachable while scrolling focus list */}
+        <aside className="paper-panel h-fit p-6 sm:p-8 lg:sticky lg:top-28 lg:self-start">
           <div className="flex items-center gap-3">
             <span
               className="flex size-9 items-center justify-center border border-border bg-secondary/60"
@@ -105,9 +142,7 @@ export function SpeciesView({ species }: { species: Species }) {
             >
               <Wheat className="size-4" aria-hidden />
             </span>
-            <h2 className="font-display text-2xl font-semibold tracking-[-0.015em]">
-              Feed types
-            </h2>
+            <h2 className="font-display text-2xl font-semibold tracking-[-0.015em]">Feed types</h2>
           </div>
 
           <ul className="mt-5 space-y-3">
@@ -132,28 +167,28 @@ export function SpeciesView({ species }: { species: Species }) {
               Before building a ration
             </p>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              Use this page as the species reference before building a ration.
-              Final formulations depend on local feed composition, animal data,
-              and cost constraints.
+              Use this page as the species reference before building a ration. Final formulations
+              depend on local feed composition, animal data, and cost constraints.
             </p>
           </div>
 
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
             <Link
-              href={`/${species.route}/formulation`}
+              href="/formulation"
               className="link-underline inline-flex items-center gap-1.5 text-sm font-medium text-foreground hover:text-accent"
             >
-              Formulation table
+              All formulation studios
             </Link>
             <Button asChild size="sm">
-              <Link href={`/${species.route}/formulation/start`}>
-                Start mock formulation
+              <Link href={getFormulationStudioHref(species.route)}>
+                {getFormulationCtaLabel(species.route)}
               </Link>
             </Button>
           </div>
         </aside>
       </section>
 
+      {/* More species — capped at 3 to keep page length reasonable */}
       <section className="mt-20 border-t border-foreground/20 pt-12">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -165,13 +200,17 @@ export function SpeciesView({ species }: { species: Species }) {
             </p>
           </div>
           <Button asChild variant="outline" size="sm">
-            <Link href="/">Browse all species</Link>
+            <Link href="/">Browse all {totalOthers + 1} species</Link>
           </Button>
         </div>
 
         <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {otherSpecies.map((other) => (
-            <SpeciesCard key={other.route} species={other} />
+            <SpeciesCard
+              key={other.route}
+              species={other}
+              hasFeedData={Object.keys(getFormulationData(other.route) ?? {}).length > 0}
+            />
           ))}
         </div>
       </section>
@@ -192,11 +231,9 @@ function SpeciesPlate({
     <figure className="paper-panel hero-rise-late relative overflow-hidden p-4">
       <div className="flex items-center justify-between border-b border-border pb-3">
         <span className="editorial-label text-muted-foreground">
-          Specimen {String(index).padStart(2, "0")}
+          Specimen {String(index).padStart(2, '0')}
         </span>
-        <span className="editorial-label text-muted-foreground">
-          {species.category}
-        </span>
+        <span className="editorial-label text-muted-foreground">{species.category}</span>
       </div>
 
       <div className="relative mt-4 aspect-[4/3] overflow-hidden border border-border bg-card">
@@ -206,7 +243,7 @@ function SpeciesPlate({
           fill
           sizes="(max-width: 1024px) 100vw, 40vw"
           className="object-cover"
-          preload
+          priority
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
         <div

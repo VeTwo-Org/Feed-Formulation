@@ -12,19 +12,20 @@ Move ownership of educational runtime trace capture and representation into `@ve
 
 Core's `packages/core/calc/workflow/trace/` contained the complete trace system:
 
-| File | Purpose |
-|---|---|
-| `trace-event.ts` | Zod schemas + types: `TraceEvent`, `TraceValue`, `LineageLink`, `ExecutionTrace`, `ErrorInfo`, `ProvenanceRef`, `TraceStatus`, `TraceEventCategory`, `TraceEventType`, `TraceStatusResult` |
-| `trace-context.ts` | `TraceContext`, `TraceRecordingPolicy`, `DEFAULT_RECORDING_POLICY`, `createTraceContext()`, `createChildContext()`, `redactValue()`, `isTracingEnabled()` |
-| `trace-collector.ts` | `TraceCollector`, bounded ordered event store |
-| `trace-provenance.ts` | Four-way provenance classification (canonical/generated/runtime/derived) |
-| `trace-calculation.ts` | `recordCalculation()`, `recordCalculationFailure()` |
-| `trace-lineage.ts` | `recordLineage()`, `recordLineageChain()` |
-| `trace-validator.ts` | `TraceValidator` — trace validation |
-| `trace-serializer.ts` | `serializeEvent()`, `serializeTrace()`, `traceToJson()` |
-| `educational-trace-adapter.ts` | `EducationalTraceAdapter` — trace → presentation model |
+| File                           | Purpose                                                                                                                                                                                    |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `trace-event.ts`               | Zod schemas + types: `TraceEvent`, `TraceValue`, `LineageLink`, `ExecutionTrace`, `ErrorInfo`, `ProvenanceRef`, `TraceStatus`, `TraceEventCategory`, `TraceEventType`, `TraceStatusResult` |
+| `trace-context.ts`             | `TraceContext`, `TraceRecordingPolicy`, `DEFAULT_RECORDING_POLICY`, `createTraceContext()`, `createChildContext()`, `redactValue()`, `isTracingEnabled()`                                  |
+| `trace-collector.ts`           | `TraceCollector`, bounded ordered event store                                                                                                                                              |
+| `trace-provenance.ts`          | Four-way provenance classification (canonical/generated/runtime/derived)                                                                                                                   |
+| `trace-calculation.ts`         | `recordCalculation()`, `recordCalculationFailure()`                                                                                                                                        |
+| `trace-lineage.ts`             | `recordLineage()`, `recordLineageChain()`                                                                                                                                                  |
+| `trace-validator.ts`           | `TraceValidator` — trace validation                                                                                                                                                        |
+| `trace-serializer.ts`          | `serializeEvent()`, `serializeTrace()`, `traceToJson()`                                                                                                                                    |
+| `educational-trace-adapter.ts` | `EducationalTraceAdapter` — trace → presentation model                                                                                                                                     |
 
 Core's domain functions import trace infrastructure from `../workflow/trace`:
+
 - `calc/animal-status/engine.ts` — `isTracingEnabled`, `recordProvenanceValue`, `runtimeProvenance`, `canonicalProvenance`, `derivedProvenance`, `TraceContext`
 - `calc/consumption/calculator.ts` — `recordCalculation`, `isTracingEnabled`, `TraceContext`
 - `calc/consumption/workflow.ts` — `isTracingEnabled`, `TraceContext`
@@ -41,6 +42,7 @@ Core's domain functions import trace infrastructure from `../workflow/trace`:
 **Decision: Approach A.** No new Core instrumentation was required.
 
 **Reasoning:**
+
 1. Core's domain functions already accept an optional `TraceContext` (opt-in). When `enabled: false` or omitted, behavior is identical to untraced code — zero overhead, identical results.
 2. Core already records actual runtime events: `recordCalculation` (operands, substitutions, intermediate/final results), `recordProvenanceValue` (source lookups, retrieved values), `recordLineageChain` (source → retrieved → validated → operand → derived).
 3. The educational package imports `TraceContext` from Core (`@vetwo/feed-core/workflow`) and creates traces by passing a `TraceContext` to Core's public functions. Core records events into its `TraceCollector`; the educational package reads them back via `context.collector`.
@@ -50,17 +52,18 @@ No Core public API was added or changed except **additive type-only re-exports**
 
 ## What Moved to the Educational Package (Task 04)
 
-| File | Destination | Change |
-|---|---|---|
+| File                                                             | Destination                                                         | Change                                                                                                                                                                           |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `packages/core/calc/workflow/trace/educational-trace-adapter.ts` | `packages/workflow-learning/src/trace/educational-trace-adapter.ts` | Import changed: `ExecutionTrace, TraceEvent, TraceValue, LineageLink` now from `@vetwo/feed-core/workflow` (Core) instead of `./trace-event` (local). Everything else identical. |
-| `packages/workflow-learning/src/trace/index.ts` | (new) | Barrel exporting `EducationalTraceAdapter` and presentation types. |
-| `packages/workflow-learning/src/index.ts` | (updated) | Added trace exports to the package barrel. |
+| `packages/workflow-learning/src/trace/index.ts`                  | (new)                                                               | Barrel exporting `EducationalTraceAdapter` and presentation types.                                                                                                               |
+| `packages/workflow-learning/src/index.ts`                        | (updated)                                                           | Added trace exports to the package barrel.                                                                                                                                       |
 
 The educational-trace-adapter converts a Core `ExecutionTrace` into `TraceWorkflowPresentation` (steps, events, inputs, outputs, actual values, errors, lineage) with `isActualExecution: true`. It never synthesizes values; all values are actual recorded runtime values.
 
 ## What Stayed in Core
 
 The neutral trace capture infrastructure remains in Core (domain functions depend on it):
+
 - `trace-event.ts`, `trace-context.ts`, `trace-collector.ts`, `trace-provenance.ts`, `trace-calculation.ts`, `trace-lineage.ts`, `trace-validator.ts`, `trace-serializer.ts`
 
 These are NOT educational — they are neutral execution capture infrastructure used by Core's scientific domain functions. They correctly remain in Core.
@@ -83,7 +86,7 @@ export type {
   ProvenanceRef,
   ErrorInfo,
   TraceStatusResult,
-} from "./trace/trace-event";
+} from './trace/trace-event';
 ```
 
 This exposes Core's existing neutral trace types via the `@vetwo/feed-core/workflow` subpath so the educational package can import them. This is exposing an existing neutral contract, not creating a new API. No Core source files were deleted; no scientific code was touched.
@@ -95,26 +98,33 @@ This exposes Core's existing neutral trace types via the `@vetwo/feed-core/workf
 The educational package's trace representation (`TraceWorkflowPresentation`, `TraceStepPresentation`, `TraceValuePresentation`, `TraceLineagePresentation`, `TraceErrorPresentation`) supports:
 
 ### Execution Identity
+
 - `traceId`, `executionId`, `parentExecutionId`, `workflowId`, `workflowName`, `status`
 
 ### Actual Inputs / Outputs
+
 - Per-step `inputs` and `outputs` with `name`, `value`, `source` — actual recorded runtime values from `event.category === "input" | "output"`.
 
 ### Source Resolution
+
 - Per-value `provenanceCategory`, `sourceName`, `lookupKey`, `field` — four-way provenance classification.
 
 ### Calculation Information
+
 - Events with `category === "calculation"` carrying `type` (`calculation.started/completed/failed`) and `data` with actual operands/substitutions/results.
 
 ### Execution Outcome
+
 - `status` (`complete`/`partial`/`failed`/`interrupted`), `truncated`, `instrumentationErrors`, per-step `errors`.
 
 ### Provenance / Value-Origin Semantics
+
 Every traced value carries four-way provenance (canonical/generated/runtime/derived). The adapter marks `isActual: true` for all values — runtime traces record actual values only. Expected/definition values are never presented as actual. If a value cannot be captured, it is absent (not fabricated).
 
 ## Trace Capture from Core Execution
 
 Flow:
+
 ```
 Core Scientific Execution
           |
@@ -147,11 +157,13 @@ Trace correctness tests (actual vs definition values) are structurally guarantee
 ## Scientific Behavior Regression
 
 Invariant verified:
+
 ```
 Execution without observer → Scientific Result A
 Execution with observer    → Scientific Result B
 Scientific Result A === Scientific Result B
 ```
+
 Core's existing 187 workflow-related tests (schema, validator, definitions, trace, audit) all pass with the additive trace type re-exports. No Core scientific code was modified. No LP/HiGHS behavior changed. No error semantics changed.
 
 ## Performance

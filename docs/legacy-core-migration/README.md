@@ -3,21 +3,27 @@
 ## Latest Audit Update — 2026-12-25
 
 ### Current verified state
+
 Legacy `formulate()` remains the production path; new architecture (optimization-*, requirements, consumption, animal-status, business-input, workflow-learning) is implemented but unwired. Phase 01 (audit) complete; phases 02–11 planned.
 
 ### New findings
+
 DE contract mismatch (requirements API Mcal/kg vs solver reqDE_mcal total Mcal/day); moisture not implemented; debug console.log leftovers; highs version drift; workflow-learning verify blocked by pre-existing core tsup dts error.
 
 ### Changes to previous conclusions
+
 None superseded; confirms Phase 01 readiness. See `13-master-workflow-audit.md`.
 
 ### Remaining gaps
+
 Formulation domain translator, non-horse support, moisture, DE bridge, legacy cleanup.
 
 ### Updated next actions
+
 Phase 02: characterization tests + correctness fixtures (test-only).
 
 ### Evidence and related reports
+
 `docs/legacy-core-migration/13-master-workflow-audit.md`, `06-legacy-to-new-migration-matrix.md`, `11-risks-and-open-decisions.md`.
 
 ---
@@ -90,7 +96,7 @@ Every future phase (Phase 02+) MUST:
 9. Update implementation, tests, this documentation set (matrix + phase report),
    and `AGENTS.md`/`ROADMAP.md` status to actual outcome.
 10. Classify outcome honestly (`COMPLETE`, `COMPLETE WITH CONDITIONS — REVIEW
-    REQUIRED`, or `BLOCKED`) with explicit completed/blocked/deferred items.
+REQUIRED`, or `BLOCKED`) with explicit completed/blocked/deferred items.
 11. If workflow definitions/educational metadata change, regenerate artifacts via
     the provided generators and pass `workflow:audit`; never hand-edit generated
     files.

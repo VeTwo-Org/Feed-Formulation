@@ -5,7 +5,7 @@
 //  Canonical home: @vetwo/feed-workflow-learning                                           //
 //==========================================================================================//
 
-import { z } from "zod";
+import { z } from 'zod';
 
 // ========================================================================================
 //  Primitive identifier types
@@ -14,35 +14,35 @@ import { z } from "zod";
 /** Stable workflow identifier. Format: short uppercase ID (e.g. `ANIMAL_STATUS`). */
 export const WorkflowIdSchema = z
   .string()
-  .min(1, "Workflow ID must be a non-empty string.")
+  .min(1, 'Workflow ID must be a non-empty string.')
   .regex(
     /^[A-Z][A-Z0-9_]*$/,
-    "Workflow ID must be uppercase alphanumeric with underscores (e.g. ANIMAL_STATUS).",
+    'Workflow ID must be uppercase alphanumeric with underscores (e.g. ANIMAL_STATUS).'
   );
 
-export type WorkflowId = string & { readonly __brand: "WorkflowId" };
+export type WorkflowId = string & { readonly __brand: 'WorkflowId' };
 
 /** Stable step identifier. Format: `WORKFLOW_ID-NN` (e.g. `ANIMAL_STATUS-01`). */
 export const StepIdSchema = z
   .string()
-  .min(1, "Step ID must be a non-empty string.")
+  .min(1, 'Step ID must be a non-empty string.')
   .regex(
     /^[A-Z][A-Z0-9_]*-\d{2}$/,
-    "Step ID must match WORKFLOW_ID-NN format (e.g. ANIMAL_STATUS-01).",
+    'Step ID must match WORKFLOW_ID-NN format (e.g. ANIMAL_STATUS-01).'
   );
 
-export type StepId = string & { readonly __brand: "StepId" };
+export type StepId = string & { readonly __brand: 'StepId' };
 
 /** Stable formula identifier. Format: `WORKFLOW_ID-FORMULA-NN`. */
 export const FormulaIdSchema = z
   .string()
-  .min(1, "Formula ID must be a non-empty string.")
+  .min(1, 'Formula ID must be a non-empty string.')
   .regex(
     /^[A-Z][A-Z0-9_]*(-FORMULA-\d{2})?$/,
-    "Formula ID must match WORKFLOW_ID or WORKFLOW_ID-FORMULA-NN format.",
+    'Formula ID must match WORKFLOW_ID or WORKFLOW_ID-FORMULA-NN format.'
   );
 
-export type FormulaId = string & { readonly __brand: "FormulaId" };
+export type FormulaId = string & { readonly __brand: 'FormulaId' };
 
 /** Stable input identifier within a step. */
 export const InputIdSchema = z.string().min(1).max(64);
@@ -54,44 +54,34 @@ export const OutputIdSchema = z.string().min(1).max(64);
 //  Enums / discriminated values
 // ========================================================================================
 
-export const ProvenanceCategorySchema = z.enum([
-  "canonical",
-  "generated",
-  "runtime",
-  "derived",
-]);
+export const ProvenanceCategorySchema = z.enum(['canonical', 'generated', 'runtime', 'derived']);
 
 export type ProvenanceCategory = z.infer<typeof ProvenanceCategorySchema>;
 
 export const OperationTypeSchema = z.enum([
-  "validation",
-  "lookup",
-  "calculation",
-  "orchestration",
-  "transformation",
-  "error",
+  'validation',
+  'lookup',
+  'calculation',
+  'orchestration',
+  'transformation',
+  'error',
 ]);
 
 export type OperationType = z.infer<typeof OperationTypeSchema>;
 
-export const WorkflowStatusSchema = z.enum([
-  "draft",
-  "incomplete",
-  "verified",
-  "deprecated",
-]);
+export const WorkflowStatusSchema = z.enum(['draft', 'incomplete', 'verified', 'deprecated']);
 
 export type WorkflowStatus = z.infer<typeof WorkflowStatusSchema>;
 
 // All seven project species.
 export const SpeciesIdSchema = z.enum([
-  "horse",
-  "dairy",
-  "beef",
-  "goat",
-  "sheep",
-  "rabbit",
-  "poultry",
+  'horse',
+  'dairy',
+  'beef',
+  'goat',
+  'sheep',
+  'rabbit',
+  'poultry',
 ]);
 
 export type SpeciesId = z.infer<typeof SpeciesIdSchema>;
@@ -219,9 +209,7 @@ export const ImplementationReferenceSchema = z.object({
   verified: z.boolean().default(false),
 });
 
-export type ImplementationReference = z.infer<
-  typeof ImplementationReferenceSchema
->;
+export type ImplementationReference = z.infer<typeof ImplementationReferenceSchema>;
 
 // ========================================================================================
 //  Workflow step
@@ -268,15 +256,13 @@ export const WorkflowDefinitionSchema = z.object({
   description: z.string().min(1),
   /** Domain or category (e.g. "animal-status", "nutrient-requirements", "consumption"). */
   domain: z.string().min(1),
-  version: z.string().min(1).default("1.0.0"),
+  version: z.string().min(1).default('1.0.0'),
   /** Species this workflow supports. Empty array means species-agnostic. */
   supportedSpecies: z.array(SpeciesIdSchema).default([]),
   /** Completeness status of this definition. */
-  status: WorkflowStatusSchema.default("draft"),
+  status: WorkflowStatusSchema.default('draft'),
   /** Ordered steps of the workflow. */
-  steps: z
-    .array(WorkflowStepSchema)
-    .min(1, "Workflow must have at least one step."),
+  steps: z.array(WorkflowStepSchema).min(1, 'Workflow must have at least one step.'),
   /** Entry point step IDs. */
   entryPoints: z.array(StepIdSchema).default([]),
   /** Terminal/exit step IDs. */
@@ -305,7 +291,7 @@ export const ValidationErrorSchema = z.object({
   stepId: z.string().optional(),
   field: z.string().optional(),
   message: z.string().min(1),
-  severity: z.enum(["error", "warning"]).default("error"),
+  severity: z.enum(['error', 'warning']).default('error'),
   context: z.record(z.string(), z.unknown()).optional(),
 });
 
@@ -322,18 +308,16 @@ export type ValidationResult = z.infer<typeof ValidationResultSchema>;
 //  Exported validation helper functions
 // ========================================================================================
 
-export function validateWorkflowDefinition(
-  unknownValue: unknown,
-): ValidationResult {
+export function validateWorkflowDefinition(unknownValue: unknown): ValidationResult {
   const result = WorkflowDefinitionSchema.safeParse(unknownValue);
   if (!result.success) {
     return {
       valid: false,
       errors: result.error.issues.map((issue) => ({
-        code: "SCHEMA_VALIDATION_ERROR",
-        field: issue.path.join(".") || undefined,
+        code: 'SCHEMA_VALIDATION_ERROR',
+        field: issue.path.join('.') || undefined,
         message: issue.message,
-        severity: "error",
+        severity: 'error',
       })),
     };
   }
@@ -346,16 +330,14 @@ export function validateWorkflowStep(unknownValue: unknown): ValidationResult {
     return {
       valid: false,
       errors: result.error.issues.map((issue) => ({
-        code: "SCHEMA_VALIDATION_ERROR",
+        code: 'SCHEMA_VALIDATION_ERROR',
         stepId:
-          typeof unknownValue === "object" &&
-          unknownValue !== null &&
-          "stepId" in unknownValue
+          typeof unknownValue === 'object' && unknownValue !== null && 'stepId' in unknownValue
             ? (unknownValue as { stepId?: string }).stepId
             : undefined,
-        field: issue.path.join(".") || undefined,
+        field: issue.path.join('.') || undefined,
         message: issue.message,
-        severity: "error",
+        severity: 'error',
       })),
     };
   }

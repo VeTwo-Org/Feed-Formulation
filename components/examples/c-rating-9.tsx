@@ -1,16 +1,16 @@
-"use client"
+'use client';
 
-import { useState } from "react"
-import { Rating } from "@/components/reui/rating"
+import { useState } from 'react';
+import { Rating } from '@/components/reui/rating';
 
-import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
-import { Label } from "@/components/ui/label"
-import { Textarea } from "@/components/ui/textarea"
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
 
 export function Pattern() {
-  const [rating, setRating] = useState(0)
-  const [review, setReview] = useState("")
+  const [rating, setRating] = useState(0);
+  const [review, setReview] = useState('');
 
   return (
     <Card className="mx-auto w-full max-w-xs">
@@ -23,8 +23,8 @@ export function Pattern() {
               {rating <= 2
                 ? "We're sorry to hear that"
                 : rating <= 3
-                  ? "Thanks for your feedback"
-                  : "Glad you enjoyed it!"}
+                  ? 'Thanks for your feedback'
+                  : 'Glad you enjoyed it!'}
             </p>
           )}
         </div>
@@ -47,5 +47,5 @@ export function Pattern() {
         </Button>
       </CardContent>
     </Card>
-  )
+  );
 }

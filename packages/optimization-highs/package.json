@@ -8,9 +8,31 @@
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js", "default": "./dist/index.js" } },
-  "scripts": { "build": "tsup && tsc -p tsconfig.build-types.json", "check-types": "tsc -p tsconfig.test.json --noEmit", "test": "vitest run", "lint": "eslint src test" },
-  "dependencies": { "@vetwo/optimization-core": "workspace:*", "highs": "^1.16.1", "zod": "catalog:" },
-  "devDependencies": { "@types/node": "catalog:", "tsup": "catalog:", "typescript": "catalog:", "vitest": "catalog:" },
-  "engines": { "node": ">=20" }
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build-types.json",
+    "check-types": "tsc -p tsconfig.test.json --noEmit",
+    "test": "vitest run",
+    "lint": "eslint src test"
+  },
+  "dependencies": {
+    "@vetwo/optimization-core": "workspace:*",
+    "highs": "^1.16.1",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "tsup": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "engines": {
+    "node": ">=20"
+  }
 }

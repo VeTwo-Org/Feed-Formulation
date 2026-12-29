@@ -13,5 +13,4 @@ export type {
 export { validateBusinessInput } from "./validator";
 export {
   validateAndCalculateDailyFeedIntake,
-  validateAndFormulate,
 } from "./guarded";

@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import { ThemeToggle } from "@/components/providers/ThemeProvider";
+import { ThemeToggle } from '@/components/providers/ThemeProvider';
 
 export function HeaderThemeToggle() {
   return <ThemeToggle />;
